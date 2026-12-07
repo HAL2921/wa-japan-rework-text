@@ -1,0 +1,88 @@
+# World-Ablaze/world-ablaze-beta の Japan-Rework から、文字のファイルだけを text ブランチへ写す。
+# Gemini の取り込みの上限（5,000個・100MB）に収めるため、画像・音声・3Dモデルなどの文字以外のファイル、
+# 地図（map/）、装備デザイナーの UI 定義（interface/equipmentdesigner/）は写さない。
+name: Sync Japan-Rework text
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # 毎時23分（UTC）。GitHub が混んでいると遅れることがある
+  workflow_dispatch:       # Actions の画面の「Run workflow」で今すぐ写し直す
+  push:
+    branches: [main]       # この設定を変えたときにも写し直す
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-text
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: https://github.com/World-Ablaze/world-ablaze-beta.git
+  UPSTREAM_BRANCH: Japan-Rework
+  TARGET_BRANCH: text
+  MAX_FILES: "5000"
+  MAX_BYTES: "104857600"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Compare Japan-Rework with the last copy
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          up=$(git ls-remote "$UPSTREAM" "refs/heads/$UPSTREAM_BRANCH" | cut -f1)
+          if [ -z "$up" ]; then echo "::error::cannot read $UPSTREAM_BRANCH"; exit 1; fi
+          last=$( { gh api "repos/$GITHUB_REPOSITORY/commits/$TARGET_BRANCH" --jq '.commit.message' 2>/dev/null || true; } \
+            | sed -n 's/^source: \([0-9a-f]\{40\}\).*/\1/p' | head -n 1)
+          echo "Japan-Rework: $up / last copy: ${last:-none}"
+          if [ "$up" = "$last" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch the text files
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$UPSTREAM_BRANCH" --filter=blob:none --no-checkout --sparse "$UPSTREAM" up
+          printf '%s\n' '*.txt' '*.yml' '*.gui' '*.gfx' '*.csv' '*.lua' '*.asset' '*.md' '*.mod' '*.json' '*.sfx' '*.shader' '*.fxh' \
+            '!/map/**' '!/interface/equipmentdesigner/**' '!/.github/**' \
+            | git -C up sparse-checkout set --no-cone --stdin
+          git -C up checkout --quiet "$UPSTREAM_BRANCH"
+
+      - name: Check the Gemini limits
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          files=$(find up -path up/.git -prune -o -type f -print | wc -l)
+          bytes=$(find up -path up/.git -prune -o -type f -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+          echo "files: $files (+1 SOURCE.txt), bytes: $bytes"
+          if [ $((files + 1)) -gt "$MAX_FILES" ] || [ "$bytes" -gt "$MAX_BYTES" ]; then
+            echo "::error::over the Gemini limit (5,000 files / 100MB). The text branch was not updated."
+            exit 1
+          fi
+
+      - name: Push to the text branch
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src=$(git -C up rev-parse HEAD)
+          subj=$(git -C up log -1 --format='%cs %s')
+          rm -rf up/.git
+          printf 'World-Ablaze/world-ablaze-beta %s\n%s\n%s\n' "$UPSTREAM_BRANCH" "$src" "$subj" > up/SOURCE.txt
+          cd up
+          git init --quiet -b "$TARGET_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "source: $src" -m "$subj"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$TARGET_BRANCH"
+          echo "copied $src"
