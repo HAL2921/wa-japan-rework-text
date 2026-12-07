@@ -1,6 +1,7 @@
-# World-Ablaze/world-ablaze-beta の Japan-Rework から、文字のファイルだけを text ブランチへ写す。
-# Gemini の取り込みの上限（5,000個・100MB）に収めるため、画像・音声・3Dモデルなどの文字以外のファイル、
-# 地図（map/）、装備デザイナーの UI 定義（interface/equipmentdesigner/）は写さない。
+# World-Ablaze/world-ablaze-beta の Japan-Rework から、文字のファイルだけを写す。
+# - text ブランチ: 文字のファイルをそのままの形で（Gemini のリポジトリ取り込み用。上限5,000個・100MB）
+# - notebook ブランチ: 同じファイルを数十個にまとめたもの（Gemini のノートブック〔旧 NotebookLM〕のソース用）
+# 画像・音声・3Dモデルなどの文字以外のファイル、地図（map/）、装備デザイナーの UI 定義（interface/equipmentdesigner/）は写さない。
 name: Sync Japan-Rework text
 
 on:
@@ -20,7 +21,6 @@ concurrency:
 env:
   UPSTREAM: https://github.com/World-Ablaze/world-ablaze-beta.git
   UPSTREAM_BRANCH: Japan-Rework
-  TARGET_BRANCH: text
   MAX_FILES: "5000"
   MAX_BYTES: "104857600"
 
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Compare Japan-Rework with the last copy
+      - name: Compare Japan-Rework with the last copies
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,10 +37,13 @@ jobs:
           set -euo pipefail
           up=$(git ls-remote "$UPSTREAM" "refs/heads/$UPSTREAM_BRANCH" | cut -f1)
           if [ -z "$up" ]; then echo "::error::cannot read $UPSTREAM_BRANCH"; exit 1; fi
-          last=$( { gh api "repos/$GITHUB_REPOSITORY/commits/$TARGET_BRANCH" --jq '.commit.message' 2>/dev/null || true; } \
-            | sed -n 's/^source: \([0-9a-f]\{40\}\).*/\1/p' | head -n 1)
-          echo "Japan-Rework: $up / last copy: ${last:-none}"
-          if [ "$up" = "$last" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+          last_of() {
+            { gh api "repos/$GITHUB_REPOSITORY/commits/$1" --jq '.commit.message' 2>/dev/null || true; } \
+              | sed -n 's/^source: \([0-9a-f]\{40\}\).*/\1/p' | head -n 1
+          }
+          text=$(last_of text); nb=$(last_of notebook)
+          echo "Japan-Rework: $up / text: ${text:-none} / notebook: ${nb:-none}"
+          if [ "$up" = "$text" ] && [ "$up" = "$nb" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -55,6 +58,8 @@ jobs:
             '!/map/**' '!/interface/equipmentdesigner/**' '!/.github/**' \
             | git -C up sparse-checkout set --no-cone --stdin
           git -C up checkout --quiet "$UPSTREAM_BRANCH"
+          git -C up rev-parse HEAD > src.txt
+          git -C up log -1 --format='%cs %s' > subj.txt
 
       - name: Check the Gemini limits
         if: steps.check.outputs.skip == 'false'
@@ -64,9 +69,34 @@ jobs:
           bytes=$(find up -path up/.git -prune -o -type f -printf '%s\n' | awk '{s+=$1} END {print s+0}')
           echo "files: $files (+1 SOURCE.txt), bytes: $bytes"
           if [ $((files + 1)) -gt "$MAX_FILES" ] || [ "$bytes" -gt "$MAX_BYTES" ]; then
-            echo "::error::over the Gemini limit (5,000 files / 100MB). The text branch was not updated."
+            echo "::error::over the Gemini limit (5,000 files / 100MB). The branches were not updated."
             exit 1
           fi
+
+      - name: Build the notebook sources
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" self
+          python3 self/tools/make_notebook.py up nb "$(cat src.txt)" "$(cat subj.txt)"
+
+      - name: Push to the notebook branch
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src=$(cat src.txt); subj=$(cat subj.txt)
+          cd nb
+          git init --quiet -b notebook
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "source: $src" -m "$subj"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/notebook"
+          echo "notebook: $src"
 
       - name: Push to the text branch
         if: steps.check.outputs.skip == 'false'
@@ -74,15 +104,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          src=$(git -C up rev-parse HEAD)
-          subj=$(git -C up log -1 --format='%cs %s')
+          src=$(cat src.txt); subj=$(cat subj.txt)
           rm -rf up/.git
           printf 'World-Ablaze/world-ablaze-beta %s\n%s\n%s\n' "$UPSTREAM_BRANCH" "$src" "$subj" > up/SOURCE.txt
           cd up
-          git init --quiet -b "$TARGET_BRANCH"
+          git init --quiet -b text
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit --quiet -m "source: $src" -m "$subj"
-          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$TARGET_BRANCH"
-          echo "copied $src"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/text"
+          echo "text: $src"
