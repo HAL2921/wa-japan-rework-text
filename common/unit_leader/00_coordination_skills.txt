@@ -1,0 +1,123 @@
+leader_coordination_skills = {
+
+	### NAVY ###
+	1 = {
+		cost = 100
+		type = navy
+		modifier = {
+			naval_coordination = 0.02
+		}
+		building_module_modifier = {
+			naval_coordination = 0.01
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.01
+		}
+	}
+
+	2 = {
+		cost = 200
+		type = navy
+		modifier = {
+			naval_coordination = 0.04
+		}
+		building_module_modifier = {
+			naval_coordination = 0.02
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.02
+		}
+	}
+
+	3 = {
+		cost = 400
+		type = navy
+		modifier = {
+			naval_coordination = 0.06
+		}
+		building_module_modifier = {
+			naval_coordination = 0.03
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.03
+		}
+	}
+
+	4 = {
+		cost = 800
+		type = navy
+		modifier = {
+			naval_coordination = 0.08
+		}
+		building_module_modifier = {
+			naval_coordination = 0.04
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.04
+		}
+	}
+
+	5 = {
+		cost = 1600
+		type = navy
+		modifier = {
+			naval_coordination = 0.1
+		}
+		building_module_modifier = {
+			naval_coordination = 0.05
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.05
+		}
+	}
+
+	6 = {
+		cost = 3200
+		type = navy
+		modifier = {
+			naval_coordination = 0.12
+		}
+		building_module_modifier = {
+			naval_coordination = 0.06
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.06
+		}
+	}
+
+	7 = {
+		cost = 6400
+		type = navy
+		modifier = {
+			naval_coordination = 0.14
+		}
+		building_module_modifier = {
+			naval_coordination = 0.07
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.07
+		}
+	}
+
+	8 = {
+		cost = 12800
+		type = navy
+		modifier = {
+			naval_coordination = 0.16
+		}
+		building_module_modifier = {
+			naval_coordination = 0.08
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.08
+		}
+	}
+
+	9 = {
+		cost = 25600
+		type = navy
+		modifier = {
+			naval_coordination = 0.18
+		}
+		building_module_modifier = {
+			naval_coordination = 0.09
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.09
+		}
+	}
+
+	10 = {
+		cost = 51200
+		type = navy
+		modifier = {
+			naval_coordination = 0.2
+		}
+		building_module_modifier = {
+			naval_coordination = 0.1
+			naval_enemy_fleet_size_ratio_penalty_factor = 0.1
+		}
+	}
+}

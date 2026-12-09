@@ -1,0 +1,194 @@
+# The Combined Fleet's decisive battle plans. The focus readies the plan; the decision sets it in motion for 30 days,
+# and the spirit is lost with the state it defends (common/ideas/japan.txt).
+JAP_decisive_operations = {
+
+	JAP_activate_operation_a_go = {
+		icon = generic_naval
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			has_completed_focus = JAP_operation_a_go
+		}
+
+		available = {
+			has_war = yes
+			NOT = {	# one operation at a time
+				has_idea = JAP_operation_a_go_idea
+				has_idea = JAP_operation_sho_go_idea
+				has_idea = JAP_operation_ten_go_idea
+			}
+			646 = { is_controlled_by = ROOT }	# Saipan
+		}
+
+		custom_cost_trigger = {
+			has_political_power > 24
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -25
+			}
+			add_timed_idea = { idea = JAP_operation_a_go_idea days = 30 }
+			custom_effect_tooltip = JAP_operation_a_go_lost_tt
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_activate_operation_sho_go = {
+		icon = generic_naval
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			has_completed_focus = JAP_operation_sho_go
+		}
+
+		available = {
+			has_war = yes
+			NOT = {	# one operation at a time
+				has_idea = JAP_operation_a_go_idea
+				has_idea = JAP_operation_sho_go_idea
+				has_idea = JAP_operation_ten_go_idea
+			}
+			625 = { is_controlled_by = ROOT }	# Samar and Leyte
+		}
+
+		custom_cost_trigger = {
+			has_political_power > 24
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -25
+			}
+			add_timed_idea = { idea = JAP_operation_sho_go_idea days = 30 }
+			custom_effect_tooltip = JAP_operation_sho_go_lost_tt
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_activate_operation_ten_go = {
+		icon = generic_naval
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			has_completed_focus = JAP_operation_ten_go
+		}
+
+		available = {
+			has_war = yes
+			NOT = {	# one operation at a time
+				has_idea = JAP_operation_a_go_idea
+				has_idea = JAP_operation_sho_go_idea
+				has_idea = JAP_operation_ten_go_idea
+			}
+			526 = { is_controlled_by = ROOT }	# Okinawa
+		}
+
+		custom_cost_trigger = {
+			has_political_power > 24
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -25
+			}
+			add_timed_idea = { idea = JAP_operation_ten_go_idea days = 30 }
+			custom_effect_tooltip = JAP_operation_ten_go_lost_tt
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# First and Second General Armies: positions for the decisive battle, dug one home island state at a time.
+	JAP_build_homeland_battle_positions = {
+		icon = generic_fortification
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		state_target = yes
+		on_map_mode = map_only
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					state = 282
+					state = 528
+					state = 529
+					state = 530
+					state = 531
+					state = 532
+					state = 533
+					state = 534
+					state = 535
+					state = 536
+					state = 1088
+					state = 1089
+				}
+				is_controlled_by = ROOT
+				NOT = { has_dynamic_modifier = { modifier = JAP_homeland_battle_positions } }
+			}
+		}
+
+		visible = {
+			has_completed_focus = JAP_operation_ketsugo
+		}
+
+		cost = 25
+		fire_only_once = no
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		complete_effect = {
+			economy_fatigue_level_up_1 = yes
+		}
+
+		remove_effect = {
+			FROM = {
+				# only if the state is still held when the thirty days are over
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_dynamic_modifier = { modifier = JAP_homeland_battle_positions }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

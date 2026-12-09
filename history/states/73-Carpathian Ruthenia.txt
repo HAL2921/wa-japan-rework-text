@@ -1,0 +1,32 @@
+state = {
+	id = 73
+	name ="STATE_73"
+	manpower = 844300
+	
+	resources = {
+		iron = 17
+	}
+
+	state_category = rural
+
+	history = {
+		victory_points = {
+			3548 1
+		}
+		owner = CZE
+		buildings = {
+			infrastructure = 5
+			industrial_complex = 2
+		}
+		add_core_of = SLO
+		add_claim_by = HUN
+	}
+
+	provinces = {
+		3548
+		6571
+		9563
+		11536
+		11691
+	}
+}

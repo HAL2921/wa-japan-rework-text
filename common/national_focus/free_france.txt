@@ -1,0 +1,1642 @@
+﻿#!gfx:interface\afo_focuses.gfx
+focus_tree = {
+	id = free_french_focus
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 1
+			tag = FRA
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 100 y = 1300 }
+
+	focus = {
+		id = FRA_appeal_to_the_french_nation
+		icon = GFX_goal_FRA_appeal_to_the_french_nation
+		x = 7
+		y = 0
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_country_leader = {
+				character = FRA_charles_de_gaulle
+				ruling_only = yes
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = 50000
+			add_legitimacy = 15
+			add_stability = 0.1
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = FRA_empire_defense_council
+		icon = GFX_goal_FRA_empire_defense_council
+		prerequisite = { focus = FRA_appeal_to_the_french_nation }
+		x = 0
+		y = 1
+		relative_position_id = FRA_appeal_to_the_french_nation
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_stability = 0.1
+			add_ideas = FRA_empire_defense_council
+		}
+	}
+
+	focus = {
+		id = FRA_our_symbol_the_cross_of_lorraine
+		icon = GFX_goal_FRA_our_symbol_the_cross_of_lorraine
+		prerequisite = { focus = FRA_empire_defense_council }
+		x = 0
+		y = 1
+		relative_position_id = FRA_empire_defense_council
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_war_support = 0.2
+			add_stability = 0.1
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = FRA_victors_of_wwi
+					add_idea = FRA_french_perseverance
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_idea = FRA_victors_of_wwi
+					}
+					swap_ideas = {
+						remove_idea = FRA_victors_of_wwi
+						add_idea = FRA_french_perseverance
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = FRA_victors_of_wwi_2
+					}
+					swap_ideas = {
+						remove_idea = FRA_victors_of_wwi_2
+						add_idea = FRA_french_perseverance
+					}
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = FRA_appeal_to_loyalists
+		icon = GFX_goal_FRA_appeal_to_loyalists
+		prerequisite = { focus = FRA_appeal_to_the_french_nation }
+		x = -5
+		y = 1
+		relative_position_id = FRA_appeal_to_the_french_nation
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 4
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 4
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_new_colonial_administration
+		icon = GFX_focus_ETH_re-convene_the_parliament
+		prerequisite = { focus = FRA_appeal_to_loyalists }
+		x = -2
+		y = 1
+		relative_position_id = FRA_appeal_to_loyalists
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 635
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = TAH
+				}
+				add_compliance = 100
+			}
+			635 = { add_core_of = ROOT }
+		}
+	}
+
+	focus = {
+		id = FRA_colonial_recruitment
+		icon = GFX_focus_ETH_peacekeeping_forces
+		prerequisite = { focus = FRA_new_colonial_administration }
+		x = 0
+		y = 1
+		relative_position_id = FRA_new_colonial_administration
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = FRA_colonial_recruitment
+		}
+	}
+
+	focus = {
+		id = FRA_acquire_the_merchant_fleet
+		icon = GFX_focus_generic_merchant_fleet
+		prerequisite = { focus = FRA_appeal_to_loyalists }
+		x = 0
+		y = 1
+		relative_position_id = FRA_appeal_to_loyalists
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 170
+				producer = FRA
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_continue_the_fight
+		icon = GFX_goal_generic_commit_to_the_war
+		prerequisite = { focus = FRA_empire_defense_council }
+		prerequisite = { focus = FRA_appeal_to_loyalists }
+		x = 2
+		y = 1
+		relative_position_id = FRA_appeal_to_loyalists
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			army_experience = 30
+			create_corps_commander = {
+				name = "Marie-Pierre Koenig"
+				GFX = GFX_portrait_fra_marie_pierre_koenig
+				skill = 3
+				traits = {  }
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "Georges Catroux"
+				GFX = GFX_portrait_fra_georges_catroux
+				skill = 3
+				traits = {  }
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+			create_navy_leader = {
+				name = "Emilie Muselier"
+				GFX = GFX_portrait_fra_emilie_muselier
+				skill = 3
+				traits = {  }
+				attack_skill = 1
+				defense_skill = 2
+				maneuvering_skill = 3
+				coordination_skill = 4
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_the_regiment_normandie
+		icon = GFX_focus_fra_regiment_normandie
+		prerequisite = { focus = FRA_continue_the_fight }
+		x = 0
+		y = 1
+		relative_position_id = FRA_continue_the_fight
+
+		cost = 1
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			any_enemy_country = {
+				has_war_with = SOV
+			}
+			NOT = {
+				has_war_with = SOV
+			}
+			if = {
+				limit = { has_bba = yes }
+				SOV = { has_tech = sov_fighter_ad_tech_3 }
+			}
+			else = {
+				SOV = { has_tech = sov_fighter_3 }
+			}
+		}
+
+		bypass = {
+			has_war_with = SOV
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			WA_add_mastery_fighter_50 = yes
+			WA_add_mastery_strike_50 = yes
+			WA_add_mastery_bomber_50 = yes
+			custom_effect_tooltip = FRA_the_regiment_normandie_tt
+			hidden_effect = {
+				SOV = {
+					if = {
+						limit = { has_bba = yes }
+						load_oob = "SOV_regiment_normandie_bba"
+					}
+					else = {
+						load_oob = "SOV_regiment_normandie"
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_lessons_from_our_defeat
+		icon = GFX_goal_ROM_failure_of_france
+		prerequisite = { focus = FRA_continue_the_fight }
+		prerequisite = { focus = FRA_acquire_the_merchant_fleet }
+		x = 0
+		y = 1
+		relative_position_id = FRA_acquire_the_merchant_fleet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			FRA_embrace_radio = yes
+		}
+	}
+
+	focus = {
+		id = FRA_rebuild_our_forces
+		icon = GFX_focus_secret_rearmament
+		prerequisite = { focus = FRA_colonial_recruitment }
+		prerequisite = { focus = FRA_lessons_from_our_defeat }
+		x = 0
+		y = 1
+		relative_position_id = FRA_lessons_from_our_defeat
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_timed_idea = {
+				idea = FRA_rebuild_our_forces
+				days = 1095
+			}
+			if = {
+				limit = {
+					has_idea = FRA_static_command_radios
+				}
+				swap_ideas = {
+					remove_idea = FRA_static_command_radios
+					add_idea = FRA_new_military_bureau_radios
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = FRA_static_command
+					add_idea = FRA_new_military_bureau
+				}
+			}
+			# set_grand_doctrine = noria_tactics
+		}
+	}
+
+	###
+
+	focus = {
+		id = FRA_appeal_to_overseas_territories
+		icon = GFX_goal_FRA_appeal_to_overseas_territories
+		prerequisite = { focus = FRA_appeal_to_the_french_nation }
+		x = 5
+		y = 1
+		relative_position_id = FRA_appeal_to_the_french_nation
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_appeal_to_overseas_territories_tt
+			if = {
+				limit = {
+					FRA = {
+						check_variable = { FRA_People_national_unity > 2 }
+					}
+				}
+				if = {
+					limit = { 775 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 775 }
+				}
+				if = {
+					limit = { 774 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 774 }
+				}
+				if = {
+					limit = { 660 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 660 }
+				}
+				if = {
+					limit = { 773 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 773 }
+				}
+				if = {
+					limit = { 772 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 772 }
+				}
+				if = {
+					limit = { 320 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 320 }
+				}
+				if = {
+					limit = { 728 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 728 }
+				}
+			}
+			else_if = {
+				limit = {
+					FRA = {
+						check_variable = { FRA_People_national_unity > 1 }
+					}
+				}
+				if = {
+					limit = { 320 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 320 }
+				}
+				if = {
+					limit = { 728 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 728 }
+				}
+			}
+			else_if = {
+				limit = {
+					FRA = {
+						check_variable = { FRA_People_national_unity > 0 }
+					}
+				}
+				if = {
+					limit = { 728 = { CONTROLLER = { OR = { tag = VIC is_subject_of = VIC } } } }
+					FRA = { transfer_state = 728 }
+				}
+			}
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_reconquer_the_west_indies
+		icon = GFX_goal_FRA_reconquer_the_west_indies
+		prerequisite = { focus = FRA_appeal_to_overseas_territories }
+		x = -2
+		y = 1
+		relative_position_id = FRA_appeal_to_overseas_territories
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 124999 }
+			any_state = {
+				is_owned_and_controlled_by = FRI
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_west_indies
+		}
+	}
+
+	focus = {
+		id = FRA_reconquer_indochina
+		icon = GFX_goal_FRA_reconquer_indochina
+		prerequisite = { focus = FRA_reconquer_the_west_indies }
+		x = -1
+		y = 1
+		relative_position_id = FRA_reconquer_the_west_indies
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 149999 }
+			any_state = {
+				is_owned_and_controlled_by = FRV
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_Indochina
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_reconquer_central_africa
+		icon = GFX_goal_FRA_reconquer_central_africa
+		prerequisite = { focus = FRA_appeal_to_overseas_territories }
+		x = 0
+		y = 1
+		relative_position_id = FRA_appeal_to_overseas_territories
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 49999 }
+			any_state = {
+				is_owned_and_controlled_by = FRC
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_central_africa
+		}
+	}
+
+	focus = {
+		id = FRA_reconquer_west_africa
+		icon = GFX_goal_FRA_reconquer_west_africa
+		prerequisite = { focus = FRA_reconquer_central_africa }
+		x = -1
+		y = 1
+		relative_position_id = FRA_reconquer_central_africa
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 99999 }
+			any_state = {
+				is_owned_and_controlled_by = FRW
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_west_africa
+		}
+	}
+
+	focus = {
+		id = FRA_reconquer_madagascar
+		icon = GFX_goal_FRA_reconquer_madagascar
+		prerequisite = { focus = FRA_reconquer_central_africa }
+		x = 1
+		y = 1
+		relative_position_id = FRA_reconquer_central_africa
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 74999 }
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_madagascar
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_reconquer_syria
+		icon = GFX_goal_FRA_reconquer_syria
+		prerequisite = { focus = FRA_appeal_to_overseas_territories }
+		x = 2
+		y = 1
+		relative_position_id = FRA_appeal_to_overseas_territories
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 99999 }
+			any_state = {
+				is_owned_and_controlled_by = FRS
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_Syria
+		}
+	}
+
+	focus = {
+		id = FRA_reconquer_north_africa
+		icon = GFX_goal_FRA_reconquer_north_africa
+		prerequisite = { focus = FRA_reconquer_syria }
+		x = 1
+		y = 1
+		relative_position_id = FRA_reconquer_syria
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_manpower = { size > 149999 }
+			any_state = {
+				is_owned_and_controlled_by = FRT
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							TAG = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+			has_global_flag = operation_torch
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_attack_north_africa
+		}
+	}
+
+	focus = {
+		id = FRA_refus_absurde
+		icon = GFX_focus_spr_masters_of_our_own_fate
+		prerequisite = { focus = FRA_reconquer_west_africa focus = FRA_reconquer_madagascar }
+		prerequisite = { focus = FRA_reconquer_north_africa }
+		x = 0
+		y = 3
+		relative_position_id = FRA_appeal_to_overseas_territories
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				any_core_state = {
+					is_controlled_by = FRA
+					is_on_continent = europe
+					NOT = {
+						state = 1
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_refus_absurde_tt
+					NOT = {
+						any_state = {
+							OR = {
+								is_core_of = TUN
+								is_core_of = ALG
+								AND = {
+									is_core_of = MOR
+									NOT = {
+										state = 290
+									}
+									NOT = {
+										state = 783
+									}
+								}
+								AND = {
+									is_core_of = SYR
+									NOT = {
+										state = 901
+									}
+								}
+								state = 268 # Djibouti
+								# central africa
+								state = 772
+								state = 539
+								state = 773
+								state = 774
+								state = 660
+							}
+							CONTROLLER = {
+								NOT = {
+									tag = FRA
+									is_in_faction_with = FRA
+								}
+							}
+							NOT = {
+								is_controlled_by = FRA
+							}
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			remove_ideas = FRA_defeatism
+		}
+	}
+
+	###
+
+	focus = {
+		id = FRA_french_national_committee
+		icon = GFX_goal_generic_committee_of_defence
+		prerequisite = { focus = FRA_our_symbol_the_cross_of_lorraine }
+		x = 0
+		y = 2
+		relative_position_id = FRA_our_symbol_the_cross_of_lorraine
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_french_national_committee_tt
+			swap_ideas = {
+				remove_idea = FRA_quasi_legitimate_france_1
+				add_idea = FRA_quasi_legitimate_france_2
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_fighting_france
+		icon = GFX_goal_FRA_fighting_france
+		prerequisite = { focus = FRA_refus_absurde }
+		x = 1
+		y = 1
+		relative_position_id = FRA_french_national_committee
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_war_support = 0.2
+			every_state = {
+				limit = {
+					is_core_of = FRA
+				}
+				add_compliance = -20
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_prepare_for_our_return
+		icon = GFX_goal_FRA_prepare_for_our_return
+		prerequisite = { focus = FRA_french_national_committee }
+		prerequisite = { focus = FRA_fighting_france }
+		x = -1
+		y = 1
+		relative_position_id = FRA_fighting_france
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = FRA_prepare_for_our_return
+				category = marine_tech
+				bonus = 3
+				uses = 1
+			}
+			unlock_decision_tooltip = FRA_operation_overlord
+			ENG = {
+				unlock_decision_tooltip = ENG_operation_overlord
+			}
+			USA = {
+				unlock_decision_tooltip = USA_operation_overlord
+			}
+			#every_state = {
+			#	limit = {
+			#		is_core_of = FRA
+			#		is_on_continent = europe
+			#		is_coastal = yes
+			#	}
+			#	add_dynamic_modifier = {
+			#		modifier = Allied_supply
+			#	}
+			#}
+		}
+	}
+
+	focus = {
+		id = FRA_form_the_provincial_government
+		icon = GFX_goal_FRA_form_the_provincial_government
+		prerequisite = { focus = FRA_prepare_for_our_return }
+		x = 0
+		y = 2
+		relative_position_id = FRA_prepare_for_our_return
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			any_controlled_state = {
+				is_core_of = ROOT
+				is_on_continent = europe
+				is_fully_controlled_by = ROOT
+				all_neighbor_state = {
+					is_fully_controlled_by = ROOT
+				}
+				NOT = {
+					state = 1
+				}
+			}
+			has_full_control_of_state = 855
+			has_capitulated = no
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_template = "FFI Demi-Brigade" }
+				delete_unit_template_and_units = {
+					division_template = "FFI Demi-Brigade"
+					disband = yes
+				}
+			}
+			635 = {
+				remove_core_of = ROOT
+			}
+			hidden_effect = {
+				FRA = { add_manpower = 1000000 }
+			}
+			if = {
+				limit = {
+					has_cosmetic_tag = FRA_FREE
+				}
+				drop_cosmetic_tag = yes
+			}
+			if = {
+				limit = {
+					country_exists = FRV
+					NOT = { has_war_With = FRV }
+				}
+				set_autonomy = {
+					target = FRV
+					autonomous_state = autonomy_integrated_puppet
+					freedom_level = 0.1
+				}
+			}
+			load_focus_tree = french_focus
+		}
+	}
+
+	###
+
+	focus = {
+		id = FRA_procure_allied_equipment
+		icon = GFX_goal_USA_air_resupply_methods
+		prerequisite = { focus = FRA_rebuild_our_forces }
+		prerequisite = { focus = FRA_french_national_committee }
+		x = 0
+		y = 1
+		relative_position_id = FRA_rebuild_our_forces
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_category_tooltip = FRA_procure_allied_equipment_dec_cat
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_lessons_from_our_allies
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = FRA_procure_allied_equipment }
+		x = -2
+		y = 1
+		relative_position_id = FRA_procure_allied_equipment
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			WA_add_mastery_infantry_50 = yes
+			WA_add_mastery_fighter_50 = yes
+		}
+	}
+
+	focus = {
+		id = FRA_free_french_air_forces
+		icon = GFX_goal_FRA_free_french_air_forces
+		prerequisite = { focus = FRA_lessons_from_our_allies }
+		x = 0
+		y = 1
+		relative_position_id = FRA_lessons_from_our_allies
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			air_experience = 100
+			WA_add_mastery_fighter_50 = yes
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_restart_our_engineering_core
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = FRA_procure_allied_equipment }
+		x = 0
+		y = 1
+		relative_position_id = FRA_procure_allied_equipment
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = FRA_exiled_engineering_core
+		}
+	}
+
+	focus = {
+		id = FRA_the_french_liberation_army
+		icon = GFX_goal_FRA_the_french_liberation_army
+		prerequisite = { focus = FRA_restart_our_engineering_core }
+		x = 0
+		y = 1
+		relative_position_id = FRA_restart_our_engineering_core
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			army_experience = 100
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_the_foreign_legionnaries
+		icon = GFX_goal_FRA_the_french_foreign_legion
+		prerequisite = { focus = FRA_procure_allied_equipment }
+		x = 2
+		y = 1
+		relative_position_id = FRA_procure_allied_equipment
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_the_foreign_legionnaries_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_template = "Légion étrangère" }
+					}
+					division_template = {
+						name = "Légion étrangère"
+						division_names_group = FRA_LEG_01
+						template_counter = 67
+						priority = 1
+						is_locked = yes
+
+						# Elite French Mountaineer
+						regiments = {
+							mountaineers = { x = 0 y = 0 }
+							mountaineers = { x = 0 y = 1 }
+							mountaineers = { x = 0 y = 2 }
+
+							mountaineers = { x = 1 y = 0 }
+							mountaineers = { x = 1 y = 1 }
+							mountaineers = { x = 1 y = 2 }
+
+							mountaineers = { x = 2 y = 0 }
+							mountaineers = { x = 2 y = 1 }
+							mountaineers = { x = 2 y = 2 }
+
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+							artillery_brigade = { x = 3 y = 2 }
+
+							anti_tank_brigade = { x = 4 y = 0 }
+							anti_tank_brigade = { x = 4 y = 1 }
+							anti_air_brigade = { x = 4 y = 2 }
+						}
+
+						support = {
+							engineer = { x = 0 y = 0 }
+							horse_field_hospital = { x = 0 y = 1 }
+							horse_logistics_company = { x = 0 y = 2 }
+							signal_company = {x = 0 y = 3 }
+
+							recon = { x = 1 y = 0 }
+							anti_air = { x = 1 y = 1 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_fully_controlled_by = ROOT
+							is_core_of = ROOT
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Légion étrangère\" start_experience_factor = 1.0 start_equipment_factor = 0.1"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			WA_add_mastery_infantry_50 = yes
+		}
+	}
+
+	focus = {
+		id = FRA_free_french_naval_forces
+		icon = GFX_goal_FRA_free_french_naval_forces
+		prerequisite = { focus = FRA_the_foreign_legionnaries }
+		x = 0
+		y = 1
+		relative_position_id = FRA_the_foreign_legionnaries
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			navy_experience = 100
+		}
+	}
+
+	focus = {
+		id = FRA_a_modern_fighting_force
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = FRA_free_french_air_forces }
+		prerequisite = { focus = FRA_the_french_liberation_army }
+		prerequisite = { focus = FRA_free_french_naval_forces }
+		x = 0
+		y = 1
+		relative_position_id = FRA_the_french_liberation_army
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			WA_add_mastery_armour_100 = yes
+			WA_add_mastery_armour_100 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = FRA_french_committee_of_national_liberation
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = FRA_refus_absurde }
+		x = 0
+		y = 1
+		relative_position_id = FRA_refus_absurde
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_resistance = 20
+			}
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_reach_out_to_the_trade_unions
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = FRA_french_committee_of_national_liberation }
+		x = -2
+		y = 1
+		relative_position_id = FRA_french_committee_of_national_liberation
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_reach_out_to_the_trade_unions_tt
+			hidden_effect = {
+				set_variable = { FRA_CGT_attitude = 1 }
+				add_to_variable = { FRA_CGT_influence = 2 }
+				add_to_variable = { FRA_CGT_political_power_gain = 0.1 }
+				add_to_variable = { FRA_CGT_stability_factor = 0.1 }
+				add_to_variable = { FRA_CGT_industrial_capacity_factory = 0.1 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_cooperate_with_the_communists
+		icon = GFX_goal_generic_cooperate_with_the_communists
+		prerequisite = { focus = FRA_reach_out_to_the_trade_unions }
+		x = 0
+		y = 1
+		relative_position_id = FRA_reach_out_to_the_trade_unions
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = FRA
+					is_on_continent = europe
+				}
+				add_resistance = 20
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_french_forces_of_the_interior
+		icon = GFX_goal_FRA_french_forces_of_the_interior
+		prerequisite = { focus = FRA_french_committee_of_national_liberation }
+		x = 0
+		y = 1
+		relative_position_id = FRA_french_committee_of_national_liberation
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = FRA_interior_forces
+		}
+	}
+
+	focus = {
+		id = FRA_the_maquis
+		icon = GFX_goal_FRA_maquis
+		prerequisite = { focus = FRA_french_forces_of_the_interior }
+		x = 0
+		y = 1
+		relative_position_id = FRA_french_forces_of_the_interior
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = FRA_interior_forces
+				add_idea = FRA_maquis
+			}
+		}
+	}
+
+	#
+
+	focus = {
+		id = FRA_connections_within_the_industrialists
+		icon = GFX_goal_generic_loans
+		prerequisite = { focus = FRA_french_committee_of_national_liberation }
+		x = 2
+		y = 1
+		relative_position_id = FRA_french_committee_of_national_liberation
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_connections_within_the_industrialists_tt
+			hidden_effect = {
+				add_to_variable = { FRA_industrialists_attitude = 1 }
+				add_to_variable = { FRA_industrialists_influence = 1 }
+				add_to_variable = { FRA_industrialists_industrial_capacity_factory = 0.1 }
+				add_to_variable = { FRA_industrialists_industrial_capacity_dockyard = 0.1 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_the_civil_and_military_organization
+		icon = GFX_goal_generic_military_liason
+		prerequisite = { focus = FRA_connections_within_the_industrialists }
+		x = 0
+		y = 1
+		relative_position_id = FRA_connections_within_the_industrialists
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = FRA_the_civil_and_military_organization_tt
+			hidden_effect = {
+				add_to_variable = { FRA_National_Bloc_attitude = 1 }
+				add_to_variable = { FRA_National_Bloc_influence = 1 }
+				add_to_variable = { FRA_national_bloc_consumer_goods_factor = -0.02 }
+				add_to_variable = { FRA_national_bloc_political_power_gain = 0.05 }
+				add_to_variable = { FRA_national_bloc_stability_factor = 0.05 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_national_uprising
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		prerequisite = { focus = FRA_cooperate_with_the_communists }
+		prerequisite = { focus = FRA_the_maquis }
+		prerequisite = { focus = FRA_the_civil_and_military_organization }
+		x = 0
+		y = 1
+		relative_position_id = FRA_the_maquis
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = FRA_uprising
+		}
+	}
+}

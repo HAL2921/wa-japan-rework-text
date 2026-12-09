@@ -1,0 +1,1502 @@
+ideas = {
+
+	economy = {
+		law = yes
+
+		undisturbed_isolation = {
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+
+			modifier = {#
+				consumer_goods_expected_value = 0.5
+				production_speed_industrial_complex_factor = 0.3
+				production_speed_arms_factory_factor = -0.6
+				production_speed_dockyard_factor = -0.5
+				conversion_cost_civ_to_mil_factor = 0.5
+				conversion_cost_mil_to_civ_factor = -0.3
+				industrial_capacity_factory = -0.6
+				factory_energy_consumption = -0.6
+				industrial_capacity_dockyard = -0.6
+				max_fuel_factor = -0.4
+				fuel_gain_factor = -0.75
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_-0.9
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.9
+					tier_1_capital_ship_track_mastery_gain_factor = -0.9
+					tier_2_capital_ship_track_mastery_gain_factor = -0.9
+					tier_3_capital_ship_track_mastery_gain_factor = -0.9
+					tier_0_carrier_track_mastery_gain_factor = -0.9
+					tier_1_carrier_track_mastery_gain_factor = -0.9
+					tier_2_carrier_track_mastery_gain_factor = -0.9
+					tier_3_carrier_track_mastery_gain_factor = -0.9
+					tier_0_screen_track_mastery_gain_factor = -0.9
+					tier_1_screen_track_mastery_gain_factor = -0.9
+					tier_2_screen_track_mastery_gain_factor = -0.9
+					tier_3_screen_track_mastery_gain_factor = -0.9
+					tier_0_submarine_track_mastery_gain_factor = -0.9
+					tier_1_submarine_track_mastery_gain_factor = -0.9
+					tier_2_submarine_track_mastery_gain_factor = -0.9
+					tier_3_submarine_track_mastery_gain_factor = -0.9
+				}
+				agency_upgrade_time = 1.0
+			}
+
+			allowed_to_remove = {
+				OR = {
+					has_war_support > 0.6
+					has_war = yes
+				}
+			}
+
+			cancel_if_invalid = no
+		}
+
+		isolation = {
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.45
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_arms_factory_factor = -0.5
+				production_speed_dockyard_factor = -0.4
+				conversion_cost_civ_to_mil_factor = 0.4
+				conversion_cost_mil_to_civ_factor = -0.2
+				industrial_capacity_factory = -0.3
+				factory_energy_consumption = -0.3
+				industrial_capacity_dockyard = -0.5
+				max_fuel_factor = -0.4
+				fuel_gain_factor = -0.5
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_-0.9
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.9
+					tier_1_capital_ship_track_mastery_gain_factor = -0.9
+					tier_2_capital_ship_track_mastery_gain_factor = -0.9
+					tier_3_capital_ship_track_mastery_gain_factor = -0.9
+					tier_0_carrier_track_mastery_gain_factor = -0.9
+					tier_1_carrier_track_mastery_gain_factor = -0.9
+					tier_2_carrier_track_mastery_gain_factor = -0.9
+					tier_3_carrier_track_mastery_gain_factor = -0.9
+					tier_0_screen_track_mastery_gain_factor = -0.9
+					tier_1_screen_track_mastery_gain_factor = -0.9
+					tier_2_screen_track_mastery_gain_factor = -0.9
+					tier_3_screen_track_mastery_gain_factor = -0.9
+					tier_0_submarine_track_mastery_gain_factor = -0.9
+					tier_1_submarine_track_mastery_gain_factor = -0.9
+					tier_2_submarine_track_mastery_gain_factor = -0.9
+					tier_3_submarine_track_mastery_gain_factor = -0.9
+				}
+				agency_upgrade_time = 0.8
+			}
+			allowed_to_remove = {
+				OR = {
+					has_war_support > 0.8
+					has_war = yes
+				}
+			}
+
+			cancel_if_invalid = no
+		}
+
+		exiled_economy = {
+			allowed = {
+				always = no
+			}
+			available = {
+				is_government_in_exile = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0
+				production_speed_arms_factory_factor = -0.5
+				production_speed_dockyard_factor = -0.5
+				agency_upgrade_time = 2.0
+				research_speed_factor = -0.5
+			}
+			allowed_to_remove = {
+				is_government_in_exile = no
+			}
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				base = 1
+   			}
+		}
+
+		civilian_economy = {
+
+			available = {
+				if = {
+					limit = {
+						original_tag = GER
+						GER_has_mefo_bills = yes
+					}
+					custom_trigger_tooltip = {
+						tooltip = GER_mefo_warning_tt
+					}
+				}
+				if = {
+					limit = {
+						has_idea = shadow_scheme_focus
+					}
+					NOT = { has_idea = shadow_scheme_focus }
+				}
+				OR = {
+					has_war = no
+					AND = {
+						NOT = { has_idea = over_mobilisation }
+						NOT = { has_idea = tot_economic_mobilisation }
+						NOT = { has_idea = war_economy }
+						NOT = { has_idea = partial_economic_mobilisation }
+					}
+				}
+				is_government_in_exile = no
+			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				if = {
+					limit = {
+						has_completed_focus = ENG_new_imperial_parliament
+					}
+					hidden_effect = {
+						every_country = {
+							limit = {
+								is_subject_of = ROOT
+								has_autonomy_state = autonomy_integrated_puppet
+							}
+							add_ideas = civilian_economy
+						}
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.4
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = -0.4
+				production_speed_dockyard_factor = -0.3
+				conversion_cost_civ_to_mil_factor = 0.3
+				conversion_cost_mil_to_civ_factor = -0.1
+				industrial_capacity_factory = -0.1
+				factory_energy_consumption = -0.1
+				industrial_capacity_dockyard = -0.1
+				max_fuel_factor = -0.4
+				fuel_gain_factor = -0.4
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_-0.8
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.8
+					tier_1_capital_ship_track_mastery_gain_factor = -0.8
+					tier_2_capital_ship_track_mastery_gain_factor = -0.8
+					tier_3_capital_ship_track_mastery_gain_factor = -0.8
+					tier_0_carrier_track_mastery_gain_factor = -0.8
+					tier_1_carrier_track_mastery_gain_factor = -0.8
+					tier_2_carrier_track_mastery_gain_factor = -0.8
+					tier_3_carrier_track_mastery_gain_factor = -0.8
+					tier_0_screen_track_mastery_gain_factor = -0.8
+					tier_1_screen_track_mastery_gain_factor = -0.8
+					tier_2_screen_track_mastery_gain_factor = -0.8
+					tier_3_screen_track_mastery_gain_factor = -0.8
+					tier_0_submarine_track_mastery_gain_factor = -0.8
+					tier_1_submarine_track_mastery_gain_factor = -0.8
+					tier_2_submarine_track_mastery_gain_factor = -0.8
+					tier_3_submarine_track_mastery_gain_factor = -0.8
+				}
+				agency_upgrade_time = 0.6
+				refit_speed = -0.5
+			}
+
+			default = yes
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				base = 0
+
+   				modifier = {
+					add = 800
+					has_war = no
+					date > 1943.1.1
+				}
+   			}
+		}
+
+		low_economic_mobilisation = {
+
+			available = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_idea = over_mobilisation }
+						}
+						NOT = {
+							has_idea = tot_economic_mobilisation
+						}
+						NOT = {
+							has_idea = war_economy
+						}
+						NOT = {
+							has_idea = partial_economic_mobilisation
+						}
+					}
+					has_war_support > 0.15
+				}
+				NOT = { has_idea = over_mobilisation }
+				NOT = { has_idea = tot_economic_mobilisation }
+				NOT = { has_idea = war_economy }
+				if = {
+					limit = {
+						original_tag = FIN
+					}
+					has_completed_focus = FIN_increase_the_military_budget
+				}
+				if = {
+					limit = {
+						original_tag = SIA
+					}
+					has_completed_focus = SIA_begin_modernization
+				}
+				if = {
+					limit = {
+						original_tag = HUN
+					}
+					OR = {
+						has_completed_focus = HUN_announce_the_gyor_program
+						NOT = { has_idea = HUN_treaty_of_trianon }
+					}
+				}
+				if = {
+					limit = {
+						original_tag = ROM
+					}
+					has_completed_focus = ROM_begin_rearmament
+				}
+				if = {
+					limit = {
+						has_idea = VIC_depowered_government
+					}
+					NOT = { has_idea = VIC_depowered_government }
+				}
+				if = {
+					limit = {
+						original_tag = CAN
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					NOT = { has_idea = ten_year_rule }
+				}
+				if = {
+					limit = {
+						original_tag = NZL
+						has_completed_focus = NZL_governor_general_of_new_zealand
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = NZL_begin_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = AST
+						has_completed_focus = AST_adopt_westminster
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = AST_policy_of_imperial_defence
+				}
+				if = {
+					limit = {
+						original_tag = RAJ
+						is_subject_of = ENG
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					OR = {
+						has_completed_focus = RAJ_early_rearmament
+						has_completed_focus = RAJ_commit_to_the_war_effort
+					}
+				}
+				if = {
+					limit = {
+						original_tag = SAF
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					OR = {
+						has_war = yes
+						has_completed_focus = SAF_war_advisory_committee
+					}
+				}
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_plan_the_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = USA
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = USA_great_depression
+						}
+					}
+					has_completed_focus = USA_limited_rearmament
+					has_completed_focus = USA_office_of_production_management
+				}
+				if = {
+					limit = {
+						original_tag = TUR
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = TUR_begin_military_mobilization
+					NOT = {
+						OR = {
+							has_active_mission = TUR_etatism_crisis_2
+							has_active_mission = TUR_etatism_crisis_3
+							has_active_mission = TUR_etatism_crisis_4
+						}
+					}
+				}
+				if = {
+					limit = {
+						original_tag = BUL
+						has_dlc = "Battle for the Bosporus"
+					}
+					NOT = { has_idea = BUL_treaty_of_neuilly_sur_seine }
+				}
+				if = {
+					limit = {
+						original_tag = IRQ
+					}
+					has_completed_focus = IRQ_general_mobilization
+				}
+				is_government_in_exile = no
+			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				if = {
+					limit = {
+						has_completed_focus = ENG_new_imperial_parliament
+					}
+					hidden_effect = {
+						every_country = {
+							limit = {
+								is_subject_of = ROOT
+								has_autonomy_state = autonomy_integrated_puppet
+							}
+							add_ideas = low_economic_mobilisation
+						}
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.35
+				production_speed_industrial_complex_factor = -0.1
+				repair_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = -0.1
+				production_speed_dockyard_factor = -0.1
+				max_fuel_factor = -0.2
+                fuel_gain_factor = -0.25
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_-0.7
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.7
+					tier_1_capital_ship_track_mastery_gain_factor = -0.7
+					tier_2_capital_ship_track_mastery_gain_factor = -0.7
+					tier_3_capital_ship_track_mastery_gain_factor = -0.7
+					tier_0_carrier_track_mastery_gain_factor = -0.7
+					tier_1_carrier_track_mastery_gain_factor = -0.7
+					tier_2_carrier_track_mastery_gain_factor = -0.7
+					tier_3_carrier_track_mastery_gain_factor = -0.7
+					tier_0_screen_track_mastery_gain_factor = -0.7
+					tier_1_screen_track_mastery_gain_factor = -0.7
+					tier_2_screen_track_mastery_gain_factor = -0.7
+					tier_3_screen_track_mastery_gain_factor = -0.7
+					tier_0_submarine_track_mastery_gain_factor = -0.7
+					tier_1_submarine_track_mastery_gain_factor = -0.7
+					tier_2_submarine_track_mastery_gain_factor = -0.7
+					tier_3_submarine_track_mastery_gain_factor = -0.7
+				}
+				agency_upgrade_time = 0.4
+				war_support_weekly = -0.001
+				local_resources_factor = 0.05
+			}
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				factor = 1
+
+   				modifier = {
+					factor = 0
+					tag = SOV
+					date < "1943.1.1"
+				}
+
+   				modifier = {
+					factor = 0
+					tag = FRA
+					NOT = { has_completed_focus = FRA_intervention_in_spain }
+				}
+
+   				modifier = {
+					factor = 0
+					tag = ENG
+					NOT = { has_completed_focus = ENG_maintaining_the_balance_of_power }
+					NOT = { has_completed_focus = ENG_a_change_in_course }
+				}
+
+				modifier = {
+					factor = 100
+					date < 1943.1.1
+				}
+
+   				modifier = {
+					factor = 1000
+					has_war = yes
+				}
+
+				modifier = {
+					factor = 60
+					has_war = no
+					date > 1943.1.1
+				}
+   			}
+		}
+
+		partial_economic_mobilisation = {
+
+			available = {
+				if = {
+					limit = {
+						NOT = { has_idea = over_mobilisation }
+						NOT = {
+							has_idea = tot_economic_mobilisation
+						}
+						NOT = {
+							has_idea = war_economy
+						}
+					}
+					has_war_support > 0.25
+				}
+				NOT = { has_idea = over_mobilisation }
+				NOT = { has_idea = tot_economic_mobilisation }
+				if = {
+					limit = {
+						original_tag = ROM
+					}
+					has_completed_focus = ROM_begin_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = SIA
+					}
+					has_completed_focus = SIA_begin_modernization
+				}
+				if = {
+					limit = {
+						original_tag = FIN
+						has_government = democratic
+					}
+					has_completed_focus = FIN_mobilize_the_economy
+				}
+				if = {
+					limit = {
+						has_idea = HUN_treaty_of_trianon
+					}
+					has_completed_focus = HUN_announce_the_gyor_program
+					NOT = { has_idea = HUN_treaty_of_trianon }
+				}
+				if = {
+					limit = {
+						has_idea = VIC_depowered_government
+					}
+					NOT = { has_idea = VIC_depowered_government }
+				}
+				if = {
+					limit = {
+						original_tag = NZL
+						has_completed_focus = NZL_governor_general_of_new_zealand
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = NZL_prepare_an_expeditionary_force
+				}
+				if = {
+					limit = {
+						original_tag = AST
+						has_completed_focus = AST_adopt_westminster
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = AST_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = RAJ
+						is_subject_of = ENG
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = RAJ_commit_to_the_war_effort
+				}
+				if = {
+					limit = {
+						original_tag = CAN
+						NOT = { has_completed_focus = CAN_war_measures_act }
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = CAN_war_measures_act
+				}
+				if = {
+					limit = {
+						original_tag = SAF
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = SAF_begin_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = ENG
+						NOT = { has_completed_focus = ENG_a_change_in_course }
+					}
+					has_completed_focus = ENG_general_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = JAP
+					}
+					OR = {
+						has_completed_focus = JAP_ind_five_year_plan_for_key_industries
+					}
+				}
+				if = {
+					limit = {
+						original_tag = SOV
+					}
+					has_completed_focus = SOV_split_the_pc_of_defence_industry
+				}
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_fullscale_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = USA
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = USA_great_depression
+						}
+					}
+					has_completed_focus = USA_declare_unlimited_national_emergency
+					has_completed_focus = USA_office_of_price_administration_and_civilian_supply
+				}
+				if = {
+					limit = {
+						original_tag = TUR
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = TUR_expand_the_armed_forces
+					NOT = {
+						OR = {
+							has_active_mission = TUR_etatism_crisis_1
+							has_active_mission = TUR_etatism_crisis_3
+							has_active_mission = TUR_etatism_crisis_4
+						}
+					}
+				}
+				if = {
+					limit = {
+						original_tag = BUL
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = BUL_declare_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = IRQ
+					}
+					OR = {
+						has_completed_focus = IRQ_drastic_measures
+						has_completed_focus = IRQ_slow_and_steady
+					}
+				}
+				is_government_in_exile = no
+			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				if = {
+					limit = {
+						has_completed_focus = ENG_new_imperial_parliament
+					}
+					hidden_effect = {
+						every_country = {
+							limit = {
+								is_subject_of = ROOT
+								has_autonomy_state = autonomy_integrated_puppet
+							}
+							add_ideas = partial_economic_mobilisation
+						}
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.25
+				production_speed_industrial_complex_factor = -0.2
+				repair_speed_industrial_complex_factor = 0.2
+				production_speed_arms_factory_factor = 0.1
+				production_speed_dockyard_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				industrial_capacity_factory = 0.1
+				factory_energy_consumption = 0.1
+				industrial_capacity_dockyard = 0.05
+				max_fuel_factor = -0.1
+                fuel_gain_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_-0.5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.5
+					tier_1_capital_ship_track_mastery_gain_factor = -0.5
+					tier_2_capital_ship_track_mastery_gain_factor = -0.5
+					tier_3_capital_ship_track_mastery_gain_factor = -0.5
+					tier_0_carrier_track_mastery_gain_factor = -0.5
+					tier_1_carrier_track_mastery_gain_factor = -0.5
+					tier_2_carrier_track_mastery_gain_factor = -0.5
+					tier_3_carrier_track_mastery_gain_factor = -0.5
+					tier_0_screen_track_mastery_gain_factor = -0.5
+					tier_1_screen_track_mastery_gain_factor = -0.5
+					tier_2_screen_track_mastery_gain_factor = -0.5
+					tier_3_screen_track_mastery_gain_factor = -0.5
+					tier_0_submarine_track_mastery_gain_factor = -0.5
+					tier_1_submarine_track_mastery_gain_factor = -0.5
+					tier_2_submarine_track_mastery_gain_factor = -0.5
+					tier_3_submarine_track_mastery_gain_factor = -0.5
+				}
+				agency_upgrade_time = 0.2
+				war_support_weekly = -0.003
+				local_resources_factor = 0.1
+			}
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				factor = 1
+
+   				modifier = {
+					factor = 0
+					tag = SOV
+					NOT = { has_completed_focus = SOV_great_purge }
+				}
+
+				modifier = {
+					factor = 0
+					tag = ENG
+					NOT = { has_completed_focus = ENG_general_rearmament }
+					NOT = { has_completed_focus = ENG_a_change_in_course }
+				}
+
+   				modifier = {
+					factor = 0
+					has_government = democratic
+					NOT = { tag = ENG }
+					has_war = no
+					date < 1943.1.1
+				}
+
+   				modifier = {
+					factor = 1000
+					has_war = yes
+				}
+
+				modifier = {
+					factor = 100
+					date < 1943.1.1
+				}
+
+   				modifier = {
+					factor = 30
+					has_war = no
+					date > 1943.1.1
+				}
+   			}
+		}
+
+		war_economy = {
+
+			available = {
+				if = {
+					limit = {
+						NOT = { has_idea = over_mobilisation }
+						NOT = {
+							has_idea = tot_economic_mobilisation
+						}
+					}
+					has_war_support > 0.5
+					has_war = yes
+				}
+				if = {
+					limit = { original_tag = SOV }
+					any_enemy_country = {
+						is_major = yes
+					}
+					has_completed_focus = SOV_split_the_pc_of_defence_industry
+				}
+				if = {
+					limit = {
+						original_tag = SIA
+					}
+					has_completed_focus = SIA_begin_modernization
+				}
+				if = {
+					limit = {
+						original_tag = SPR
+						has_idea = tot_economic_mobilisation
+						NOT = { has_global_flag = scw_over }
+					}
+					has_global_flag = scw_over
+				}
+				if = {
+					limit = {
+						original_tag = JAP
+					}
+					has_completed_focus = JAP_pol_national_mobilisation_law
+				}
+				if = {
+					limit = {
+						original_tag = MAN
+					}
+					has_completed_focus = MAN_kishi_decree
+				}
+				if = {
+					limit = {
+						has_idea = HUN_treaty_of_trianon
+					}
+					has_completed_focus = HUN_announce_the_gyor_program
+					NOT = { has_idea = HUN_treaty_of_trianon }
+				}
+				if = {
+					limit = {
+						has_idea = VIC_depowered_government
+					}
+					NOT = { has_idea = VIC_depowered_government }
+				}
+				if = {
+					limit = {
+						original_tag = CAN
+						NOT = { has_completed_focus = CAN_war_fueled_economy }
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = CAN_war_fueled_economy
+				}
+				if = {
+					limit = {
+						original_tag = NZL
+						has_completed_focus = NZL_governor_general_of_new_zealand
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = NZL_bring_the_economy_on_a_war_footing
+				}
+				if = {
+					limit = {
+						original_tag = AST
+						has_completed_focus = AST_adopt_westminster
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = AST_commit_the_economy_to_war
+				}
+				if = {
+					limit = {
+						original_tag = RAJ
+						is_subject_of = ENG
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = RAJ_commit_to_the_war_effort
+					has_completed_focus = RAJ_mobilize_the_economy
+				}
+				if = {
+					limit = {
+						original_tag = SAF
+						NOT = { has_completed_focus = SAF_war_measures_act }
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = SAF_war_measures_act
+				}
+				if = {
+					limit = {
+						has_idea = ITA_intense_modernization_effort
+					}
+					NOT = { has_idea = ITA_intense_modernization_effort }
+				}
+				if = {
+					limit = {
+						original_tag = ITA
+						has_government = fascism
+					}
+					has_completed_focus = ITA_commit_to_the_war_industry
+
+				}
+				if = {
+					limit = {
+						has_idea = relaxed_industry
+					}
+					NOT = { has_idea = relaxed_industry }
+				}
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_merge_the_ministries_of_war
+				}
+				if = {
+					limit = {
+						original_tag = ENG
+						NOT = { has_completed_focus = ENG_a_change_in_course }
+					}
+					has_completed_focus = ENG_kickstart_the_war_industry
+				}
+				if = {
+					limit = {
+						original_tag = USA
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = USA_great_depression
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						original_tag = TUR
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = TUR_expand_the_armed_forces
+					NOT = {
+						OR = {
+							has_active_mission = TUR_etatism_crisis_1
+							has_active_mission = TUR_etatism_crisis_2
+							has_active_mission = TUR_etatism_crisis_4
+						}
+					}
+				}
+				if = {
+					limit = {
+						original_tag = BUL
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = BUL_declare_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = IRQ
+					}
+					OR = {
+						has_completed_focus = IRQ_drastic_measures
+						has_completed_focus = IRQ_slow_and_steady
+					}
+				}
+				NOT = { has_idea = RNC_military_government }
+				is_government_in_exile = no
+			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				if = {
+					limit = {
+						has_completed_focus = ENG_new_imperial_parliament
+					}
+					hidden_effect = {
+						every_country = {
+							limit = {
+								is_subject_of = ROOT
+								has_autonomy_state = autonomy_integrated_puppet
+							}
+							add_ideas = war_economy
+						}
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.2
+				production_speed_industrial_complex_factor = -0.3
+				repair_speed_industrial_complex_factor = 0.3
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.2
+				conversion_cost_civ_to_mil_factor = -0.2
+				conversion_cost_mil_to_civ_factor = 0.2
+				military_industrial_organization_funds_gain = 0.5
+				industrial_capacity_factory = 0.15
+				factory_energy_consumption = 0.15
+				industrial_capacity_dockyard = 0.075
+				war_support_weekly = -0.005
+				local_resources_factor = 0.15
+			}
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				factor = 1
+
+				modifier = {
+					factor = 0
+					has_war_with = ETH
+					date < 1943.1.1
+				}
+
+   				modifier = {
+					factor = 0
+					tag = ITA
+					OR = {
+						has_war = no
+						date < 1940.1.1
+					}
+				}
+
+   				modifier = {
+					factor = 0
+					tag = SOV
+					NOT = { has_completed_focus = SOV_transpolar_flights }
+				}
+
+   				modifier = {
+					factor = 1000
+					has_war = yes
+				}
+
+   				modifier = {
+					factor = 100
+					date < 1943.1.1
+				}
+
+				modifier = {
+					factor = 10
+					has_war = no
+					date > 1943.1.1
+				}
+   			}
+		}
+
+		tot_economic_mobilisation = {
+
+			available = {
+				has_war = yes
+				if = {
+					limit = {
+						is_major = yes
+					}
+					any_enemy_country = {
+						is_major = yes
+					}
+				}
+				has_war_support > 0.5
+				if = {
+					limit = {
+						original_tag = SIA
+					}
+					has_completed_focus = SIA_begin_modernization
+				}
+				if = {
+					limit = {
+						original_tag = JAP
+					}
+					has_completed_focus = JAP_pol_national_mobilisation_law
+				}
+				if = {
+					limit = {
+						original_tag = SOV
+						has_idea = disorganised_industry
+					}
+					NOT = { has_idea = disorganised_industry }
+				}
+				if = {
+					limit = {
+						original_tag = SOV
+						has_idea = disorganised_industry_mio
+					}
+					NOT = { has_idea = disorganised_industry_mio }
+				}
+				if = {
+					limit = {
+						original_tag = MAN
+					}
+					has_completed_focus = MAN_kishi_decree
+				}
+				if = {
+					limit = {
+						has_idea = HUN_treaty_of_trianon
+					}
+					has_completed_focus = HUN_announce_the_gyor_program
+					NOT = { has_idea = HUN_treaty_of_trianon }
+				}
+				if = {
+					limit = {
+						has_idea = VIC_depowered_government
+					}
+					NOT = { has_idea = VIC_depowered_government }
+				}
+				if = {
+					limit = {
+						original_tag = NZL
+						has_completed_focus = NZL_governor_general_of_new_zealand
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = NZL_bring_the_economy_on_a_war_footing
+				}
+				if = {
+					limit = {
+						original_tag = AST
+						has_completed_focus = AST_adopt_westminster
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = AST_fight_work_or_perish
+				}
+				if = {
+					limit = {
+						original_tag = RAJ
+						is_subject_of = ENG
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = RAJ_commit_to_the_war_effort
+					has_completed_focus = RAJ_mobilize_the_economy
+				}
+				if = {
+					limit = {
+						original_tag = CAN
+						NOT = { has_completed_focus = CAN_war_fueled_economy }
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = CAN_war_fueled_economy
+				}
+				if = {
+					limit = {
+						original_tag = SAF
+						NOT = { has_completed_focus = SAF_war_measures_act }
+						if = {
+							limit = {
+								is_subject = yes
+							}
+							NOT = { OVERLORD = { has_completed_focus = ENG_new_imperial_parliament } }
+						}
+					}
+					has_completed_focus = SAF_war_measures_act
+				}
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_respark_the_french_war_machine
+				}
+				if = {
+					limit = {
+						has_idea = ITA_intense_modernization_effort
+					}
+					NOT = { has_idea = ITA_intense_modernization_effort }
+				}
+				if = {
+					limit = {
+						original_tag = ITA
+					}
+					has_completed_focus = ITA_commit_to_the_war_industry
+
+				}
+				if = {
+					limit = {
+						original_tag = GER
+						has_government = fascism
+					}
+					has_completed_focus = GER_appoint_albert_speer
+				}
+				if = {
+					limit = {
+						has_idea = relaxed_industry
+					}
+					NOT = { has_idea = relaxed_industry }
+				}
+				if = {
+					limit = {
+						original_tag = ENG
+					}
+					OR = {
+						has_completed_focus = ENG_the_sun_shall_never_set
+						has_completed_focus = ENG_the_sun_never_sets
+					}
+
+				}
+				if = {
+					limit = {
+						original_tag = USA
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = USA_great_depression
+						}
+					}
+				}
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_respark_the_french_war_machine
+				}
+				if = {
+					limit = {
+						original_tag = TUR
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = TUR_expand_the_armed_forces
+					NOT = {
+						OR = {
+							has_active_mission = TUR_etatism_crisis_1
+							has_active_mission = TUR_etatism_crisis_2
+							has_active_mission = TUR_etatism_crisis_3
+						}
+					}
+				}
+				if = {
+					limit = {
+						original_tag = BUL
+						has_dlc = "Battle for the Bosporus"
+					}
+					has_completed_focus = BUL_declare_rearmament
+				}
+				if = {
+					limit = {
+						original_tag = IRQ
+					}
+					OR = {
+						has_completed_focus = IRQ_drastic_measures
+						has_completed_focus = IRQ_slow_and_steady
+					}
+				}
+				if = {
+					limit = {
+						original_tag = SWE
+					}
+					has_completed_focus = SWE_mobilization_of_society
+				}
+				NOT = { has_idea = RNC_military_government }
+				is_government_in_exile = no
+			}
+
+			ai_will_do = {
+   				factor = 1
+
+   				modifier = {
+					factor = 0
+					date < 1941.1.1
+				}
+
+   				modifier = {
+					factor = 1000
+					has_war = yes
+				}
+
+   				modifier = {
+					factor = 0
+					has_war = no
+				}
+
+   				modifier = {
+					factor = 0
+					is_major = no
+				}
+
+				modifier = {
+					factor = 0
+					has_war = no
+					date > 1943.1.1
+				}
+
+				modifier = {
+					factor = 0
+
+					has_capitulated = yes
+				}
+   			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				if = {
+					limit = {
+						has_completed_focus = ENG_new_imperial_parliament
+					}
+					hidden_effect = {
+						every_country = {
+							limit = {
+								is_subject_of = ROOT
+								has_autonomy_state = autonomy_integrated_puppet
+							}
+							add_ideas = tot_economic_mobilisation
+						}
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_industrial_complex_factor = -0.5
+				repair_speed_industrial_complex_factor = 0.5
+				production_speed_arms_factory_factor = 0.5
+				production_speed_dockyard_factor = 0.5
+				conversion_cost_civ_to_mil_factor = -0.3
+				conversion_cost_mil_to_civ_factor = 0.3
+				military_industrial_organization_funds_gain = 1.0
+				industrial_capacity_factory = 0.2
+				factory_energy_consumption = 0.2
+				industrial_capacity_dockyard = 0.1
+				war_support_weekly = -0.007
+				local_resources_factor = 0.2
+			}
+
+			cancel_if_invalid = no
+		}
+
+		over_mobilisation = {
+
+			allowed = {
+				OR = {
+					tag = FRA
+					tag = ITA
+					tag = JAP
+					tag = SOV
+					tag = GER
+					tag = USA
+					tag = ENG
+				}
+			}
+
+			available = {
+				if = {
+					limit = {
+						original_tag = FRA
+					}
+					has_completed_focus = FRA_respark_the_french_war_machine
+				}
+				if = {
+					limit = {
+						original_tag = ITA
+					}
+					has_completed_focus = ITA_industrial_miracle
+				}
+				if = {
+					limit = {
+						original_tag = JAP
+					}
+					has_completed_focus = JAP_pol_koiso_cabinet
+				}
+				if = {
+					limit = {
+						tag = SOV
+					}
+					has_completed_focus = SOV_tankograd
+					has_completed_focus = SOV_uralvagonzavod
+				}
+				if = {
+					limit = {
+						tag = GER
+					}
+					has_completed_focus = GER_armament_staff_committee
+				}
+				if = {
+					limit = {
+						tag = USA
+					}
+					has_completed_focus = USA_victory_at_all_costs
+				}
+				if = {
+					limit = {
+						tag = ENG
+					}
+					OR = {
+						surrender_progress > 0
+						has_global_flag = uk_evacuated
+						custom_trigger_tooltip = {
+							tooltip = WA_soviets_dead
+							WA_soviets_dead = yes
+						}
+					}
+				}
+				has_war = yes
+				has_war_support > 0.5
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								tag = USA
+								tag = ENG
+							}
+						}
+					}
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+				}
+				any_enemy_country = {
+					is_major = yes
+				}
+				is_government_in_exile = no
+			}
+
+			ai_will_do = {
+   				factor = 0
+   			}
+
+			cost = 150
+			removal_cost = -1
+
+			on_add = {
+				#if = {
+				#	limit = {
+				#		has_completed_focus = ENG_new_imperial_parliament
+				#	}
+				#	hidden_effect = {
+				#		every_country = {
+				#			limit = {
+				#				is_subject_of = ROOT
+				#				has_autonomy_state = autonomy_integrated_puppet
+				#			}
+				#			add_ideas = tot_economic_mobilisation
+				#		}
+				#	}
+				#}
+				if = {
+					limit = { has_completed_focus = GER_reich_plenipotentiary_for_total_war }
+					add_ideas = GER_totaler_krieg
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.10
+				production_speed_industrial_complex_factor = -0.5
+				repair_speed_industrial_complex_factor = 0.5
+				production_speed_arms_factory_factor = 0.5
+				production_speed_dockyard_factor = 0.5
+				conversion_cost_civ_to_mil_factor = -0.3
+				conversion_cost_mil_to_civ_factor = 0.3
+				military_industrial_organization_funds_gain = 2.0
+				industrial_capacity_factory = 0.5
+				factory_energy_consumption = 0.5
+				industrial_capacity_dockyard = 0.25
+				war_support_weekly = -0.008
+				local_resources_factor = 0.25
+			}
+
+			cancel_if_invalid = no
+		}
+	}
+}

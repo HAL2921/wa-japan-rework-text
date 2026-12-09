@@ -1,0 +1,265 @@
+﻿capital = 889
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_oob = "HUN_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "HUN_1936_land_nsb"
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "HUN_1936_air_bba"
+}
+
+set_research_slots = 3
+set_stability = 0.4
+set_war_support = 0.2
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	basic_train = 1
+	hun_infantry_weapons_1 = 1
+	hun_heavy_infantry_weapons_1 = 1
+	hun_motorised_infantry = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	hun_pack_artillery_1 = 1
+	hun_artillery_1 = 1
+	hun_heavy_artillery_1 = 1
+	hun_heavy_anti_air_1 = 1
+	fuel_silos = 1
+}
+
+set_grand_doctrine = integrated_strategy
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 50
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = advanced_squad_tactics
+
+set_sub_doctrine = battlegroup_primacy
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		hun_scout_car_1 = 1
+		hun_light_1 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		hun_scout_armoured_car_1 = 1
+		hun_light_tank_chassis_1 = 1
+	}
+}
+
+#starting_train_buffer = 4
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 140 producer = HUN }
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 224 producer = HUN }
+}
+
+#Start Horty as neutral if DOD
+recruit_character = HUN_miklos_horthy
+recruit_character = HUN_matyas_rakosi
+recruit_character = HUN_arpad_szakasits
+recruit_character = HUN_geza_lakatos
+recruit_character = HUN_ivan_hindy
+recruit_character = HUN_karoly_beregfy
+recruit_character = HUN_lajos_veress
+recruit_character = HUN_ferenc_feketehalmyczeydner
+recruit_character = HUN_istvan_szechenyi
+recruit_character = HUN_francois_deak
+recruit_character = HUN_gyorgy_jendrassik
+recruit_character = HUN_jeno_ratz
+recruit_character = HUN_henrik_werth
+recruit_character = HUN_hugo_sonyi
+recruit_character = HUN_ferenc_szombathelyi
+recruit_character = HUN_gusztav_jany
+recruit_character = HUN_dezso_laszlo
+recruit_character = HUN_reszo_kastner
+recruit_character = HUN_shvoy_kalman
+recruit_character = HUN_sandor_magyarossy
+recruit_character = HUN_bela_rakosi
+recruit_character = HUN_kalman_kanya
+recruit_character = HUN_jozsef_szell
+recruit_character = HUN_vilmos_roder
+recruit_character = HUN_zoltan_tildy
+recruit_character = HUN_laszlo_rajk
+recruit_character = HUN_kalman_daranyi
+recruit_character = HUN_lajos_remenyi_schneller
+recruit_character = HUN_gusztav_gratz
+#recruit_character = HUN_gyula_gombos_de_jakfa
+recruit_character = HUN_otto_von_habsburg
+recruit_character = HUN_franz_friedrich
+recruit_character = HUN_teofil_harosy
+recruit_character = HUN_nicholas_straussler
+recruit_character = HUN_leo_szilard
+recruit_character = HUN_john_von_neumann
+recruit_character = HUN_edward_teller
+recruit_character = HUN_laszlo_varga
+
+#WA
+recruit_character = HUN_alajos_beldy
+recruit_character = HUN_janos_voros
+recruit_character = HUN_vilmos_nagy
+recruit_character = HUN_jeno_major
+recruit_character = HUN_karoly_bartha
+recruit_character = HUN_bela_miklos
+recruit_character = HUN_gusztav_hennyey
+recruit_character = HUN_istvan_horthy
+recruit_character = HUN_ferenc_szalasi
+recruit_character = HUN_dome_sztojay
+recruit_character = HUN_gyula_gombos
+recruit_character = HUN_viktor_seebauer
+recruit_character = HUN_eugen_beyer
+recruit_character = HUN_pal_teleki
+recruit_character = HUN_bela_imredy
+recruit_character = HUN_miklos_kozma
+recruit_character = HUN_andras_kun
+recruit_character = HUN_miklos_kallay
+recruit_character = HUN_laszlo_bardossy
+recruit_character = HUN_ferenc_keresztes_fischer
+recruit_character = HUN_imre_nagy
+recruit_character = HUN_istvan_bethlen
+recruit_character = HUN_balint_homan
+recruit_character = HUN_lajos_szasz
+recruit_character = HUN_andras_tasnadi_nagy
+recruit_character = HUN_istvan_antal
+recruit_character = HUN_tihamer_fabinyi
+recruit_character = HUN_jeno_szolosi
+recruit_character = HUN_mihaly_farkas
+recruit_character = HUN_janos_zichy
+recruit_character = HUN_antal_lehar
+recruit_character = HUN_griger_miklos
+
+add_ideas = {
+	disarmed_nation
+	HUN_gyula_gombos
+	HUN_treaty_of_trianon
+	HUN_bitter_loser
+	HUN_societal_inequality
+	HUN_fears_of_the_great_war
+	HUN_economic_crisis
+	HUN_kingdom_without_monarch
+	HUN_hungarian_national_defence_association
+}
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_operative_leader = {
+		name = "Hannah Szenes"
+		GFX = GFX_portrait_HUN_hannah_szenes
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { HUN }
+	}
+	create_operative_leader = {
+		name = "Pál Prónay"
+		GFX = GFX_portrait_HUN_pal_pronay
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { HUN }
+	}
+}
+
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		hun_fighter_ad_tech_0 = 1
+		hun_cas_ad_tech_1 = 1
+		hun_scout_plane_ad_tech_1 = 1
+	}
+}
+
+if = {
+	limit = {
+		NOT = {has_dlc = "By Blood Alone"}
+	}
+	set_technology = {
+		AD_bombs_metric = 1
+		hun_interwar_fighter = 1
+		hun_cas_1 = 1
+	}
+}
+
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_disarmed_nation_mission
+
+add_ideas = {
+	economy_fatigue_50
+	state_sponsored_economy
+	league_of_nations
+}
+set_variable = { economic_fatigue = 50 }
+
+set_country_flag = League_of_nations_member_flag
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.3.31"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 25
+	fascism = 31
+	neutrality = 44
+}
+
+# Dynamic Modifier Variables
+# Secret Habsburg
+set_variable = { HUN_secret_political_power_cost = 0.1 }
+set_variable = { HUN_secret_sability_factor = -0.02 }
+set_variable = { HUN_secret_neutrality_drift = 0 }

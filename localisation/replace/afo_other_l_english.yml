@@ -1,0 +1,1338 @@
+﻿l_english:
+
+    INFANTRY_TITLE_MOTORISED:0 "MOBILE INFANTRY"
+    ARMOUR_TITLE_MEDIUM_SUPPORT:0 "MEDIUM/SUPPORT"
+    ARMOUR_TITLE_SUPPORT:0 "SUPPORT"
+    ARMOUR_TITLE_ARMOURED_CAR:0 "ARMOURED CAR"
+    ARMOUR_TITLE_SCOUT_CAR:0 "SCOUT CAR"
+    ARMOUR_TITLE_SUPER_HEAVY:0 "SUPER HEAVY"
+    TITLE_HEAVY_ANTI_TANK:0 "HEAVY ANTI-TANK"
+    TITLE_HEAVY_ARTILLERY:0 "HEAVY ARTILLERY"
+    TITLE_PACK_ARTILLERY:0 "PACK ARTILLERY"
+    TITLE_HEAVY_ANTI_AIR:0 "HEAVY ANTI-AIR"
+    AIR_TITLE_PATROL:0 "Patrol"
+    AIR_TITLE_ATTACKER:0 "Attacker"
+    AIR_TITLE_MULTIROLE:0 "Multirole\nFighter"
+    AIR_TITLE_INTERCEPTOR:0 "Interceptor\nFighter"
+    fighter_interceptor_desc:0 "Interceptors are Fighters designed with heavy armament, high speed and limited range, making them ideal for combating enemy bombers."
+    AIR_TITLE_FAST_BOMBER:0 "Fast\nBomber"
+    AIR_TITLE_STRIKE_BOMBER:0 "Strike\nBomber"
+    AIR_TITLE_TRANSPORT_PLANE:0 "Transport\nPlane"
+
+    TITLE_FIGHTER_WARFARE:0 "Fighter Doctrine"
+    TITLE_GROUND_SUPPORT_WARFARE:0 "Support Doctrine"
+    TITLE_BOMBER_WARFARE:0 "Bomber Doctrine"
+
+    NAVAL_TITLE_FRIGATES:0 "FRIGATES"
+    NAVAL_TITLE_LIGHT_CRUISERS:0 "LIGHT CRUISERS"
+    NAVAL_TITLE_HEAVY_CRUISERS:0 "HEAVY CRUISERS"
+    NAVAL_TITLE_BATTLECRUISER:0 "BATTLECRUISERS"
+    NAVAL_TITLE_SUPER_BATTLESHIPS:0 "SUPER BATTLESHIPS"
+    NAVAL_TITLE_LIGHT_CARRIERS:0 "LIGHT CARRIERS"
+    NAVAL_TITLE_CRUISER_SUBMARINE:0 "CRUISER SUBMARINE"
+
+    NAVAL_TITLE_SMOKE_GENERATORS:0 "Smoke"
+    NAVAL_TITLE_SONAR:0 "Sonar"
+    NAVAL_TITLE_AIRPLANE_CATARPAULT:0 "Airplane Catapult"
+    NAVAL_TITLE_DEPTH_CHARGES:0 "Depth Charges"
+    NAVAL_TITLE_SNORKEL:0 "Snorkel"
+    NAVAL_TITLE_FUEL_TANKS:0 "Fuel Tanks"
+
+    TITLE_CAPITAL_SHIPS:0 "Capital Ships"
+    TITLE_FLEET_CARRIERS:0 "Fleet Carriers"
+    TITLE_FLEET_CONVOY_SUPPORT:0 "Fleet/Convoy Support"
+    TITLE_SUBMARINES:0 "Submarines"
+
+    SUPPORT_TITLE_SUPPORT:0 "Support"
+    SUPPORT_TITLE_TRAINS:0 "Trains"
+    SUPPORT_TITLE_CAMO:0 "Camo"
+
+    ELECTRONICS_TITLE_VEHICLE_WINCH:0 "Vehicle Winch"
+    vehicle_winch:0 "Engine-Powered Vehicle Winch"
+    vehicle_winch_desc:0 "With the onset of more powerful vehicle engines, engineers began experimenting on what else could use the excess power. Since vehicles were prone to getting stuck in the mud, the engine-powered vehicle winch was imagined. This winch could pull the entire weight of the vehicle out of the mud, so long as it could attach to something sturdy."
+    vehicle_winch_description:0 "Motorized and Mechanized Units gain §G+5%§! Movement speed in Forests, Hills and Rivers and a §G+10%§! Movement speed in Mountains, Jungles, Marshes and Forest Marshes.\n"
+
+    destroyer_desc:0 "Destroyer - A very light screening vessel. Its primary duty is to shield capital ships from torpedoes, hunt frigates and perform light escort missions.\n\nFrigates - The lightest screening vessel. Its job is to find and destroy submarines and provide cheap protection."
+
+    ger_artillery_folder:0 "Artillery"
+    ger_artillery_folder_desc:0 "Artillery, anti-air and anti-tank guns."
+
+    fra_infantry_folder:0 "Major Infantry"
+    fra_infantry_folder_desc:0 "French Infantry Weapons"
+    ita_infantry_folder:0 "Major Infantry"
+    ita_infantry_folder_desc:0 "Italian Infantry Weapons"
+    jap_infantry_folder:0 "Major Infantry"
+    jap_infantry_folder_desc:0 "Japanese Infantry Weapons"
+    ger_infantry_folder:0 "Major Infantry"
+    ger_infantry_folder_desc:0 "German Infantry Weapons"
+    sov_infantry_folder:0 "Major Infantry"
+    sov_infantry_folder_desc:0 "Soviet Infantry Weapons"
+    eng_infantry_folder:0 "Major Infantry"
+    eng_infantry_folder_desc:0 "British Infantry Weapons"
+    usa_infantry_folder:0 "Major Infantry"
+    usa_infantry_folder_desc:0 "Unites States Infantry Weapons"
+    minor_infantry_folder:0 "Minor Infantry"
+    minor_infantry_folder_desc:0 "Infantry Weapons"
+    cze_infantry_folder:0 "Minor Infantry"
+    cze_infantry_folder_desc:0 "Czech Infantry Weapons"
+
+    fra_armour_folder:0 "Major Armor"
+    fra_armour_folder_desc:0 "French Armoured Vehicles"
+    ita_armour_folder:0 "Major Armor"
+    ita_armour_folder_desc:0 "Italian Armoured Vehicles"
+    jap_armour_folder:0 "Major Armor"
+    jap_armour_folder_desc:0 "Japanese Armoured Vehicles"
+    ger_armour_folder:0 "Major Armor"
+    ger_armour_folder_desc:0 "Die Panzerwaffe"
+    sov_armour_folder:0 "Major Armor"
+    sov_armour_folder_desc:0 "Soviet Armoured Vehicles"
+    eng_armour_folder:0 "Major Armor"
+    eng_armour_folder_desc:0 "British Armoured Vehicles"
+    usa_armour_folder:0 "Major Armor"
+    usa_armour_folder_desc:0 "Unites States Armoured Vehicles"
+    minor_armour_folder:0 "Minor Armor"
+    minor_armour_folder_desc:0 "Armoured Vehicles"
+    cze_armour_folder:0 "Minor Armor"
+    cze_armour_folder_desc:0 "Czech Armoured Vehicles"
+    swe_armour_folder:0 "Minor Armor"
+    swe_armour_folder_desc:0 "Swedish Armoured Vehicles"
+
+    fra_air_techs_folder:0 "Major Air"
+    fra_air_techs_folder_desc:0 "French Air Force"
+    ita_air_techs_folder:0 "Major Air"
+    ita_air_techs_folder_desc:0 "Italian Air Force"
+    jap_air_techs_folder:0 "Major Air"
+    jap_air_techs_folder_desc:0 "Japanese Air Force"
+    ger_air_techs_folder:0 "Major Air"
+    ger_air_techs_folder_desc:0 "Die Luftwaffe"
+    sov_air_techs_folder:0 "Major Air"
+    sov_air_techs_folder_desc:0 "Red Army Air force"
+    eng_air_techs_folder:0 "Major Air"
+    eng_air_techs_folder_desc:0 "Royal Air force"
+    usa_air_techs_folder:0 "Major Air"
+    usa_air_techs_folder_desc:0 "Unites States Army air force"
+    rom_air_techs_folder:0 "Minor Air"
+    rom_air_techs_folder_desc:0 "Royal Romanian air force"
+    minor_air_techs_folder:0 "Minor Air"
+    minor_air_techs_folder_desc:0 "Air Force"
+
+    fra_artillery_folder:0 "Major Artillery"
+    fra_artillery_folder_desc:0 "French Field Guns"
+    ita_artillery_folder:0 "Major Artillery"
+    ita_artillery_folder_desc:0 "Italian Field Guns"
+    jap_artillery_folder:0 "Major Artillery"
+    jap_artillery_folder_desc:0 "Japanese Field Guns"
+    ger_artillery_folder:0 "Major Artillery"
+    ger_artillery_folder_desc:0 "German Artillery, Flak and Pak Guns"
+    sov_artillery_folder:0 "Major Artillery"
+    sov_artillery_folder_desc:0 "Soviet Field Guns"
+    eng_artillery_folder:0 "Major Artillery"
+    eng_artillery_folder_desc:0 "British Field Guns"
+    usa_artillery_folder:0 "Major Artillery"
+    usa_artillery_folder_desc:0 "United States Field Guns"
+    cze_artillery_folder:0 "Minor Artillery"
+    cze_artillery_folder_desc:0 "Czech Field Guns"
+    minor_artillery_folder:0 "Minor Artillery"
+    minor_artillery_folder_desc:0 "Polish Field Guns"
+
+    fra_naval_folder:0 "Major Navy"
+    fra_naval_folder_desc:0 "French Navy"
+    ita_naval_folder:0 "Major Navy"
+    ita_naval_folder_desc:0 "Italian Navy"
+    jap_naval_folder:0 "Major Navy"
+    jap_naval_folder_desc:0 "Imperial Japanese Navy"
+    ger_naval_folder:0 "Major Navy"
+    ger_naval_folder_desc:0 "Die Kriegsmarine"
+    sov_naval_folder:0 "Major Navy"
+    sov_naval_folder_desc:0 "Soviet Navy"
+    eng_naval_folder:0 "Major Navy"
+    eng_naval_folder_desc:0 "Royal Navy"
+    usa_naval_folder:0 "Major Navy"
+    usa_naval_folder_desc:0 "United States Ships"
+
+    GREAT_WAR_DOCTRINE_LABEL:0 "GREAT WAR DOCTRINE"
+    GREAT_WAR_DOCTRINE_DESC:0 "This doctrine focuses on throwing shells, not men, at the enemy. Our manpower is precious, bullets are cheap."
+    ARTILLERY_DOCTRINE_LABEL:0 "ARTILLERY"
+    TANKS_DOCTRINE_LABEL:0 "TANKS"
+    INFANTRY_DOCTRINE_LABEL:0 "INFANTRY"
+    COUNTRY_SPECIFIC_LABEL:0 "Country Specific"
+    TIER_1_LABEL:0 "TIER 1"
+    TIER_2_LABEL:0 "TIER 2"
+    TIER_3_LABEL:0 "TIER 3"
+
+    GROUND_TIER_desc:0 "The development of land doctrine is subdivided into 3 categories: Artillery, Tanks, and Infantry. These Doctrines give choices for essential strategy for Tier 1, advanced tactics for Tier 2, and specialized decisions for Tier 3."
+
+    GROUND_TIER_2_desc:0 "Tier 2 Doctrine is accessed by the completion of at least two branches of Tier 1 Doctrine. The Tier 3 Doctrine is accessed by the completion of all of Tier 1 Doctrine and at least two branches of Tier 2 Doctrine."
+
+    GROUND_TIER_CHECK_2:0 "Tier 2 Doctrine becomes unlocked after at least two branches of Tier 1 Doctrine are finished."
+
+    GROUND_TIER_CHECK_3:0 "Tier 3 Doctrine becomes unlocked after at least two branches of Tier 2 Doctrine are finished AND all of Tier 1 Doctrine is finished."
+
+
+
+    NAVAL_TIER_desc:0 "The development of Naval doctrine is subdivided into 4 categories: Capital Ships, Fleet Carriers, Fleet/Convoy Support and Submarines. These Doctrines give choices for essential strategy for Tier 1, specialized decisions for Tier 2, and advanced tactics for Tier 3."
+
+    NAVAL_TIER_2_desc:0 "\nCapital Ships and Fleet Carriers are mutually exclusive at tier 2 & 3. All other doctrines are progressed linearly."
+
+    NAVAL_TIER_CHECK_2:0 "Tier 2 Doctrine becomes unlocked after the completion of the previous Tier 1 Doctrine.\nCapital Ships and Fleet Carriers are mutually exclusive."
+
+    NAVAL_TIER_CHECK_3:0 "Tier 3 Doctrine becomes unlocked after the completion of the previous Tier 2 Doctrine.\nCapital Ships and Fleet Carriers are mutually exclusive."
+
+
+
+    GREAT_AIR_WAR_DOCTRINE_LABEL:0 "GREAT WAR DOCTRINE"
+
+    AIR_TIER_desc:0 "The development of air doctrine is subdivided into 3 categories: Fighters, Support and Bombers. These Doctrines are split into 3 separate branches focusing on one aspect of air doctrine."
+
+    AIR_TIER_2_desc:0 "Any Section can be started at any time and do not require other sections to be completed first."
+
+
+
+
+
+#################################################################################### Industry ####################################################################################
+
+
+
+
+    ### NON AAT
+
+    basic_machine_tools_comp:0 "Basic Machine Tools"
+    basic_machine_tools_comp_desc:0 "A variety of newly developed milling machines can be used in military production, from the small and versatile types available to any machine shop to the large scale, advanced models that push the technological limits."
+    improved_machine_tools_comp:0 "Improved Machine Tools"
+    improved_machine_tools_comp_desc:0 "Turret lathes are proving indispensable for mass production. Ensuring efficient construction and use of the lathes themselves will give us a significant industrial advantage."
+    advanced_machine_tools_comp:0 "Advanced Machine Tools"
+    advanced_machine_tools_comp_desc:0 "Automating machine tools using servomechanisms has been discussed before. Putting these ideas into practice allows making use of other advancements in automation, such as computers."
+    assembly_line_production_comp:0 "Assembly Line Production"
+    assembly_line_production_comp_desc:0 "The powered assembly line, already in use in many industries, can change the course of war by allowing an unprecedented avalanche of production."
+    flexible_line_comp:0 "Flexible Line"
+    flexible_line_comp_desc:0 "As well-oiled a machine as the assembly line may be, it is still manned by humans, which allows for adaptation when needed. We should make use of this in our industrial production."
+    streamlined_line_comp:0 "Streamlined Line"
+    streamlined_line_comp_desc:0 "The standardization and rigid structure of the assembly line are keys to its efficiency and safety. These should be the key aspects to develop in our industrial production."
+    construction1_comp:0 "Construction I"
+    construction1_comp_desc:0 "Improved methods and materials allow us to construct buildings, both civilian and military, faster."
+    construction2_comp:0 "Construction II"
+    construction2_comp_desc:0 "Modernizing our tools and equipment will further aid our construction efforts."
+    construction3_comp:0 "Construction III"
+    construction3_comp_desc:0 "Adoption of modern vehicles and experience from our advancements in construction can be applied to make repairs vastly quicker."
+    construction4_comp:0 "Construction IV"
+    construction4_comp_desc:0 "A higher degree of mechanization and better routines further improves building construction speeds."
+    construction5_comp:0 "Construction V"
+    construction5_comp_desc:0 "The future of efficient construction will require more extensive planning for individual projects as well as standardized solutions wherever possible."
+    construction6_comp:0 "Construction VI"
+    construction6_comp_short:0 "Construction VI"
+    construction6_comp_desc:0 ""
+    excavation1_comp:0 "Excavation I"
+    excavation1_comp_desc:0 "Advancements in drilling techniques allows us to excavate resources that were impossible to reach earlier."
+    excavation2_comp:0 "Excavation II"
+    excavation2_comp_desc:0 "New techniques help us collect resources more efficiently. We no longer taint the resources upon extraction, leading to a greater yield."
+    excavation3_comp:0 "Excavation III"
+    excavation3_comp_desc:0 "Progress in geology helps us determine the location of resources. We can now focus our extraction efforts in places where there is a greater chance that large amounts of natural resources will be found."
+    excavation4_comp:0 "Excavation IV"
+    excavation4_comp_desc:0 "Automation of key processes and advancement within mechanics makes all our resource sites much more efficient."
+    excavation5_comp:0 "Excavation V"
+    excavation5_comp_desc:0 "Advancements in fields such as surface mining gives us a greater yield of resources from our current extraction sites."
+    excavation6_comp:0 "Excavation VI"
+    excavation6_comp_short:0 "Excavation VI"
+    excavation6_comp_desc:0 ""
+
+    airbase4_comp:0 "Improved Airbases"
+    airbase4_comp_short:0 "Improved Airbases"
+    airbase4_comp_desc:0 ""
+    airbase5_comp:0 "Advanced Airbases"
+    airbase5_comp_short:0 "Advanced Airbases"
+    airbase5_comp_desc:0 ""
+    airbase6_comp:0 "Modern Airbases"
+    airbase6_comp_short:0 "Modern Airbases"
+    airbase6_comp_desc:0 ""
+
+    assembly_cranes_comp:0 "Assembly Cranes"
+    assembly_cranes_comp_desc:0 "The integration of assembly cranes within current production lines will allow for even higher potential efficiency by negating bottlenecks caused by moving large assembled products around."
+
+    industry_infrastructure_comp:0 "Basic Infrastructure"
+    industry_infrastructure_comp_short:0 "Basic Infrastructure"
+    industry_infrastructure_comp_desc:0 ""
+
+    industry_infrastructure2_comp:0 "Standard Infrastructure"
+    industry_infrastructure2_comp_short:0 "Standard Infrastructure"
+    industry_infrastructure2_comp_desc:0 ""
+
+    industry_infrastructure3_comp:0 "Improved Infrastructure"
+    industry_infrastructure3_comp_short:0 "Improved Infrastructure"
+    industry_infrastructure3_comp_desc:0 ""
+
+    industry_infrastructure4_comp:0 "Advanced Infrastructure"
+    industry_infrastructure4_comp_short:0 "Advanced Infrastructure"
+    industry_infrastructure4_comp_desc:0 ""
+
+    industry_infrastructure5_comp:0 "Superior Infrastructure"
+    industry_infrastructure5_comp_short:0 "Superior Infrastructure"
+    industry_infrastructure5_comp_desc:0 ""
+
+    industry_infrastructure6_comp:0 "Modern Infrastructure"
+    industry_infrastructure6_comp_short:0 "Modern Infrastructure"
+    industry_infrastructure6_comp_desc:0 ""
+
+    industry_organization_comp:0 "Factory Camouflage"
+    industry_organization_comp_short:0 "Factory Camouflage"
+    industry_organization_comp_desc:0 ""
+
+    industry_organization2_comp:0 "Basic Organization"
+    industry_organization2_comp_short:0 "Basic Organization"
+    industry_organization2_comp_desc:0 ""
+
+    industry_organization3_comp:0 "Factory Shelters"
+    industry_organization3_comp_short:0 "Factory Shelters"
+    industry_organization3_comp_desc:0 ""
+
+    industry_organization4_comp:0 "Advanced Organization"
+    industry_organization4_comp_short:0 "Advanced Organization"
+    industry_organization4_comp_desc:0 ""
+
+    industry_organization5_comp:0 "Underground factories"
+    industry_organization5_comp_short:0 "Underground factories"
+    industry_organization5_comp_desc:0 ""
+
+    industry_organization6_comp:0 "Modern Organization"
+    industry_organization6_comp_short:0 "Modern Organization"
+    industry_organization6_comp_desc:0 ""
+
+    expanded_industry1_comp:0 "Basic Industry"
+    expanded_industry1_comp_short:0 "Basic Industry"
+    expanded_industry1_comp_desc:0 ""
+
+    expanded_industry2_comp:0 "Standard Industry"
+    expanded_industry2_comp_short:0 "Standard Industry"
+    expanded_industry2_comp_desc:0 ""
+
+    expanded_industry3_comp:0 "Improved Industry"
+    expanded_industry3_comp_short:0 "Improved Industry"
+    expanded_industry3_comp_desc:0 ""
+
+    expanded_industry4_comp:0 "Advanced Industry"
+    expanded_industry4_comp_short:0 "Advanced Industry"
+    expanded_industry4_comp_desc:0 ""
+
+    expanded_industry5_comp:0 "Superior Industry"
+    expanded_industry5_comp_short:0 "Superior Industry"
+    expanded_industry5_comp_desc:0 ""
+
+    expanded_industry6_comp:0 "Modern Industry"
+    expanded_industry6_comp_short:0 "Modern Industry"
+    expanded_industry6_comp_desc:0 ""
+
+    ### AAT
+
+    concentrated_industry:0 "Concentrated Industry"
+    concentrated_industry_short:0 "Concentrated Industry"
+    concentrated_industry_desc:0 ""
+
+    dispersed_industry:0 "Dispersed Industry"
+    dispersed_industry_short:0 "Dispersed Industry"
+    dispersed_industry_desc:0 ""
+
+    standard_industry:0 "Balanced Industry"
+    standard_industry_short:0 "Balanced Industry"
+    standard_industry_desc:0 ""
+
+    industry_infrastructure:0 "Basic Infrastructure"
+    industry_infrastructure_short:0 "Basic Infrastructure"
+    industry_infrastructure_desc:0 ""
+
+    industry_infrastructure2:0 "Standard Infrastructure"
+    industry_infrastructure2_short:0 "Standard Infrastructure"
+    industry_infrastructure2_desc:0 ""
+
+    industry_infrastructure3:0 "Improved Infrastructure"
+    industry_infrastructure3_short:0 "Improved Infrastructure"
+    industry_infrastructure3_desc:0 ""
+
+    industry_infrastructure4:0 "Advanced Infrastructure"
+    industry_infrastructure4_short:0 "Advanced Infrastructure"
+    industry_infrastructure4_desc:0 ""
+
+    industry_infrastructure5:0 "Superior Infrastructure"
+    industry_infrastructure5_short:0 "Superior Infrastructure"
+    industry_infrastructure5_desc:0 ""
+
+    industry_infrastructure6:0 "Modern Infrastructure"
+    industry_infrastructure6_short:0 "Modern Infrastructure"
+    industry_infrastructure6_desc:0 ""
+
+    industry_organization:0 "Factory Camouflage"
+    industry_organization_short:0 "Factory Camouflage"
+    industry_organization_desc:0 ""
+
+    industry_organization2:0 "Basic Organization"
+    industry_organization2_short:0 "Basic Organization"
+    industry_organization2_desc:0 ""
+
+    industry_organization3:0 "Factory Shelters"
+    industry_organization3_short:0 "Factory Shelters"
+    industry_organization3_desc:0 ""
+
+    industry_organization4:0 "Advanced Organization"
+    industry_organization4_short:0 "Advanced Organization"
+    industry_organization4_desc:0 ""
+
+    industry_organization5:0 "Underground factories"
+    industry_organization5_short:0 "Underground factories"
+    industry_organization5_desc:0 ""
+
+    industry_organization6:0 "Modern Organization"
+    industry_organization6_short:0 "Modern Organization"
+    industry_organization6_desc:0 ""
+
+    expanded_industry1:0 "Basic Industry"
+    expanded_industry1_short:0 "Basic Industry"
+    expanded_industry1_desc:0 ""
+
+    expanded_industry2:0 "Standard Industry"
+    expanded_industry2_short:0 "Standard Industry"
+    expanded_industry2_desc:0 ""
+
+    expanded_industry3:0 "Improved Industry"
+    expanded_industry3_short:0 "Improved Industry"
+    expanded_industry3_desc:0 ""
+
+    expanded_industry4:0 "Advanced Industry"
+    expanded_industry4_short:0 "Advanced Industry"
+    expanded_industry4_desc:0 ""
+
+    expanded_industry5:0 "Superior Industry"
+    expanded_industry5_short:0 "Superior Industry"
+    expanded_industry5_desc:0 ""
+
+    expanded_industry6:0 "Modern Industry"
+    expanded_industry6_short:0 "Modern Industry"
+    expanded_industry6_desc:0 ""
+
+    airbase4:0 "Improved Airbases"
+    airbase4_short:0 "Improved Airbases"
+    airbase4_desc:0 ""
+
+    airbase5:0 "Advanced Airbases"
+    airbase5_short:0 "Advanced Airbases"
+    airbase5_desc:0 ""
+
+    airbase6:0 "Modern Airbases"
+    airbase6_short:0 "Modern Airbases"
+    airbase6_desc:0 ""
+
+    assembly_cranes:0 "Assembly Cranes"
+    assembly_cranes_desc:0 "The integration of assembly cranes within current production lines will allow for even higher potential efficiency by negating bottlenecks caused by moving large assembled products around."
+
+    superior_oil_processing:0 "Superior oil processing"
+    superior_oil_processing_short:0 "Superior oil processing"
+    superior_oil_processing_desc:0 ""
+
+    superior_rubber_processing:0 "Superior rubber processing"
+    superior_rubber_processing_short:0 "Superior rubber processing"
+    superior_rubber_processing_desc:0 ""
+
+    superior_computing_machine:0 "Superior Computing Machine"
+    superior_computing_machine_short:0 "Superior Computing Machine"
+    superior_computing_machine_desc:0 ""
+
+    superior_encryption:0 "Superior Encryption"
+    superior_encryption_short:0 "Superior Encryption"
+    superior_encryption_desc:0 ""
+
+    superior_decryption:0 "Superior Decryption"
+    superior_decryption_short:0 "Superior Decryption"
+    superior_decryption_desc:0 ""
+
+    fuel_refining6:0 "Fuel Refining VI"
+    fuel_refining6_short:0 "Fuel Refining VI"
+    fuel_refining6_desc:0 ""
+
+    construction6:0 "Construction VI"
+    construction6_short:0 "Construction VI"
+    construction6_desc:0 ""
+
+    excavation6:0 "Excavation VI"
+    excavation6_short:0 "Excavation VI"
+    excavation6_desc:0 ""
+
+
+
+
+
+    #################################################################################### Resource Decisions ####################################################################################
+
+
+
+
+    develop_kazan_oil_fields:0 "Develop Kazan Oil Fields"
+    develop_tripolitania_oil_fields:0 "Develop Tripolitania Oil Fields"
+    SOUTH_AMERICA_resource_497: "Expand Rubber Plantations in Maranhao"
+    SOUTH_AMERICA_resource_300: "Expand Oil Wells in Uruguay"
+    SOUTH_AMERICA_resource_510: "Expand Oil Wells in Mesopotamia"
+    SOUTH_AMERICA_resource_509: "Expand Mines in Chaco Austral"
+    SOUTH_AMERICA_resource_508: "Expand Mines in Tucuman"
+    SOUTH_AMERICA_resource_511: "Expand Mines in Mendoza"
+    SOUTH_AMERICA_resource_506: "Expand Mines in Antofagasta"
+    SOUTH_AMERICA_resource_302: "Expand Mines in La Paz"
+    SOUTH_AMERICA_resource_303: "Develop Mines in Lima"
+    SOUTH_AMERICA_resource_305: "Expand Oil Wells in Ecuador"
+    SOUTH_AMERICA_resource_493: "Expand Oil Wells in La Libertad"
+    SOUTH_AMERICA_resource_489: "Expand Oil Wells in Zulia"
+    SOUTH_AMERICA_resource_307: "Expand Oil Wells in Miranda"
+    SOUTH_AMERICA_resource_488: "Expand Aluminium Mines in Bolivar"
+    SOUTH_AMERICA_resource_304: "Expand Oil Wells in Panama"
+
+
+
+
+
+    #################################################################################### Tension ####################################################################################
+
+
+
+
+
+
+    indochina_seized:0 "Indochina Seized"
+    restoration_of_austria_hungary:0 "Restoration of Austria Hungary"
+    jap_fall_of_nanjing:0 "Fall of Nanjing"
+    vichy_formed:0 "French Armistice"
+    rip_up_the_london_naval_treaty:0 "Abandoned Naval treaties"
+    ENG_fall_of_the_uk:0 "The §Y[ENG.GetName]§! has Fallen"
+    ENG_annexed_greenland:0 "Annexation of Greenland"
+    ENG_annexed_iceland:0 "Annexation of Iceland"
+    estonia_annexed:0 "Estonia Subjugated"
+    latvia_annexed:0 "Latvia Subjugated"
+    lithuania_annexed:0 "Lithuania Subjugated"
+    bessarabia_annexed:0 "Bessarabia annexed"
+    dalmatia_annexed:0 "Dalmatia annexed"
+    karjala_annexed:0 "Karjala annexed"
+    DNZ_annexed:0 "Free City of Danzig annexed"
+
+
+
+
+
+    #################################################################################### FLAG ####################################################################################
+
+
+
+
+
+    swedish_technologies_tree_flag:0 "The Swedish Tech Tree"
+    french_technologies_tree_flag:0 "Has the French Tech Tree"
+    italian_technologies_tree_flag:0 "Has the Italian Tech Tree"
+    japanese_technologies_tree_flag:0 "Has the Japanese Tech Tree"
+    german_technologies_tree_flag:0 "Has the German Tech Tree"
+    soviet_technologies_tree_flag:0 "Has the Soviet Tech Tree"
+    british_technologies_tree_flag:0 "Has the British Tech Tree"
+    unitedstates_technologies_tree_flag:0 "Has the United States Tech Tree"
+    permanent_technologies_tree_flag:0 "Has permanently picked a tech tree"
+
+    scw_over:0 "Spanish Civil War has ended"
+    valkyrie_purge:0 "Dismissed by Hitler"
+    refused_comecon:0 "Refused to Join the COMECON"
+
+
+
+
+    #################################################################################### CATEGORIES ####################################################################################
+
+
+
+
+
+    category_army_brigade:0 "All Army Brigades"
+	category_turreted_light_tanks:0 "Turreted Light Tanks"
+	category_turreted_medium_tanks:0 "Turreted Medium/Modern Tanks"
+	category_turreted_heavy_tanks:0 "Turreted Heavy Tanks"
+	category_turreted_super_heavy_tanks:0 "Turreted Super Heavy Tanks"
+	category_non_turreted_light_tanks:0 "NON-Turreted Light Tanks"
+	category_non_turreted_medium_tanks:0 "NON-Turreted Medium/Modern Tanks"
+	category_non_turreted_heavy_tanks:0 "NON-Turreted Heavy Tanks"
+	category_non_turreted_super_heavy_tanks:0 "NON-Turreted Super Heavy Tanks"
+    signal_company_tech:0 "Signal Company Tech"
+	headquarters_tech:0 "Headquarters Tech"
+    category_light_infantry:0 "All Light Infantry"
+	category_heavy_infantry:0 "All Heavy Infantry"
+	medicine:0 "Medicine"
+	cat_fighter:0 "Fighter Planes"
+	cat_interceptor:0 "Interceptor Planes"
+	cat_multirole:0 "Multirole Planes"
+	cat_attacker:0 "Attacker Planes"
+	cat_jet_planes:0 "Jet Planes"
+    cat_support:0 "Support Tanks"
+	cat_light_infantry_support:0 "Infantry Support Tanks"
+	cat_medium_infantry_support:0 "Infantry Support Tanks"
+	cat_heavy_infantry_support:0 "Infantry Support Tanks"
+	cat_light_assault_spg:0 "Assault Guns"
+	cat_medium_assault_spg:0 "Assault Guns"
+	cat_modern_assault_spg:0 "Assault Guns"
+	cat_heavy_assault_spg:0 "Assault Guns"
+	cat_light_td:0 "Tank Destroyers"
+	cat_medium_td:0 "Tank Destroyers"
+	cat_modern_td:0 "Tank Destroyers"
+	cat_heavy_td:0 "Tank Destroyers"
+	cat_light_spg:0 "Self Propelled Guns"
+	cat_medium_spg:0 "Self Propelled Guns"
+	cat_modern_spg:0 "Self Propelled Guns"
+	cat_heavy_spg:0 "Self Propelled Guns"
+	cat_light_spaa:0 "Self Propelled Anti Air"
+	cat_medium_spaa:0 "Self Propelled Anti Air"
+	cat_modern_spaa:0 "Self Propelled Anti Air"
+	cat_heavy_spaa:0 "Self Propelled Anti Air"
+    cat_amphibious_mechanized_equipment:0 "Amphibious Mechanized"
+    torpedo_bomber:0 "Torpedo Bomber"
+    cv_torpedo_bomber:0 "Torpedo Bomber (Carrier)"
+    surface_trade_interdiction:0 "Surface Raider Doctrines"
+    cat_anti_air:0 "Anti-Air"
+    maintenance_company_tech:0 "Maintenance Company"
+    cat_transport:0 "Transport Planes"
+    mechanized_equipment_bonus:0 "Mechanized Equipment Research Bonus"
+    heavy_infantry_weapons_research:0 "Heavy Infantry Weapons Research Speed"
+    artillery_bonus:0 "Artillery Research Bonus"
+    heavy_artillery_equipment_bonus:0 "Heavy Artillery Research Bonus"
+    artillery_warfare_bonus:0 "Aggressive Artillery"
+    anti_tank_bonus:0 "Anti-Tank Research Bonus"
+    heavy_infantry_weapons_equipment_bonus:0 "Heavy Infantry Weapons Research Bonus"
+    paratrooper_bonus:0 "Paratrooper Bonus"
+	cat_panzer_iii:0 "Panzer III Tanks"
+	cat_panzer_iv:0 "Panzer IV Tanks"
+	cat_t26:0 "T-26 Tanks"
+	cat_t50:0 "T-50 Tanks"
+	cat_bt:0 "BT Tanks"
+	cat_t28:0 "T-28 Tanks"
+	cat_t34:0 "T-34 Tanks"
+	cat_t43:0 "T-43 Tanks"
+	cat_fiat_planes:0 "Fiat Fighters"
+	cat_mc_planes:0 "Macchi Interceptors"
+    cat_yokosuka_planes:0 "Fast Bombers"
+    cat_nakajima_planes:0 "Strike Bombers"
+	cat_messerschmitt_planes:0 "Me/Bf Fighters & Multiroles"
+	cat_focke_wulf_planes:0 "Fw/Ta Fighters & Multiroles"
+    cat_ago_scout_planes:0 "All Early German Scout Planes"
+    cat_focke_wulf_scout_planes:0 "All German British Scout Planes"
+    cat_junkers_planes:0 "Ju/Ar Strike Bombers"
+    cat_dornier_planes:0 "Do Strike & Heavy Planes"
+    cat_heinkel_planes:0 "He & Jet Tactical Planes"
+    cat_mig_planes:0 "MiG. Planes"
+    cat_yak_planes:0 "Yak. Planes"
+    cat_la_planes:0 "La. Planes"
+    cat_blackburn_scout_planes:0 "All Early British Scout Planes"
+    cat_de_haviland_scout_planes:0 "All Late British Scout Planes"
+	cat_vickers_planes:0 "Tactical bombers and Jet Strategic Bombers"
+	cat_avro_planes:0 "Heavy Strategic bombers and Jet Tactical Bombers"
+	cat_handley_page_planes:0 "Strategic bombers and Jet Heavy Strategic Bombers"
+	cat_short_planes:0 "Short Strategic bombers"
+	cat_curtiss_planes:0 "Hawk Planes"
+	cat_bell_planes:0 "Cobra Planes"
+    cat_north_american_planes:0 "Fighters & Jet Fighters"
+    cat_republic_aviation_planes:0 "Multiroles & Jet CAS/Multiroles"
+    cat_mcdonnell_planes:0 "Jet Interceptors"
+	cat_martin_company_bomber:0 "Martin Company Bombers"
+	cat_north_american_bomber:0 "North American Bombers"
+	cat_liberator_bomber:0 "Consolidated Bombers"
+	cat_fortress_bomber:0 "Fortress Bombers"
+    cat_amerika_bomber:0 "Amerikabomber"
+    cat_heavy_strategic_bomber:0 "Heavy Strategic Bomber"
+
+
+
+
+    #################################################################################### Agency ####################################################################################
+
+
+
+
+
+    INTEL_COMPLETED_OPERATIONS:0 "Completed Operations"
+    #Operative Traits
+    operative_revolutionary:0 "Revolutionary"
+    operative_revolutionary_desc:0 "This Operative is a fearless advocate for radical, political change."
+    operative_insurgent:0 "Insurgent"
+    operative_insurgent_desc:0 "This Operative is a skilled guerrilla warrior, trained in the art of asymmetrical battle."
+    operative_scientist:0 "Scientist"
+    operative_scientist_desc:0 "This Operative is highly educated, and commands a powerful intellect."
+    operative_web_of_lies:0 "Web Of Lies"
+    operative_web_of_lies_desc:0 "This Operative is like a spider at the center of a web.  Woven from secrets ... and lies."
+    operative_spyhunter:0 "Spy Hunter"
+    operative_spyhunter_desc:0 "This Operative is skilled at hunting and catching enemy agents."
+    #UI changes
+    OPERATION_TOKEN_LIST:0 "[GetToken/Army][GetToken/Airforce][GetToken/Navy][GetToken/Civilian][GetToken/Resistance][GetToken/Sabotage]"
+    TOKEN_AIRFORCE_ICON:0 "£text_infiltrate_air_token "
+    TOKEN_ARMY_ICON:0 "£text_infiltrate_army_token "
+    TOKEN_CIVILIAN_ICON:0 "£text_infiltrate_civilian_token "
+    TOKEN_NAVY_ICON:0 "£text_infiltrate_navy_token "
+    TOKEN_RESISTANCE_ICON:0 "£text_contact_resistance_token "
+    TOKEN_SABOTAGE_ICON:0 "£text_infiltrate_tall_token "
+    INTEL_FOREIGN_ASSETS:0 "Foreign Assets"
+
+
+
+
+
+    #################################################################################### OPINION ####################################################################################
+
+
+
+
+
+    industrial_help_opinion:0 "Provided Industrial Investment"
+    diplomatic_envoys:0 "Diplomatic Envoys"
+    befriended:0 "Befriended"
+    isolated_economy:0 "Isolated Economy"
+    backstabbed:0 "Backstabbed"
+    abandoned_poles:0 "Abandoned Poland"
+    distrustful_opinion:0 "Distrustful"
+    League_of_nations_opinion:0 "League of Nations Leader"
+    united_nations_opinion:0 "United Nations Leader"
+    left_the_league_of_nations:0 "Left the League of Nations"
+    closed_exports:0 "Closed Exports"
+    european_market_preference:0 "European Market Preference"
+    autarky_measures:0 "Autarky"
+    allied_betrayed_us:0 "Allied Betrayal"
+    romania_betrayed_us:0 "Romanian Betrayal"
+    hungary_betrayed_us:0 "Hungarian Betrayal"
+    bulgaria_betrayed_us:0 "Bulgarian Betrayal"
+    military_alliance:0 "Military Alliance"
+    dutch_partnership:0 "Dutch Partnership"
+    swedish_trade_deal:0 "Swedish Trade Deal"
+    sweden_strongarmed:0 "Sweden Strongarmed"
+    swedish_resource_monopoly:0 "Swedish Resource Monopoly"
+    turkish_resource_monopoly:0 "Turkish Resource Monopoly"
+    swedish_resource_monopoly_trade:0 "Isolated Economy"
+    trade_neutrality:0 "Trade Neutrality"
+    ger_extra_chi_diplomacy_focus:0 "German-Chinese Military Focus"
+    extra_supported_the_chinese:0 "Militarily Supported the Chinese"
+    finland_closer_ties:0 "Diplomatic envoys"
+    scandanavian_trade_bloc:0 "Scandinavian Trade Bloc"
+    nordic_partnership:0 "Nordic Partnership"
+    trade_treaty:0 "Trade Treaty"
+    secured_trade_routes:0 "Secured Trade routes"
+    spanish_aid_focus:0 "Spanish Aid"
+    communist_insurgants:0 "Communist Insurgents"
+    liberators_of_finland:0 "Liberators of Finland"
+    tripartite_pact_trade:0 "Tripartite Trade Agreement"
+    handed_manchuria:0 "Handed Manchuria"
+    guaranteed_aid_SOV:0 "Guaranteed Aid"
+    befriend_fellow_communists:0 "Fellow Communists"
+    HUN_german_leanings:0 "German Leanings"
+    HUN_italian_leanings:0 "Italian Leanings"
+    HUN_polish_leanings:0 "Polish Leanings"
+    strong_trade_relations:0 "Strong Trade Relations"
+    north_atlantic_charter:0 "North Atlantic Charter"
+    support_chinese:0 "Support the Chinese"
+    united_nations_trade:0 "United Nations"
+    improved_relations_ai:0 "Improved Relations"
+    USA_cash_and_carry_opinion:0 "US Cash and Carry"
+
+
+
+
+
+
+    #################################################################################### GAME RULE ####################################################################################
+
+
+
+    RULE_JOIN_FACTION_BLOCKED_TOOLTIP:0 "§Rcannot join faction due to internal conflict§!"
+    RULE_FREE_FRANCE_REQUEST_LENDLEASE:0 "§Rcannot ask for Lend Lease due to being Free France.§!"
+    RULE_FREE_FRANCE_SEND_LENDLEASE:0 "§Rcannot send Lend Lease due to being Free France.§!"
+    RULE_FRANCE_REQUEST_LENDLEASE:0 "§Rcannot ask for Lend Lease due to French Disjointed Government.§!"
+    RULE_FRANCE_SEND_LENDLEASE:0 "§Rcannot send Lend Lease due to Disjointed Government.§!"
+    RULE_VOLUNTEERS_JAP_MILITARISM_TT_NOT:0 "§RCannot send Volunteers due to Japanese Militarism.§!"
+    RULE_VOLUNTEERS_ONE_CHINA_POLICY_TT:0 "§RCannot send Volunteers due to disorganized foreign policy§!"
+    RULE_VOLUNTEERS_SOV_SOCIALISM_IN_ONE_COUNTRY_TT:0 "§Rcannot send Volunteers due to Socialism in one country.§!"
+    RULE_CANNOT_GIVE_STATES:0 "§RCannot give states due to being a R.K.§!"
+    RULE_IS_EMBARGOED:0 "§RIs Embargoed§!"
+    RULE_IS_AT_RISK_OF_INVASION:0 "§RIs at Risk of Invasion§!\nTry Joining a faction"
+    RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT:0 "§RCannot request military access, air base access, or docking rights due to the country's neutrality§!"
+    RULE_REQUEST_MILITARY_ACCESS_BLOCKED_TT:0 "§RCannot request military access, air base access, or docking rights due to depowered government§!"
+    RULE_OFFER_MILITARY_ACCESS_BLOCKED_TT:0 "§RCannot offer military access, air base access, or docking rights due to depowered government§!"
+    RULE_REQUEST_DOCKING_RIGHTS_BLOCKED_TT:0 "§RCannot request Docking Rights due to depowered government§!"
+    RULE_OFFER_DOCKING_RIGHTS_BLOCKED_TT:0 "§RCannot offer Docking Rights due to depowered government§!"
+    RULE_OFFER_AIR_BASE_ACCESS_TOO_FAR_AWAY_TT:0 "§RCannot offer air base access to a country so far away§!"
+    RULE_REQUEST_AIR_BASE_ACCESS_TOO_FAR_AWAY_TT:0 "§RCannot request air base access from a country so far away§!"
+
+    RULE_ALLOW_EASTEREGGS:0 "World Ablaze Easter Eggs"
+    RULE_ALLOW_EASTEREGGS_BLOCKED_DESC:0 "No World Ablaze easter eggs will be enabled."
+    RULE_ALLOW_EASTEREGGS_ALLOWED_DESC:0 "Minor World Ablaze easter eggs will be enabled."
+
+    RULE_CHOOSE_HOST_COUNTRY:0 "Multiplayer Toolpack Host Country"
+    RULE_OPTION_HOST_NONE:0 "None"
+    RULE_CHOOSE_HOST_COUNTRY_NONE_DESC:0 "No country will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_CAN:0 "Canada"
+    RULE_OPTION_HOST_AST:0 "Australia"
+    RULE_CHOOSE_HOST_COUNTRY_AST_DESC:0 "§YAustralia§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_CAN:0 "Canada"
+    RULE_CHOOSE_HOST_COUNTRY_CAN_DESC:0 "§YCanada§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_ENG:0 "United Kingdom"
+    RULE_CHOOSE_HOST_COUNTRY_ENG_DESC:0 "The §YUnited Kingdom§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_GER:0 "Germany"
+    RULE_CHOOSE_HOST_COUNTRY_GER_DESC:0 "§YGermany§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_HUN:0 "Hungary"
+    RULE_CHOOSE_HOST_COUNTRY_HUN_DESC:0 "§YHungary§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_ITA:0 "Italy"
+    RULE_CHOOSE_HOST_COUNTRY_ITA_DESC:0 "§YItaly§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_JAP:0 "Japan"
+    RULE_CHOOSE_HOST_COUNTRY_JAP_DESC:0 "§YJapan§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_MAN:0 "Manchukuo"
+    RULE_CHOOSE_HOST_COUNTRY_MAN_DESC:0 "§YManchukuo§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_ROM:0 "Romania"
+    RULE_CHOOSE_HOST_COUNTRY_ROM_DESC:0 "§YRomania§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_RAJ:0 "British Raj"
+    RULE_CHOOSE_HOST_COUNTRY_RAJ_DESC:0 "The §YBritish Raj§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_SAF:0 "South Africa"
+    RULE_CHOOSE_HOST_COUNTRY_SAF_DESC:0 "§YSouth Africa§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_SOV:0 "Soviet Union"
+    RULE_CHOOSE_HOST_COUNTRY_SOV_DESC:0 "The §YSoviet Union§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+    RULE_OPTION_HOST_USA:0 "United States of America"
+    RULE_CHOOSE_HOST_COUNTRY_USA_DESC:0 "The §YUnited States of America§! will be set as the host country and have access to the multiplayer toolpack. §RHas no effect in singleplayer§!."
+
+    FIN_AI_BEHAVIOR:0 "@FIN Finland"
+    VIC_AI_BEHAVIOR:0 "@VIC Vichy"
+    ITA_AI_BEHAVIOR:0 "@ITA Italy"
+    SIA_AI_BEHAVIOR:0 "@SIA Siam"
+    IRQ_AI_BEHAVIOR:0 "@IRQ Iraq"
+    PRUSSIA:0 "Military Junta"
+    RULE_OPTION_PRUSSIA:0 "Military Junta"
+    RULE_OPTION_PRUSSIA_DESC:0 "The Military Junta will overthrow Fascism and restore Prussia"
+    ISLAMIST:0 "Islamist"
+    RULE_OPTION_ISLAMIST:0 "Islamist"
+    RULE_OPTION_ISLAMIST_DESC:0 "The Republic of Turkey will fall and the Islamic Caliphate will be restored."
+    RULE_FASCIST_SIA_AI_DESC:0 ""
+    RULE_OPTION_MONARCHIST:0 "Monarchist"
+    RULE_COMMUNIST_ITA_AI_DESC:0 "Italy will oppose Mussolini and go Communist"
+    RULE_MONARCHIST_ITA_AI_DESC:0 "Italy will oppose Mussolini and go Monarchist to unite the Balkans"
+    RULE_DEMOCRATIC_ITA_AI_DESC:0 "Italy will oppose Mussolini and go Democratic and petition to join the Allies"
+    BEL_AI_BEHAVIOR:0 "@BEL Belgium"
+    HISTORICAL_BEL:0 "Historical"
+    FASCIST_BEL:0 "Fascist"
+    HISTORICAL_FIN:0 "Historical"
+    RULE_OPTION_HISTORICAL_FIN:0 "Historical"
+    RULE_OPTION_HISTORICAL_FIN_DESC:0 "Will follow the historical route"
+    ALTERNATE_FIN:0 "Alternate"
+    RULE_OPTION_ALTERNATE_FIN:0 "Alternate"
+    RULE_OPTION_ALTERNATE_FIN_DESC:0 "Will stay democratic but will go down the interventionist path"
+    FASCIST_FIN:0 "Fascist"
+    RULE_OPTION_FASCIST_FIN:0 "Fascist"
+    RULE_OPTION_FASCIST_FIN_DESC:0 "Will restore the Finnish Monarchy and then elect a Fascist king"
+    NEUTRALITY_MONARCHIST_FIN:0 "Monarchist"
+    RULE_OPTION_NEUTRALITY_MONARCHIST_FIN:0 "Monarchist"
+    RULE_OPTION_NEUTRALITY_MONARCHIST_FIN_DESC:0 "Will restore the Finnish Monarchy"
+    COMMUNIST_COMINTERN_FIN:0 "Communist"
+    RULE_OPTION_COMMUNIST_COMINTERN_FIN:0 "Communist"
+    RULE_OPTION_COMMUNIST_COMINTERN_FIN_DESC:0 "Will go communist with the help of other communist countries"
+    COMMUNIST_SOLO:0 "Communist Solo"
+    RULE_OPTION_COMMUNIST_SOLO:0 "Communist Solo"
+    RULE_OPTION_COMMUNIST_SOLO_DESC:0 "Will go communist but will try and not join a faction"
+    RULE_OPTION_FASCIST_IRQ:0 "Fascist"
+    RULE_OPTION_FASCIST_IRQ_DESC:0 "Will overthrow the monarchy and attempt to restore the Assyrian Empire"
+    TROTSKY:0 "Trotsky"
+    RULE_OPTION_TROTSKY:0 "Trotsky"
+    RULE_OPTION_TROTSKY_SOV_AI_DESC:0 "AI will Put Trotsky in charge."
+
+
+
+
+
+    #################################################################################### TRAITS ####################################################################################
+
+
+
+
+
+    armored_car_manufacturer:0 "Armoured Car Manufacturer"
+    light_tank_manufacturer:0 "Light Tank Manufacturer"
+    medium_tank_manufacturer:0 "Medium Tank Manufacturer"
+    modern_tank_manufacturer:0 "Modern Tank Manufacturer"
+    heavy_tank_manufacturer:0 "Heavy Tank Manufacturer"
+    super_heavy_tank_manufacturer:0 "Super Heavy Tank Manufacturer"
+    support_tank_manufacturer:0 "Support Tank Manufacturer"
+    infantry_tank_manufacturer:0 "Infantry Support Manufacturer"
+    assault_tank_manufacturer:0 "Assault Tank Manufacturer"
+    heavy_assault_tank_manufacturer:0 "Heavy Assault Manufacturer"
+    all_tank_manufacturer:0 "Armor Manufacturer"
+    mechanized_manufacturer:0 "Mechanized Manufacturer"
+    tank_researcher:0 "Armor Researcher"
+
+    fighter_manufacturer:0 "Fighter Manufacturer"
+    jet_fighter_manufacturer:0 "Jet Fighter Manufacturer"
+    multirole_manufacturer:0 "Multirole Manufacturer"
+    jet_multirole_manufacturer:0 "Jet Multirole Manufacturer"
+    naval_fighter_manufacturer:0 "CV Fighter Manufacturer"
+    naval_jet_fighter_manufacturer:0 "CV Jet Fighter Manufacturer"
+    heavy_fighter_manufacturer:0 "Heavy Fighter Manufacturer"
+    attacker_manufacturer:0 "Attacker Manufacturer"
+    CAS_manufacturer:0 "CAS Manufacturer"
+    naval_CAS_manufacturer:0 "CV CAS Manufacturer"
+    jet_cas_manufacturer:0 "Jet CAS Manufacturer"
+    naval_jet_cas_manufacturer:0 "CV Jet CAS Manufacturer"
+    nav_bomber_manufacturer:0 "Naval Bomber Manufacturer"
+    naval_nav_bomber_manufacturer:0 "Naval Bomber Manufacturer"
+    jet_nav_bomber_manufacturer:0 "Jet Naval Bomber Manufacturer"
+    naval_jet_nav_bomber_manufacturer:0 "Jet Naval Bomber Manufacturer"
+    strike_bomber_manufacturer:0 "Strike Bomber Manufacturer"
+    tac_bomber_manufacturer:0 "Tactical Bomber Manufacturer"
+    jet_tac_bomber_manufacturer:0 "Jet Tactical Bomber Manufacturer"
+    strat_bomber_manufacturer:0 "Strategic Bomber Manufacturer"
+    jet_strat_bomber_manufacturer:0 "Jet Strategic Bomber Manufacturer"
+    patrol_manufacturer:0 "Maritime Patrol Manufacturer"
+    patrol_manufacturer_2:0 "Maritime Patrol Manufacturer"
+    transport_manufacturer:0 "Transport Manufacturer"
+    scout_plane_manufacturer:0 "Scout Plane Manufacturer"
+    fuel_efficient_aircraft_manufacturer:0 "Fuel-Efficient Manufacturer"
+    strat_bomber_manufacturer_2:0 "Strategic Bomber Manufacturer"
+    cac_trait:0 "$fighter_manufacturer$\n$multirole_manufacturer$\n$heavy_fighter_manufacturer$\n$attacker_manufacturer$\n$patrol_manufacturer$\n$naval_nav_bomber_manufacturer$"
+
+    frigate_manufacturer:0 "Frigate Manufacturer"
+    destroyer_manufacturer:0 "Destroyer Manufacturer"
+    light_cruiser_manufacturer:0 "Light Cruiser Manufacturer"
+    heavy_cruiser_manufacturer:0 "Heavy Cruiser Manufacturer"
+    battleship_manufacturer:0 "Battleship Manufacturer"
+    battlecruiser_manufacturer:0 "Battlecruiser Manufacturer"
+    carrier_manufacturer:0 "Carrier Manufacturer"
+    light_carrier_manufacturer:0 "Escort Carrier Manufacturer"
+    submarine_manufacturer:0 "Submarine Manufacturer"
+    naval_manufacturer:0 "Naval Researcher"
+
+    human_rights_activist:0 "Human Rights Activist"
+    liberal_reformer:0 "Liberal Reformer"
+    stalin_loyalist:0 "Stalin Loyalist"
+    power_hungry:0 "Power Hungry"
+    trait_fascist_loyalties:0 "Fascist Loyalist"
+    trait_fascist_loyalties_desc:0 "This leader harbours loyalty for the Fascist Ideology."
+    trait_communist_loyalties:0 "Communist Loyalist"
+    trait_communist_loyalties_desc:0 "This leader harbours loyalty for the Communist Ideology."
+    trait_democratic_loyalties:0 "Democratic Loyalist"
+    trait_democratic_loyalties_desc:0 "This leader harbours loyalty for the Democratic Ideology."
+    army_theorist_cost_factor:0 "Army Theorist Cost Factor"
+    air_theorist_cost_factor:0 "Air Theorist Cost Factor"
+    navy_theorist_cost_factor:0 "Navy Theorist Cost Factor"
+    ministry_of_culture_cost_factor:0 "Ministry of Culture Cost Factor"
+    ministry_of_propaganda_cost_factor:0 "Ministry of Propoganda Cost Factor"
+    foreign_minister_cost_factor:0 "Foreign Minister Cost Factor"
+    interior_minister_cost_factor:0 "Interior Minister Cost Factor"
+    economic_minister_cost_factor:0 "Economic Minister Cost Factor"
+    transport_minister_cost_factor:0 "Transport Minister Cost Factor"
+    intelligence_minister_cost_factor:0 "Intelligence Minister Cost Factor"
+    cat_battlefleet_convoy_support_cost_factor:0 "Fleet/Convoy Doctrine Cost Factor"
+
+    cat_battlefleet_convoy_support:0 "Fleet/Convoy Doctrine"
+
+    available_army_general:0 "§GAvailable§! as a §YArmy General§!:\n"
+    available_army_theorist:0 "§GAvailable§! as a §YArmy Theorist§!:\n"
+    available_air_theorist:0 "§GAvailable§! as a §YAir Theorist§!:\n"
+    available_navy_theorist:0 "§GAvailable§! as a §YNavy Theorist§!:\n"
+    available_foreign_minister:0 "§GAvailable§! as a §YForeign Minister§!:\n"
+    available_interior_minister:0 "§GAvailable§! as a §YInterior Minister§!:\n"
+    available_economic_minister:0 "§GAvailable§! as a §YEconomic Minister§!:\n"
+    available_transport_minister:0 "§GAvailable§! as a §YTransport Minister§!:\n"
+    available_intelligence_minister:0 "§GAvailable§! as a §YIntelligence Minister§!:\n"
+    available_high_command:0 "§GAvailable§! as a §YHigh Command§!:\n"
+    available_economic_policy:0 "§GAvailable§! as a a §YEconomic Policy§!:\n"
+    available_propaganda_machine:0 "§GAvailable§! as a §YPropaganda Machine§!:\n"
+
+    GER_soviet_treaty_all:0 "German-Soviet Treaty"
+
+
+
+
+
+    #################################################################################### OTHER ####################################################################################
+
+    offer_air_base_access_tt:0 "Enact §YAir Base Access§! with §Y$tag$§!."
+
+    custom_diff_strong_commonwealth:0 "Strengthen Commonwealth"
+
+    FRA_bonapartist_tag:0 "Second French Empire"
+    FRA_orleanist_tag:0 "Kingdom of France"
+    FRA_legitimist_tag:0 "Holy French Kingdom"
+    FRA_fascist_tag:0 "Nation Française"
+
+
+    cant_faction_call: "£legitimacy Cannot Call Allies into Wars"
+    ally_cant_faction_call: "£GFX_legitimacy Cannot Join Allied Wars"
+    cant_accept_volunteers: "£GFX_legitimacy Cannot Accept Volunteers"
+
+    cant_faction_call_tt: "§RCannot call faction allies into our wars.§!"
+    ally_cant_faction_call_tt: "§RThis ally cannot be joined in their wars.§!"
+    cant_accept_volunteers_tt: "§RThis country cannot accept volunteers.§!"
+
+    monarchism:0 "Monarchism"
+
+    wwi_doctrine:0 "WWI Doctrine"
+
+    fighting_with_at_least_12_units:0 "Controlling at least §Y12§! Divisions"
+
+    SOV_mtg_transport_tt:0 "§RRequires:§! Has completed either focus: §Y$SOV_confront_naval_threats$§! or §Y$SOV_raise_naval_infantry$§!\n"
+    mtg_transport_tt:0 "§RRequires:§! Has more than §Y15 Ships§! including §Y1 Capital Ship§!\n\n"
+
+    douglas_macarthur_sent_to_china:0 "Douglas MacArthur sent to China"
+    dwight_eisenhower_sent_to_china:0 "Dwight Eisenhower sent to China"
+
+    MAN_qing:0 "Qing Empire"
+
+    HUN_civil_war:0 "Hungarian Civil War"
+
+    military_police_tech:0 "Military Police Tech"
+    generic.5.t:0 "[From.GetNameDefCap] invites [Root.GetNameDef] to the [From.GetFactionName]"
+
+    autonomy_rcm_provincial_government:0 "Provincial Government"
+
+    VITIAZ_STRAIT:0 "Vitiaz Strait"
+    ST_GEORGE_STRAIT:0 "St. George Strait"
+    FENI_STRAIT:0 "Feni Strait"
+    OEMA_STRAIT:0 "Oema Strait"
+    MANNING_STRAIT:0 "Manning Strait"
+    INDISPENSABLE_STRAIT:0 "Indispensable Strait"
+    SKAGERRAK_STRAIT:0 "Skagerrak Strait"
+    OSLO_STRAIT:0 "Oslo Strait"
+    PERSIAN_GULF:0 "Strait of Hormuz"
+    GULF_OF_FINLAND:0 "Gulf of Finland"
+    STRAIT_OF_MALACCA:0 "Southern Strait of Malacca"
+    BAB_ALMANDAB_STRAIT:0 "Bab Al-Mandab Strait"
+    STRAIT_OF_OTRANTO:0 "Strait of Otranto"
+    WESTERN_CRETE_STRAIT:0 "Western Crete Strait"
+    EASTERN_CRETE_STRAIT:0 "Eastern Crete Strait"
+    STRAIT_OF_MESSINA:0 "Strait of Messina"
+    BAKAUHENI_MERAK_STRAIT:0 "Bakauheni Merak Strait"
+    STRAIT_OF_KOREA:0 "Strait of Korea"
+    KITAKYUSHU_CANAL:0 "Kitakyushu Canal"
+    TSUGARU_STRAIT:0 "Tsugaru Strait"
+    STRAIT_OF_LAPEROUSE:0 "Strait of Laperouse"
+    NEVELSKY_STRAIT:0 "Nevelsky Strait"
+    STRAIT_OF_DOVER:0 "Strait of Dover"
+    SAINT_LAWERENCE_STRAIT:0 "Saint Lawerence Strait"
+    NEWFOUNDLAND_STRAIT:0 "Newfoundland Strait"
+    TRANS_CANADA_HWY:0 "Trans-Canada HWY"
+    DELAWARE_STRAIT:0 "Delaware Strait"
+    NORFOLK_STRAIT:0 "Norfolk Strait"
+    IRBE_STRAIT:0 "Irbe Strait"
+    CORSICA_STRAIT:0 "Corsica Strait"
+    COOK_STRAIT:0 "Cook Strait"
+    ELBE_STRAIT:0 "Elbe Strait"
+    CRIMEA_STRAIT:0 "Crimea Strait"
+    BRISTOL_CHANNEL:0 "Bristol Channel"
+    NEVA_CANAL:0 "Neva Canal"
+    DARDANELLES_STRAIT:0 "Dardanelles Strait"
+    SCHELDT_ESTUARY:0 "Scheldt Estuary"
+    SALISH_STRAIT:0 "Salish Strait"
+    YANGTZE_STRAIT:0 "Yangtze Strait"
+    NORTHERN_IRISH_SEA:0 "Northern Irish Sea Strait"
+    ST_GEORGES_CHANNEL:0 "St George's Channel"
+    STRAIT_OF_TIRAN:0 "Strait of Tiran"
+    SUEZ_GULF:0 "Suez Gulf Strait"
+    GOLDEN_GATE:0 "Golden Gate Bridge"
+    JOHNSTONE_STRAIT:0 "Johnstone Strait"
+    STRAIT_OF_BEPPU:0 "Strait of Beppu"
+    STRAIT_OF_WAKAYAMA:0 "Strait of Wakayama"
+    TOKYO_BAY:0 "Tokyo Bay"
+    ISE_BAY:0 "Ise Bay"
+    BANGGI_STRAIT:0 "Banggi Strait"
+    MINDORO_STRAIT:0 "Mindoro Strait"
+    VERDE_ISLAND_STRAIT:0 "Verde Strait"
+    SAN_BERNARDINO_STRAIT:0 "San Bernardino Strait"
+    SURIGAO_STRAIT:0 "Surigao Strait"
+    SULU_STRAIT:0 "Sulu Strait"
+    BALI_ARCHIPELAGO:0 "Bali Archipelago"
+    FLORES_ARCHIPELAGO:0 "Flores Archipelago"
+    ALOR_ARCHIPELAGO:0 "Alor Archipelago"
+    SOUTH_BANDA_ARCHIPELAGO:0 "South Banda Archipelago"
+    CENTRE_BANDA_ARCHIPELAGO:0 "Centre Banda Archipelago"
+    NORTH_BANDA_ARCHIPELAGO:0 "North Banda Archipelago"
+    TORRES_STRAIT:0 "Torres Strait"
+    BASS_STRAIT:0 "Bass Strait"
+    VOLGA_DON_CANAL:0 "Volga Don Canal"
+    ORESUND_STRAIT:0 "Oresund Strait"
+    GREAT_BELT_STRAIT:0 "Great Belt Strait"
+    MANILLA_STRAIT:0 "Manilla Strait"
+    HUDSON_STRAIT:0 "Hudson Strait"
+    NORTH_MALACCA_STRAIT:0 "Northern Strait of Malacca"
+    CAPE_HORN:0 "Cape Horn"
+    THYBORON_CANAL:0 "Thyboron Canal"
+    KRONSTADT_STRAIT:0 "Kronstadt Strait"
+    MEGHNA_ENTRY:0 "Meghna Entry"
+    PULAU_TOGUAN_STRAIT:0 "Pulau Toguan Strait"
+    MAJU_STRAIT:0 "Maju Strait"
+    GEBE_STRAIT:0 "Gebe Strait"
+    SELAYAR_STRAIT:0 "Selayar Strait"
+    FLORIDA_STRAIT:0 "Florida Strait"
+    OVANDO_STRAIT:0 "Ovando Strait"
+    MONA_STRAIT:0 "Mona Strait"
+    VIRGIN_ISLANDS_STRAIT:0 "Virgin Islands Straits"
+    BARBUDA_STRAIT:0 "Barbuda Strait"
+    NORTH_WINDWARD_STRAIT:0 "North Windward Straits"
+    SOUTH_WINDWARD_STRAIT:0 "South Windward Straits"
+    COLUMBUS_CHANNEL:0 "Columbus Channel"
+    CANCUN_STRAIT:0 "Cancun Strait Channel"
+    TAIWAN_STRAIT:0 "Taiwan Strait"
+    YONAGUNI_STRAIT:0 "Yonaguni Strait"
+    RYUKYU_STRAIT:0 "Ryukyu Strait"
+    OKINAWA_ARCHIPELAGO:0 "Okinawa Archipelago"
+    TOKARA_ARCHIPELAGO:0 "Tokara Archipelago"
+    OSUMI_ARCHIPELAGO:0 "Osumi Archipelago"
+
+    SOV_neutrality_party:0 "Tsar Loyalists"
+    SOV_russia_neutral_party:0 "Russian Loyalists"
+    HUN_fascism_the_arrow_cross:0 "The Arrow Cross Party"
+    GER_neutrality_party_military_junta:0 "Militärregierung"
+    GER_neutrality_party_military_junta_long:0 "Militärregierung"
+    GRE_metaxas_party:0 "August Regime"
+    GRE_metaxas_party_long:0 "4th of August Regime"
+    FRA_legitimist_party:0 "Légitimisme"
+    FRA_legitimist_party_long:0 "Légitimisme"
+    FRA_orleanist_party:0 "Orléanist"
+    FRA_orleanist_party_long:0 "Orléanists"
+    FRA_bonapart_party:0 "Bonapartists"
+    FRA_bonapart_party_long:0 "Bonapartists"
+
+    country_resource_cost_coal:0 "£GFX_resources_strip|7  Coal Consumption"
+    country_resource_cost_bauxite:0 "£GFX_resources_strip|8  Bauxite Consumption"
+    country_resource_cost_iron:0 "£GFX_resources_strip|9  Iron Consumption"
+
+    compliance_80:0 "Integration"
+
+    french_state_unification:0 "French State Unification"
+    FRA_iron_industry_collapse:0 "Iron Industry Collapse"
+    shia_community_placated:0 "Shia Placated"
+    shia_community_unrest:0 "Shia Unrest"
+    shia_community_sedition:0 "Shia Sedition"
+    hm_state:0 "Hindu Mahasabha"
+    indian_national_congress_state:0 "Indian National Congress"
+    princley_state:0 "Princely State"
+    princley_state_happy:0 "Princely State"
+    amphibious_landings:0 "Amphibious Landings"
+    island_state:0 "Island State"
+    island_province:0 "Island Province"
+    enclave:0 "Enclave Province"
+    blown_up_oil_fields:0 "Blown up Oil Fields"
+    sabotaged_mines:0 "Sabotaged Mines"
+    island_province_ai:0 ""
+
+    modifier_state_production_speed_air_base_factor:0 "£construction_speed_texticon  §Y$air_base$§! construction speed"
+    modifier_state_production_speed_anti_air_building_factor:0 "£construction_speed_texticon  §Y$anti_air_building$§! construction speed"
+    modifier_state_production_speed_radar_station_factor:0 "£construction_speed_texticon  §Y$radar_station$§! construction speed"
+
+    modifier_state_repair_speed_air_base_factor:0 "£construction_speed_texticon  Air Base Repair Speed"
+    modifier_state_repair_speed_anti_air_building_factor:0 "£construction_speed_texticon  Anti Air Repair Speed"
+    modifier_state_repair_speed_naval_base_factor:0 "£construction_speed_texticon  Naval Base Repair Speed"
+    modifier_state_repair_speed_bunker_factor:0 "£construction_speed_texticon  Fort Repair Speed"
+    modifier_state_repair_speed_coastal_bunker_factor:0 "£construction_speed_texticon  Coastal Fort Repair Speed"
+    modifier_state_repair_speed_radar_station_factor:0 "£construction_speed_texticon  Radar Repair Speed"
+    modifier_state_repair_speed_supply_node_factor:0 "£construction_speed_texticon  Supply Hub Repair Speed"
+    modifier_state_repair_speed_infrastructure_factor:0 "£construction_speed_texticon  Infrastructure Repair Speed"
+    modifier_state_repair_speed_rail_way_factor:0 "£construction_speed_texticon  Railway Repair Speed"
+
+    underdeveloped_state:0 "Underdeveloped State"
+    agrarian_state:0 "Agrarian State"
+    scorched_earth:0 "Scorched Earth"
+    holding_patterns:0 "Holding Patterns"
+    holding_patterns_alt:0 "Holding Patterns"
+    unplanned_defense:0 "Unplanned Defense"
+
+    great_depression_state:0 "State Economy Depression"
+    dust_bowl:0 "Dust Bowl"
+    super_flood:0 "Ohio River Super Flood"
+    super_flood_flag:0 "The Ohio River Super Flood has happened"
+    coal_strike_flag:0 "The Great Coal Strike has occured"
+
+    mechanize_farms:0 "Farm Mechanization"
+    arms_contract:0 "Military Contract"
+    civ_contract:0 "Civilian Contract"
+    infra_contract:0 "Infrastructure Contract"
+    air_contract:0 "Airfield Contract"
+    dock_contract:0 "Dockyard Contract"
+    steel_contract:0 "Steel Contract"
+
+    FRA_dyle_breda_plan:0 "Dyle-Breda Plan"
+
+    marginalized_muslim_community_state:0 "Marginalized Muslim Community"
+    marginalized_muslim_community_state_angry:0 "Marginalized Muslim Community Angry"
+    marginalized_muslim_community_state_happy:0 "Marginalized Muslim Community Happy"
+
+    guerilla_warfare:0 "Guerilla Warfare"
+    guerilla_tactics:0 "Guerilla Tactics"
+    guerilla_operations:0 "Guerilla Operations"
+    guerilla_operations_usa:0 "Guerilla Operations"
+
+    SOV_get_rid_of_mass_assault:0 "Replace §Ymass assault§! with §Ylarge front operations§!"
+    SOV_emergency_production_board:0 "Emergency Production Committee"
+
+    oil_field_sabotage_tt:0 "Wrest control of the oil fields within the next week to prevent the enemy plan."
+
+    mine_sabotage_tt:0 "Wrest control of the mines within the next week to prevent the enemy plan."
+
+    Axis:0 "Axis"
+    ROM_LITTLE_ENTENTE_FACTION:0 "Little Entente"
+    FIN_FINLAND_FACTION:0 "Finland"
+    NORTHERN_LIGHTS_FACTION:0 "Northen Lights"
+    THIRD_BULGARIAN_EMPIRE:0 "Third Bulgarian Empire"
+    Comintern_stalin:0 "Comintern"
+    FRA_THIRD_EMPIRE:0 "The Third Empire"
+    anti_jap_salv_army:0 "Anti-Japan Salvation Army"
+
+    GER_mefo_bills_level_down:0 "Allows us to delay paying the Mefo Bills"
+
+    jap_super_battleship_1:0 "Yamato Class"
+
+    ITA_bulgaria_war_goal:0 "Bulgaria Annexed"
+    ITA_istanbul_transfered:0 "Istanbul Annexed"
+
+    category_patrol:0 "Patrol"
+    category_anti_tank:0 "Anti Tank"
+    category_anti_air:0 "Anti Air"
+    patrol_bomber:0 "Patrol Plane"
+    naval_fighter:0 "Naval Fighter"
+    naval_cas:0 "Naval CAS"
+
+    cat_superior_firepower:0 "Artillery Doctrine"
+	cat_mobile_warfare:0 "Tank Doctrine"
+	cat_grand_battle_plan:0 "Infantry Doctrine"
+
+    cat_operational_integrity:0 "Fighter Doctrine"
+    cat_battlefield_support:0 "Air Support Doctrine"
+    cat_strategic_destruction:0 "Bomber Doctrine"
+
+    artillery_warfare_expert:0 "Artillery Doctrine Expert"
+    tank_warfare_expert:0 "Tank Doctrine Expert"
+    infantry_warfare_expert:0 "Infantry Warfare Expert"
+
+    cat_superior_firepower_research:0 "Artillery Doctrine Research"
+    cat_mobile_warfare_research:0 "Tank Doctrine Research"
+    cat_grand_battle_plan_research:0 "Infantry Doctrine Research"
+
+    cat_operational_integrity_research:0 "Fighter Doctrine Research"
+    cat_battlefield_support_research:0 "Air Support Doctrine Research"
+    cat_strategic_destruction_research:0 "Bomber Doctrine Research"
+
+    REQUIRED_MODULE_EMPTY:0 "§RDesign requires one or more core modules:§!"
+
+    modifier_production_cost_max_ship_hull_cruiser:0 "£navprod_cost  Light Cruiser Max Cost"
+    modifier_production_cost_max_ship_hull_heavy_cruiser:0 "£navprod_cost  Heavy Cruiser Max Cost"
+    modifier_production_cost_max_ship_hull_heavy:0 "£navprod_cost  Battlecruiser Max Cost"
+    modifier_production_cost_max_ship_hull_heavy_battleship:0 "£navprod_cost  Battleship Max Cost"
+    modifier_production_cost_max_ship_hull_light_carrier:0 "£navprod_cost  Light Carrier Max Cost"
+
+    modifier_repair_speed_infrastructure_factor:0 "£construction_speed_texticon  Infrastructure Repair Speed"
+    modifier_repair_speed_rail_way_factor:0 "£construction_speed_texticon  Railway Repair Speed"
+    modifier_repair_speed_dockyard_factor:0 "£repairing  Dockyard Repair Speed"
+    modifier_repair_speed_naval_base_factor:0 "£construction_speed_texticon  Naval Base Repair Speed"
+    modifier_repair_speed_air_base_factor:0 "£construction_speed_texticon  Air Base Repair Speed"
+
+    ship_hull_very_light_design_cost_factor:0 "£navy_experience  Frigate Design Cost"
+    ship_hull_heavy_cruiser_design_cost_factor:0 "£navy_experience  Heavy Cruiser Design Cost"
+    ship_hull_heavy_battleship_design_cost_factor:0 "£navy_experience  Battleship Design Cost"
+    sub_hull_cruiser_submarine_design_cost_factor:0 "£navy_experience  Cruiser Submarine Design Cost"
+    ship_hull_light_carrier_design_cost_factor:0 "£navy_experience  Light Carrier Design Cost"
+
+    ARMY_EXPERIENCE_DESC:0 "As your equipment is used in combat, you gain Army Experience. This means that you can gain Army Experience when your §HDivisions§! engage in battle.\nYou also gain experience from conducting §HArmy Exercises§! with troops that are at least level $UNIT_TRAINING_LEVEL|Y$ and from certain §HNational Focuses§!. Some §HMinisters§! can increase experience gained.\n\nArmy Experience is needed to create and modify your §HDivision Templates§!."
+
+    EFFECT_ADD_RESOURCE:0 "Add production of $RESOURCE|H$"
+    EFFECT_REMOVE_RESOURCE:0 "Remove production of $RESOURCE|H$"
+
+    SPA_secure_the_northern_garrisons_tt:1 "Increases §YGarrison Control§! to §GTotal§! in §Y[171.GetName]§!, §Y[174.GetName]§!, §Y[866.GetName]§!, §Y[176.GetName]§!, §Y[865.GetName]§!, §Y[166.GetName]§!, and §Y[172.GetName]§!.\n\nThe Nationalists will begin the civil war in control of these provinces as long as their §YGarrison Control§! in them is at least §OWeak§!.\n"
+
+    WAR_NAME_ITA_ETH:0 "Second Italo-Abyssinian War"
+    WAR_NAME_SOV_FIN:0 "Winter War"
+    WAR_NAME_GER_POL:0 "Second World War"
+    WAR_NAME_GER_SOV:0 "Great Patriotic War"
+    WAR_NAME_SOV_GER:0 "Great Patriotic War"
+    WAR_NAME_JAP_CHI:0 "Second Sino-Japanese War"
+
+    iron_bauxite_equipment_1:0 "Iron and Bauxite Trade Fix"
+    SIA_GATHERING_STORM_DESC:0 "Siam has narrowly escaped becoming a colony to greater powers but that has not meant they have gone unscathed. Now with the coming storm brewing is the time to prepare the coutnry for war, seek allies and claim a golden age for this ancient country."
+    FINLAND_GATHERING_STORM_DESC:0 "Finland, standing in the shadow of the Red Menance, will have to decide between cooperation with a not-so-friendly ally out of convience or to face the Communists alone. With it's powerful Motti Tactics and frozen landscape, the country can be a defensive hellhole for those who dare step foot in the territory of the White Death.\n\nOn which side will Finland stand when the dust settles? In other words, which of the evils will be the lesser?"
+
+    atoll:0 "Atoll"
+    atoll_desc:0 ""
+    island:0 "Island"
+    island_desc:0 ""
+    arid:0 "Arid"
+    arid_desc:0 ""
+    marsh_forest:0 "Forest + Marshes"
+    marsh_forest_desc:0 ""
+    plains_impassable:0 "Plains"
+    plains_impassable_desc:0 ""
+    mountain_impassable:0 "Mountain"
+    mountain_impassable_desc:0 ""
+    jungle_impassable:0 "Jungle"
+    jungle_impassable_desc:0 ""
+    desert_impassable:0 "Desert"
+    desert_impassable_desc:0 ""
+
+    RECALL_VOLUNTEERS_TITLE:0 "Recall Volunteers"
+    RECALL_VOLUNTEERS_ACTION_DESC:0 "We can decide to recall the volunteers we have sent to other countries."
+    RECALL_VOLUNTEERS_TOOLTIP:0 "§Y[This.GetNameWithFlag]§! §Rmust have any volunteers from us we can recall.§!"
+    RECALL_VOLUNTEERS_TOOLTIP_G:0 "§Y[This.GetNameWithFlag]§! must have any volunteers from us we can recall."
+
+    DIPLOMACY_MILACC:0 "Military Access"
+
+    BEL_GATHERING_STORM_DESC:0 "After getting run over during the last World War, Belgium stands, once again, as a Neutral country in a increasingly hot Europe. As Belgian society polarizes politically, a decision will have to be made on whether to choose a side, and at that rate, which side to choose.\n\nWill the English neutrality guarantee matter this time around? Is Belgian neutrality even at risk anymore? Perhaps Belgium should start to look out for its own interest..."
+
+    commando_recon_tech:0 "Commando Recon"
+
+    #TEAM Quotes
+    LOADING_TIP_92:0 "Finland is a major nation!\n - Djf0909"
+    LOADING_TIP_93:0 "After this update, I'll take a break.\n - Uncharted, before each World Ablaze update"
+    LOADING_TIP_94:0 "Some things just never change.\n - 156"
+    LOADING_TIP_95:0 "I don't care if it's historically accurate, it's too hard!\n - World Ablaze Haters"
+    LOADING_TIP_97:0 "Oh my gosh dude! This is ridiculous!\n - ELITESNIPER"
+    LOADING_TIP_98:0 "Goodmorning.\n - Luna, after joining at 11pm"
+    LOADING_TIP_101:0 "My Allies are eating crayons!\n - Pie, as the USSR, lendleasing the Allies"
+    LOADING_TIP_102:0 "Barb went pretty Barb-ish\n - Korhil, as the USSR, revisioning Barbarossa"
+    LOADING_TIP_103:0 "They said my uk was weak\n - Tutugry, commentating on his UK build, moments before the uk was sea lioned"
+    LOADING_TIP_104:0 "You can Trust me\n - Trustworthy Jam, as the USA, lying through his teeth"
+    LOADING_TIP_105:0 "No no, hear me out, this will all make sense!\n - Crazy dwarf trying to explain 50 width cav bricks"
+
+    #LOADING_TIP_91:0 "What's he gonna do to us? Kill us?\n - PandaNinjaPants, moments before being killed"
+    #LOADING_TIP_96:0 "IMMA EAT YOU!\n - Dr. King"
+    #LOADING_TIP_99:0 "Dark Souls isnt that hard\n - Stoodturtle, after playing World Ablaze"
+    #LOADING_TIP_100:0 "Are we blind? Deploy the Garrison!\n - Witulow, moments after his line breaks"
+
+    # Intel Ledger
+    ARMY_LEDGER_THRESHOLD_STAFF_AND_RESEARCH:0 "Army Staff and Research"
+    NAVY_LEDGER_THRESHOLD_STAFF_AND_RESEARCH:0 "Navy Staff and Research"
+    AIR_LEDGER_THRESHOLD_STAFF_AND_RESEARCH:0 "Air Staff and Research"
+    POLITICAL_INDUSTRIAL_STAFF_AND_RESEARCH:0 "Political Staff and Industrial Research"
+
+    # Character Flag
+    imprisoned_flag:0 "Is Imprisoned"
+
+    # Peace
+    ROM_agree_peace:0 "Romania agrees to Soviet demands and cedes §YBesserabia and Bucovina§!."
+
+    large_metropolis:0 "Large Metropolis"
+
+    add_equipment_production_tt:0 "Adds a production line of §Y$EQ$§! at §Y$PROGRESS$§! completion."
+
+    # GUI
+    trade_percent_tt:0 "Roughly [?civilian_factories_trade_percentage|R%0] of our §YCivilian Factories§! are being used for §YTrade§!."
+    infrastructure_construction_speed_tt:0 "§OTotal§! §YInfrastructure§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_infrastructure_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    air_base_construction_speed_tt:0 "§OTotal§! §YAir Base§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_air_base_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    anti_air_building_construction_speed_tt:0 "§OTotal§! §YAnti-Air§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_anti_air_building_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    radar_station_construction_speed_tt:0 "§OTotal§! §YRadar Station§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_radar_station_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    arms_factory_construction_speed_tt:0 "§OTotal§! §YMilitary Factory§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_arms_factory_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    industrial_complex_construction_speed_tt:0 "§OTotal§! §YCivilian Factory§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_industrial_complex_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    dockyard_construction_speed_tt:0 "§OTotal§! §YNaval Dockyard§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_dockyard_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    fuel_silo_construction_speed_tt:0 "§OTotal§! §YFuel Silo§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_fuel_silo_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    synthetic_refinery_construction_speed_tt:0 "§OTotal§! §YSynthetic Refinery§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_synthetic_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    steel_refinery_construction_speed_tt:0 "§OTotal§! §YSteel Mill§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_steel_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    hydro_steel_refinery_construction_speed_tt:0 "§OTotal§! §YHydro Powered Steel Mill§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_hydro_steel_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    aluminium_refinery_construction_speed_tt:0 "§OTotal§! §YAluminium Smelter§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_aluminium_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    hydro_aluminium_refinery_construction_speed_tt:0 "§OTotal§! §YHydro Powered Aluminium Smelter§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_hydro_aluminium_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    stronghold_network_construction_speed_tt:0 "§OTotal§! §YStronghold Network§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_stronghold_network_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    rocket_site_construction_speed_tt:0 "§OTotal§! §YRocket Site§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_rocket_site_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    synthetic_refinery_inactive_construction_speed_tt:0 "§OTotal§! §YSynthetic Refinery (inactive)§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_synthetic_refinery_inactive_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    steel_refinery_inactive_construction_speed_tt:0 "§OTotal§! §YSteel Mill§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_steel_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    hydro_steel_refinery_inactive_construction_speed_tt:0 "§OTotal§! §YHydro Powered Steel Mill§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_hydro_steel_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    aluminium_refinery_inactive_construction_speed_tt:0 "§OTotal§! §YAluminium Smelter§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_aluminium_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    hydro_aluminium_refinery_inactive_construction_speed_tt:0 "§OTotal§! §YHydro Powered Aluminium Smelter§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_hydro_aluminium_refinery_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    conversion_cost_civ_to_mil_construction_speed_tt:0 "§OTotal§! §YCivilian to Military Factory conversion cost§! modifiers: [?modifier@conversion_cost_civ_to_mil_factor|%0=-]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    supply_node_construction_speed_tt:0 "§OTotal§! §YSupply Hub§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_supply_node_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    rail_way_construction_speed_tt:0 "§OTotal§! §YRailway§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_rail_way_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    bunker_construction_speed_tt:0 "§OTotal§! §YLand Fortification Level§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_bunker_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    coastal_bunker_construction_speed_tt:0 "§OTotal§! §YCoastal Fortification Level§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_coastal_bunker_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    naval_base_construction_speed_tt:0 "§OTotal§! §YNaval Base§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_naval_base_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    naval_supply_hub_construction_speed_tt:0 "§OTotal§! §YNaval Supply Hub§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_naval_supply_hub_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    naval_headquarters_construction_speed_tt:0 "§OTotal§! §YNaval Headquarters§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_naval_headquarters_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."
+    nuclear_facility_construction_speed_tt:0 "§OTotal§! §YNuclear Research Facility§!-specific §Yconstruction speed§! modifiers: [?modifier@production_speed_nuclear_facility_factor|%0=+]. \n\nThe value shown above does §Onot§! include §Ototal global§! §Yconstruction speed§! modifiers: [?modifier@production_speed_buildings_factor|%0=+]."

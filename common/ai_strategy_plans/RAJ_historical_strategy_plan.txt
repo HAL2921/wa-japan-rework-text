@@ -1,0 +1,139 @@
+RAJ_historical = {
+	name = "Indian historical plan"
+	desc = ""
+
+	enable = {
+		original_tag = RAJ
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = RAJ_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = RAJ_AI_RANDOM_DEMOCRATIC_HISTORICAL
+			has_game_rule = {
+				rule = RAJ_ai_behavior
+				option = DEMOCRATIC_HISTORICAL
+			}
+			has_country_flag = britain_enforced_our_loyalty
+		}
+	}
+	abort = {
+		is_subject = no
+	}
+
+	ai_national_focuses = {
+		#######################################asap
+		RAJ_revise_indian_defence_plans
+		RAJ_indian_state_forces
+		RAJ_mobilize_the_economy
+		RAJ_implement_guerilla_tactics
+		RAJ_the_gateway_to_india
+		#######################################
+		RAJ_metropolitan_development
+		RAJ_upgrade_the_western_railway
+		RAJ_expand_the_scindia_shipyard
+		RAJ_great_indian_peninsula_railway
+		RAJ_strengthen_british_investors
+		RAJ_modernize_the_iaf
+		RAJ_lessons_from_the_north_west_frontier
+		RAJ_indian_artillery_regiments
+		RAJ_raise_additional_infantry
+		RAJ_provincial_elections
+		RAJ_curb_the_congress
+		RAJ_government_of_india_act
+		RAJ_establish_the_reserve_bank_of_india
+		RAJ_collaborate_with_the_hindu_mahasabha
+		RAJ_develop_the_capitals
+		RAJ_tata_steel
+		RAJ_establish_the_public_service_comission
+		RAJ_creation_of_the_federal_court
+		RAJ_equip_the_irregular_brigades
+		RAJ_early_rearmament
+		RAJ_indian_ordnance_service
+		RAJ_expand_construction_services
+		RAJ_expand_civil_services
+		RAJ_indian_engineering_association
+		RAJ_indian_statistical_institute
+		RAJ_expand_engineering_services
+		RAJ_council_of_scientific_and_industrial_research
+		RAJ_expand_the_mazagon_shipyard
+		RAJ_british_army_exercices
+		RAJ_the_british_standard
+		RAJ_modernize_the_gurkhas
+		RAJ_modernize_the_cavalry
+		RAJ_assam_oil
+		RAJ_bharat_aluminium
+		RAJ_prepare_armoured_units
+		RAJ_iaf_pathfinders
+		RAJ_iaf_cas_specialist
+		RAJ_commit_to_the_war_effort
+		RAJ_august_offer
+		RAJ_donations_from_the_princley_states
+		RAJ_indian_civil_service
+		RAJ_imperial_service_troops
+		RAJ_lahore_resolution
+		RAJ_safeguard_the_coasts
+		RAJ_guarding_the_shipping_lanes
+		RAJ_ordnance_factory_board
+		RAJ_kanpur_field_gun_factory
+		RAJ_ordnance_factory_cossipore
+		RAJ_ordnance_factory_chandigarh
+		RAJ_ordnance_factory_avadi
+		RAJ_sandhurst_military_acadamy
+		RAJ_address_the_officer_shortage
+		RAJ_grey_iron_foundry
+		RAJ_rifle_factory_ishapore
+		RAJ_hv_factory_chennai
+		RAJ_cripps_mission
+		RAJ_lions_of_the_great_war
+		RAJ_womens_auxiliary_corps
+		RAJ_land_fragmentation
+		RAJ_industrial_relocation
+		RAJ_appoint_wavell_as_viceroy
+		RAJ_enforce_the_caste_system
+		RAJ_far_eastern_bureau
+		RAJ_expand_the_executive_council
+		RAJ_involve_the_indians_in_governance
+		RAJ_india_command
+		RAJ_directorate_of_military_intelligence
+		RAJ_equip_the_chindits
+		RAJ_manage_the_famine
+		RAJ_simla_conference
+		RAJ_bombay_marines
+		RAJ_build_a_green_water_navy
+	}
+
+	research = {
+		industry = 20.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+	}
+
+	ideas = {
+
+	}
+
+	traits = {
+		captain_of_industry = 5
+		war_industrialist = 5
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	focus_factors = {
+
+	}
+
+}
+

@@ -1,0 +1,109 @@
+capital = 446
+
+set_country_flag = british_technologies_tree_flag
+
+set_research_slots = 2
+
+# Starting tech
+set_technology = {
+	dispersed_industry = 1
+	eng_infantry_weapons_1 = 1
+	eng_infantry_weapons_upgrade_1 = 1
+	eng_heavy_infantry_weapons_1 = 1
+	eng_motorised_infantry = 1
+
+	tech_support = 1
+	tech_recon = 1
+	tech_military_police = 1
+
+	fuel_silos = 1
+	fuel_refining = 1
+
+	basic_train = 1
+}
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+
+starting_train_buffer = 1
+
+set_convoys = 20
+
+add_to_tech_sharing_group = commonwealth_research
+
+add_opinion_modifier = { target = ITA modifier = lon_embargo }
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_society_3
+	agrarian_economy
+	league_of_nations
+	free_trade
+	ENG_colonial_government
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}
+
+create_country_leader = {
+	name = "Faruq al-Awwal"
+	desc = ""
+	picture = "GFX_portrait_egy_faud_i"
+	expire = "1965.1.1"
+	ideology = despotism
+	traits = {
+		#
+	}
+}
+
+division_template = {
+	name = "Royal Egyptian Guard"
+
+	regiments = {
+		heavy_infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+
+		heavy_infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+
+		heavy_infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	support = {
+		horse_logistics_company = { x = 0 y = 0 }
+
+       	recon = { x = 0 y = 1 }
+	}
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}

@@ -1,0 +1,29 @@
+state = {
+	id = 770
+	name ="STATE_770"
+
+	history = {
+		owner = UKT
+		add_core_of = MLW
+		victory_points = {
+			12986 1
+		}
+		buildings = {
+			infrastructure = 3
+
+		}
+
+	}
+
+	provinces = {
+		2255
+		12908
+		12986
+		13209
+		14159
+		14166
+	}
+	manpower =1603975
+	buildings_max_level_factor =1.000
+	state_category =pastoral
+}

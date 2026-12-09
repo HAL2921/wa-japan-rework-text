@@ -1,0 +1,67 @@
+# Tokyo Express: does a run deliver to this state? Japan itself or IJN (so the
+# Marshalls/Carolines home-defense runs work - user ruling 2026-07-15). Deliberately
+# NOT other subjects or allies: the faction-wide form was retired the same day
+# because it buffed any coast-holding ally, e.g. a Japan-aligned Chinese Guangdong.
+# Referenced by the auto-generated supply sweep (state scope).
+JAP_te_state_supplied_trigger = {
+	CONTROLLER = {
+		OR = {
+			tag = JAP
+			tag = IJN
+		}
+	}
+}
+
+# Tokyo Express: is this state "held" for anchor election purposes? Same ruling as
+# delivery (so icons only appear where a run would actually land), plus the debug
+# override flag. Evaluated in STATE scope from JAP_te_refresh_anchors_effect.
+JAP_te_state_held_trigger = {
+	OR = {
+		JAP = { has_country_flag = JAP_te_debug_anchors }
+		JAP_te_state_supplied_trigger = yes
+	}
+}
+
+# ── 派閥の存命判定 ──
+# 粛清・失脚した派閥のディシジョンと国内勢力GUIの行を隠すための一元判定
+# (JAP_factions.txt の visible と JAP_internal_factions_scripted_gui の triggers が参照)。
+# 影響力変数は粛清後に0へセットされるだけで、存命でも0になり得るため判定に使わない。
+JAP_kodoha_faction_alive_trigger = {
+	# The Kodoha is no longer one of the domestic factions: gone from the start, its row taken by the Subjects.
+	# It used to die with Purge the Kodoha Faction or the young officers' coup (young_officers_coup_fired).
+	always = no
+}
+
+# 統制派の失脚ルート(JAP_support_the_kodoha_faction)は本家9.6時点で効果未実装
+# (focus_tree_coming_in_94)だが、実装されたとき自動で効くよう先回りで判定しておく。
+JAP_toseiha_faction_alive_trigger = {
+}
+
+# Any stage of Gekokujo: the original, the one restrained by the China Expeditionary Army focus, and the two without the
+# command power penalty from the Army-Navy Central Agreement focus (common/ideas/japan.txt).
+JAP_has_gekokujo_trigger = {
+	OR = {
+		has_idea = JAP_gekokujo
+		has_idea = JAP_gekokujo_restrained
+		has_idea = JAP_gekokujo_coordinated
+		has_idea = JAP_gekokujo_restrained_coordinated
+	}
+}
+
+# The Japan of the historical tree, whatever its government at the moment: it starts democratic and turns non-aligned
+# with the Imperial Rule Assistance Association. Conditions that used to read "fascist Japan" read this instead.
+# Communist Japan (the civil war) does not count.
+JAP_imperial_government_trigger = {
+	OR = {
+		has_government = democratic
+		has_government = neutrality
+		has_government = fascism
+	}
+}
+
+# Japan that went the democratic way out of the February 26 Incident. Not the Japan of 1936, which is democratic only
+# until the Hayashi cabinet: conditions that used to read "democratic Japan" for a peaceful Japan read this instead.
+JAP_democratic_route_trigger = {
+	has_government = democratic
+	has_completed_focus = JAP_pol_normal_constitutional_government
+}

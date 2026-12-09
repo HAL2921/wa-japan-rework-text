@@ -1,0 +1,47 @@
+﻿capital = 109
+
+set_research_slots = 2
+
+oob = "CRO_1936"
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+recruit_character = CRO_vladok_macek
+recruit_character = CRO_ante_pavelic
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_recon = 1
+	mtg_transport = 1
+}
+
+set_technology = {
+	generic_submarine_1 = 1
+	generic_destroyer_1 = 1
+	generic_light_cruiser_1 = 1
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1935.6.9"
+	election_frequency = 12
+	elections_allowed = no # none after offset 1
+}
+set_popularities = {
+	democratic = 15
+	fascism = 75
+	communism = 10
+}

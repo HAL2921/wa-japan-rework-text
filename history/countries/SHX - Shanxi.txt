@@ -1,0 +1,64 @@
+﻿capital = 615
+
+oob = "SHX_1936"
+
+recruit_character = SHX_yan_xishan
+recruit_character = SHX_wang_jingguo
+recruit_character = SHX_zhang_shen
+recruit_character = SHX_luo_zhao
+recruit_character = SHX_liao_ting
+recruit_character = SHX_cheng_zhao
+recruit_character = SHX_ma_tian
+recruit_character = SHX_zhu_ting
+recruit_character = SHX_wang_li_sun
+recruit_character = SHX_min_lan_tung_tin
+recruit_character = SHX_tan_fang
+recruit_character = SHX_huang_peng
+recruit_character = SHX_peng_dong
+recruit_character = SHX_kong_fang
+recruit_character = SHX_yang_lu
+recruit_character = SHX_sun_li
+recruit_character = SHX_wang_zuanxu
+recruit_character = SHX_fu_zuoyi
+recruit_character = SHX_qu_yangke
+
+set_stability = 0.7
+set_war_support = 0.4
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	basic_train = 1
+}
+
+starting_train_buffer = 1
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	warlord
+	PRC_government_corruption
+	CHI_ineffective_bureaucracy_1
+	CHI_illiteracy_1
+	CHI_army_corruption_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}

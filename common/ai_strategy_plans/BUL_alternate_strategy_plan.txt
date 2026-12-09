@@ -1,0 +1,268 @@
+BUL_communsit_plan = {
+	name = "Bulgarian Communist Plan"
+	desc = "Bulgaria will attempt to join the Comintern and fight together with its Soviet comrades against fascism and capitalism in Europe."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_COMMUNIST
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = COMMUNIST
+			}
+		}
+	}
+	abort = {
+		SOV = { NOT = { has_government = communism } }
+	}
+
+	ai_national_focuses = {
+		
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+BUL_communsit_alternate_plan = {
+	name = "Balkan Federation of Socialist Republics"
+	desc = "Bulgaria will attempt to form a Balkan alliance, influencing its neighbors to embrace the revolution and ultimately unifying the Balkans."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_COMMUNIST_BALKAN_FEDERATION
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = COMMUNIST_BALKAN_FEDERATION
+			}
+		}
+	}
+	abort = {
+		NOT = { country_exists = GRE }
+		NOT = { country_exists = YUG }
+	}
+
+	ai_national_focuses = {
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+BUL_fascist_axis_plan = {
+	name = "Bulgarian Fascist Plan"
+	desc = "As fascism rises in the country, right-wing leader Hristo Lukov will attempt to join the Axis, eventually overthrowing the Tsar and imposing a military dictatorship."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_FASCIST
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = FASCIST
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+BUL_the_return_of_ferdinand_plan = {
+	name = "The Return of Ferdinand I"
+	desc = "Following the death of Tsar Boris III, his father Ferdinand I will sit on the throne once again, seeking revenge against those who wronged him decades ago."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_THE_RETURN_OF_FERDINAND
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = THE_RETURN_OF_FERDINAND
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+		BUL_dimitrana_ivanova = 100
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+BUL_democratic_socialist = {
+	name = "Democratic - Socialist"
+	desc = "The government led by Nikola Mushanov will follow socialist policies, seeking to improve its relations with neighboring nations to form a new Balkan Entente with which to defend itself against foreign aggressors."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_DEMOCRATIC_SOCIALIST
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = DEMOCRATIC_SOCIALIST
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+BUL_democratic_liberal = {
+	name = "Democratic - Liberal"
+	desc = "The Bulgarian Democratic Party will attempt to join the Allies as it conspires against Tsar Boris to remove him from power and form a pro-Allies regency council."
+
+	allowed = {
+		original_tag = BUL
+		has_dlc = "Battle for the Bosporus"
+	}
+	enable = {
+		OR = {
+			has_country_flag = BUL_AI_RANDOM_DEMOCRATIC_LIBERAL
+			has_game_rule = {
+				rule = BUL_ai_behavior 
+				option = DEMOCRATIC_LIBERAL
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+	}
+
+	focus_factors = {
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

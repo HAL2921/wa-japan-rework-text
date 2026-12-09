@@ -1,0 +1,3704 @@
+ideas = {
+
+	mobilization_laws = {
+		law = yes
+
+		USA_selective_service = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			available = {
+				has_completed_focus = USA_selective_service_act
+				OR = {
+					has_war = yes
+					has_completed_focus = USA_declare_unlimited_national_emergency
+				}
+			}
+
+			on_remove = {
+				custom_effect_tooltip = USA_swapped_off_selective_service_tt
+				hidden_effect = {
+					set_country_flag = USA_swapped_off_selective_service
+				}
+			}
+
+			removal_cost = -1
+			level = 6
+
+			modifier = {
+				conscription = 0.02
+			}
+
+			cancel_if_invalid = no
+		}
+	}
+
+	national_character = {
+
+		home_of_the_free = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			rule = {
+				can_create_factions = yes
+			}
+			modifier = {
+				mobilization_laws_cost_factor = 3.0
+				drift_defence_factor = 0.6
+				ai_badass_factor = 0.03 # cares for 3% of normal threat
+				resistance_growth_on_our_occupied_states = 1.0
+				training_time_factor = -0.1
+				ministry_of_business_cost_factor = 1.0
+			}
+		}
+	}
+
+	joint_chief_of_staff = {
+
+		USA_joint_board = {
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed = 0.1
+				max_planning_factor = 0.1
+				training_time_factor = 0.1
+				experience_gain_army_factor = -0.3
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n30
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.3
+					tier_1_artillery_track_mastery_gain_factor = -0.3
+					tier_2_artillery_track_mastery_gain_factor = -0.3
+					tier_3_artillery_track_mastery_gain_factor = -0.3
+					tier_0_armour_track_mastery_gain_factor = -0.3
+					tier_1_armour_track_mastery_gain_factor = -0.3
+					tier_2_armour_track_mastery_gain_factor = -0.3
+					tier_3_armour_track_mastery_gain_factor = -0.3
+					tier_0_infantry_track_mastery_gain_factor = -0.3
+					tier_1_infantry_track_mastery_gain_factor = -0.3
+					tier_2_infantry_track_mastery_gain_factor = -0.3
+					tier_3_infantry_track_mastery_gain_factor = -0.3
+					#tier_0_operations_track_mastery_gain_factor = -0.3
+					tier_1_operations_track_mastery_gain_factor = -0.3
+					tier_2_operations_track_mastery_gain_factor = -0.3
+					tier_3_operations_track_mastery_gain_factor = -0.3
+				}
+				land_doctrine_cost_factor = 0.2
+				naval_doctrine_cost_factor = 0.2
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.1
+					tier_1_capital_ship_track_mastery_gain_factor = -0.1
+					tier_2_capital_ship_track_mastery_gain_factor = -0.1
+					tier_3_capital_ship_track_mastery_gain_factor = -0.1
+					tier_0_carrier_track_mastery_gain_factor = -0.1
+					tier_1_carrier_track_mastery_gain_factor = -0.1
+					tier_2_carrier_track_mastery_gain_factor = -0.1
+					tier_3_carrier_track_mastery_gain_factor = -0.1
+					tier_0_screen_track_mastery_gain_factor = -0.1
+					tier_1_screen_track_mastery_gain_factor = -0.1
+					tier_2_screen_track_mastery_gain_factor = -0.1
+					tier_3_screen_track_mastery_gain_factor = -0.1
+					tier_0_submarine_track_mastery_gain_factor = -0.1
+					tier_1_submarine_track_mastery_gain_factor = -0.1
+					tier_2_submarine_track_mastery_gain_factor = -0.1
+					tier_3_submarine_track_mastery_gain_factor = -0.1
+				}
+				air_doctrine_cost_factor = 0.2
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.1
+					tier_1_fighter_track_mastery_gain_factor = -0.1
+					tier_2_fighter_track_mastery_gain_factor = -0.1
+					tier_3_fighter_track_mastery_gain_factor = -0.1
+					tier_0_strike_track_mastery_gain_factor = -0.1
+					tier_1_strike_track_mastery_gain_factor = -0.1
+					tier_2_strike_track_mastery_gain_factor = -0.1
+					tier_3_strike_track_mastery_gain_factor = -0.1
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_0_bomber_track_mastery_gain_factor = -0.1
+					tier_1_bomber_track_mastery_gain_factor = -0.1
+					tier_2_bomber_track_mastery_gain_factor = -0.1
+					tier_3_bomber_track_mastery_gain_factor = -0.1
+				}
+			}
+		}
+
+		USA_joint_chiefs_of_staff = {
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			available = {
+				has_completed_focus = USA_the_arcadia_conference
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_command_power = 50
+				planning_speed = 0.1
+                political_power_gain = 0.3
+				mobilization_speed = 0.2
+				training_time_factor = -0.1
+				land_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.025
+					tier_1_artillery_track_mastery_gain_factor = 0.025
+					tier_2_artillery_track_mastery_gain_factor = 0.025
+					tier_3_artillery_track_mastery_gain_factor = 0.025
+					tier_0_armour_track_mastery_gain_factor = 0.025
+					tier_1_armour_track_mastery_gain_factor = 0.025
+					tier_2_armour_track_mastery_gain_factor = 0.025
+					tier_3_armour_track_mastery_gain_factor = 0.025
+					tier_0_infantry_track_mastery_gain_factor = 0.025
+					tier_1_infantry_track_mastery_gain_factor = 0.025
+					tier_2_infantry_track_mastery_gain_factor = 0.025
+					tier_3_infantry_track_mastery_gain_factor = 0.025
+					#tier_0_operations_track_mastery_gain_factor = 0.025
+					tier_1_operations_track_mastery_gain_factor = 0.025
+					tier_2_operations_track_mastery_gain_factor = 0.025
+					tier_3_operations_track_mastery_gain_factor = 0.025
+				}
+				naval_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.025
+					tier_1_capital_ship_track_mastery_gain_factor = 0.025
+					tier_2_capital_ship_track_mastery_gain_factor = 0.025
+					tier_3_capital_ship_track_mastery_gain_factor = 0.025
+					tier_0_carrier_track_mastery_gain_factor = 0.025
+					tier_1_carrier_track_mastery_gain_factor = 0.025
+					tier_2_carrier_track_mastery_gain_factor = 0.025
+					tier_3_carrier_track_mastery_gain_factor = 0.025
+					tier_0_screen_track_mastery_gain_factor = 0.025
+					tier_1_screen_track_mastery_gain_factor = 0.025
+					tier_2_screen_track_mastery_gain_factor = 0.025
+					tier_3_screen_track_mastery_gain_factor = 0.025
+					tier_0_submarine_track_mastery_gain_factor = 0.025
+					tier_1_submarine_track_mastery_gain_factor = 0.025
+					tier_2_submarine_track_mastery_gain_factor = 0.025
+					tier_3_submarine_track_mastery_gain_factor = 0.025
+				}
+				air_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.025
+					tier_1_fighter_track_mastery_gain_factor = 0.025
+					tier_2_fighter_track_mastery_gain_factor = 0.025
+					tier_3_fighter_track_mastery_gain_factor = 0.025
+					tier_0_strike_track_mastery_gain_factor = 0.025
+					tier_1_strike_track_mastery_gain_factor = 0.025
+					tier_2_strike_track_mastery_gain_factor = 0.025
+					tier_3_strike_track_mastery_gain_factor = 0.025
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_0_bomber_track_mastery_gain_factor = 0.025
+					tier_1_bomber_track_mastery_gain_factor = 0.025
+					tier_2_bomber_track_mastery_gain_factor = 0.025
+					tier_3_bomber_track_mastery_gain_factor = 0.025
+				}
+			}
+		}
+	}
+
+	country = {
+
+		USA_emergency_price_control_act = {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war_with = ENG
+			}
+
+            picture = can_wartime_prices_and_trade_board
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				political_power_cost = 0.3
+			}
+		}
+
+		USA_tizard = {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war_with = ENG
+			}
+
+            picture = can_wartime_prices_and_trade_board
+
+			modifier = {
+				research_sharing_per_country_bonus_factor = 0.5
+			}
+		}
+
+		USA_the_transportation_corps = {
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				supply_consumption_factor = -0.05
+				army_fuel_consumption_factor = 0.05
+			}
+		}
+
+		USA_signal_security_agency_noLaR = {
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				decryption_factor = 0.15
+			}
+		}
+
+		USA_nsa = {
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				enemy_operative_detection_chance_factor = 0.1
+				intelligence_agency_defense = 1
+			}
+		}
+
+		USA_department_of_defense = {
+			picture = usa_department_of_defense
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1
+				army_chief_cost_factor = -0.1
+				air_chief_cost_factor = -0.1
+				navy_chief_cost_factor = -0.1
+				high_command_cost_factor = -0.1
+				land_doctrine_cost_factor = -0.05
+				naval_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.025
+					tier_1_capital_ship_track_mastery_gain_factor = 0.025
+					tier_2_capital_ship_track_mastery_gain_factor = 0.025
+					tier_3_capital_ship_track_mastery_gain_factor = 0.025
+					tier_0_carrier_track_mastery_gain_factor = 0.025
+					tier_1_carrier_track_mastery_gain_factor = 0.025
+					tier_2_carrier_track_mastery_gain_factor = 0.025
+					tier_3_carrier_track_mastery_gain_factor = 0.025
+					tier_0_screen_track_mastery_gain_factor = 0.025
+					tier_1_screen_track_mastery_gain_factor = 0.025
+					tier_2_screen_track_mastery_gain_factor = 0.025
+					tier_3_screen_track_mastery_gain_factor = 0.025
+					tier_0_submarine_track_mastery_gain_factor = 0.025
+					tier_1_submarine_track_mastery_gain_factor = 0.025
+					tier_2_submarine_track_mastery_gain_factor = 0.025
+					tier_3_submarine_track_mastery_gain_factor = 0.025
+				}
+				air_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.025
+					tier_1_fighter_track_mastery_gain_factor = 0.025
+					tier_2_fighter_track_mastery_gain_factor = 0.025
+					tier_3_fighter_track_mastery_gain_factor = 0.025
+					tier_0_strike_track_mastery_gain_factor = 0.025
+					tier_1_strike_track_mastery_gain_factor = 0.025
+					tier_2_strike_track_mastery_gain_factor = 0.025
+					tier_3_strike_track_mastery_gain_factor = 0.025
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_0_bomber_track_mastery_gain_factor = 0.025
+					tier_1_bomber_track_mastery_gain_factor = 0.025
+					tier_2_bomber_track_mastery_gain_factor = 0.025
+					tier_3_bomber_track_mastery_gain_factor = 0.025
+				}
+			}
+		}
+
+		USA_reorganization_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				foreign_minister_cost_factor = -0.10
+				interior_minister_cost_factor = -0.10
+				economic_minister_cost_factor = -0.10
+				transport_minister_cost_factor = -0.10
+				intelligence_minister_cost_factor = -0.10
+				political_advisor_cost_factor = -0.10
+			}
+		}
+
+		USA_foreign_agents_registration_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.25
+				enemy_operative_capture_chance_factor = 0.01
+				enemy_operative_detection_chance_factor = 0.25
+			}
+		}
+
+		USA_alien_registration_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				foreign_subversive_activites = -0.15
+			}
+		}
+
+		USA_nationality_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				foreign_subversive_activites = -0.3
+				monthly_population = 0.5
+			}
+		}
+
+		USA_civil_aeronautics_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_accidents_factor = -0.5
+				air_training_xp_gain_factor = 0.15
+				air_mission_xp_gain_factor = 0.15
+			}
+		}
+
+		USA_educational_orders = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				equipment_conversion_speed = 0.20
+				conversion_cost_civ_to_mil_factor = -0.15
+			}
+		}
+
+		USA_strategic_and_critical_materials_stock_piling_act = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.05
+				local_resources_factor = 0.02
+			}
+		}
+
+		USA_office_of_price_administration_and_civilian_supply = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+				political_power_cost = 0.1
+			}
+		}
+
+		USA_national_defense_research_committee = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		USA_office_of_scientific_research_and_development = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.1
+				special_project_speed_factor = 0.05
+				consumer_goods_expected_value = 0.02
+			}
+		}
+
+		USA_national_defense_advisory_committee = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				# production_speed_arms_factory_factor = 0.05
+				local_resources_factor = 0.05
+				production_lack_of_resource_penalty_factor = -0.05
+			}
+		}
+
+		USA_mandate_48_hour_work_week = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+
+		USA_office_of_censorship = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_intel_to_others = -15
+				navy_intel_to_others = -15
+				airforce_intel_to_others = -15
+				civilian_intel_to_others = -15
+			}
+		}
+
+		USA_inefficient_airforce_bureaucracy = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.1
+				air_chief_cost_factor = 0.50
+				air_mission_xp_gain_factor = -0.1
+				air_training_xp_gain_factor = -0.1
+				air_mission_efficiency = -0.1
+				air_doctrine_cost_factor = 0.1
+				experience_gain_air_factor = -0.5
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n50
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.5
+					tier_1_fighter_track_mastery_gain_factor = -0.5
+					tier_2_fighter_track_mastery_gain_factor = -0.5
+					tier_3_fighter_track_mastery_gain_factor = -0.5
+					tier_0_strike_track_mastery_gain_factor = -0.5
+					tier_1_strike_track_mastery_gain_factor = -0.5
+					tier_2_strike_track_mastery_gain_factor = -0.5
+					tier_3_strike_track_mastery_gain_factor = -0.5
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.5
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.5
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.5
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.5
+					tier_0_bomber_track_mastery_gain_factor = -0.5
+					tier_1_bomber_track_mastery_gain_factor = -0.5
+					tier_2_bomber_track_mastery_gain_factor = -0.5
+					tier_3_bomber_track_mastery_gain_factor = -0.5
+				}
+			}
+		}
+
+		USA_airforce_desire_for_independence = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.1
+				air_chief_cost_factor = 0.25
+				air_mission_xp_gain_factor = -0.05
+				air_training_xp_gain_factor = -0.05
+				experience_gain_air_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.1
+					tier_1_fighter_track_mastery_gain_factor = -0.1
+					tier_2_fighter_track_mastery_gain_factor = -0.1
+					tier_3_fighter_track_mastery_gain_factor = -0.1
+					tier_0_strike_track_mastery_gain_factor = -0.1
+					tier_1_strike_track_mastery_gain_factor = -0.1
+					tier_2_strike_track_mastery_gain_factor = -0.1
+					tier_3_strike_track_mastery_gain_factor = -0.1
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_0_bomber_track_mastery_gain_factor = -0.1
+					tier_1_bomber_track_mastery_gain_factor = -0.1
+					tier_2_bomber_track_mastery_gain_factor = -0.1
+					tier_3_bomber_track_mastery_gain_factor = -0.1
+				}
+			}
+		}
+
+		USA_the_united_states_air_force = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_doctrine_cost_factor = -0.25
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p12.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.125
+					tier_1_fighter_track_mastery_gain_factor = 0.125
+					tier_2_fighter_track_mastery_gain_factor = 0.125
+					tier_3_fighter_track_mastery_gain_factor = 0.125
+					tier_0_strike_track_mastery_gain_factor = 0.125
+					tier_1_strike_track_mastery_gain_factor = 0.125
+					tier_2_strike_track_mastery_gain_factor = 0.125
+					tier_3_strike_track_mastery_gain_factor = 0.125
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_0_bomber_track_mastery_gain_factor = 0.125
+					tier_1_bomber_track_mastery_gain_factor = 0.125
+					tier_2_bomber_track_mastery_gain_factor = 0.125
+					tier_3_bomber_track_mastery_gain_factor = 0.125
+				}
+				air_chief_cost_factor = -0.1
+				air_mission_xp_gain_factor = 0.05
+				air_training_xp_gain_factor = 0.05
+			}
+		}
+
+		USA_airforce_crushed_morale = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_chief_cost_factor = 0.50
+				air_mission_xp_gain_factor = -0.1
+				air_training_xp_gain_factor = -0.1
+				experience_gain_air_factor = -0.15
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n15
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.15
+					tier_1_fighter_track_mastery_gain_factor = -0.15
+					tier_2_fighter_track_mastery_gain_factor = -0.15
+					tier_3_fighter_track_mastery_gain_factor = -0.15
+					tier_0_strike_track_mastery_gain_factor = -0.15
+					tier_1_strike_track_mastery_gain_factor = -0.15
+					tier_2_strike_track_mastery_gain_factor = -0.15
+					tier_3_strike_track_mastery_gain_factor = -0.15
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.15
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.15
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.15
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.15
+					tier_0_bomber_track_mastery_gain_factor = -0.15
+					tier_1_bomber_track_mastery_gain_factor = -0.15
+					tier_2_bomber_track_mastery_gain_factor = -0.15
+					tier_3_bomber_track_mastery_gain_factor = -0.15
+				}
+			}
+		}
+
+		USA_decentralized_army_air_integration = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_chief_cost_factor = 1.0
+				air_mission_xp_gain_factor = -0.15
+				air_training_xp_gain_factor = -0.15
+				air_cas_present_factor = 0.1
+			}
+		}
+
+		USA_victory_through_airpower = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_doctrine_cost_factor = -0.25
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p12.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.125
+					tier_1_fighter_track_mastery_gain_factor = 0.125
+					tier_2_fighter_track_mastery_gain_factor = 0.125
+					tier_3_fighter_track_mastery_gain_factor = 0.125
+					tier_0_strike_track_mastery_gain_factor = 0.125
+					tier_1_strike_track_mastery_gain_factor = 0.125
+					tier_2_strike_track_mastery_gain_factor = 0.125
+					tier_3_strike_track_mastery_gain_factor = 0.125
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_0_bomber_track_mastery_gain_factor = 0.125
+					tier_1_bomber_track_mastery_gain_factor = 0.125
+					tier_2_bomber_track_mastery_gain_factor = 0.125
+					tier_3_bomber_track_mastery_gain_factor = 0.125
+				}
+			}
+		}
+
+		USA_individual_replacement_system = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed = 0.1
+				army_morale_factor = 0.1
+				experience_loss_factor = 0.15
+				army_org_regain = -0.1
+			}
+		}
+
+		USA_unit_rotation_system = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed = -0.1
+				army_morale_factor = -0.1
+				experience_loss_factor = -0.15
+				army_org_regain = 0.1
+			}
+		}
+
+		USA_cohort_system = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed = 0.05
+				army_morale_factor = 0.05
+				experience_loss_factor = -0.05
+				army_org_regain = 0.05
+			}
+		}
+
+		USA_army_ground_forces = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = -0.1
+				experience_gain_army = 0.025
+			}
+		}
+
+		USA_army_service_forces = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed = 0.2
+				experience_gain_army = 0.025
+			}
+		}
+
+		USA_FY40_plan = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				light_carrier = {
+					build_cost_ic = 0.1 instant = yes
+				}
+				frigate = {
+					build_cost_ic = 0.1 instant = yes
+				}
+				submarine = {
+					build_cost_ic = 0.1 instant = yes
+				}
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.1
+			}
+		}
+
+		USA_FY40_shipbuilding_lessons = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				carrier = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				ship_hull_heavy_battleship = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				heavy_cruiser = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				light_cruiser = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cruiser_submarine = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+
+		USA_general_plan = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+
+		USA_FY42_plan = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				ship_hull_heavy_battleship = {
+					build_cost_ic = 0.1 instant = yes
+				}
+				ship_hull_heavy = {
+					build_cost_ic = 0.1 instant = yes
+				}
+				submarine = {
+					build_cost_ic = 0.1 instant = yes
+				}
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.2
+			}
+		}
+
+		USA_FY42_shipbuilding_lessons = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				carrier = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				light_carrier = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				heavy_cruiser = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				light_cruiser = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				frigate = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cruiser_submarine = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.1
+			}
+		}
+
+		USA_mullberry_harbor_emphasis = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				floating_harbor_duration = 0.2
+				floating_harbor_range = 0.2
+				floating_harbor_supply = 0.2
+			}
+		}
+
+		USA_capital_hunters = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_screen_penetration_factor = 0.1
+			}
+		}
+
+		USA_raiding_submarines = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_reveal_chance_factor = -0.1
+			}
+		}
+
+		USA_influence = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				democratic_drift = 0.25
+			}
+		}
+
+		south_america_USA_treaty = {
+			picture = generic_constitutional_guarantees
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+		}
+
+		USA_south_america_treaty = {
+
+			allowed = {
+				original_tag = USA
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+
+			targeted_modifier = {
+				tag = CAN
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = MEX
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = CUB
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = HAI
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = DOM
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = GUA
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = ELS
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = HON
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = NIC
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = COS
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = COL
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = VEN
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = ECU
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = PRU
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = BRA
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = BOL
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = PAR
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = URG
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = ARG
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = CHL
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = PAN
+				trade_cost_for_target_factor = -0.1
+				extra_trade_to_target_factor = 0.1
+			}
+		}
+
+		bs_great_depression = { # only kept for country-pick screen
+			picture = usa_great_depression_3
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.4
+				consumer_goods_expected_value = 0.14
+				mobilization_speed = -0.4
+				join_faction_tension = 0.20
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				state_production_speed_arms_factory_factor = -0.5
+				state_production_speed_dockyard_factor = -0.5
+			}
+		}
+
+		USA_marshall_plan_aid = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				democratic_acceptance = 50
+				democratic_drift = 0.01
+				communism_drift = -0.02
+				industry_free_repair_factor = 0.5
+				industry_repair_factor = 0.5
+			}
+		}
+
+		USA_army_segregation = {
+			picture = saf_history_of_segregation_2
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.2
+				conscription = -0.002
+			}
+		}
+
+		USA_army_segregation_2 = {
+			picture = saf_history_of_segregation
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.2
+			}
+		}
+
+		USA_political_corruption = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.15
+				stability_factor = -0.2
+			}
+		}
+
+		USA_global_super_power = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.25
+			}
+		}
+
+		USA_western_hemisphere_interventionism = {
+			picture = generic_war_preparation
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed = 0.05
+			}
+		}
+
+		USA_price_controls = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_infrastructure_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		USA_neutrality_act_1 = {
+			picture = generic_neutrality_drift_bonus
+
+			available = {
+				has_war = no
+			}
+
+			rule = {
+				can_join_factions = no
+				can_access_market = no
+			}
+
+			modifier = {
+				max_fuel_factor = -0.5
+				fuel_gain_factor = -0.2
+				join_faction_tension = 0.9
+				lend_lease_tension = 0.8
+				send_volunteers_tension = 0.7
+				guarantee_tension = 0.7
+				generate_wargoal_tension = 1.00
+			}
+		}
+
+		USA_neutrality_act_2 = {
+			picture = hol_aloof_neutrality
+
+			available = {
+				has_war = no
+			}
+
+			rule = {
+				can_join_factions = no
+				can_access_market = no
+			}
+
+			modifier = {
+				max_fuel_factor = -0.5
+				fuel_gain_factor = -0.2
+				join_faction_tension = 0.95
+				lend_lease_tension = 1.0
+				send_volunteers_tension = 0.8
+				guarantee_tension = 0.8
+				generate_wargoal_tension = 1.00
+			}
+		}
+
+		USA_neutrality_act_3 = {
+			picture = MEX_callistas
+
+			available = {
+				has_war = no
+			}
+
+			rule = {
+				can_join_factions = no
+				can_access_market = no
+			}
+
+			modifier = {
+				max_fuel_factor = -0.5
+				fuel_gain_factor = -0.2
+				join_faction_tension = 1
+				lend_lease_tension = 1.0
+				send_volunteers_tension = 0.9
+				guarantee_tension = 0.9
+				generate_wargoal_tension = 1.00
+			}
+		}
+
+		USA_cash_and_carry_act = {
+			picture = eng_steady_as_she_goes
+
+			available = {
+				has_war = no
+			}
+
+			rule = {
+				can_join_factions = no
+			}
+
+			modifier = {
+				max_fuel_factor = -0.5
+				join_faction_tension = 0.95
+				lend_lease_tension = 1.0
+				send_volunteers_tension = 0.75
+				guarantee_tension = 0.9
+				generate_wargoal_tension = 1.00
+			}
+		}
+
+		USA_lend_lease_act = {
+			picture = hol_de_vaarplicht
+
+			available = {
+				has_war = no
+			}
+
+			rule = {
+				can_join_factions = no
+			}
+
+			modifier = {
+				max_fuel_factor = -0.5
+				join_faction_tension = 0.25
+				lend_lease_tension = -1
+				send_volunteers_tension = 0.5
+				guarantee_tension = 0.5
+			}
+		}
+
+		USA_roosevelt_recession = {
+			picture = usa_great_depression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.08
+				production_speed_infrastructure_factor = -0.1
+				production_speed_buildings_factor = -0.05
+				local_resources_factor = -0.30
+			}
+		}
+
+		USA_budget_balancing = {
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.04
+				production_speed_infrastructure_factor = -0.05
+			}
+		}
+
+		USA_continue_spending_programs = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.04
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+
+		USA_keynesian_economics = {
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+
+		USA_monetarist_economics = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_infrastructure_factor = -0.1
+			}
+		}
+
+		USA_wpa_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_infrastructure_factor = 0.05
+				production_speed_air_base_factor = 0.05
+				production_speed_rail_way_factor = 0.05
+			}
+		}
+
+		USA_militaristic_wpa = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_air_base_factor = 0.1
+				production_speed_anti_air_building_factor = 0.1
+				production_speed_radar_station_factor = 0.1
+				production_speed_fuel_silo_factor = 0.1
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+				production_speed_naval_base_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+				production_speed_rail_way_factor = 0.1
+				production_speed_rocket_site_factor = 0.1
+			}
+		}
+
+		USA_boulder_dam = {
+			picture = generic_agrarian_reform
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+		}
+
+		USA_farmer_relief_act = {
+			picture = generic_agrarian_reform
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_infrastructure_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		USA_farm_bankruptcy_act = {
+			picture = generic_agrarian_reform
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_infrastructure_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		USA_nira_act = {
+			picture = generic_agrarian_reform
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_buildings_factor = 0.06
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+
+		USA_accumulated_wealth_tax = {
+			picture = hol_haven_of_tolerance
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				stability_factor = -0.05
+			}
+		}
+
+		USA_accumulated_wealth_tax_2 = {
+			picture = hol_haven_of_tolerance
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				local_resources_factor = 0.1
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		USA_worker_autonomy_act = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				line_change_production_efficiency_factor = -0.1
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		USA_union_recognition_act = {
+			picture = jap_the_unthinkable_option
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				line_change_production_efficiency_factor = -0.1
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+
+        USA_business_relations_act = {
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.06
+			}
+		}
+
+		USA_board_of_better_buisness = {
+			picture = generic_army_war_college
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.2
+			}
+		}
+
+		USA_midwest_factory_conversion = {
+			picture = man_five_year_plan_industry
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conversion_cost_civ_to_mil_factor = -1.50
+				production_speed_arms_factory_factor = 0.60
+			}
+		}
+
+		USA_militarized_auto_industry = {
+			picture = generic_license_production
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				motorized = {
+					instant = yes
+					build_cost_ic = -0.33
+				}
+			}
+		}
+
+
+		USA_island_hopping = {
+			picture = escort_effort_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				amphibious_invasion = 0.40
+			}
+		}
+
+		USA_two_ocean_navy_act = {
+			picture = generic_the_london_naval_treaty
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_dockyard_factor = 0.90
+			}
+		}
+
+		USA_bureau_of_ships = {
+			picture = generic_navy_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = 0.50
+			}
+		}
+
+		USA_massed_bombings = {
+			picture = combined_bomber_offensive
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				large_bomber_airframe = {
+					instant = yes
+					air_bombing = 0.1
+					build_cost_ic = -0.1
+				}
+				large_heavy_bomber_airframe = {
+					instant = yes
+					air_bombing = 0.1
+					build_cost_ic = -0.1
+				}
+			}
+		}
+
+		USA_liberty_ships = {
+			picture = liberty_ships_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				convoy = {
+					instant = yes
+					build_cost_ic = -0.5
+				}
+			}
+
+			modifier = {
+				production_speed_dockyard_factor = 0.1
+			}
+		}
+
+		USA_immigrant_research = {
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.15
+			}
+		}
+
+		morgan_bank_loans = {
+			picture = generic_foreign_capital
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.2
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		USA_war_department = {
+			picture = usa_war_department
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_command_power = 25
+                political_power_gain = 0.1
+			}
+		}
+
+		USA_state_funds_refused = {
+			picture = mex_callistas
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+		USA_maritime_commission = {
+			picture = generic_sea_focused_navy
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+			}
+
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+		USA_us_air_force = {
+			picture = usa_us_air_force
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_doctrine_cost_factor = -0.25
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p12.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.125
+					tier_1_fighter_track_mastery_gain_factor = 0.125
+					tier_2_fighter_track_mastery_gain_factor = 0.125
+					tier_3_fighter_track_mastery_gain_factor = 0.125
+					tier_0_strike_track_mastery_gain_factor = 0.125
+					tier_1_strike_track_mastery_gain_factor = 0.125
+					tier_2_strike_track_mastery_gain_factor = 0.125
+					tier_3_strike_track_mastery_gain_factor = 0.125
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.125
+					tier_0_bomber_track_mastery_gain_factor = 0.125
+					tier_1_bomber_track_mastery_gain_factor = 0.125
+					tier_2_bomber_track_mastery_gain_factor = 0.125
+					tier_3_bomber_track_mastery_gain_factor = 0.125
+				}
+			}
+		}
+
+		USA_homeland_defense = {
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 0.15
+				army_core_defence_factor = 0.25
+				army_core_attack_factor = 0.25
+				army_org_factor = 0.05
+				army_morale_factor = 0.10
+				war_support_weekly = 0.002
+				defensive_war_stability_factor = 0.25
+				conscription = 0.005
+				compliance_growth_on_our_occupied_states = -0.75
+				resistance_growth_on_our_occupied_states = 0.75
+				resistance_target_on_our_occupied_states = 0.2
+			}
+		}
+
+		USA_armed_forces_desegregation = {
+
+			picture = usa_desegregation_1
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.02
+			}
+		}
+		USA_full_desegregation = {
+			picture = usa_desegregation_2
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.2
+			}
+		}
+		USA_labour_management_relations_act = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+		USA_militia_organization_act = {
+
+			picture = generic_manpower_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = -0.1
+			}
+		}
+		USA_gold_standard = {
+
+			picture = generic_goods_red_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+				stability_factor = 0.1
+			}
+		}
+		USA_magic = {
+			picture = usa_magic
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				spotting_chance = 0.2
+			}
+		}
+		USA_banking_sector_deregulation = {
+			picture = generic_foreign_capital
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+		USA_privatization = {
+			picture = man_five_year_plan_industry
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+		USA_national_employment_strategy = {
+			picture = man_five_year_plan_industry
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+
+		new_deal = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.2
+				stability_factor = 0.10
+			}
+		}
+
+		wilkies_new_deal = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.1
+				stability_factor = 0.05
+				drift_defence_factor = 0.2
+			}
+		}
+
+		full_employment = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				political_power_cost = 1
+			}
+		}
+
+		USA_limited_rearmament = {
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_start_efficiency_factor = 0.10
+				production_lack_of_resource_penalty_factor = -0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		USA_war_production_board = {
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				has_war = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.45
+				production_speed_industrial_complex_factor = -0.2
+				equipment_conversion_speed = 0.20
+			}
+		}
+
+		USA_war_powers_act = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				justify_war_goal_time = -0.25
+				max_command_power = 20
+				command_power_gain_mult = 0.2
+				defensive_war_stability_factor = 0.1
+				offensive_war_stability_factor = 0.1
+			}
+		}
+
+		synthetic_rubber_programme = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_synthetic_refinery_factor = 0.2
+			}
+		}
+
+		USA_keynesian_militarism = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_air_base_factor = 0.1
+				production_speed_anti_air_building_factor = 0.1
+				production_speed_radar_station_factor = 0.1
+				production_speed_fuel_silo_factor = 0.1
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+				production_speed_naval_base_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+				production_speed_rail_way_factor = 0.1
+				production_speed_rocket_site_factor = 0.1
+			}
+		}
+
+		bureau_of_ships_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_bonus
+
+			modifier = {
+				naval_equipment_upgrade_xp_cost = -0.2
+			}
+
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+
+		USA_unrestricted_submarine_warfare = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+
+				submarine = {
+					surface_detection = 0.1 instant = yes
+					sub_visibility = -0.1 instant = yes
+				}
+			}
+		}
+
+		USA_prepare_intervention = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_nationalists_focus
+
+			modifier = {
+				lend_lease_tension = -0.15
+				#0.002
+				political_power_gain = 0.3
+			}
+		}
+
+		limited_interventionism = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			modifier = {
+				send_volunteers_tension = -0.20
+				send_volunteer_divisions_required = -0.25
+			}
+		}
+
+
+		combined_bomber_offensive = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_air_bonus
+
+			equipment_bonus = {
+				large_bomber_airframe = {
+					air_range = 0.5 instant = yes
+				}
+				large_heavy_bomber_airframe = {
+					air_range = 0.5 instant = yes
+				}
+			}
+		}
+
+		office_of_strategic_services = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				decryption_tech = 0.05
+				encryption_tech = 0.05
+			}
+
+			modifier = {
+				agency_upgrade_time = -0.75
+				decryption_factor = 0.2
+				stability_factor = 0.1
+			}
+		}
+
+		war_bonds_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		USA_adjusted_compensation_payment = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		liberty_ships_focus = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				amphibious_invasion = 0.10
+			}
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.25
+				}
+			}
+		}
+
+		unreliable_torpedoes = {
+
+			allowed = {
+				always = no # Added via on_action
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				frigate = {
+					torpedo_attack = -0.8 instant = yes
+				}
+				destroyer = {
+					torpedo_attack = -0.8 instant = yes
+				}
+				light_cruiser = {
+					torpedo_attack = -0.8 instant = yes
+				}
+				submarine = {
+					torpedo_attack = -0.8 instant = yes
+				}
+				medium_fighter_multirole_airframe = {
+					naval_strike_attack = -0.8
+					naval_strike_targetting = -0.8
+					instant = yes
+				}
+
+				small_naval_bomber_airframe = {
+					naval_strike_attack = -0.8
+					naval_strike_targetting = -0.8
+					instant = yes
+				}
+
+				cv_small_naval_bomber_airframe = {
+					naval_strike_attack = -0.8
+					naval_strike_targetting = -0.8
+					instant = yes
+				}
+
+				medium_heavy_bomber_airframe = {
+					naval_strike_attack = -0.8
+					naval_strike_targetting = -0.8
+					instant = yes
+				}
+			}
+		}
+
+		unreliable_torpedoes_2 = {
+
+			allowed = {
+				always = no # Added via on_action
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				frigate = {
+					torpedo_attack = -0.6 instant = yes
+				}
+				destroyer = {
+					torpedo_attack = -0.6 instant = yes
+				}
+				light_cruiser = {
+					torpedo_attack = -0.6 instant = yes
+				}
+				submarine = {
+					torpedo_attack = -0.6 instant = yes
+				}
+
+				medium_fighter_multirole_airframe = {
+					naval_strike_attack = -0.6
+					naval_strike_targetting = -0.6
+					instant = yes
+				}
+
+				small_naval_bomber_airframe = {
+					naval_strike_attack = -0.6
+					naval_strike_targetting = -0.6
+					instant = yes
+				}
+
+				cv_small_naval_bomber_airframe = {
+					naval_strike_attack = -0.6
+					naval_strike_targetting = -0.6
+					instant = yes
+				}
+
+				medium_heavy_bomber_airframe = {
+					naval_strike_attack = -0.6
+					naval_strike_targetting = -0.6
+					instant = yes
+				}
+			}
+		}
+
+		unreliable_torpedoes_3 = {
+
+			allowed = {
+				always = no # Added via on_action
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				frigate = {
+					torpedo_attack = -0.4 instant = yes
+				}
+				destroyer = {
+					torpedo_attack = -0.4 instant = yes
+				}
+				light_cruiser = {
+					torpedo_attack = -0.4 instant = yes
+				}
+				submarine = {
+					torpedo_attack = -0.4 instant = yes
+				}
+
+				medium_fighter_multirole_airframe = {
+					naval_strike_attack = -0.4
+					naval_strike_targetting = -0.4
+					instant = yes
+				}
+
+				small_naval_bomber_airframe = {
+					naval_strike_attack = -0.4
+					naval_strike_targetting = -0.4
+					instant = yes
+				}
+
+				cv_small_naval_bomber_airframe = {
+					naval_strike_attack = -0.4
+					naval_strike_targetting = -0.4
+					instant = yes
+				}
+
+				medium_heavy_bomber_airframe = {
+					naval_strike_attack = -0.4
+					naval_strike_targetting = -0.4
+					instant = yes
+				}
+			}
+		}
+
+		unreliable_torpedoes_4 = {
+
+			allowed = {
+				always = no # Added via on_action
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				frigate = {
+					torpedo_attack = -0.2 instant = yes
+				}
+				destroyer = {
+					torpedo_attack = -0.2 instant = yes
+				}
+				light_cruiser = {
+					torpedo_attack = -0.2 instant = yes
+				}
+				submarine = {
+					torpedo_attack = -0.2 instant = yes
+				}
+
+				medium_fighter_multirole_airframe = {
+					naval_strike_attack = -0.2
+					naval_strike_targetting = -0.2
+					instant = yes
+				}
+
+				small_naval_bomber_airframe = {
+					naval_strike_attack = -0.2
+					naval_strike_targetting = -0.2
+					instant = yes
+				}
+
+				cv_small_naval_bomber_airframe = {
+					naval_strike_attack = -0.2
+					naval_strike_targetting = -0.2
+					instant = yes
+				}
+
+				medium_heavy_bomber_airframe = {
+					naval_strike_attack = -0.2
+					naval_strike_targetting = -0.2
+					instant = yes
+				}
+			}
+		}
+
+		air_war_plans_division_focus = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				small_fighter_airframe = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				medium_fighter_airframe = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+
+		air_support_focus = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				small_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_heavy_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+
+		napalm_bombs = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				large_bomber_airframe = {
+					instant = yes
+					air_bombing = 0.15
+				}
+				large_heavy_bomber_airframe = {
+					instant = yes
+					air_bombing = 0.15
+				}
+			}
+		}
+
+		escort_effort_focus = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				frigate = {
+					build_cost_ic = -0.30 instant = yes
+				}
+				light_carrier = {
+					build_cost_ic = -0.40 instant = yes
+				}
+			}
+		}
+
+		# idea for the protect Amercians focus - USA democratic
+		american_influence_defence_democratic = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_influence_drift_democratic = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				democratic_drift = 0.05
+			}
+		}
+		american_protection_defence_democratic = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_protection_drift_democratic = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				democratic_drift = 0.05
+			}
+		}
+			# idea for the protect Amercians focus - USA communist
+		american_influence_defence_communism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_influence_drift_communism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				communism_drift = 0.05
+			}
+		}
+		american_protection_defence_communism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_protection_drift_communism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				communism_drift = 0.05
+			}
+		}
+			# idea for the protect Amercians focus - USA fascist
+		american_influence_defence_fascism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+			picture = generic_fascism_drift_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_influence_drift_fascism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+			picture = generic_fascism_drift_bonus
+			modifier = {
+				fascism_drift = 0.05
+			}
+		}
+		american_protection_defence_fascism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+		}
+		american_protection_drift_fascism = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				fascism_drift = 0.05
+			}
+		}
+		USA_manifest_destiny = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			picture = generic_volunteer_expedition_bonus
+			modifier = {
+				command_power_gain_mult = 0.40
+				justify_war_goal_time = -0.35
+                political_power_gain = 0.25
+				offensive_war_stability_factor = 0.2
+				#0.002
+			}
+		}
+		CSA_spirit_of_rebellion = {
+			allowed = { always = no	}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			picture = generic_volunteer_expedition_bonus
+			modifier = {
+				army_core_attack_factor = 0.25
+				army_core_defence_factor = 0.25
+				training_time_factor = -0.25
+				equipment_capture = 0.1
+				consumer_goods_expected_value = -0.05
+				conscription_factor = 0.2
+			}
+		}
+
+		USA_coal_strike_idea = {
+			picture = chi_war_of_resistance
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = -1.0
+				production_lack_of_resource_penalty_factor = 1.0
+				production_factory_start_efficiency_factor = 0
+				industrial_capacity_factory = -1.0
+				industrial_capacity_dockyard = -1.0
+			}
+		}
+
+		union_prerogative = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = -0.1
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+			}
+		}
+
+		war_labor_disputes = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+	}
+
+	tank_manufacturer = {
+
+		designer = yes
+
+		chrysler = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			available = {
+				has_completed_focus = USA_office_of_production_management
+				has_country_flag = USA_chrysler_unlock
+			}
+
+			cost = 75
+
+			research_bonus = {
+
+			}
+
+			equipment_bonus = {
+				medium_tank_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				medium_tank_aa_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				medium_tank_destroyer_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				medium_tank_artillery_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				medium_tank_infantry_support_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				modern_tank_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				modern_tank_destroyer_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				modern_tank_artillery_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				modern_tank_aa_chassis = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+
+			traits = { all_tank_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+
+		army_ordnance_department = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { tank_researcher }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		north_american_aviation = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+				jet_technology = 0.1
+			}
+
+			traits = { fighter_manufacturer }
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		republic_aviation = {
+
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+				jet_technology = 0.1
+			}
+
+			traits = { multirole_manufacturer }
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		lockheed = {
+
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { heavy_fighter_manufacturer scout_plane_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		douglas_aircraft_company = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { CAS_manufacturer naval_CAS_manufacturer attacker_manufacturer transport_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		boeing = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+				jet_technology = 0.05
+			}
+
+			traits = { tac_bomber_manufacturer strat_bomber_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+
+		consolidated_aircraft = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.05
+			}
+
+			traits = { strat_bomber_manufacturer_2 patrol_manufacturer_2 }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		grumman = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { naval_fighter_manufacturer naval_nav_bomber_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		norfolk_naval_yard = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { battleship_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		electric_boat_company = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { submarine_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		brooklyn_naval_yard = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { destroyer_manufacturer light_cruiser_manufacturer heavy_cruiser_manufacturer battlecruiser_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 80
+			}
+		}
+
+		newport_news_shipbuilding = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { carrier_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		springfield_armory = {
+
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.10
+				artillery = 0.05
+			}
+
+			traits = { infantry_equipment_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		ford_motor_company = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			visible = {
+				NOT = { has_country_flag = USA_ford_improved }
+			}
+
+			available = {
+				has_completed_focus = USA_office_of_production_management
+				has_country_flag = USA_ford_unlock
+			}
+
+			cost = 75
+
+			research_bonus = {
+				motorized_equipment = 0.10
+				infantry_weapons = 0.05
+				artillery = 0.05
+			}
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_aa_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_td_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_artillery_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+
+			traits = { motorized_equipment_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 80
+			}
+		}
+
+		ford_motor_company_improved = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			visible = {
+				has_country_flag = USA_ford_improved
+			}
+
+			available = {
+				has_completed_focus = USA_office_of_production_management
+				has_country_flag = USA_ford_unlock
+			}
+
+			cost = 75
+
+			research_bonus = {
+				motorized_equipment = 0.10
+				infantry_weapons = 0.05
+				artillery = 0.05
+			}
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_aa_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_td_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_artillery_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				large_bomber_airframe = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				large_heavy_bomber_airframe = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+
+			traits = { motorized_equipment_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 80
+			}
+		}
+
+		rock_island_arsenal = {
+
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+            	motorized_equipment = 0.05
+				infantry_weapons = 0.05
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+
+
+	industrial_concern = {
+
+		general_electric = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			cost = 75
+
+			research_bonus = {
+				electronics = 0.10
+			}
+
+			traits = { electronics_concern }
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.05
+				production_speed_radar_station_factor = 0.10
+				production_speed_rail_way_factor = 0.10
+			}
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+		USA_general_motors = {
+
+			picture = usa_general_motors
+			allowed = {
+				original_tag = USA
+			}
+			available = {
+				has_completed_focus = USA_office_of_production_management
+			}
+
+			cost = 75
+
+			research_bonus = {
+				industry_not_resource = 0.10
+			}
+
+			traits = { industrial_concern }
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 4000
+					NOT = {
+						has_country_flag = USA_refinery_construction_timer
+					}
+				}
+			}
+		}
+	}
+
+	resource_concern = {
+		us_steel = {
+			allowed = {
+				tag = USA
+			}
+			cost = 75
+			traits = { large_steel_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		alcoa = {
+			allowed = {
+				tag = USA
+			}
+			cost = 75
+			traits = { large_aluminium_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		standard_oil_california = {
+
+			allowed = {
+				original_tag = USA
+			}
+
+			available = {
+				has_completed_focus = USA_synthetic_rubber_program
+			}
+
+			cost = 75
+
+			research_bonus = {
+				synth_resources = 0.1
+			}
+
+			traits = { oil_and_rubber_concern }
+
+
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					factor = 4000
+					has_country_flag = USA_refinery_construction_timer
+				}
+			}
+		}
+	}
+}

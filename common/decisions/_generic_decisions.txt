@@ -1,0 +1,4421 @@
+political_actions = {
+
+	emergency_pp = {
+
+		icon = ger_mefo_bills
+
+		allowed = {
+			always = yes
+		}
+
+		available = {
+        	has_war = yes
+        }
+
+		cost = 0
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = custom_cost_25_cp
+        fire_only_once = yes
+
+        ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			add_political_power = 100
+			hidden_effect = {
+				add_command_power = -25
+			}
+        }
+	}
+
+	Use_foreign_equipment = {
+
+		icon = generic_operation
+
+        allowed = {
+            always = yes
+        }
+
+        available = {
+        	is_ai = no
+        }
+
+        visible = {
+        	is_ai = no
+        }
+
+        cost = 0
+        fire_only_once = yes
+
+        ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_technology = {
+					armor_bug_fix = 1
+					popup = no
+				}
+			}
+        }
+	}
+
+	convoy_bug_fix = {
+		icon = generic_naval
+
+		allowed = {
+            always = yes
+		}
+
+		available = {
+			has_equipment = {
+				convoy_1 = 0
+			}
+		}
+
+		visible = {
+			has_equipment = {
+				convoy_1 = 0
+			}
+			any_controlled_state = {
+				is_coastal = yes
+			}
+			has_war = yes
+			is_ai = no
+			any_other_country = {
+				is_ai = no
+			}
+			if = {
+				limit = {
+					has_variable = convoy_bug_fix_var
+					OR = {
+						original_tag = FRA
+						original_tag = ITA
+						original_tag = JAP
+						original_tag = GER
+						original_tag = SOV
+						original_tag = ENG
+						original_tag = USA
+					}
+				}
+				check_variable = { convoy_bug_fix_var = 10 compare = less_than }
+			}
+			else_if = {
+				limit = {
+					has_variable = convoy_bug_fix_var
+				}
+				check_variable = { convoy_bug_fix_var = 5 compare = less_than }
+			}
+		}
+
+		cost = 0
+		days_remove = 2
+		days_re_enable = 7
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 1
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_variable = convoy_bug_fix_var }
+					}
+					set_variable = { convoy_bug_fix_var = 0 }
+				}
+				else = {
+					add_to_variable = { convoy_bug_fix_var = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = -1
+			}
+		}
+	}
+
+	# ask_for_peace_mission = {
+	# 	icon = generic_prepare_civil_war
+
+	# 	available = {
+	# 		NOT = {
+	# 			surrender_progress > 0.05
+	# 			AND = {
+	# 				all_state = {
+	# 					OR = {
+	# 						NOT = { is_claimed_by = ROOT }
+	# 						OR = {
+	# 							is_controlled_by = ROOT
+	# 							CONTROLLER = { is_subject_of = ROOT }
+	# 							CONTROLLER = { is_in_faction_with = ROOT }
+	# 						}
+	# 					}
+	# 				}
+	# 				all_state = {
+	# 					OR = {
+	# 						NOT = { is_core_of = ROOT }
+	# 						OR = {
+	# 							is_controlled_by = ROOT
+	# 							CONTROLLER = { is_subject_of = ROOT }
+	# 							CONTROLLER = { is_in_faction_with = ROOT }
+	# 						}
+	# 					}
+	# 				}
+	# 			}
+	# 		}
+	# 	}
+
+	# 	activation = {
+	# 		has_war = yes
+	# 		surrender_progress < 0.05
+	# 		all_state = {
+	# 			limit = {
+	# 				OR = {
+	# 					is_core_of = ROOT
+	# 					is_claimed_by = ROOT
+	# 				}
+	# 				OR = {
+	# 					is_controlled_by = ROOT
+	# 					CONTROLLER = { is_subject_of = ROOT }
+	# 					CONTROLLER = { is_in_faction_with = ROOT }
+	# 				}
+	# 			}
+	# 		}
+	# 		any_state = {
+	# 			limit = {
+	# 				OR = {
+	# 					is_core_of = ROOT
+	# 					is_claimed_by = ROOT
+	# 				}
+	# 			}
+	# 			owner = {
+	# 				has_war_with = ROOT
+	# 			}
+	# 		}
+	# 	}
+
+	# 	is_good = no
+
+	# 	days_mission_timeout = 3
+
+	# 	timeout_effect = {
+	# 		event_target:WTT_current_china_leader = { NOT = { has_war_with = ROOT } }
+	# 		any_enemy_country = {
+	# 			limit = {
+	# 				any_state = {
+	# 					limit = {
+	# 						is_owned_by = PREV
+	# 						NOT = { is_controlled_by = PREV }
+	# 					}
+	# 				}
+	# 			}
+	# 			country_event = { id = britain.1 }
+	# 		}
+	# 	}
+	# }
+
+	improved_worker_conditions = {
+
+		icon = generic_industry
+
+		available = {
+			has_stability < 1.0
+			if = {
+				limit = {
+					tag = SPR
+				}
+				NOT = {
+					has_idea = SPR_political_violence
+				}
+			}
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+			stability_weekly = 0.005
+			consumer_goods_expected_value = 0.05
+			industrial_capacity_factory = -0.1
+		}
+
+		days_remove = 180
+		days_re_enable = 540
+
+		cost = 100
+
+		complete_effect = {
+
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_stability < 0.5
+				has_war = no
+			}
+			modifier = {
+				add = 100
+				has_stability < 0.25
+			}
+			modifier = {
+				add = 100
+				tag = CHI
+				has_war = yes
+				has_stability < 0.75
+			}
+			modifier = {
+				factor = 0
+				original_tag = SPR
+				NOT = { has_global_flag = spanish_civil_war }
+			}
+		}
+	}
+}
+
+propaganda_efforts = {
+
+	war_propaganda_against_enemy_major = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			NOT = { has_country_flag = war_propaganda_campaign_running }
+			has_war = yes
+			any_enemy_country = {
+				has_war_with = ROOT
+				has_capitulated = no
+				is_major = yes
+				is_subject = no
+  			}
+		}
+
+		visible = {
+			FROM = {
+				has_war_with = ROOT
+				has_capitulated = no
+				is_major = yes
+				is_subject = no
+			}
+		}
+
+		target_trigger = {
+			if = {
+				limit = {
+					is_major = yes
+				}
+				FROM = {
+					has_war_with = ROOT
+					has_capitulated = no
+					is_major = yes
+					is_subject = no
+				}
+			}
+			else = {
+				FROM = {
+					has_war_with = ROOT
+					has_capitulated = no
+					is_subject = no
+				}
+			}
+		}
+
+		days_remove = 70
+		days_re_enable = 70
+
+		fire_only_once = no
+
+		cost = 50
+
+		modifier = {
+			war_support_weekly = 0.002
+		}
+
+		complete_effect = {
+			set_country_flag = war_propaganda_campaign_running
+		}
+		remove_effect = {
+			clr_country_flag = war_propaganda_campaign_running
+		}
+
+		ai_will_do = {
+			factor = 800
+			modifier = {
+				factor = 0
+				has_war_support > 0.9
+			}
+		}
+	}
+
+	war_time_intervention = {
+
+		icon = generic_prepare_civil_war
+
+		visible = {
+			OR = {
+				has_government = democratic
+				original_tag = RAJ # raj is not democratic but is still affected by offensive war
+			}
+			has_war_with_major = yes
+			has_defensive_war = yes
+		}
+
+		available = {
+			OR = {
+				has_government = democratic
+				original_tag = RAJ
+			}
+			has_war_with_major = yes
+			has_offensive_war = yes
+		}
+
+		fire_only_once = yes
+
+		cost = 100
+
+		complete_effect = {
+			add_war_support = 0.2
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_war_support < 0.5
+				has_war = yes
+			}
+		}
+	}
+
+	war_propaganda = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			NOT = { has_country_flag = war_propaganda_campaign_running }
+			threat > 0.5
+			has_war_support < 0.25
+			has_offensive_war = no
+			if = {
+				limit = {
+					tag = SPR
+					has_dlc = "La Resistance"
+				}
+				NOT = {
+					has_idea = SPR_political_violence
+				}
+			}
+		}
+
+		visible = {
+
+		}
+
+		fire_only_once = no
+
+		days_remove = 90
+		days_re_enable = 180
+
+		cost = 100
+
+		modifier = {
+			war_support_weekly = 0.004
+		}
+
+		complete_effect = {
+			set_country_flag = war_propaganda_campaign_running
+		}
+		remove_effect = {
+			clr_country_flag = war_propaganda_campaign_running
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_war_support < 0.4
+				has_war = yes
+			}
+		}
+	}
+
+	#Propaganda campaign against a country in offensive that has caused a lot of tension and started a war
+	war_propaganda_against_warmonger_major = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			NOT = { has_country_flag = war_propaganda_campaign_running }
+			FROM = {
+				OR = {
+					is_justifying_wargoal_against = ROOT
+					AND = {
+						has_war_with = ROOT
+						is_neighbor_of = ROOT
+					}
+					has_offensive_war = yes
+				}
+			}
+			if = {
+				limit = {
+					tag = SPR
+					has_dlc = "La Resistance"
+				}
+				NOT = {
+					has_idea = SPR_political_violence
+				}
+			}
+		}
+
+		visible = {
+			FROM = {
+				NOT = { is_in_faction_with = ROOT }
+				OR = {
+					is_justifying_wargoal_against = ROOT
+					AND = {
+						is_neighbor_of = ROOT
+						OR = {
+							has_war_with = ROOT
+							AND = {
+								NOT = { has_government = ROOT }
+								has_offensive_war = yes
+								has_added_tension_amount > 5
+							}
+						}
+					}
+					AND = {
+						NOT = { is_neighbor_of = ROOT }
+						OR = {
+							has_offensive_war_with = ROOT
+							AND = {
+								NOT = { has_government = ROOT }
+								has_offensive_war = yes
+								has_added_tension_amount > 30
+							}
+						}
+					}
+				}
+			}
+		}
+
+		target_trigger = {
+			if = {
+				limit = {
+					is_major = yes
+				}
+				FROM = {
+					NOT = { is_in_faction_with = ROOT }
+					is_major = yes
+					is_subject = no
+					OR = {
+						is_justifying_wargoal_against = ROOT
+						AND = {
+							is_neighbor_of = ROOT
+							OR = {
+								has_war_with = ROOT
+								AND = {
+									NOT = { has_government = ROOT }
+									has_offensive_war = yes
+									has_added_tension_amount > 5
+								}
+							}
+						}
+						AND = {
+							NOT = { is_neighbor_of = ROOT }
+							OR = {
+								has_offensive_war_with = ROOT
+								AND = {
+									NOT = { has_government = ROOT }
+									has_offensive_war = yes
+									has_added_tension_amount > 30
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				FROM = {
+					NOT = { is_in_faction_with = ROOT }
+					is_subject = no
+					OR = {
+						is_justifying_wargoal_against = ROOT
+						AND = {
+							is_neighbor_of = ROOT
+							OR = {
+								has_war_with = ROOT
+								AND = {
+									NOT = { has_government = ROOT }
+									has_offensive_war = yes
+									has_added_tension_amount > 5
+								}
+							}
+						}
+						AND = {
+							NOT = { is_neighbor_of = ROOT }
+							OR = {
+								has_offensive_war_with = ROOT
+								AND = {
+									NOT = { has_government = ROOT }
+									has_offensive_war = yes
+									has_added_tension_amount > 30
+								}
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						is_neighbor_of = ROOT
+					}
+					set_temp_variable = { war_propaganda_cost = 50 }
+				}
+			}
+		}
+
+		days_remove = 90
+		days_re_enable = 90
+
+		fire_only_once = no
+
+		cost = var:war_propaganda_cost?75
+
+		modifier = {
+			war_support_weekly = 0.004
+		}
+
+		complete_effect = {
+			# log = "[GetDateText]: [Root.GetName]: Decision war_propaganda_against_warmonger"
+			set_country_flag = war_propaganda_campaign_running
+		}
+		remove_effect = {
+			# log = "[GetDateText]: [Root.GetName]: Decision remove war_propaganda_against_warmonger"
+			clr_country_flag = war_propaganda_campaign_running
+		}
+
+		ai_will_do = {
+			factor = 800
+			modifier = {
+				factor = 0
+				has_war_support > 0.9
+			}
+		}
+	}
+}
+
+operations = {
+
+	sabotage_krasnodar_oil_fields = {
+
+		icon = GFX_decision_generic_ignite_civil_war
+		available = {
+			234 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			any_enemy_country = {
+				OR = {
+					controls_state = 137
+					controls_state = 218
+					controls_state = 233
+					controls_state = 238
+					controls_state = 235
+				}
+			}
+		}
+
+		visible = {
+			has_war = yes
+			234 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = KRASNODAR_SABOTAGED }
+			any_state = {
+				is_controlled_by = ROOT
+				region = 135
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 7
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = custom_cost_20_cp
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+				random_country = {
+					limit = {
+						has_war_with = SOV
+						OR = {
+							controls_state = 137
+							controls_state = 218
+							controls_state = 233
+							controls_state = 238
+							controls_state = 235
+						}
+					}
+					country_event = { id = generic.900 days = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			234 = {
+				add_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+			set_global_flag = KRASNODAR_SABOTAGED
+		}
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+				NOT = { tag = SOV }
+			}
+		}
+	}
+
+	sabotage_grozny_oil_fields = {
+
+		icon = GFX_decision_generic_ignite_civil_war
+		available = {
+			232 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			any_enemy_country = {
+				OR = {
+					controls_state = 236
+					controls_state = 237
+					controls_state = 235
+					controls_state = 233
+					controls_state = 231
+					controls_state = 229
+				}
+			}
+		}
+
+		visible = {
+			has_war = yes
+			232 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = GROZNY_SABOTAGED }
+			any_state = {
+				is_controlled_by = ROOT
+				region = 135
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 7
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = custom_cost_20_cp
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+				random_country = {
+					limit = {
+						has_war_with = SOV
+						OR = {
+							controls_state = 236
+							controls_state = 237
+							controls_state = 235
+							controls_state = 233
+							controls_state = 231
+							controls_state = 229
+						}
+					}
+					country_event = { id = generic.901 days = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			232 = {
+				add_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+			set_global_flag = GROZNY_SABOTAGED
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+				NOT = { tag = SOV }
+			}
+		}
+	}
+
+	sabotage_baku_oil_fields = {
+
+		icon = GFX_decision_generic_ignite_civil_war
+		available = {
+			229 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			any_enemy_country = {
+				OR = {
+					controls_state = 232
+					controls_state = 233
+					controls_state = 231
+					controls_state = 230
+				}
+			}
+		}
+
+		visible = {
+			has_war = yes
+			229 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = BAKU_SABOTAGED }
+			any_state = {
+				is_controlled_by = ROOT
+				region = 134
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 7
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = custom_cost_20_cp
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+				random_country = {
+					limit = {
+						has_war_with = SOV
+						OR = {
+							controls_state = 232
+							controls_state = 233
+							controls_state = 231
+							controls_state = 230
+						}
+					}
+					country_event = { id = generic.902 days = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			229 = {
+				add_dynamic_modifier = { modifier = blown_up_oil_fields }
+
+			}
+			set_global_flag = BAKU_SABOTAGED
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+				NOT = { tag = SOV }
+			}
+		}
+	}
+
+	sabotage_prahova_oil_fields = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			900 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			surrender_progress > 0.2
+		}
+
+		visible = {
+			has_war = yes
+			900 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = PRAHOVA_SABOTAGED }
+			any_state = {
+				is_controlled_by = ROOT
+				region = 26
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 7
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = custom_cost_20_cp
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+				random_country = {
+					limit = {
+						has_war_with = ROOT
+						OR = {
+							controls_state = 78
+							controls_state = 766
+							controls_state = 76
+							controls_state = 82
+							controls_state = 84
+							controls_state = 81
+							controls_state = 899
+						}
+					}
+					country_event = { id = generic.904 days = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			900 = {
+				add_dynamic_modifier = { modifier = blown_up_oil_fields }
+
+			}
+			set_global_flag = PRAHOVA_SABOTAGED
+		}
+
+		ai_will_do = {
+			factor = 500
+		}
+	}
+
+	sabotage_kiruna_mine = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			666 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			surrender_progress > 0
+		}
+
+		visible = {
+			has_war = yes
+			666 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = KIRUNA_SABOTAGED }
+			any_state = {
+				is_controlled_by = ROOT
+				region = 192
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 7
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = custom_cost_20_cp
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+				random_country = {
+					limit = {
+						has_war_with = ROOT
+						OR = {
+							controls_state = 140
+							controls_state = 138
+							controls_state = 139
+							controls_state = 38
+							controls_state = 110
+							controls_state = 143
+							controls_state = 144
+							controls_state = 878
+							controls_state = 148
+							controls_state = 870
+							controls_state = 149
+							controls_state = 879
+							controls_state = 111
+							controls_state = 195
+							controls_state = 13
+							controls_state = 966
+							controls_state = 11
+							controls_state = 10
+							controls_state = 810
+						}
+					}
+					country_event = { id = generic.905 days = 1 }
+				}
+			}
+		}
+
+		remove_effect = {
+			666 = {
+				add_dynamic_modifier = { modifier = sabotaged_mines }
+			}
+			set_global_flag = KIRUNA_SABOTAGED
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = { #Sweden dont shoot yourself in the foot
+				factor = 0
+				144 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				878 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				1036 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				1035 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				1037 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				140 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				1038 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				140 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				38 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				141 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+				1034 = { CONTROLLER = { NOT = {has_war_with = ROOT } } }
+			}
+		}
+	}
+
+	###
+
+	blow_suez_canal = {
+
+		icon = GFX_decision_generic_ignite_civil_war
+		available = {
+			923 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			any_enemy_country = {
+				OR = {
+					controls_state = 452
+					controls_state = 447
+					controls_state = 446
+					controls_state = 1062
+					controls_state = 1091
+					controls_state = 456
+					controls_state = 457
+					controls_state = 453
+					controls_state = 454
+					controls_state = 980
+				}
+			}
+		}
+
+		visible = {
+			has_war = yes
+			923 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = SUEZ_CANAL_BLOCKED }
+		}
+
+		fire_only_once = no
+
+		days_remove = 30
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = custom_cost_25_cp
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				if = {
+					limit = {
+						NOT = {
+							owns_state = 446
+							owns_state = 453
+						}
+					}
+					random_country = {
+						limit = {
+							owns_state = 446
+							owns_state = 453
+						}
+						country_event = { id = generic.12 days = 1 }
+					}
+				}
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = blew_up_suez
+			set_global_flag = SUEZ_CANAL_BLOCKED
+			country_event = { id = wtt_news.40 hours = 6 }
+			effect_tooltip = {
+				if = {
+					limit = {
+						ENG = {
+							owns_state = 446
+							owns_state = 453
+						}
+					}
+					ENG = {
+						add_war_support = -0.05
+						add_stability = -0.05
+					}
+				}
+				else_if = {
+					limit = {
+						UKE = {
+							owns_state = 446
+							owns_state = 453
+						}
+					}
+					ENG = {
+						add_war_support = -0.05
+						add_stability = -0.05
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				tag = ENG
+			}
+			modifier = {
+				factor = 0
+				tag = EGY
+			}
+			modifier = {
+				factor = 0
+				tag = UKE
+			}
+			modifier = {
+				factor = 0
+				any_allied_country = {
+					OR = {
+						controls_state = 447
+						controls_state = 452
+						controls_state = 454
+						controls_state = 451
+						controls_state = 663
+						controls_state = 450
+					}
+					OR = {
+						divisions_in_state = { state = 446 size > 0 }
+						divisions_in_state = { state = 447 size > 0 }
+						divisions_in_state = { state = 453 size > 0 }
+						divisions_in_state = { state = 452 size > 0 }
+						divisions_in_state = { state = 454 size > 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					any_enemy_country = {
+						OR = {
+							controls_state = 452
+							controls_state = 447
+							controls_state = 456
+							controls_state = 457
+							controls_state = 454
+							controls_state = 455
+							OR = {
+								divisions_in_state = { state = 454 size > 2 }
+								divisions_in_state = { state = 447 size > 2 }
+								divisions_in_state = { state = 457 size > 2 }
+								divisions_in_state = { state = 456 size > 2 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0 # Don't blow the canal when you've got troops needing supplies in the Horn of Africa, and no land route has been established there
+				any_allied_country = {
+					NOT = {
+						OR = {
+							has_full_control_of_state = 457
+							has_full_control_of_state = 456
+						}
+					}
+					NOT = { has_full_control_of_state = 551 }
+					OR = {
+						divisions_in_state = { state = 550 size > 0 }
+						divisions_in_state = { state = 268 size > 0 }
+						divisions_in_state = { state = 269 size > 0 }
+						divisions_in_state = { state = 559 size > 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 200 # Try to cut the enemy off from the mediterranean if you also occupy Gibraltar
+				OR = {
+					has_full_control_of_state = 118
+					any_allied_country = {
+						has_full_control_of_state = 118
+					}
+				}
+				has_war = yes
+				NOT = { tag = ENG }
+			}
+		}
+	}
+
+	blow_panama_canal = {
+
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			685 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+		}
+
+		visible = {
+			has_war = yes
+			685 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = { has_global_flag = PANAMA_CANAL_BLOCKED }
+			any_controlled_state = {
+				OR = {
+					region = 34
+					region = 124
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 30
+
+		cost = 50
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = custom_cost_25_cp
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				if = {
+					limit = {
+						NOT = {
+							owns_state = 685
+						}
+					}
+					random_country = {
+						limit = {
+							owns_state = 685
+						}
+						country_event = { id = generic.13 days = 1 }
+					}
+				}
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = blew_up_panama
+			set_global_flag = PANAMA_CANAL_BLOCKED
+			country_event = { id = wtt_news.41 hours = 6}
+			effect_tooltip = {
+				if = {
+					limit = {
+						USA = { owns_state = 685 }
+					}
+					add_war_support = -0.05
+					add_stability = -0.05
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Don't blow up the canal as USA. Ever.
+				tag = USA
+			}
+			modifier = {
+				factor = 0 # Don't blow up the canal if enemies have weak navies but you are a strong naval power
+				has_navy_size = {
+					size > 50
+				}
+				NOT = {
+					any_enemy_country = {
+						has_navy_size = {
+							size > 50
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 200 # Always blow up the canal as JAP or GER when at war with USA (priority)
+				OR = {
+					is_in_faction_with = JAP
+					is_in_faction_with = GER
+				}
+				has_war_with = USA
+			}
+		}
+	}
+}
+
+#island_fortifications = {
+#
+#}
+
+special_projects = {
+
+	#######################################Fortify
+
+	#	Fortify_island = {
+	#		icon = generic_construction
+	#
+	#		target_trigger = {
+	#			FROM = {
+	#				OR = {
+	#					has_dynamic_modifier = {
+	#						modifier = island_state
+	#					}
+	#					has_dynamic_modifier = {
+	#						modifier = island_province
+	#					}
+	#				}
+	#			}
+	#		}
+	#
+	#		state_target = yes
+	#
+	#		target_array = controlled_states
+	#
+	#		available = {
+	#			num_of_civilian_factories_available_for_projects > 19
+	#			has_war = yes
+	#		}
+	#
+	#		cost = 0
+	#
+	#		modifier = {
+	#			civilian_factory_use = 20
+	#		}
+	#
+	#		on_map_mode = map_only
+	#
+	#		visible = {
+	#			is_ai = no
+	#			controls_state = from
+	#			OR = {
+	#				from = {
+	#					free_building_slots = {
+	#						building = radar_station
+	#						size > 0
+	#					}
+	#				}
+	#				from = {
+	#					free_building_slots = {
+	#						building = anti_air_building
+	#						size > 0
+	#					}
+	#				}
+	#				from = {
+	#					free_building_slots = {
+	#						building = air_base
+	#						size > 0
+	#					}
+	#				}
+	#			}
+	#		}
+	#
+	#		cancel_if_not_visible = yes
+	#
+	#		days_remove = 60
+	#
+	#		ai_will_do = {
+	#			factor = 0
+	#		}
+	#
+	#		fire_only_once = no
+	#
+	#		remove_effect = {
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = radar_station
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = radar_station
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = anti_air_building
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = anti_air_building
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = air_base
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = air_base
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#		}
+	#	}
+	#
+	#	Fortify_island_ai = {
+	#		icon = generic_construction
+	#
+	#		target_trigger = {
+	#			FROM = {
+	#				OR = {
+	#					has_dynamic_modifier = {
+	#						modifier = island_state
+	#					}
+	#					has_dynamic_modifier = {
+	#						modifier = island_province
+	#					}
+	#				}
+	#			}
+	#		}
+	#
+	#		state_target = yes
+	#
+	#		target_array = controlled_states
+	#
+	#		available = {
+	#			num_of_civilian_factories_available_for_projects > 19
+	#			has_war = yes
+	#		}
+	#
+	#		cost = 0
+	#
+	#		modifier = {
+	#		}
+	#
+	#		on_map_mode = map_only
+	#
+	#		visible = {
+	#			is_ai = yes
+	#			controls_state = from
+	#			OR = {
+	#				from = {
+	#					free_building_slots = {
+	#						building = radar_station
+	#						size > 0
+	#					}
+	#				}
+	#				from = {
+	#					free_building_slots = {
+	#						building = anti_air_building
+	#						size > 0
+	#					}
+	#				}
+	#				from = {
+	#					free_building_slots = {
+	#						building = air_base
+	#						size > 0
+	#					}
+	#				}
+	#			}
+	#		}
+	#
+	#		cancel_if_not_visible = yes
+	#
+	#		days_remove = 60
+	#
+	#		ai_will_do = {
+	#			factor = 1
+	#		}
+	#
+	#		fire_only_once = no
+	#
+	#		remove_effect = {
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = radar_station
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = radar_station
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = anti_air_building
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = anti_air_building
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					from = {
+	#						free_building_slots = {
+	#							building = air_base
+	#							size > 0
+	#						}
+	#					}
+	#				}
+	#				from = {
+	#					add_building_construction = {
+	#						type = air_base
+	#						level = 1
+	#						instant_build = yes
+	#					}
+	#				}
+	#			}
+	#		}
+	#	}
+	#
+	USA_fortify_east_coast = {
+		icon = generic_construction
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 149
+			tag = USA
+		}
+
+		visible = {
+			has_global_flag = soviet_union_defeated
+			tag = USA
+			any_owned_state = {
+				is_core_of = USA
+				is_on_continent = north_america
+				is_controlled_by = ROOT
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		fire_only_once = yes
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 320
+		}
+
+		days_remove = 120
+
+		modifier = {
+			civilian_factory_use = 150
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = USA_fortify_east_coast_tt
+			hidden_effect = {
+				834 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				840 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				830 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				359 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				829 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				831 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				361 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				833 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				832 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				360 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				362 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				363 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				364 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				365 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				367 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				828 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				827 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				261 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				824 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				826 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				825 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				396 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				819 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				369 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				368 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				370 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				815 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				366 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				816 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				841 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				842 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				835 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				843 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				357 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				358 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				823 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				393 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				276 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				836 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				837 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				838 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				839 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				465 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				468 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				464 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 7
+						instant_build = yes
+					}
+				}
+				861 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 10
+						instant_build = yes
+					}
+				}
+				824 = {
+					add_building_construction = {
+						type = air_base
+						level = 8
+						instant_build = yes
+					}
+				}
+				358 = {
+					add_building_construction = {
+						type = air_base
+						level = 8
+						instant_build = yes
+					}
+				}
+				828 = {
+					add_building_construction = {
+						type = air_base
+						level = 8
+						instant_build = yes
+					}
+				}
+				368 = {
+					add_building_construction = {
+						type = air_base
+						level = 8
+						instant_build = yes
+					}
+				}
+				383 = {
+					add_building_construction = {
+						type = air_base
+						level = 8
+						instant_build = yes
+					}
+				}
+				861 = {
+					add_building_construction = {
+						type = radar_station
+						level = 6
+						instant_build = yes
+					}
+				}
+				696 = {
+					add_building_construction = {
+						type = radar_station
+						level = 6
+						instant_build = yes
+					}
+				}
+				366 = {
+					add_building_construction = {
+						type = radar_station
+						level = 6
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	###########################################REPAIR#########################################
+
+	repair_yellow_river_flood = {
+
+		icon = hol_inundate_water_lines
+
+		available = {
+			has_full_control_of_state = 607
+			controls_province = 9958
+		}
+
+		visible = {
+			has_global_flag = CHI_yellow_river_flooded
+			controls_province = 9958
+		}
+
+		cost = 25
+
+		fire_only_once = no
+
+		days_remove = 730
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 607
+			}
+		}
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		remove_effect = {
+			every_state = {
+				limit = {
+					is_core_of = CHI
+					OR = {
+						state = 607
+						state = 606
+						state = 925
+						state = 936
+					}
+					CONTROLLER = {
+						OR = {
+							tag = JAP
+							is_subject_of = JAP
+						}
+					}
+				}
+				add_compliance = 20
+			}
+			clr_global_flag = CHI_yellow_river_flooded
+			hidden_effect = {
+				607 = {
+					remove_province_modifier = {
+						static_modifiers = { flooded }
+						province = {
+							id = 9958
+							id = 13662
+							id = 4066
+							id = 13663
+						}
+					}
+					damage_building = {
+					    type = infrastructure
+					    damage = 2
+					}
+					damage_building = {
+					    type = industrial_complex
+					    damage = 1.5
+					}
+					damage_building = {
+					    type = arms_factory
+					    damage = 1.5
+					}
+				}
+				936 = {
+					remove_province_modifier = {
+						static_modifiers = { flooded }
+						province = {
+							id = 7126
+							id = 13695
+							id = 13697
+							id = 10434
+							id = 13696
+							id = 7540
+						}
+					}
+					damage_building = {
+					    type = infrastructure
+					    damage = 2
+					}
+					damage_building = {
+					    type = industrial_complex
+					    damage = 1.5
+					}
+					damage_building = {
+					    type = arms_factory
+					    damage = 1.5
+					}
+				}
+				606 = {
+					remove_province_modifier = {
+						static_modifiers = { flooded }
+						province = {
+							id = 10079
+							id = 9937
+							id = 4079
+							id = 13698
+							id = 10064
+							id = 12036
+							id = 13702
+							id = 11916
+							id = 10040
+						}
+					}
+					damage_building = {
+					    type = infrastructure
+					    damage = 1
+					}
+					damage_building = {
+					    type = industrial_complex
+					    damage = 1.5
+					}
+					damage_building = {
+					    type = arms_factory
+					    damage = 1.5
+					}
+				}
+				925 = {
+					remove_province_modifier = {
+						static_modifiers = { flooded }
+						province = {
+							id = 1161
+							id = 1121
+							id = 4005
+						}
+					}
+					damage_building = {
+					    type = infrastructure
+					    damage = 2
+					}
+					damage_building = {
+					    type = industrial_complex
+					    damage = 1.5
+					}
+					damage_building = {
+					    type = arms_factory
+					    damage = 1.5
+					}
+				}
+			}
+		}
+
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	repair_krasnodar_oil_fields = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			234 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 19
+		}
+
+		visible = {
+			has_global_flag = KRASNODAR_SABOTAGED
+			OR = {
+				234 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				137 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				218 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				233 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				238 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				235 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 50
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			clr_global_flag = KRASNODAR_SABOTAGED
+			234 = {
+				remove_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+		}
+
+		ai_will_do = {
+			factor = 4000
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 137 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 218 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 233 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 238 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 235 }
+			}
+		}
+	}
+
+	repair_grozny_oil_fields = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			232 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 19
+		}
+
+		visible = {
+			has_global_flag = GROZNY_SABOTAGED
+			OR = {
+				232 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				236 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				237 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				235 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				233 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				231 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				229 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 50
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			clr_global_flag = GROZNY_SABOTAGED
+			232 = {
+				remove_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 237 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 235 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 233 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 231 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 229 }
+			}
+		}
+	}
+
+	repair_baku_oil_fields = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			229 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 19
+		}
+
+		visible = {
+			has_global_flag = BAKU_SABOTAGED
+			OR = {
+				229 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				232 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				233 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				231 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				230 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 50
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			clr_global_flag = BAKU_SABOTAGED
+			229 = {
+				remove_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 232 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 233 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 231 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 230 }
+			}
+
+			modifier = {
+				factor = 0
+
+				NOT = {	controls_state = 235 }
+			}
+		}
+	}
+
+	repair_prahova_oil_fields = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			900 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 19
+		}
+
+		visible = {
+			has_global_flag = PRAHOVA_SABOTAGED
+			OR = {
+				900 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				81 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				84 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				76 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				79 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				899 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				77 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				78 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				766 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 50
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			clr_global_flag = PRAHOVA_SABOTAGED
+			900 = {
+				remove_dynamic_modifier = { modifier = blown_up_oil_fields }
+			}
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+
+				tag = ROM
+				surrender_progress > 0
+			}
+		}
+	}
+
+	repair_kiruna_mine = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			666 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 19
+		}
+
+		visible = {
+			has_global_flag = KIRUNA_SABOTAGED
+			666 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 210
+
+		cost = 50
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			clr_global_flag = KIRUNA_SABOTAGED
+			666 = {
+				remove_dynamic_modifier = { modifier = sabotaged_mines }
+			}
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+
+				tag = SWE
+				surrender_progress > 0
+			}
+		}
+	}
+
+	rebuild_suez_canal = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			446 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			453 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			num_of_civilian_factories_available_for_projects > 29
+		}
+
+		visible = {
+			has_global_flag = SUEZ_CANAL_BLOCKED
+			OR = {
+				446 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+				453 = {
+					CONTROLLER = {
+						OR = {
+							is_subject_of = ROOT
+							original_tag = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 365
+
+		cost = 120
+
+		modifier = {
+			civilian_factory_use = 30
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			set_country_flag = rebuilt_suez
+			clr_global_flag = SUEZ_CANAL_BLOCKED
+			country_event = { id = wtt_news.42 hours = 6}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Don't bother if your navy is weak AND not ENG
+				has_navy_size = { size < 100 }
+				NOT = { tag = ENG }
+			}
+			modifier = {
+				factor = 200 # Prioritize if Italy is being invaded and you can't get to the battlefront (no control of Gibraltar strait)
+				NOT = {
+					OR = {
+						has_full_control_of_state = 118
+						any_allied_country = {
+							has_full_control_of_state = 118
+						}
+					}
+				}
+				has_war_with = ITA
+				ITA = { surrender_progress > 0.1 }
+				has_full_control_of_state = 447
+				has_full_control_of_state = 454
+				has_full_control_of_state = 452
+				has_full_control_of_state = 456
+				has_full_control_of_state = 457
+				NOT = { has_country_flag = blew_up_suez }
+			}
+			modifier = {
+				factor = 200 # Prioritize if UK
+				tag = ENG
+			}
+			modifier = {
+				factor = 0
+				659 = {
+					CONTROLLER = {
+						NOT = {
+							tag = ROOT
+							is_subject_of = ROOT
+							is_in_faction_with = ROOT
+							has_government = ROOT
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 10 # Prioritize if not at war
+				has_war = no
+			}
+		}
+	}
+
+	rebuild_panama_canal = {
+
+		icon = GFX_decision_generic_special_project
+
+		available = {
+			685 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+			is_subject = no
+			NOT = {
+				any_enemy_country = {
+					controls_state = 304
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 49
+		}
+
+		visible = {
+			has_global_flag = PANAMA_CANAL_BLOCKED
+			685 = {
+				CONTROLLER = {
+					OR = {
+						is_subject_of = ROOT
+						original_tag = ROOT
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 400
+
+		modifier = {
+			civilian_factory_use = 50
+		}
+
+		cancel_if_not_visible = yes
+
+		remove_effect = {
+			set_country_flag = rebuilt_panama
+			clr_global_flag = PANAMA_CANAL_BLOCKED
+			country_event = { id = wtt_news.43 hours = 6 }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Don't bother if your navy is weak AND not USA
+				has_navy_size = { size < 50 }
+				NOT = { tag = USA }
+				has_war = yes
+			}
+			modifier = {
+				factor = 200 # Prioritize if you decisively beat USA's navy
+				has_war_with = USA
+				USA = { has_navy_size = { size < 50 } }
+				has_navy_size = { size > 100 }
+			}
+			modifier = {
+				factor = 200 # Prioritize if USA
+				tag = USA
+			}
+			modifier = {
+				factor = 10 # Prioritize if not at war
+				has_war = no
+			}
+		}
+	}
+
+	sp_uranium_tungsten = {
+		icon = generic_operation
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			hidden_trigger = {
+				NOT = {
+					any_controlled_state = {
+						has_state_flag = sp_uranium_tungsten
+					}
+				}
+			}
+		}
+
+		days_mission_timeout = 5
+		days_remove = 1
+		is_good = yes
+		fire_only_once = yes
+
+		timeout_effect = {
+			random_controlled_state = {
+				limit = {
+					has_state_flag = sp_uranium_tungsten
+				}
+				add_resource = {
+					type = tungsten
+					amount = -50
+				}
+				clr_state_flag = sp_uranium_tungsten
+			}
+		}
+	}
+}
+
+war_measures = {
+	scorch_earth = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			OR = {
+				tag = SOV
+				tag = GER
+				tag = USA
+				tag = AST
+				tag = NZL
+				tag = CHI
+			}
+		}
+
+		target_array = controlled_states
+		state_target = yes
+		on_map_mode = map_only
+
+		target_root_trigger = {
+			has_war = yes
+			has_civil_war = no
+			any_enemy_country = {
+				is_major = yes
+			}
+			if = {
+				limit = { tag = GER }
+				has_completed_focus = GER_nero_decree
+			}
+			else_if = {
+				limit = { tag = USA }
+				has_completed_focus = USA_victory_at_all_costs
+			}
+			else_if = {
+				limit = { tag = AST }
+				has_completed_focus = AST_scorch_earth_tactics
+			}
+			else_if = {
+				limit = { tag = NZL }
+				has_completed_focus = NZL_scorch_earth_tactics
+			}
+			else_if = {
+				limit = { tag = CHI }
+				has_completed_focus = CHI_scorched_earth_tactics
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				any_neighbor_state = {
+					CONTROLLER = { has_war_with = ROOT }
+				}
+			}
+		}
+
+		available = {
+			set_temp_variable = { target_state_id = FROM }
+			meta_trigger = {
+				text = {
+					custom_trigger_tooltip = {
+						tooltip = scorch_earth_trigger_tt
+						num_battalions_in_states = {
+							count > 4
+							states = { [TARGET_STATE_ID] }
+							exclude = { infantry motorized_light cavalry }
+						}
+					}
+				}
+				TARGET_STATE_ID = "[?target_state_id.GetID]"
+			}
+		}
+
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+
+		complete_effect = {
+			if = {
+				limit = { tag = CHI }
+				custom_effect_tooltip = CHI_peoples_power_struggle_2_l_tt
+				add_to_variable = {
+					var = chi_peoples_power_struggle_influence
+					value = -2
+				}
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { rail_way > 0 }
+					damage_building = {
+						type = rail_way
+						damage = 5
+					}
+				}
+				if = {
+					limit = { supply_node > 0 }
+					damage_building = {
+						type = supply_node
+						damage = 1.0
+					}
+				}
+				if = {
+					limit = { air_base > 0 }
+					damage_building = {
+						type = air_base
+						damage = 10
+					}
+				}
+				if = {
+					limit = { infrastructure > 1 }
+					remove_building = {
+						type = infrastructure
+						level= 1
+					}
+				}
+				else = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+				}
+				if = {
+					limit = { naval_base > 0 }
+					damage_building = {
+						type = naval_base
+						damage = 10
+					}
+				}
+				if = {
+					limit = { is_core_of = ROOT }
+					ROOT = { add_stability = -0.005 }
+				}
+				else = {
+					add_resistance = 15
+				}
+				#add_dynamic_modifier = { modifier = scorched_earth days = 30 scope = ROOT }
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = -100
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+
+			modifier = {
+				add = 1000
+				FROM = {
+					NOT = { is_fully_controlled_by = ROOT }
+				}
+			}
+		}
+	}
+
+	emergency_factory_conversion_defensive = {
+
+		icon = generic_industry
+
+		available = {
+			num_of_civilian_factories > 5 #Change this if amount of factories change
+		}
+
+		visible = {
+			has_defensive_war = yes
+			has_offensive_war = no
+		}
+
+		fire_only_once = no
+
+		days_re_enable = 90
+
+		cost = 100
+
+		complete_effect = {
+			replace_civ_with_arms_factories = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	emergency_factory_conversion_offensive = {
+
+		icon = generic_industry
+
+		available = {
+			num_of_civilian_factories > 5 #Change this if amount of factories change
+		}
+
+		visible = {
+			has_offensive_war = yes
+		}
+
+		fire_only_once = no
+
+		days_re_enable = 90
+
+		cost = 100
+
+		complete_effect = {
+			replace_civ_with_arms_factories = yes
+			add_war_support = -0.02
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	desperate_defense = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			surrender_progress > 0.5
+		}
+
+		visible = {
+			surrender_progress > 0
+		}
+
+		fire_only_once = no
+
+		days_remove = 45
+		days_re_enable = 360
+
+		cost = 50
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				surrender_progress > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 50
+				tag = CHI
+			}
+		}
+
+		modifier = {
+			defence = 0.2
+			dig_in_speed_factor = 0.5
+		}
+
+		complete_effect = {
+
+		}
+	}
+}
+
+foreign_politics = {
+	object_to_attaches = {
+
+        cost = 50
+        fire_only_once = no
+
+        days_re_enable = 30
+
+        available = {
+        }
+
+        visible = {
+        	FROM = {
+        		NOT = { has_country_flag = rejected_withdrawing_attache }
+        		NOT = { has_country_flag = rejected_withdrawing_attache@ROOT }
+        		NOT = { has_country_flag = object_attache_going_on }
+        	}
+        	has_war = yes
+        	has_capitulated = no
+        	NOT = { has_war_with = FROM }
+        	any_enemy_country = {
+				has_attache_from = FROM
+			}
+		}
+
+		target_root_trigger = {
+			has_war = yes
+			has_capitulated = no
+		}
+
+		target_trigger = {
+			NOT = { has_war_with = FROM }
+			#FROM = { has_sent_attache = yes } # Make such trigger to optimize if it becomes a performance problem again.
+			any_enemy_country = {
+				has_attache_from = FROM
+			}
+		}
+
+        complete_effect = {
+			FROM = { country_event = { id = generic.14 hours = 6 } }
+			hidden_effect = {
+				FROM = { set_country_flag = object_attache_going_on }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
+
+economy_decisions = {
+
+	exploitation_decision = {
+
+		icon = generic_assasination
+
+		target_array = global.starting_tags_exploit
+
+		target_non_existing = yes
+
+		target_root_trigger = {
+			OR = {
+				has_government = fascism
+				has_government = communism
+			}
+			if = {
+				limit = {
+					tag = GER
+				}
+				has_completed_focus = GER_exploitation_of_acquired_resources
+			}
+			if = {
+				limit = {
+					tag = JAP
+				}
+				OR = {
+					has_completed_focus = JAP_exploit_china
+					AND = {
+						has_completed_focus = JAP_exploit_the_south
+						has_country_flag = JAP_geac_exploitation_path
+					}
+				}
+
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					tag = USA
+					tag = SOV
+					tag = CHI
+					tag = ENG
+					has_capitulated = yes
+					exists = no
+				}
+				if = {
+					limit = {
+						tag = SOV
+					}
+					214 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					400 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					399 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					249 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					251 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					407 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					1015 = {
+						is_controlled_by_ROOT_or_subject = yes
+					}
+					any_core_state = {
+						is_controlled_by_ROOT_or_subject = yes
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { is_core_of = UKR }
+						NOT = { is_core_of = BLR }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						check_variable = { industrial_complex_level > 0 }
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							tag = UKR
+							tag = BLR
+						}
+					}
+					any_core_state = {
+						check_variable = { industrial_complex_level > 0 }
+					}
+					all_core_state = {
+						OR = {
+							AND = {
+								is_controlled_by_ROOT_or_subject = yes
+								NOT = { is_core_of = CONTROLLER }
+							}
+						}
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+					}
+				}
+				else_if = {
+					limit = {
+						tag = ENG
+					}
+					has_cosmetic_tag = ENG_canadian_union
+					any_core_state = {
+						is_controlled_by_ROOT_or_subject = yes
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						check_variable = { industrial_complex_level > 0 }
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							tag = CHI
+							tag = PRC
+							tag = SHA
+							tag = HPC
+							tag = GUC
+							tag = GXC
+							tag = YUN
+							tag = NEA
+							tag = SHX
+							tag = XSM
+							tag = SIC
+							tag = XIK
+							tag = TUG
+							tag = SIK
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								tag = JAP
+							}
+						}
+						has_completed_focus = JAP_exploit_china
+					}
+					any_core_state = {
+						if = {
+							limit = {
+								ROOT = {
+									tag = JAP
+								}
+							}
+							NOT = { state = 524 } # Taiwan
+							NOT = { state = 745 } # Dalian
+							NOT = { state = 609 } # Tangshan
+							NOT = { state = 950 } # Miyun
+							NOT = { state = 924 } # Japanese Shanghai
+						}
+						is_controlled_by_ROOT_or_subject = yes
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						check_variable = { industrial_complex_level > 0 }
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							if = {
+								limit = {
+									tag = JAP
+								}
+							}
+							has_completed_focus = JAP_exploit_the_south
+							has_country_flag = JAP_geac_exploitation_path
+						}
+					}
+					any_core_state = {
+						is_controlled_by_ROOT_or_subject = yes
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						check_variable = { industrial_complex_level > 0 }
+					}
+				}
+				else = {
+					any_core_state = {
+						is_controlled_by_ROOT_or_subject = yes
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						check_variable = { industrial_complex_level > 0 }
+					}
+				}
+				if = {
+					limit = {
+						tag = CZE
+					}
+					NOT = {
+						RCZ = { exists = yes }
+					}
+				}
+			}
+		}
+
+		fire_only_once = no
+
+		cost = 25
+
+		complete_effect = {
+			FROM = {
+				every_core_state = {
+					limit = {
+						CONTROLLER = {
+							tag = ROOT
+						}
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						if = {
+							limit = {
+								FROM = {
+									tag = SOV
+								}
+							}
+							NOT = { is_core_of = UKR }
+							NOT = { is_core_of = BLR }
+						}
+						if = {
+							limit = {
+								ROOT = {
+									tag = JAP
+								}
+							}
+							NOT = { state = 524 } # Taiwan
+							NOT = { state = 745 } # Dalian
+							NOT = { state = 609 } # Tangshan
+							NOT = { state = 950 } # Miyun
+							NOT = { state = 924 } # Japanese Shanghai
+						}
+					}
+					set_state_flag = state_exploited_by_@ROOT
+					add_resistance = 10
+					damage_building = {
+						type = industrial_complex
+						damage = 10
+					}
+					add_to_variable = { FROM.exploit_state_civ = industrial_complex_level }
+				}
+				every_core_state = {
+					limit = {
+						CONTROLLER = {
+							is_subject_of = ROOT
+						}
+						NOT = { is_core_of = CONTROLLER }
+						NOT = { has_state_flag = state_exploited_by_@ROOT }
+						if = {
+							limit = {
+								FROM = {
+									tag = SOV
+								}
+							}
+							NOT = { is_core_of = UKR }
+							NOT = { is_core_of = BLR }
+						}
+						if = {
+							limit = {
+								ROOT = {
+									tag = JAP
+								}
+							}
+							NOT = { state = 524 } # Taiwan
+							NOT = { state = 745 } # Dalian
+							NOT = { state = 609 } # Tangshan
+							NOT = { state = 950 } # Miyun
+							NOT = { state = 924 } # Japanese Shanghai
+						}
+					}
+					set_state_flag = state_exploited_by_@ROOT
+					damage_building = {
+						type = industrial_complex
+						damage = 4
+					}
+					add_to_variable = { FROM.exploit_state_civ = industrial_complex_level }
+				}
+			}
+			custom_effect_tooltip = exploitation_decision_tt
+			hidden_effect = {
+				divide_variable = { FROM.exploit_state_civ = 10 }
+				if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 2 }
+					}
+					economy_fatigue_level_down_1 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 3 }
+					}
+					economy_fatigue_level_down_2 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 4 }
+					}
+					economy_fatigue_level_down_3 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 5 }
+					}
+					economy_fatigue_level_down_4 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 6 }
+					}
+					economy_fatigue_level_down_5 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 7 }
+					}
+					economy_fatigue_level_down_6 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 8 }
+					}
+					economy_fatigue_level_down_7 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ < 10 }
+					}
+					economy_fatigue_level_down_8 = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { FROM.exploit_state_civ > 9 }
+					}
+					economy_fatigue_level_down_10 = yes
+				}
+			}
+			clear_variable = FROM.exploit_state_civ
+		}
+
+		ai_will_do = {
+			factor = 400
+			modifier = {
+				factor = 0
+				check_variable = { economic_fatigue < 41 }
+			}
+		}
+	}
+
+	dismantle_maginot = {
+		icon = generic_construction
+
+		available = {
+			controls_state = 28
+			if = {
+				limit = {
+					FRA = { has_completed_focus = FRA_extend_the_maginot_line }
+				}
+				controls_state = 18
+				controls_state = 29
+			}
+		}
+
+		visible = {
+			controls_state = 28
+			if = {
+				limit = {
+					FRA = {
+						has_completed_focus = FRA_extend_the_maginot_line
+					}
+				}
+				controls_state = 18
+				controls_state = 29
+			}
+			NOT = { original_tag = FRA }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		days_remove = 180
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					FRA = {
+						has_completed_focus = FRA_extend_the_maginot_line
+					}
+				}
+				add_timed_idea = {
+					idea = dismantled_fort_line
+					days = 270
+				}
+			}
+			else = {
+				add_timed_idea = {
+					idea = dismantled_fort_line
+					days = 180
+				}
+			}
+		}
+
+		remove_effect = {
+        	economy_fatigue_level_down_2 = yes
+			28 = {
+				set_building_level = {
+					type = bunker
+					level = 2
+					province = {
+						all_provinces = yes
+						level > 2
+					}
+				}
+				if = {
+					limit = { has_dlc = "Gotterdammerung" }
+					set_building_level = {
+						type = stronghold_network
+						level = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					FRA = { has_completed_focus = FRA_extend_the_maginot_line }
+				}
+				18 = {
+					set_building_level = {
+						type = bunker
+						level = 2
+						province = {
+							all_provinces = yes
+							level > 2
+						}
+					}
+				}
+				29 = {
+					set_building_level = {
+						type = bunker
+						level = 2
+						province = {
+							all_provinces = yes
+							level > 2
+						}
+					}
+				}
+			}
+		}
+	}
+
+	dismantle_czechoslovakian_forts = {
+		icon = generic_construction
+
+		available = {
+			controls_state = 69			# Sudetenland
+			controls_state = 74			# Eastern Sudetenland
+			controls_state = 9			# Bohemia
+			controls_state = 880			# Moravia
+			controls_state = 881			# Moravia
+			controls_state = 75			# Moravia
+		}
+
+		visible = {
+			controls_state = 69			# Sudetenland
+			controls_state = 74			# Eastern Sudetenland
+			controls_state = 9			# Bohemia
+			controls_state = 880			# Moravia
+			controls_state = 881			# Moravia
+			controls_state = 75			# Moravia
+		}
+
+		days_remove = 180
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = IRQ_political_turmoil
+				days = 180
+			}
+		}
+
+		remove_effect = {
+			economy_fatigue_level_down_2 = yes
+			69 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+				if = {
+					limit = { has_dlc = "Gotterdammerung" }
+					set_building_level = {
+						type = stronghold_network
+						level = 0
+					}
+				}
+			}
+			74 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+			}
+			9 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+			}
+			880 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+			}
+			881 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+			}
+			75 = {
+				set_building_level = {
+					type = bunker
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+						level > 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					72 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					71 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				72 = {
+					set_building_level = {
+						type = bunker
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_border = no
+							level > 1
+						}
+					}
+				}
+				71 = {
+					set_building_level = {
+						type = bunker
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_border = no
+							level > 1
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					70 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				70 = {
+					set_building_level = {
+						type = bunker
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_border = no
+							level > 1
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					73 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					664 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				73 = {
+					set_building_level = {
+						type = bunker
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_border = no
+							level > 1
+						}
+					}
+				}
+				664 = {
+					set_building_level = {
+						type = bunker
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_border = no
+							level > 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	divert_production_to_repairs = {
+
+		icon = generic_construction
+
+		allowed = {
+			always = yes
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		visible = {
+			has_war = yes
+		}
+
+		fire_only_once = no
+
+		cost = 20
+
+		days_remove = 30
+
+		ai_will_do = {
+			base = 0
+		}
+
+		modifier = {
+			industrial_capacity_factory = -0.2
+			industry_repair_factor = 0.2
+		}
+
+		complete_effect = {
+		}
+	}
+
+	infrastructure_building_slot = {
+		icon = generic_construction
+
+        allowed = {
+            always = yes
+        }
+
+        cost = 100
+        fire_only_once = no
+
+        days_re_enable = 30
+
+		available = {
+			any_owned_state = {
+				NOT = { has_state_flag = infrastructure_building_slot_flag }
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size < 1
+				}
+			}
+		}
+
+		visible = {
+			any_owned_state = {
+				NOT = { has_state_flag = infrastructure_building_slot_flag }
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size < 1
+				}
+			}
+		}
+
+        complete_effect = {
+			random_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_owned_by = ROOT
+            		free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					free_building_slots = {
+						building = infrastructure
+						size < 1
+					}
+					NOT = { has_state_flag = infrastructure_building_slot_flag }
+				}
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = infrastructure_building_slot_flag
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				any_owned_state = { free_building_slots = { building = industrial_complex size < 1 include_locked = no } }
+			}
+		}
+    }
+
+    war_building_slot = {
+
+    	icon = generic_construction
+
+        allowed = {
+            always = yes
+        }
+
+        cost = 50
+        fire_only_once = no
+
+        available = {
+            has_war = yes
+            any_owned_state = {
+            	NOT = { has_state_flag = war_building_slot_flag }
+            	is_fully_controlled_by = ROOT
+            }
+        }
+
+        visible = {
+			has_war = yes
+			any_owned_state = {
+				NOT = { has_state_flag = war_building_slot_flag }
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+        complete_effect = {
+			if = {
+				limit = {
+					any_owned_state = {
+						is_fully_controlled_by = ROOT
+            			free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = { has_state_flag = war_building_slot_flag }
+						infrastructure > 8
+					}
+				}
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+            			free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = { has_state_flag = war_building_slot_flag }
+						infrastructure > 8
+					}
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = war_building_slot_flag
+				}
+			}
+			else_if = {
+				limit = {
+					any_owned_state = {
+						is_fully_controlled_by = ROOT
+            			free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = { has_state_flag = war_building_slot_flag }
+						infrastructure > 5
+					}
+				}
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+            			free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = { has_state_flag = war_building_slot_flag }
+						infrastructure > 5
+					}
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = war_building_slot_flag
+				}
+			}
+			else = {
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+            			free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = { has_state_flag = war_building_slot_flag }
+						infrastructure > 8
+					}
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = war_building_slot_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+    }
+
+    adopt_new_overlord = {
+    	icon = SOV_place_hq
+
+        allowed = {
+            OR = {
+				tag = UKE
+				tag = UKT
+				tag = UKW
+				tag = UKN
+				tag = UKM
+				tag = UKO
+				tag = FRN
+				tag = FRM
+				tag = FRT
+				tag = FRC
+				tag = FRW
+				tag = FRV
+				tag = FRJ
+				tag = FRI
+				tag = FRS
+				tag = FRP
+				tag = FRG
+				tag = FRO
+				tag = ITN
+				tag = ITC
+				tag = ITS
+				tag = ITW
+				tag = ITE
+				tag = ITL
+				tag = ITM
+				tag = ITO
+				tag = ITU
+				tag = ITT
+				tag = POA
+				tag = BEC
+				tag = DEG
+			}
+        }
+
+        cost = 0
+        fire_only_once = no
+
+        available = {
+			OR = {
+				AND = {
+					is_subject_of = ENG
+					NOT = { tag = UKE }
+					NOT = { has_cosmetic_tag = ENG_colony }
+				}
+				AND = {
+					is_subject_of = FRA
+					NOT = { has_cosmetic_tag = FRA_colony }
+				}
+				AND = {
+					is_subject_of = VIC
+					NOT = { has_cosmetic_tag = VIC_colony }
+				}
+				AND = {
+					is_subject_of = ITA
+					NOT = { has_cosmetic_tag = ITA_colony }
+				}
+				AND = {
+					is_subject_of = POR
+					NOT = { has_cosmetic_tag = POR_colony }
+				}
+				AND = {
+					is_subject_of = BEL
+					NOT = { has_cosmetic_tag = BEL_colony }
+				}
+				AND = {
+					is_subject_of = DEN
+					NOT = { has_cosmetic_tag = DEN_colony }
+				}
+			}
+        }
+
+        visible = {
+			OR = {
+				AND = {
+					is_subject_of = ENG
+					NOT = { tag = UKE }
+					NOT = { has_cosmetic_tag = ENG_colony }
+				}
+				AND = {
+					is_subject_of = FRA
+					NOT = { has_cosmetic_tag = FRA_colony }
+				}
+				AND = {
+					is_subject_of = VIC
+					NOT = { has_cosmetic_tag = VIC_colony }
+				}
+				AND = {
+					is_subject_of = ITA
+					NOT = { has_cosmetic_tag = ITA_colony }
+				}
+				AND = {
+					is_subject_of = POR
+					NOT = { has_cosmetic_tag = POR_colony }
+				}
+				AND = {
+					is_subject_of = BEL
+					NOT = { has_cosmetic_tag = BEL_colony }
+				}
+				AND = {
+					is_subject_of = DEN
+					NOT = { has_cosmetic_tag = DEN_colony }
+				}
+			}
+		}
+
+        complete_effect = {
+			if = {
+				limit = {
+					is_subject_of = ENG
+					NOT = { tag = UKE }
+					NOT = { has_cosmetic_tag = ENG_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = ENG_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = FRA
+					NOT = { has_cosmetic_tag = FRA_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = FRA_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = VIC
+					NOT = { has_cosmetic_tag = VIC_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = VIC_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = ITA
+					NOT = { has_cosmetic_tag = ITA_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = ITA_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = POR
+					NOT = { has_cosmetic_tag = POR_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = POR_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = BEL
+					NOT = { has_cosmetic_tag = BEL_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = BEL_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = DEN
+					NOT = { has_cosmetic_tag = DEN_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = DEN_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = GER
+					NOT = { has_cosmetic_tag = GER_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = GER_colony
+			}
+			if = {
+				limit = {
+					is_subject_of = SOV
+					NOT = { has_cosmetic_tag = SOV_colony }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = SOV_colony
+			}
+		}
+
+		ai_will_do = {
+			factor = 400
+		}
+    }
+}

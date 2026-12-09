@@ -1,0 +1,2527 @@
+
+########    ###    ##    ## ##    ##  ######
+   ##      ## ##   ###   ## ##   ##  ##    ##
+   ##     ##   ##  ####  ## ##  ##   ##
+   ##    ##     ## ## ## ## #####     ######
+   ##    ######### ##  #### ##  ##         ##
+   ##    ##     ## ##   ### ##   ##  ##    ##
+   ##    ##     ## ##    ## ##    ##  ######
+
+ENG_vauxhaul_motors_eng_organization = {
+	name = vauxhaul_motors_eng
+	include = generic_heavy_tank_organization
+	icon = GFX_idea_vauxhall
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_heavy_tank_and_variants
+		super_heavy_tank_chassis
+	}
+
+	research_categories = {
+		cat_heavy_armor
+		cat_heavy_assault_spg
+		cat_heavy_spg
+		cat_heavy_td
+		cat_heavy_spaa
+	}
+
+}
+
+ENG_vickers_armstrong_eng_organization = {
+	include = generic_infantry_tank_organization
+	icon = GFX_idea_vickers_armstrong_eng
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	tree_header_text = {
+		text = mio_header_factory_output
+		x = 1
+	}
+
+	tree_header_text = {
+		text = mio_header_production
+		x = 4
+	}
+
+	tree_header_text = {
+		text = mio_header_tank_department
+		x = 7
+	}
+
+	tree_header_text = {
+		text = mio_header_aircraft_department
+		x = 9
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_light_tank_and_variants
+		medium_tank_support_chassis
+		mio_cat_eq_all_vickers
+	}
+
+	research_categories = {
+		cat_light_armor
+		cat_support
+		cat_light_infantry_support
+		cat_vickers_planes
+	}
+
+	initial_trait = {
+		name = generic_mio_initial_trait_tactical_bomber_infantry_tank_conglomerate
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.15
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_4_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.023 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	add_trait = {
+		token = mio_expanded_supply_chain
+		name = expanded_supply_chain
+		icon = GFX_generic_mio_department_icon_facilities
+
+		all_parents = { mio_quality_improvements }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_quality_improvements
+		available = {
+			has_partial_mobilization = yes
+		}
+
+		organization_modifier = {
+			military_industrial_organization_size_up_requirement = -0.25
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_mass_tank_production
+		position = { x = 0 y = 1 }
+		available = {
+			has_partial_mobilization = yes
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_vickers_armstrong_organization_tank_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_equipment_in_armies@medium_tank_support_chassis > 99 }
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = mio_mass_plane_production
+		name = mass_plane_production
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		all_parents = { mio_simplified_parts_and_systems }
+		position = { x = 1 y = 1 }
+		relative_position_id = mio_simplified_parts_and_systems
+		available = {
+			has_partial_mobilization = yes
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_vickers_armstrong_organization_air_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@medium_heavy_bomber_airframe > 99 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+
+	override_trait = {
+		token = mio_standardize_turrets_and_hulls
+	}
+
+	#override_trait = {
+	#	token = mio_integrated_variant_turret_and_hulls
+	#}
+
+	override_trait = {
+		token = mio_common_parts_usage
+		any_parent = { mio_standardize_turrets_and_hulls }
+		position = { x = 1 y = 1 }
+		relative_position_id = mio_standardize_turrets_and_hulls
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	add_trait = {
+		token = mio_heavy_manufacturing
+		name = heavy_manufacturing
+		icon = GFX_generic_mio_department_icon_facilities
+
+		all_parents = { mio_mass_plane_production mio_mass_tank_production }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_aluminium_refinery_1 = yes
+				mio_steel_refinery_1 = yes
+				mio_military_factory_2 = yes
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.01
+		}
+	}
+
+	add_trait = {
+		token = mio_advanced_smelting_and_tools
+		name = advanced_smelting_and_tools
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		all_parents = { mio_heavy_manufacturing }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_heavy_manufacturing
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_forges_and_tools
+		all_parents = { mio_heavy_manufacturing mio_common_parts_usage }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_heavy_manufacturing
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+		}
+	}
+
+	override_trait = {
+		token = mio_improved_tooling_methods
+		position = { x = 0 y = 1 }
+	}
+
+	###
+
+	add_trait = {
+		token = mio_variable_dihedral
+		name = variable_dihedral
+		icon = GFX_generic_mio_trait_icon_reliability
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			if = {
+				limit = {
+					FROM = { is_ai = yes }
+				}
+				has_mio_size > 9
+			}
+		}
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	add_trait = {
+		token = mio_reinforced_wing_fuselage_braces
+		name = reinforced_wing_fuselage_braces
+		icon = GFX_generic_mio_trait_icon_reinforced_wing_fuselage_braces
+
+		all_parents = { mio_variable_dihedral }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_variable_dihedral
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		equipment_bonus = {
+			air_defence = 0.1
+		}
+	}
+
+	add_trait = {
+		token = mio_fuselage_load_optimizations
+		name = fuselage_load_optimizations
+		icon = GFX_generic_mio_department_icon_plane_strategic_bomber_quality
+
+		all_parents = { mio_reinforced_wing_fuselage_braces }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_reinforced_wing_fuselage_braces
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		equipment_bonus = {
+			maximum_speed = 0.05
+			air_agility = 0.05
+		}
+	}
+
+	add_trait = {
+		token = mio_turret_gun_laying_drives
+		name = turret_gun_laying_drives
+		icon = GFX_generic_mio_trait_icon_turret_gun_laying_drives
+
+		all_parents = { mio_fuselage_load_optimizations }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_fuselage_load_optimizations
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		equipment_bonus = {
+			air_attack = 0.1
+		}
+	}
+
+	add_trait = {
+		token = mio_radio_navigation_systems
+		name = radio_navigation_systems
+		icon = GFX_generic_mio_trait_icon_mio_radio_navigation
+
+		any_parent = { mio_turret_gun_laying_drives }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_turret_gun_laying_drives
+
+		limit_to_equipment_type = { medium_heavy_bomber_airframe }
+
+		equipment_bonus = {
+			air_bombing = 0.05
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_enhanced_gun_laying_drives
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank_and_variants
+			medium_tank_support_chassis
+		}
+	}
+
+	override_trait = {
+		token = mio_improved_gun_rammers
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank_and_variants
+			medium_tank_support_chassis
+		}
+	}
+
+	override_trait = {
+		token = mio_engine_tuning
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank_and_variants
+			medium_tank_support_chassis
+		}
+	}
+
+	override_trait = {
+		token = mio_weakspot_protection
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank_and_variants
+			medium_tank_support_chassis
+		}
+	}
+
+	override_trait = {
+		token = mio_turbo_chargers
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank_and_variants
+			medium_tank_support_chassis
+		}
+	}
+}
+
+ENG_nuffield_mechanizations_organization = {
+	include = generic_medium_tank_organization
+	name = nuffield_mechanizations
+	icon = GFX_idea_nuffield_mechanizations
+
+	equipment_type = {
+		mio_cat_eq_all_medium_tank_and_variants
+		mio_cat_eq_all_modern_tank
+		medium_tank_assault_chassis
+	}
+
+	research_categories = {
+		cat_medium_armor
+		cat_medium_assault_spg
+		cat_medium_spg
+		cat_medium_td
+		cat_medium_spaa
+		cat_medium_infantry_support
+	}
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_leyland_motors_organization = {
+	include = generic_modern_tank_organization
+	name = leyland_motors
+	icon = GFX_idea_leyland_motors
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		owner = { has_completed_focus = ENG_realize_the_main_battle_tank_concept }
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_modern_tank
+		modern_tank_artillery_chassis
+		modern_tank_aa_chassis
+		modern_tank_destroyer_chassis
+	}
+
+	research_categories = {
+		cat_modern_armor
+	}
+}
+
+ENG_daimler_organization = {
+	include = generic_armored_car_organization
+	icon = GFX_idea_daimler
+	allowed = {
+		OR = {
+			tag = ENG
+			tag = AST
+		}
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_department_of_tank_design_organization = {
+	include = generic_researcher_tank_organization
+	name = department_of_tank_design
+	icon = GFX_idea_department_of_tank_design
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		owner = { has_completed_focus = ENG_tank_board }
+	}
+}
+
+########  ##          ###    ##    ## ########  ######
+##     ## ##         ## ##   ###   ## ##       ##    ##
+##     ## ##        ##   ##  ####  ## ##       ##
+########  ##       ##     ## ## ## ## ######    ######
+##        ##       ######### ##  #### ##             ##
+##        ##       ##     ## ##   ### ##       ##    ##
+##        ######## ##     ## ##    ## ########  ######
+
+ENG_supermarine_organization = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_supermarine
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	equipment_type = {
+		small_fighter_airframe
+		cv_small_fighter_airframe
+	}
+
+	research_categories = {
+		cat_fighter
+		naval_fighter
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_hawker_organization = {
+	include = generic_light_multi_role_aircraft_organization
+	icon = GFX_idea_hawker
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_de_havilland_organization = {
+	include = generic_medium_aircraft_organization
+	icon = GFX_idea_de_havilland
+	allowed = {
+		has_dlc = "Arms Against Tyranny"
+		original_tag = ENG
+	}
+
+	equipment_type = {
+		medium_fighter_airframe
+		mio_cat_eq_all_de_haviland_scout
+	}
+
+	research_categories = {
+		cat_heavy_fighter
+		cat_de_haviland_scout_planes
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_bristol_organization = {
+	name = bristol
+	include = generic_medium_multi_role_aircraft_organization
+	icon = GFX_idea_bristol
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		medium_bomber_airframe
+		medium_fighter_multirole_airframe
+		transport_plane_equipment
+	}
+
+	research_categories = {
+		strike_bomber
+		cat_attacker
+		cat_transport
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_blackburn_organization = {
+	include = generic_cas_aircraft_organization
+	icon = GFX_idea_blackburn
+	allowed = {
+		has_dlc = "Arms Against Tyranny"
+		original_tag = ENG
+	}
+
+	equipment_type = {
+		small_bomber_airframe
+		mio_cat_eq_all_blackburn_scout
+	}
+
+	research_categories = {
+		cas_bomber
+		cat_blackburn_scout_planes
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_simplified_parts_and_systems
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_1 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_fairey_aviation_organization = {
+	include = generic_naval_aircraft_organization
+	icon = GFX_idea_fairey_aviation
+	allowed = {
+		has_dlc = "Arms Against Tyranny"
+		original_tag = ENG
+	}
+
+	equipment_type = {
+		cv_small_bomber_airframe
+		cv_small_naval_bomber_airframe
+	}
+
+	research_categories = {
+		naval_bomber
+		naval_cas
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_simplified_parts_and_systems
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_1 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_short_brothers_organization = {
+	include = generic_naval_aircraft_organization
+	icon = GFX_idea_short_brothers
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		large_maritime_patrol_airframe
+		mio_cat_eq_all_short_bombers
+	}
+
+	research_categories = {
+		patrol_bomber
+		cat_short_planes
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_1_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.008 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_simplified_parts_and_systems
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_1 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_avro_organization = {
+	name = avro
+	include = generic_heavy_aircraft_organization
+	icon = GFX_idea_avro
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		mio_cat_eq_all_avro
+	}
+	research_categories = {
+		cat_avro_planes
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_standardized_components
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_1 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_simplified_parts_and_systems
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_heavy_aluminium_manufacturing
+
+		on_complete = {
+			FROM = {
+				mio_aluminium_refinery_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_heavy_aircraft_factories
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+ENG_handley_page_organization = {
+	include = generic_heavy_aircraft_organization
+	icon = GFX_idea_handley_page
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		mio_cat_eq_all_handley_page
+	}
+	research_categories = {
+		cat_handley_page_planes
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = ai_mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = ai_mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_streamlined_inbound_processes
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expanded_outbound_stream
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_quality_improvements
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_new_picking_putaway_strategies
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_expert_practices
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_2_2
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.013 }
+				}
+			}
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_standardized_components
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_1 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_simplified_parts_and_systems
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_heavy_aluminium_manufacturing
+
+		on_complete = {
+			FROM = {
+				mio_aluminium_refinery_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_heavy_aircraft_factories
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_country_flag = {
+					flag = ENG_the_sun_shall_never_set_flag
+					days > 365
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_the_sun_shall_never_set_flag_tt
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+	}
+
+	#############################################################################################################################
+}
+
+##     ##    ###    ######## ######## ########  #### ######## ##
+###   ###   ## ##      ##    ##       ##     ##  ##  ##       ##
+#### ####  ##   ##     ##    ##       ##     ##  ##  ##       ##
+## ### ## ##     ##    ##    ######   ########   ##  ######   ##
+##     ## #########    ##    ##       ##   ##    ##  ##       ##
+##     ## ##     ##    ##    ##       ##    ##   ##  ##       ##
+##     ## ##     ##    ##    ######## ##     ## #### ######## ########
+
+ENG_rsaf_enfield_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_rsaf_enfield
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+	}
+}
+
+ENG_vulcan_foundries_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_vulcan_foundries
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_royal_arsenal_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_royal_arsenal
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_austin_motor_company = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_austin_motor_company
+
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	add_trait = {
+		token = ENG_mass_mechanization
+		name = ENG_mass_mechanization
+		icon = GFX_generic_mio_department_icon_mechanized_engine
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = ENG_mass_mechanization
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.15
+		}
+	}
+}
+
+ ######  ##     ## #### ########   ######
+##    ## ##     ##  ##  ##     ## ##    ##
+##       ##     ##  ##  ##     ## ##
+ ######  #########  ##  ########   ######
+      ## ##     ##  ##  ##              ##
+##    ## ##     ##  ##  ##        ##    ##
+ ######  ##     ## #### ##         ######
+
+ENG_harland_wolff_organization = {
+	include = generic_heavy_task_force_ship_organization
+	icon = GFX_idea_harland_wolff
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_cammell_laird_organization = {
+	include = generic_heavy_battle_line_ship_organization
+	icon = GFX_idea_cammell_laird
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_john_brown_organization = {
+	include = generic_medium_ship_organization
+	icon = GFX_idea_john_brown_company
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_yarrow_shipbuilders_organization = {
+	include = generic_light_ship_organization
+	icon = GFX_idea_yarrow_shipbuilders
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}
+
+ENG_chatham_dockyard_organization = {
+	include = generic_submarine_organization
+	icon = GFX_idea_chatham_dockyard
+	allowed = {
+		original_tag = ENG
+		has_dlc = "Arms Against Tyranny"
+	}
+}

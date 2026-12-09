@@ -1,0 +1,57 @@
+﻿capital = 330
+
+oob = "MON_1936"
+
+recruit_character = MON_anandyn_amar
+recruit_character = MON_mingzhu_zhanshan
+recruit_character = MON_fu_shangzhi
+recruit_character = MON_songgotu_kangan
+recruit_character = MON_haidav
+recruit_character = MON_dagva
+recruit_character = MON_chimid
+recruit_character = MON_sukhbaataryn_yanjmaa
+recruit_character = MON_ganbaatar
+recruit_character = MON_ulanhu
+recruit_character = MON_vg_pyrselov
+recruit_character = MON_lee_shou_hsin
+recruit_character = MON_buyannmeh
+recruit_character = MON_horloogiyn_choybalsan
+recruit_character = MON_olziytrygyn_badrak
+recruit_character = MON_dashdorj
+recruit_character = MON_gomgchigryn_bumtsend
+recruit_character = MON_dansrabilegyin_dogsam
+recruit_character = MON_yundunwangcug
+recruit_character = MON_pai_yun_ti
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	sov_infantry_weapons_1 = 1
+	tech_support = 1
+}
+
+add_ideas = {
+	limited_conscription
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_limited_conscription_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 100
+}

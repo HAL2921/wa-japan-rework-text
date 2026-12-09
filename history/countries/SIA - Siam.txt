@@ -1,0 +1,133 @@
+capital = 289
+
+oob = "SIA_1936"
+set_naval_oob = "SIA_1936_naval_mtg"
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "SIA_1936_air_legacy" #set_air_oob = "SIA_1936_air_bba"
+    else = {
+        set_air_oob = "SIA_1936_air_legacy"
+    }
+}
+
+recruit_character = SIA_phraya_phahon
+recruit_character = SIA_nangklao_chichalerm
+recruit_character = SIA_chao_phonphayuhasena
+recruit_character = SIA_nangklao_suriyawongse
+recruit_character = SIA_tianliang_huntrakool
+recruit_character = SIA_phra_silpasakrakorn
+recruit_character = SIA_thawon_thamrongnawasawat
+recruit_character = SIA_phraya_preechacholayudha
+recruit_character = SIA_munee_vejayantarungsarit
+recruit_character = SIA_luang_tevaritpanluek
+recruit_character = SIA_pridi_phanomyong
+recruit_character = SIA_sindhu_kamalanavin
+recruit_character = SIA_phichit_kriangsakphichit
+recruit_character = SIA_phraya_thayarnpikart
+recruit_character = SIA_phra_vechayanrangsarit
+recruit_character = SIA_manphya_khanphialong
+recruit_character = SIA_phraya_wichcitcholathai
+recruit_character = SIA_sawat_phutianands
+recruit_character = SIA_phraya_chalermarkiart
+recruit_character = SIA_kuang_abhayavongsa
+recruit_character = SIA_thawee_punyaketu
+recruit_character = SIA_phot_bhahalyodin
+# WA
+recruit_character = SIA_charun_rattanakun_seriroengrit
+recruit_character = SIA_phin_choonhavan
+recruit_character = SIA_plaek_phibunsongkhram
+recruit_character = SIA_mangkorn_phromyothi
+recruit_character = SIA_prayoon_yutthasartkosol
+recruit_character = SIA_phraya_bhijai_janriddhi
+recruit_character = SIA_direk_jayanama
+recruit_character = SIA_pao_pienlert_boripanyutakit
+recruit_character = SIA_luang_wichitwathakan
+recruit_character = SIA_khuang_aphaiwong
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	league_of_nations
+	agrarian_economy
+	agrarian_society_1
+	SIA_beacon_of_independance
+	SIA_cultural_divide
+	SIA_disorganized_industry
+	SIA_king_rama_viii
+	SIA_pridi_phanomyong
+}
+set_variable = { economic_fatigue = 0 }
+
+set_country_flag = League_of_nations_member_flag
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	# = 1
+	early_fighter = 1
+	# = 1
+	basic_train = 1
+	tech_support = 1
+}
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 100
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 50
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 100
+	sub_doctrine = trench_warfare
+}
+
+#starting_train_buffer = 1
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = SIA }
+
+set_technology = {
+	basic_naval_mines = 1
+	generic_destroyer_1 = 1
+	# = 1
+	# = 1
+	generic_coastal_battleship_1 = 1
+}
+
+set_convoys = 80
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	fascism = 8
+	neutrality = 80
+	democratic = 12
+}
+
+set_research_slots = 2
+set_stability = 0.3
+set_war_support = 0.2
+
+set_variable = { SIA_cultural_mandate_party_popularity_stability_factor = 0 }
+set_variable = { SIA_cultural_mandate_political_power_cost = 0 }
+set_variable = { SIA_cultural_mandate_enemy_operative_capture_chance_factor = 0 }
+set_variable = { SIA_cultural_mandate_war_support_factor = 0 }
+set_variable = { SIA_cultural_mandate_stability_factor = 0 }
+set_variable = { SIA_cultural_mandate_industrial_capacity_factory = 0 }
+set_variable = { SIA_cultural_mandate_compliance_gain = 0 }
+set_variable = { SIA_cultural_mandate_fascism_drift = 0 }
+set_variable = { SIA_cultural_mandate_research_speed_factor = 0 }
+set_variable = { SIA_cultural_mandate_consumer_goods_expected_value = 0 }

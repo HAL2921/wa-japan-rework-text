@@ -1,0 +1,588 @@
+SPA_civil_war_focus_on_mainland = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_war = yes
+		OR = {
+			has_government = neutrality
+			has_government = fascism
+		}
+		has_civil_war = yes
+		NOT = {
+			has_war_with = FRA
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 48 #African Coast
+		value = 2000
+	}
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 62 #Gulf of Guinea
+		value = 2000
+	}
+	ai_strategy = {
+		type = area_priority
+		id = north_africa
+		value = -1000
+	}
+	ai_strategy = {
+		type = ignore
+		id = "FRA"
+		value = 1000
+	}
+}
+
+SPD_civil_war_focus_on_mainland = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_war = yes
+		OR = {
+			has_government = communism
+			has_government = democratic
+		}
+		has_civil_war = yes
+		NOT = {
+			has_war_with = FRA
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 42 #bay of Biscay
+		value = 2000
+	}
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 48 #African Coast
+		value = 2000
+	}
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 62 #Gulf of Guinea
+		value = 2000
+	}
+	ai_strategy = {
+		type = area_priority
+		id = north_africa
+		value = -1000
+	}
+	ai_strategy = {
+		type = ignore
+		id = "FRA"
+		value = 1000
+	}
+}
+
+# make italy and germany want to send stuff to the fascist side of SCW
+ITA_and_GER_help_SPA_win_civil_war = {
+	reversed = yes
+	allowed = {
+		NOT = { has_dlc = "La Resistance" }
+	}
+	enable = {
+		date < 1939.1.1
+		country_exists = SPR
+		SPR = {
+			has_government = fascism
+		}
+		has_government = fascism
+		SPR = { has_civil_war = yes }
+		NOT = { has_global_flag = scw_over }
+	}
+	abort = {
+		OR = {
+			date > 1939.1.1
+			NOT = { has_government = fascism }
+			SPR = { has_civil_war = no }
+			has_global_flag = scw_over
+		}
+	}
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = SPR
+		value = 50
+	}
+
+}
+
+nationalist_northern_push = {
+	enable = {
+		OR = {
+			tag = SPA
+		}
+		date < 1937.1.1
+		OR = {
+			has_government = fascism
+			has_government = neutrality
+		}
+		NOT = {
+			has_global_flag = scw_over
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 796
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	ai_strategy = {
+		type = front_control
+		state = 864
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+# Prevent Nationalist Spain to join any faction on historical mode
+nationalist_spain_allies_nobody_on_historical = {
+	allowed = {
+		has_dlc = "La Resistance"
+		tag = SPA
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = SPR_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = SPR_AI_RANDOM_NATIONALIST_HISTORICAL
+			has_game_rule = {
+				rule = SPR_ai_behavior
+				option = NATIONALIST_HISTORICAL
+			}
+		}
+	}
+	enable = {
+		has_global_flag = scw_over
+	}
+	abort = {
+		OR = {
+			SPA = { has_war = yes }
+			SPA = { is_in_faction = yes }
+			GER = { NOT = { has_government = fascism } }
+			ENG = { NOT = { has_government = democratic } }
+		}
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = JAP
+		value = -200
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = ENG
+		value = -200
+	}
+}
+
+nationalist_spain_axis_nobody_on_historical = {
+	allowed = {
+		has_dlc = "La Resistance"
+		tag = SPA
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = SPR_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = SPR_AI_RANDOM_NATIONALIST_HISTORICAL
+			has_game_rule = {
+				rule = SPR_ai_behavior
+				option = NATIONALIST_HISTORICAL
+			}
+		}
+	}
+	enable = {
+		has_global_flag = scw_over
+		NOT = { GER = { has_completed_focus = GER_pressure_spain } }
+	}
+	abort = {
+		OR = {
+			SPA = { has_war = yes }
+			SPA = { is_in_faction = yes }
+			GER = { NOT = { has_government = fascism } }
+			ENG = { NOT = { has_government = democratic } }
+			GER = { has_completed_focus = GER_pressure_spain }
+		}
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = GER
+		value = -200
+	}
+}
+
+#nationalist_spain_join_axis = {
+#	allowed = {
+#		has_dlc = "La Resistance"
+#		tag = SPA
+#	}
+#	enable = {
+#		has_global_flag = scw_over
+#		OR = {
+#			has_government = neutrality
+#			has_government = fascism
+#		}
+#		GER = { has_completed_focus = GER_pressure_spain }
+#	}
+#	abort_when_not_enabled = yes
+#
+#	ai_strategy = {
+#		type = alliance
+#		id = GER
+#		value = 2400
+#	}
+#}
+
+nationalist_broad_push = {
+	enable = {
+		OR = {
+			tag = SPA
+			tag = SPR
+		}
+		date > 1938.1.1
+		date < 1938.10.1
+		OR = {
+			has_government = fascism
+			has_government = neutrality
+		}
+		NOT = {
+			has_global_flag = scw_over
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 216
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		strategic_region = 289
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		strategic_region = 41
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+	}
+}
+
+nationalist_all_out_push = {
+	enable = {
+		OR = {
+			tag = SPA
+			tag = SPR
+		}
+		date > 1938.10.1
+		OR = {
+			has_government = fascism
+			has_government = neutrality
+		}
+		NOT = {
+			has_global_flag = scw_over
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 216
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		strategic_region = 289
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		strategic_region = 41
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		area = spain
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = front_control
+
+		country_trigger = {
+			original_tag = SPR
+		}
+
+		execute_order = yes
+		manual_attack = yes
+		execution_type = rush
+	}
+}
+
+spain_border_portrugal = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_war = no
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = conquer
+		id = "POR"
+		value = 100
+	}
+}
+
+SPA_give_docking_rights_to_GER = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_government = fascism
+		has_war = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = GER
+		target = docking_rights
+		value = 5000
+	}
+}
+
+spain_stop_sending_volunteers_everywhere = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_war = no
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "GER"
+		value = 1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITN"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITC"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITS"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITW"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITE"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITL"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITM"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITU"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ITT"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ETH"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "VIC"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "FIN"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SWE"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "IRQ"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "PER"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ROM"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "HUN"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "BUL"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SLO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RDE"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RNO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RSW"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RFI"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RHO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RBE"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RFR"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RSI"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "REN"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RIR"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RPO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RUK"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RBL"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RSO"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RKA"
+		value = -500
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RTU"
+		value = -500
+	}
+}

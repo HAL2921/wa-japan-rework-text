@@ -1,0 +1,237 @@
+﻿capital = 6
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_oob = "BEL_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "BEL_1936_land_nsb"
+}
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "BEL_1936_air_legacy" #set_air_oob = "BEL_1936_air_bba"
+    else = {
+        set_air_oob = "BEL_1936_air_legacy"
+    }
+}
+
+set_research_slots = 3
+set_stability = 0.5
+set_war_support = 0.40
+
+add_manpower = 2700
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_recon = 1
+	tech_engineers = 1
+	tech_logistics_company = 1
+	motorised_infantry = 1
+	basic_train = 1
+
+	generic_artillery_1 = 1
+	generic_pack_artillery_1 = 1
+	generic_anti_tank_1 = 1
+
+	early_fighter = 1
+	# = 1
+
+	generic_destroyer_1 = 1
+}
+
+set_grand_doctrine = integrated_strategy
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = trench_warfare
+
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		bel_medium_1 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		bel_medium_tank_chassis_1 = 1
+	}
+}
+
+#starting_train_buffer = 1
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 120 producer = BEL }
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 300 producer = BEL }
+}
+
+recruit_character = BEL_paul_emile_janson
+recruit_character = BEL_emile_vanderveld
+recruit_character = BEL_henri_de_man
+recruit_character = BEL_king_leopold_iii
+recruit_character = BEL_charles_count_of_flanders_person
+recruit_character = BEL_raoul_van_overstraeten
+recruit_character = BEL_oscar_michiels
+recruit_character = BEL_paul_van_zeeland
+recruit_character = BEL_hubert_pierlot
+recruit_character = BEL_victor_van_strydonck_de_burkel
+recruit_character = BEL_jules_pire
+recruit_character = BEL_raoul_daufresne_de_la_chevalerie
+recruit_character = BEL_maurice_keyaerts
+recruit_character = BEL_yvan_gerard
+recruit_character = BEL_lucien_lippert
+recruit_character = BEL_jean_baptise_piron
+recruit_character = BEL_victor_descamps
+recruit_character = BEL_lambert_chardome
+recruit_character = BEL_eddy_blondeel
+recruit_character = BEL_fernand_verstraete
+recruit_character = BEL_georges_timmermans
+recruit_character = BEL_willy_coppens
+recruit_character = BEL_remy_van_lierde
+recruit_character = BEL_jean_offenburg
+recruit_character = BEL_raymond_lallemant
+recruit_character = BEL_mike_donnet
+recruit_character = BEL_dieudonne_salve
+recruit_character = BEL_prudent_nuyten
+recruit_character = BEL_albert_deveze
+recruit_character = BEL_edouard_van_den_burgen
+recruit_character = BEL_camille_gutt
+recruit_character = BEL_camille_huysmans
+recruit_character = BEL_julien_lahaut
+recruit_character = BEL_emile_de_cartier_de_marchienne
+recruit_character = BEL_edgar_sengier
+recruit_character = BEL_walthere_dewe
+recruit_character = BEL_august_borms
+recruit_character = BEL_achille_van_acker
+recruit_character = BEL_joseph_jacquemotte
+recruit_character = BEL_gilles_wyvekens
+recruit_character = BEL_fritz_conrad
+recruit_character = BEL_georges_deffontaine
+recruit_character = BEL_charles_bastin
+recruit_character = BEL_rene_lagrou
+recruit_character = BEL_fritz_lob
+recruit_character = BEL_jules_iserentant
+recruit_character = BEL_gaston_eyskens 
+recruit_character = BEL_victor_strydonck_burkel
+recruit_character = BEL_georges_vereecken
+recruit_character = BEL_mcl_keyaerts
+recruit_character = BEL_nicolas_florine
+recruit_character = BEL_karel_bossart
+recruit_character = BEL_georges_lemaitre
+recruit_character = BEL_alfred_renard
+recruit_character = BEL_auguste_piccard
+recruit_character = BEL_paul_henri_spaak
+recruit_character = BEL_leon_degrelle
+recruit_character = BEL_raoul_overstraeten
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_25
+	women_in_the_workplace
+	state_sponsored_economy
+	BEL_horror_of_the_great_war
+	pillarized_politics
+	polarized_society_anger
+	league_of_nations
+}
+set_variable = { economic_fatigue = 25 }
+
+set_country_flag = League_of_nations_member_flag
+
+6 = {
+	add_dynamic_modifier = { modifier = semi_autonomous_state }
+}
+979 = {
+	add_dynamic_modifier = { modifier = semi_autonomous_state }
+}
+34 = {
+	add_dynamic_modifier = { modifier = semi_autonomous_state }
+}
+985 = {
+	add_dynamic_modifier = { modifier = semi_autonomous_state }
+}
+790 = {
+	add_dynamic_modifier = { modifier = semi_autonomous_state }
+}
+
+# DIPLOMACY
+
+give_military_access = FRA
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	set_autonomy = {
+		target = BEC
+		autonomous_state = autonomy_collaboration_government
+		freedom_level = 0.1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "La Resistance" }
+	}
+	set_autonomy = {
+		target = BEC
+		autonomous_state = autonomy_integrated_puppet
+		freedom_level = 0.1
+	}
+}
+
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.11.27"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 83
+	fascism = 11
+	communism = 6
+}
+
+add_opinion_modifier = { target = ITA modifier = lon_embargo }
+add_opinion_modifier = { target = FRA modifier = military_alliance }
+
+set_convoys = 50
+set_stability = 0.75

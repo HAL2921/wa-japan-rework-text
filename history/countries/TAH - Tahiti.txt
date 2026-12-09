@@ -1,0 +1,56 @@
+﻿capital = 641
+
+#oob = ""
+
+recruit_character = TAH_pot
+recruit_character = TAH_awt
+recruit_character = TAH_communist_guy
+recruit_character = TAH_ncm
+recruit_character = TAH_acgs
+recruit_character = TAH_nccr
+recruit_character = TAH_fascist_guy
+recruit_character = TAH_ar
+recruit_character = TAH_stc
+recruit_character = TAH_aco2
+recruit_character = TAH_aa2
+recruit_character = TAH_ncs
+recruit_character = TAH_nt
+recruit_character = TAH_acas
+recruit_character = TAH_acd2
+recruit_character = TAH_democratic_guy
+recruit_character = TAH_mt
+recruit_character = TAH_ai2
+recruit_character = TAH_coi
+recruit_character = TAH_acr
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 38
+	fascism = 6
+	communism = 6
+	neutrality = 50
+}
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }s

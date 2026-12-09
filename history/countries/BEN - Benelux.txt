@@ -1,0 +1,135 @@
+﻿capital = 64
+
+# Starting tech
+set_technology = {
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	heavy_infantry_weapons = 1
+	heavy_infantry_weapons2 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_special_forces = 1
+	motorised_infantry = 1
+	generic_artillery_1 = 1
+	generic_anti_air_1 = 1
+	early_fighter = 1
+	fighter1 = 1
+	early_bomber = 1
+	tactical_bomber1 = 1
+	naval_bomber1 = 1
+	generic_submarine_1 = 1
+	generic_submarine_2 = 1
+	generic_destroyer_1 = 1
+	generic_destroyer_2 = 1
+	generic_light_cruiser_1 = 1
+	generic_light_cruiser_2 = 1
+	generic_heavy_cruiser_1 = 1
+	generic_coastal_battleship_1 = 1
+	synth_oil_experiments = 1
+	mtg_transport = 1
+	basic_train = 1
+}
+
+set_grand_doctrine = naval_combat
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = trade_interdiction
+
+set_sub_doctrine = formation_flying
+
+set_research_slots = 4
+set_convoys = 20
+set_stability = 0.7
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1936.1.1"
+	election_frequency = 60
+	elections_allowed = no
+
+}
+set_popularities = {
+	democratic = 24
+	fascism = 70
+	communism = 6
+}
+
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+# create_country_leader = {
+# 	name = "Klaus Klauser"
+# 	desc = ""
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+# 	expire = "1965.1.1"
+# 	ideology = nazism
+# 	traits = {
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Konrad Adenauer"
+# 	desc = "POLITICS_KONRAD_ADENAUER_DESC"
+# 	picture = "gfx/leaders/GER/Portrait_Germany_Konrad_Adenauer.dds"
+# 	expire = "1965.1.1"
+# 	ideology = conservatism
+# 	traits = {
+# 	}
+# }
+
+
+### Ship Variants ###
+## 1936 Start ##
+# Light Cruisers #
+create_equipment_variant = {
+	name = "Königsberg Class"
+	type = generic_light_cruiser_hull_1
+	parent_version = 0
+	modules = {
+		fixed_ship_engine_slot = generic_semi_medium_ship_engine_1
+		fixed_ship_fire_control_system_slot = empty
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_30_30
+		ship_battery_slot_1 = generic_ship_light_battery_2_x1
+		ship_battery_slot_2 = generic_ship_light_battery_2_x1
+		ship_battery_slot_3 = generic_ship_light_battery_2_x1
+		ship_battery_slot_4 = generic_ship_light_battery_2_x1
+		ship_battery_slot_5 = generic_ship_light_battery_2_x1
+		ship_secondaries_slot_1 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_2 = generic_ship_light_secondaries_1_2x1
+		ship_anti_air_slot_1 = generic_ship_anti_air_1_10x1
+		torpedo_slot_1 = generic_ship_torpedo_1_3x1
+		torpedo_slot_2 = generic_ship_torpedo_1_3x1
+	}
+	obsolete = yes
+}
+# Heavy Cruisers #
+create_equipment_variant = {
+	name = "Deutschland Class"
+	type = generic_heavy_cruiser_hull_1
+	parent_version = 0
+	modules = {
+		fixed_ship_engine_slot = generic_medium_ship_engine_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_80_40
+		ship_battery_slot_1 = generic_ship_medium_battery_1_x3
+		ship_battery_slot_2 = generic_ship_medium_battery_1_x2
+		ship_battery_slot_3 = generic_ship_medium_battery_1_x2
+		ship_secondaries_slot_1 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_2 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_3 = generic_ship_light_secondaries_1_2x1
+		ship_anti_air_slot_1 = generic_ship_anti_air_1_10x1
+		ship_anti_air_slot_2 = generic_ship_anti_air_1_2x2
+		ship_anti_air_slot_3 = generic_ship_anti_air_1_2x2
+	}
+}

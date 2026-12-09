@@ -1,0 +1,149 @@
+﻿capital = 440
+
+oob = "PAK_1936"
+
+recruit_character = PAK_acd2
+recruit_character = PAK_fascist_guy
+recruit_character = PAK_ncs
+recruit_character = PAK_nccr
+recruit_character = PAK_aco2
+recruit_character = PAK_communist_guy
+recruit_character = PAK_ai2
+recruit_character = PAK_ar
+recruit_character = PAK_coi
+recruit_character = PAK_acas
+recruit_character = PAK_acgs
+recruit_character = PAK_aa2
+recruit_character = PAK_democratic_guy
+recruit_character = PAK_acr
+recruit_character = PAK_stc
+recruit_character = PAK_awt
+recruit_character = PAK_pot
+recruit_character = PAK_mt
+recruit_character = PAK_ncm
+recruit_character = PAK_nt
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	mtg_transport = 1
+	# = 1
+	# = 1
+}
+
+set_grand_doctrine = integrated_strategy
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+set_sub_doctrine = tank_warfare
+set_sub_doctrine = trench_warfare
+
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+add_to_tech_sharing_group = commonwealth_research
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.11.14"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 17
+	fascism = 2
+	communism = 1
+	neutrality = 80
+}
+
+
+create_country_leader = {
+	name = "Qazi Muhammad Essa"
+
+	picture = "GFX_Portrait_RAJ_Political_Leader_Generic_2"
+	expire = "1960.1.1"
+	ideology = centrism
+	traits = {
+
+	}
+}
+
+create_country_leader = {
+	name = "Muhammad Ali Jinnah"
+
+	picture = "GFX_Portrait_RAJ_Political_Leader_Generic_2"
+	expire = "1960.1.1"
+	ideology = liberalism
+	traits = {
+
+	}
+}
+
+create_country_leader = {
+	name = "Haji Mohammad Danesh"
+
+	picture = "GFX_Portrait_RAJ_Political_Leader_Generic_2"
+	expire = "1960.1.1"
+	ideology = marxism
+	traits = {
+
+	}
+}
+
+create_corps_commander = {
+	name = "Muhammad Zia-ul-Haq"
+	gfx = "GFX_Portrait_The_Raj_Army_Generic"
+	traits = {  }
+	skill = 2
+
+	attack_skill = 2
+	defense_skill = 1
+	planning_skill = 2
+	logistics_skill = 2
+}
+
+create_corps_commander = {
+	name = "Iftikhar Khan Janjua"
+	gfx = "GFX_Portrait_The_Raj_Army_Generic_2"
+	traits = {  }
+	skill = 3
+
+	attack_skill = 2
+	defense_skill = 2
+	planning_skill = 3
+	logistics_skill = 3
+}
+create_corps_commander = {
+	name = "Akbar Khan"
+	gfx = "GFX_Portrait_The_Raj_Army_Generic"
+	traits = { trickster }
+	skill = 3
+
+	attack_skill = 1
+	defense_skill = 3
+	planning_skill = 3
+	logistics_skill = 3
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}

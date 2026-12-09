@@ -1,0 +1,25 @@
+air_wings = {
+	### AHQ India
+	443 = {
+		### AHQ India -- Westland Wapiti IIA (general purpose biplane)
+		eng_fighter_equipment_1 = {
+			owner = "RAJ"
+			amount = 80
+		}
+        start_experience_factor = 0.1
+	}
+}
+
+instant_effect = {
+
+	add_equipment_production = {
+		equipment = {
+			type = eng_fighter_equipment_1
+			creator = "RAJ"
+		}
+		requested_factories = 1
+		progress = 0.15
+		efficiency = 50
+		industrial_manufacturer = mio:RAJ_hindustan_aircraft_organization
+	}
+}

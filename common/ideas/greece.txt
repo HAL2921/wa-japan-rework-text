@@ -1,0 +1,1381 @@
+ideas = {
+	joint_chief_of_staff = {
+		GRE_hellenic_army_general_staff = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain = 0.25
+				army_org_Factor = 0.05
+				planning_speed = 0.25
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+	national_character = {
+
+		GRE_memories_of_the_anatolian_catastrophe = {
+
+			allowed = {
+				original_tag = GRE
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = gre_martyrs_of_the_anatolian_catastrophe
+
+			modifier = {
+				conscription_factor = -0.15
+				war_support_factor = -0.15
+			}
+		}
+
+		GRE_the_third_hellenic_civilization = {
+
+			allowed = {
+				original_tag = GRE
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = gre_martyrs_of_the_anatolian_catastrophe
+
+			modifier = {
+				conscription_factor = 0.1
+				monthly_population = 0.5
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		GRE_the_third_hellenic_civilization_2 = {
+			name = GRE_the_third_hellenic_civilization
+
+			allowed = {
+				original_tag = GRE
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = gre_martyrs_of_the_anatolian_catastrophe
+
+			modifier = {
+				conscription_factor = 0.1
+				monthly_population = 0.5
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				army_defence_against_major_factor = 0.05
+				army_attack_against_major_factor = 0.05
+				defensive_war_stability_factor = 0.5
+			}
+		}
+
+	}
+
+	country = {
+
+		GRE_armed_neutrality = {
+			name = armed_neutrality
+			picture = FRA_fortification_focus
+
+			allowed = { original_tag = GRE }
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.05
+				consumer_goods_expected_value = -0.02
+				ai_get_ally_desire_factor = -1000
+			}
+		}
+
+		GRE_accelerated_training = {
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				has_capitulated = no
+			}
+
+			picture = gre_agricultural_communes
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = -0.5
+				max_training = 0.3
+			}
+		}
+
+		GRE_the_new_greek_man_idea = {
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				has_capitulated = no
+			}
+
+			picture = gre_agricultural_communes
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.001
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		GRE_modernization_efforts = {
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				has_capitulated = no
+				has_war = no
+			}
+
+			picture = gre_
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.2
+				consumer_goods_expected_value = -0.02
+
+			}
+		}
+
+		GRE_modernization_efforts_idea = {
+			name = GRE_modernization_efforts
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				has_capitulated = no
+				has_active_mission = GRE_modernization_efforts_mission
+				has_war = no
+			}
+
+			picture = gre_
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.4
+				consumer_goods_expected_value = -0.2
+			}
+		}
+
+		GRE_repurpose_ship_guns = {
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_agricultural_communes
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_coastal_bunker_factor = 0.5
+			}
+		}
+
+		GRE_greek_naval_acadamy = {
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_agricultural_communes
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_navy = 0.05
+				experience_gain_navy_factor = 0.2
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p20
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.2
+					tier_1_capital_ship_track_mastery_gain_factor = 0.2
+					tier_2_capital_ship_track_mastery_gain_factor = 0.2
+					tier_3_capital_ship_track_mastery_gain_factor = 0.2
+					tier_0_carrier_track_mastery_gain_factor = 0.2
+					tier_1_carrier_track_mastery_gain_factor = 0.2
+					tier_2_carrier_track_mastery_gain_factor = 0.2
+					tier_3_carrier_track_mastery_gain_factor = 0.2
+					tier_0_screen_track_mastery_gain_factor = 0.2
+					tier_1_screen_track_mastery_gain_factor = 0.2
+					tier_2_screen_track_mastery_gain_factor = 0.2
+					tier_3_screen_track_mastery_gain_factor = 0.2
+					tier_0_submarine_track_mastery_gain_factor = 0.2
+					tier_1_submarine_track_mastery_gain_factor = 0.2
+					tier_2_submarine_track_mastery_gain_factor = 0.2
+					tier_3_submarine_track_mastery_gain_factor = 0.2
+				}
+			}
+		}
+
+		GRE_rule_the_agean_idea = {
+			name = GRE_rule_the_agean
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_agricultural_communes
+
+			removal_cost = -1
+
+			modifier = {
+				mines_planting_by_fleets_factor = 0.2
+				convoy_raiding_efficiency_factor = 0.04
+			}
+
+			equipment_bonus = {
+				destroyer = {
+					torpedo_attack = 0.2
+				}
+			}
+		}
+
+		GRE_no_capital_shipyards = {
+			name = GRE_no_capital_shipyards
+			picture = gre_agricultural_communes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_cost_max_ship_hull_heavy_cruiser = 5000
+				production_cost_max_ship_hull_heavy = 4000
+				production_cost_max_ship_hull_heavy_battleship = 4000
+				production_cost_max_ship_hull_carrier = 4000
+				production_cost_max_ship_hull_light_carrier = 4000
+			}
+		}
+
+		GRE_no_capital_shipyards_2 = {
+			name = GRE_no_capital_shipyards
+			picture = gre_agricultural_communes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_cost_max_ship_hull_heavy_cruiser = 8000
+				production_cost_max_ship_hull_heavy = 6000
+				production_cost_max_ship_hull_heavy_battleship = 6000
+				production_cost_max_ship_hull_carrier = 6000
+				production_cost_max_ship_hull_light_carrier = 6000
+			}
+		}
+
+		GRE_no_capital_shipyards_3 = {
+			name = GRE_no_capital_shipyards
+			picture = gre_agricultural_communes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_cost_max_ship_hull_heavy_cruiser = 10000
+				production_cost_max_ship_hull_heavy = 8000
+				production_cost_max_ship_hull_heavy_battleship = 8000
+				production_cost_max_ship_hull_carrier = 8000
+				production_cost_max_ship_hull_light_carrier = 8000
+			}
+		}
+
+		GRE_no_capital_shipyards_4 = {
+			name = GRE_no_capital_shipyards
+			picture = gre_agricultural_communes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_cost_max_ship_hull_heavy = 10000
+				production_cost_max_ship_hull_heavy_battleship = 10000
+				production_cost_max_ship_hull_carrier = 10000
+				production_cost_max_ship_hull_light_carrier = 10000
+			}
+		}
+
+		GRE_no_capital_shipyards_5 = {
+			name = GRE_no_capital_shipyards
+			picture = gre_agricultural_communes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+
+			removal_cost = -1
+
+			modifier = {
+				production_cost_max_ship_hull_heavy = 12000
+				production_cost_max_ship_hull_heavy_battleship = 12000
+				production_cost_max_ship_hull_carrier = 12000
+			}
+		}
+
+		# GRE_high_unemployment = {
+
+		# 	allowed = {
+		# 		original_tag = GRE
+		# 	}
+
+		# 	allowed_civil_war = {
+		# 		always = yes
+		# 	}
+
+		# 	picture = gre_agricultural_communes
+
+		# 	removal_cost = -1
+
+		# 	modifier = {
+		# 		consumer_goods_expected_value = 0.05
+		# 		political_power_cost = 0.5
+		# 	}
+		# }
+
+		GRE_budget_deficit = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+				political_power_cost = 0.5
+			}
+		}
+
+		GRE_budget_deficit_2 = {
+
+			name = GRE_budget_deficit
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				political_power_cost = 0.1
+			}
+		}
+
+		GRE_schachtplan = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			cancel = {
+				OR = {
+					has_war_with = GER
+					NOT = { country_exists = GER }
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_schachtplan
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = GER
+				trade_cost_for_target_factor = -0.25
+			}
+
+			modifier = {
+				local_resources_factor = 0.1
+			}
+		}
+
+		GRE_schachtplan_2 = {
+			name = GRE_schachtplan
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			cancel = {
+				OR = {
+					has_war_with = GER
+					NOT = { country_exists = GER }
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_schachtplan
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = GER
+				trade_cost_for_target_factor = -0.25
+			}
+
+			modifier = {
+				local_resources_factor = 0.1
+			}
+
+			equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		GRE_strikes = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.6
+				industrial_capacity_dockyard = -0.6
+				production_speed_buildings_factor = -0.05
+				stability_weekly = -0.005
+			}
+		}
+
+		GRE_strikes_2 = {
+
+			name = GRE_strikes
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.3
+			}
+		}
+
+		GRE_artillery_gods_idea = {
+			name = GRE_artillery_gods
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_manpower_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				trait_bearer_of_artillery_xp_gain_factor = 0.2
+				army_artillery_attack_factor = 0.05
+				army_artillery_defence_factor = 0.05
+			}
+		}
+
+
+
+		GRE_eon = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			picture = generic_manpower_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				recruitable_population_factor = 0.07
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.02
+			}
+		}
+
+		GRE_KEPES_idea = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			picture = generic_manpower_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				political_power_cost = 0.1
+			}
+		}
+
+		GRE_george_ii = {
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = gre_george_ii
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.05
+				surrender_limit = 0.1
+			}
+		}
+
+		GRE_british_pilot_training = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_air_payment
+
+			removal_cost = -1
+
+			modifier = {
+				air_ace_generation_chance_factor = 0.1
+				air_accidents_factor = -0.1
+			}
+		}
+
+		GRE_icarus_school_idea = {
+			name = GRE_icarus_school
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_air_payment
+
+			removal_cost = -1
+
+			modifier = {
+				air_ace_generation_chance_factor = 0.1
+				air_accidents_factor = -0.2
+				experience_gain_air = 0.05
+				experience_gain_air_factor = 0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.1
+					tier_1_fighter_track_mastery_gain_factor = 0.1
+					tier_2_fighter_track_mastery_gain_factor = 0.1
+					tier_3_fighter_track_mastery_gain_factor = 0.1
+					tier_0_strike_track_mastery_gain_factor = 0.1
+					tier_1_strike_track_mastery_gain_factor = 0.1
+					tier_2_strike_track_mastery_gain_factor = 0.1
+					tier_3_strike_track_mastery_gain_factor = 0.1
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_0_bomber_track_mastery_gain_factor = 0.1
+					tier_1_bomber_track_mastery_gain_factor = 0.1
+					tier_2_bomber_track_mastery_gain_factor = 0.1
+					tier_3_bomber_track_mastery_gain_factor = 0.1
+				}
+			}
+		}
+
+		GRE_press_censorship_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.04
+				fascism_drift = 0.03
+				democratic_drift = -0.01
+				communism_drift = -0.01
+				neutrality_drift = -0.01
+			}
+		}
+	}
+
+#DESIGNERS
+	tank_manufacturer = {
+
+		designer = yes
+
+		GRE_biamax = {
+
+			picture = gre_biamax
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			traits = { light_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+
+			modifier = {
+				motorized_defence_factor = 0.05
+				mechanized_defence_factor = 0.05
+			}
+		}
+
+		GRE_man = {
+
+			picture = GER_MAN
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = GER }
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { heavy_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GRE_fiat = {
+
+			picture = fiat
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = ITA }
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { infantry_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GRE_vickers_armstrong = {
+
+			picture = vickers_armstrong_eng
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = ENG }
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { medium_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		gnaf = {
+
+			picture = generic_air_manufacturer_3
+
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { multirole_manufacturer }
+
+			# trainers for RAF, great handling
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GRE_aekkea = {
+
+			picture = gre_phaliron_aekka
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { attacker_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GRE_phaliron_aircraft = {
+
+			picture = gre_phaliron_aircraft
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { CAS_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		royal_hellenic_naval_shipyard = {
+
+			picture = generic_naval_manufacturer_1
+
+			allowed = {
+				original_tag = GRE
+				NOT = { has_dlc = "Battle for the Bosporus" }
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			traits = { naval_manufacturer }
+		}
+
+		GRE_royal_hellenic_naval_shipyard = {
+
+			picture = gre_royal_hellenic_naval_shipyard
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = GRE_expand_scramage_naval_yard
+			}
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			traits = { heavy_cruiser_manufacturer }
+		}
+
+		GRE_basileiades = {
+
+			picture = gre_basileiades
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			traits = { light_cruiser_manufacturer }
+		}
+
+		GRE_astilleros_onassis = {
+
+			picture = gre_astilleros_onassis
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				OR = {
+					has_country_leader = {
+						character = GRE_aristotle_onassis
+						ruling_only = yes
+					}
+					has_idea = GRE_aristotle_onassis
+				}
+			}
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			traits = { frigate_manufacturer }
+		}
+	}
+
+	industrial_concern = {
+
+		GRE_dep = {
+
+			picture = gre_dep
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				synth_resources = 0.1
+			}
+
+			modifier = {
+				production_speed_fuel_silo_factor = 0.1
+				production_speed_synthetic_refinery_factor = 0.1
+				fuel_gain_factor_from_states = 0.15
+			}
+
+			traits = { refinery_concern }
+		}
+
+		# GRE_english_electric = {
+
+		# 	picture = english_electric
+
+		# 	allowed = {
+		# 		original_tag = GRE
+		# 		has_dlc = "Battle for the Bosporus"
+		# 	}
+
+		# 	cost = 75
+
+		# 	available = {
+		# 		NOT = { has_war_with = ENG }
+		# 	}
+
+		# 	research_bonus = {
+		# 		industry = 0.1
+		# 	}
+
+		# 	traits = { british_industrial_benefactor }
+
+		# }
+
+		# GRE_siemens = {
+
+		# 	picture = siemens
+
+		# 	allowed = {
+		# 		original_tag = GRE
+		# 		has_dlc = "Battle for the Bosporus"
+		# 	}
+
+		# 	cost = 75
+
+		# 	available = {
+		# 		NOT = { has_war_with = GER }
+		# 	}
+
+		# 	research_bonus = {
+		# 		electronics = 0.1
+		# 	}
+
+		# 	traits = { german_technological_patron }
+
+		# 	modifier = {
+		# 		min_export = 0.05
+		# 	}
+		# }
+
+		GRE_pitsos = {
+
+			picture = gre_pitsos
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				electronics = 0.1
+			}
+
+			traits = { electronics_developer }
+		}
+
+		GRE_aete = {
+
+			picture = gre_aete
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				electronics = 0.05
+			}
+
+			modifier = {
+				production_speed_radar_station_factor = 0.1
+			}
+
+			traits = { electronics_developer }
+		}
+
+		GRE_neorion = {
+
+			picture = gre_neorion
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				industry_not_resource = 0.1
+			}
+
+			traits = { construction_company }
+
+			modifier = {
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		GRE_pyrkal = {
+
+			picture = gre_pyrkal
+
+			allowed = {
+				original_tag = GRE
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.15
+			}
+
+			traits = { infantry_equipment_manufacturer }
+
+			modifier = {
+			}
+		}
+
+		GRE_petropoulos = {
+
+			picture = gre_petropoulos
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.15
+			}
+
+			traits = { motorized_equipment_manufacturer }
+		}
+
+		GRE_rsaf_enfield = {
+
+			picture = rsaf_enfield
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = ENG }
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.1
+			}
+
+			traits = { infantry_equipment_manufacturer }
+		}
+
+		GRE_rheinmetall = {
+
+			picture = rheinmetall
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = GER }
+			}
+
+			research_bonus = {
+				artillery = 0.1
+			}
+
+			traits = { artillery_manufacturer }
+		}
+
+		GRE_ford_motor_company = {
+
+			picture = ford_motor_company
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = USA }
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+
+			traits = { motorized_equipment_manufacturer }
+		}
+
+		GRE_grabin_design_bureau = {
+
+			picture = grabin_design_bureau
+
+			allowed = {
+				original_tag = GRE
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			available = {
+				NOT = { has_war_with = SOV }
+			}
+
+			research_bonus = {
+				artillery = 0.15
+			}
+
+			traits = { artillery_manufacturer }
+		}
+	}
+
+	hidden_ideas = {
+
+	}
+}

@@ -1,0 +1,11 @@
+characters = {
+	FRW_henry_martin = {
+		name = FRW_henry_martin
+		portraits = {
+			army = {
+				small = "GFX_idea_maxime_weygand"
+				large = "gfx/leaders/FRA/Portrait_France_Maxime_Weygand.dds"
+			}
+		}
+	}
+}

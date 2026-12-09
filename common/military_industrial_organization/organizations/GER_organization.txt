@@ -1,0 +1,1636 @@
+### TANKS
+#POSITION
+@tank_1_X = 9
+@tank_1_Y = 2
+@tank_2_X = 9
+@tank_2_Y = 3
+@tank_3_X = 9
+@tank_3_Y = 4
+#BONUSES
+@tank_production_cost_factor = -0.05
+@tank_production_capacity_factor = 0.2
+
+
+### SHIPS
+#POISTION
+@ship_1_X = 9
+@ship_1_Y = 3
+@ship_2_X = 9
+@ship_2_Y = 4
+@ship_3_X = 8
+@ship_3_Y = 4
+#BONUSES
+@ship_submarine_production_cost_factor = -0.03
+@ship_production_capacity_factor = 0.05
+
+
+### AIRCRAFT
+#POSITION
+@aircraft_1_X = 9
+@aircraft_1_Y = 2
+@aircraft_2_X = 9
+@aircraft_2_Y = 3
+@aircraft_3_X = 9
+@aircraft_3_Y = 4
+#BONUSES
+@aircraft_production_cost_factor = -0.02
+@aircraft_production_capacity_factor = 0.2
+@aircraft_production_efficiency_gain_factor = 0.02
+@aircraft_production_efficiency_cap_factor = 0.1
+
+
+### MATERIEL
+#POSITION
+@materiel_1_X = 9
+@materiel_1_Y = 2
+@materiel_2_X = 9
+@materiel_2_Y = 3
+@materiel_3_X = 9
+@materiel_3_Y = 4
+#BONUSES
+@artillery_production_cost_factor = -0.03
+@infantry_equipment_production_cost_factor = -0.02
+@infantry_equipment_production_efficiency_gain_factor = 0.02
+@motorized_production_cost_factor = -0.02
+@materiel_production_efficiency_cap_factor = 0.5
+@materiel_production_capacity_factor = 0.05
+@materiel_production_resource_penalty_factor = -0.1
+
+########    ###    ##    ## ##    ##  ######
+   ##      ## ##   ###   ## ##   ##  ##    ##
+   ##     ##   ##  ####  ## ##  ##   ##
+   ##    ##     ## ## ## ## #####     ######
+   ##    ######### ##  #### ##  ##         ##
+   ##    ##     ## ##   ### ##   ##  ##    ##
+   ##    ##     ## ##    ## ##    ##  ######
+
+GER_daimler_benz_organization = {
+	include = generic_medium_tank_organization
+	icon = GFX_idea_daimler_benz
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = { NOT = { has_country_flag = daimler_lost } }
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_panzer_iii_tank
+	}
+
+	research_categories = {
+		cat_panzer_iii
+	}
+
+	add_trait = {
+		token = GER_general_inspector
+		name = GER_general_inspector
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @tank_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 1 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_porsche_organization = {
+	include = generic_researcher_tank_organization
+	icon = GFX_idea_porsche
+
+	allowed = {
+		original_tag = GER
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 1 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_henschel_organization = {
+	include = generic_heavy_tank_organization
+	icon = GFX_idea_henschel
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = { NOT = { has_country_flag = henschel_lost } }
+	}
+	equipment_type = {
+		mio_cat_eq_all_heavy_tank
+		heavy_tank_assault_chassis
+		heavy_tank_infantry_support_chassis
+	}
+
+	add_trait = {
+		token = GER_general_inspector
+		name = GER_general_inspector
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @tank_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 1 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_krupp_tank_organization = {
+	include = generic_infantry_tank_organization
+	icon = GFX_idea_krupp_tank
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = { NOT = { has_country_flag = krupp_lost } }
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_panzer_iv_tank
+		super_heavy_tank_chassis
+		railway_gun_equipment
+	}
+
+	research_categories = {
+		cat_panzer_iv
+	}
+
+	add_trait = {
+		token = GER_industrial_conglomerate
+		name = GER_industrial_conglomerate
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_merge_the_steel_industries
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				custom_effect_tooltip = military_industrial_capital_conglomerate_3
+				hidden_effect = {
+					add_to_variable = { military_industrial_capital_industrial_capacity_factory = 0.2 }
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = GER_steel_experts
+		name = GER_steel_experts
+		icon = GFX_generic_mio_trait_icon_resources
+		special_trait_background = yes
+
+		all_parents = { GER_industrial_conglomerate }
+		position = { x = 0 y = 1 }
+		relative_position_id = GER_industrial_conglomerate
+
+		on_complete = {
+			FROM = {
+				mio_steel_refinery_2 = yes
+			}
+		}
+
+		limit_to_equipment_type = { railway_gun_equipment }
+
+		production_bonus = {
+			production_cost_factor = -0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_general_inspector
+		name = GER_general_inspector
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+
+		position = { x=@tank_1_X y=@tank_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @tank_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@tank_2_X y=@tank_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+
+	#############################################################################################################################
+
+	#remove_trait = { mio_integrated_variant_turret_and_hulls }
+
+	remove_trait = { mio_standardize_turrets_and_hulls }
+
+	add_trait = {
+		token = mio_standardize_turrets_and_hulls_krupp
+		name = standardize_turrets_and_hulls
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+
+		all_parents = { mio_simplified_parts_and_systems }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_simplified_parts_and_systems
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+			super_heavy_tank_chassis
+		}
+
+		production_bonus = {
+			production_cost_factor = -0.04
+		}
+	}
+
+	#############################################################################################################################
+
+	override_trait = {
+		token = mio_enhanced_gun_laying_drives
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+		}
+	}
+
+	override_trait = {
+		token = mio_improved_gun_rammers
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+		}
+	}
+
+	override_trait = {
+		token = mio_engine_tuning
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+		}
+	}
+
+	override_trait = {
+		token = mio_weakspot_protection
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+		}
+	}
+
+	override_trait = {
+		token = mio_turbo_chargers
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_panzer_iv_tank
+		}
+	}
+}
+
+GER_man_organization = {
+	include = generic_modern_tank_organization
+	icon = GFX_idea_GER_MAN
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = { NOT = { has_country_flag = man_lost } }
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_light_tank
+		mio_cat_eq_all_modern_tank
+	}
+
+	research_categories = {
+		cat_light_armor
+		cat_modern_armor
+	}
+
+	initial_trait = {
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.15
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_improved_tooling_methods
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank
+			mio_cat_eq_all_modern_tank
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_turbo_chargers
+
+		position = { x = -1 y = 1 }
+	}
+
+	override_trait = {
+		token = mio_increased_fire_control_integration
+
+		position = { x = 0 y = 1 }
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank
+			mio_cat_eq_all_modern_tank
+		}
+	}
+
+	override_trait = {
+		token = mio_modernize_design_methods
+
+		position = { x = 2 y = 1 }
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_light_tank
+			mio_cat_eq_all_modern_tank
+		}
+	}
+
+	###
+
+	add_trait = {
+		token = mio_squeezebore_attachments
+		name = squeezebore_attachments
+		icon = GFX_generic_mio_trait_icon_hard_attack
+
+		all_parents = { mio_dedicated_rd_division }
+		position = { x = 1 y = 1 }
+		relative_position_id = mio_dedicated_rd_division
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		equipment_bonus = {
+			hard_attack = 0.05
+			ap_attack = 0.05
+		}
+	}
+
+	add_trait = {
+		token = mio_extra_white_phosphorus_rounds
+		name = extra_white_phosphorus_rounds
+		icon = GFX_generic_mio_trait_icon_smoke
+
+		all_parents = { mio_squeezebore_attachments }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_squeezebore_attachments
+		mutually_exclusive = { mio_extra_apcr_storage }
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		equipment_bonus = {
+			breakthrough = 0.05
+			soft_attack = 0.05
+		}
+	}
+
+	add_trait = {
+		token = mio_extra_apcr_storage
+		name = extra_apcr_storage
+		icon = GFX_generic_mio_trait_icon_apcr
+
+		all_parents = { mio_squeezebore_attachments }
+		position = { x = 1 y = 1 }
+		relative_position_id = mio_squeezebore_attachments
+		mutually_exclusive = { mio_extra_white_phosphorus_rounds }
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		equipment_bonus = {
+			ap_attack = 0.05
+			hard_attack = 0.05
+		}
+	}
+
+	###
+
+	add_trait = {
+		token = GER_general_inspector
+		name = GER_general_inspector
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @tank_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 1 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_alkett_organization = {
+	include = generic_tank_refurbishment_plant_organization
+	icon = GFX_idea_alkett
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		OR = {
+			FROM = { has_completed_focus = GER_reichswerke_hermann_goring }
+			FROM = { has_completed_focus = GER_contract_with_rheinmetal }
+		}
+	}
+
+	add_trait = {
+		token = GER_sturmgeschutz
+		name = GER_sturmgeschutz
+		icon = GFX_generic_mio_department_icon_medium_tank_destroyer
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+				has_completed_focus = GER_sturmgeschutz
+			}
+		}
+
+		limit_to_equipment_type = {
+			tank_ger_medium_chassis_assault_2
+			tank_ger_medium_chassis_assault_2_2
+			tank_ger_medium_chassis_assault_2_3
+			tank_ger_medium_chassis_td_2
+			tank_ger_medium_chassis_td_3_2
+		}
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.4
+		}
+	}
+
+	add_trait = {
+		token = GER_general_inspector
+		name = GER_general_inspector
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+
+		position = { x = 9 y = 1 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_general_inspector
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @tank_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_panzerprogramm
+		name = GER_panzerprogramm
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 9 y = 2 }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_panzerprogramm
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_bussing_organization = {
+	include = generic_armored_car_organization
+	icon = GFX_idea_bussing
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+	}
+}
+
+########  ##          ###    ##    ## ########  ######
+##     ## ##         ## ##   ###   ## ##       ##    ##
+##     ## ##        ##   ##  ####  ## ##       ##
+########  ##       ##     ## ## ## ## ######    ######
+##        ##       ######### ##  #### ##             ##
+##        ##       ##     ## ##   ### ##       ##    ##
+##        ######## ##     ## ##    ## ########  ######
+
+GER_messerschmitt_organization = {	#fighter - attacker
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_messerschmitt
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = messerschmitt_lost }
+		}
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_messerschmitt
+		medium_fighter_multirole_airframe
+	}
+
+	research_categories = {
+		cat_messerschmitt_planes
+		cat_attacker
+		cat_amerika_bomber
+	}
+
+	add_trait = {
+		token = GER_fighter_staff_committee
+		name = GER_fighter_staff_committee
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+
+		position = { x=@aircraft_1_X y=@aircraft_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_fighter_staff_committee
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @aircraft_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_jagernotprogram
+		name = GER_jagernotprogram
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@aircraft_2_X y=@aircraft_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_jagernotprogram
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+
+	###
+
+	add_trait = {
+		token = GER_mio_trait_heavy_fighter_production
+		name = GER_mio_trait_heavy_fighter_production
+		icon = GFX_generic_mio_department_icon_plane_heavy_fighter_engine
+
+		all_parents = { mio_simplified_parts_and_systems }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_simplified_parts_and_systems
+
+		available = {
+			has_space_for_mio_industry = yes
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_heavy_fighter_production_air_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@medium_fighter_multirole_airframe > 99 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_mio_trait_heavy_factories
+		name = GER_mio_trait_heavy_factories
+		icon = GFX_generic_mio_department_icon_facilities
+
+		all_parents = { GER_mio_trait_heavy_fighter_production }
+		position = { x = 0 y = 1 }
+		relative_position_id = GER_mio_trait_heavy_fighter_production
+
+		available = {
+			has_war_economy = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_heavy_fighter_production_air_2_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@medium_fighter_multirole_airframe > 199 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+			FROM = {
+				mio_aluminium_refinery_1 = yes
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_mio_trait_major_supply_chain
+		name = GER_mio_trait_major_supply_chain
+		icon = GFX_generic_mio_trait_icon_resources
+
+		all_parents = { GER_mio_trait_heavy_factories }
+		position = { x = 0 y = 1 }
+		relative_position_id = GER_mio_trait_heavy_factories
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_heavy_fighter_production_air_3_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@medium_fighter_multirole_airframe > 299 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+
+		production_bonus = {
+			production_resource_need_factor = -0.1
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_mass_plane_production
+		position = { x = 0 y = 1 }
+
+		available = {
+			has_partial_mobilization = yes
+			has_space_for_mio_industry = yes
+		}
+	}
+
+	override_trait = {
+		token = mio_modular_construction
+
+		available = {
+			has_war_economy = yes
+			has_space_for_mio_industry = yes
+		}
+	}
+
+	override_trait = {
+		token = mio_advanced_smelting_and_tools
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+		}
+	}
+
+	override_trait = {
+		token = mio_improved_gyroscopes
+		name = improved_gyroscopes
+		icon = GFX_generic_mio_trait_icon_improved_gyroscopes
+
+		equipment_bonus = {
+			air_attack = 0.05
+			air_ground_attack = 0.1
+		}
+	}
+
+	###
+
+	add_trait = {
+		token = mio_prototype_factories
+		name = prototype_factories
+		icon = GFX_generic_mio_department_icon_facilities
+
+		all_parents = { mio_improved_gyroscopes }
+		position = { x = -2 y = 1 }
+		relative_position_id = mio_improved_gyroscopes
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_tech = ger_fighter_ad_tech_6
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.02
+		}
+	}
+
+	trait = {
+		token = GER_mio_trait_advanced_fighter_manufaturing
+		name = GER_mio_trait_advanced_fighter_manufaturing
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		any_parent = { mio_reinforced_hardpoints mio_larger_fuel_capacity }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_larger_fuel_capacity
+
+		available = {
+			has_total_mobilization = yes
+			has_space_for_mio_industry = yes
+			FROM = {
+				has_tech = ger_fighter_ad_tech_7
+				has_tech = ger_heavy_fighter_ad_tech_2
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_heavy_fighter_production_air_3_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@medium_fighter_multirole_airframe > 299 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+			production_cost_factor = -0.05
+		}
+	}
+
+	###
+}
+
+GER_focke_wulf_organization = {		#Multirole - patrol - scout
+	include = generic_light_multi_role_aircraft_organization
+	icon = GFX_idea_focke_wulf
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = focke_wulf_lost }
+		}
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_focke_wulf
+		large_maritime_patrol_airframe
+		#mio_cat_eq_all_focke_wulf_scout
+	}
+
+	research_categories = {
+		cat_focke_wulf_planes
+		patrol_bomber
+		#cat_focke_wulf_scout_planes
+		cat_amerika_bomber
+	}
+
+	add_trait = {
+		token = GER_fighter_staff_committee
+		name = GER_fighter_staff_committee
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+
+		position = { x=@aircraft_1_X y=@aircraft_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_fighter_staff_committee
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @aircraft_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = mio_high_speed_torpedo_release
+		name = high_speed_torpedo_release
+		icon = GFX_generic_mio_trait_icon_torpedo_attack
+
+		any_parent = { mio_reinforced_hardpoints mio_high_powered_engine_production }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_reinforced_hardpoints
+
+		limit_to_equipment_type = {
+			maritime_patrol_plane
+		}
+
+		equipment_bonus = {
+			naval_strike_attack = 0.1
+		}
+	}
+
+	add_trait = {
+		token = mio_radio_navigation_systems
+		name = radio_navigation_systems
+		icon = GFX_generic_mio_trait_icon_mio_radio_navigation
+
+		any_parent = { mio_reinforced_hardpoints mio_high_powered_engine_production }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_high_powered_engine_production
+
+		limit_to_equipment_type = {
+			maritime_patrol_plane
+		}
+
+		equipment_bonus = {
+			air_bombing = 0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_jagernotprogram
+		name = GER_jagernotprogram
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@aircraft_2_X y=@aircraft_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_jagernotprogram
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_junkers_organization = {		#CAS - Strike - Transport
+	include = generic_cas_aircraft_organization
+	icon = GFX_idea_junkers
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = junkers_lost }
+		}
+	}
+
+	equipment_type = {
+		small_bomber_airframe
+		mio_cat_eq_all_junkers_bombers
+		mio_cat_eq_all_junkers_strat_bombers
+		mio_cat_eq_all_junkers_heavy_fighters
+		transport_plane_equipment
+		cv_small_bomber_airframe
+		cv_small_naval_bomber_airframe
+	}
+
+	research_categories = {
+		cas_bomber
+		naval_cas
+		naval_bomber
+		cat_junkers_planes
+		cat_transport
+		cat_amerika_bomber
+	}
+
+	add_trait = {
+		token = GER_mio_trait_psychological_warfare
+		name = GER_mio_trait_psychological_warfare
+
+		icon = GFX_generic_mio_department_icon_tank_general_spg
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }
+
+		limit_to_equipment_type = { small_bomber_airframe }
+		equipment_bonus = {
+			air_ground_attack = 0.1
+		}
+	}
+
+	add_trait = {
+		token = mio_high_speed_torpedo_release
+		name = high_speed_torpedo_release
+		icon = GFX_generic_mio_trait_icon_torpedo_attack
+
+		any_parent = { mio_reinforced_hardpoints mio_improved_wing_designs }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_reinforced_hardpoints
+
+		equipment_bonus = {
+			naval_strike_attack = 0.1
+		}
+	}
+
+	add_trait = {
+		token = mio_radio_navigation_systems
+		name = radio_navigation_systems
+		icon = GFX_generic_mio_trait_icon_mio_radio_navigation
+
+		any_parent = { mio_reinforced_hardpoints mio_improved_wing_designs }
+		position = { x = 0 y = 1 }
+		relative_position_id = mio_improved_wing_designs
+
+		equipment_bonus = {
+			air_bombing = 0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_fighter_staff_committee
+		name = GER_fighter_staff_committee
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+
+		position = { x=@aircraft_1_X y=@aircraft_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_fighter_staff_committee
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @aircraft_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_jagernotprogram
+		name = GER_jagernotprogram
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@aircraft_2_X y=@aircraft_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_jagernotprogram
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_standardized_components
+
+		position = { x = 5 y = 0 }
+	}
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		position = { x = 0 y = 1 }
+	}
+
+	###
+
+	add_trait = {
+		token = GER_mio_trait_fast_bomber_production
+		name = GER_mio_trait_fast_bomber_production
+		icon = GFX_generic_mio_department_icon_plane_heavy_fighter_engine
+
+		position = { x = 3 y = 0 }
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_fast_bomber_production_air_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@fast_bomber_airframe > 99 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_2 = yes
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+
+	add_trait = {
+		token = GER_mio_trait_heavy_factories
+		name = GER_mio_trait_heavy_factories
+		icon = GFX_generic_mio_department_icon_facilities
+
+		all_parents = { GER_mio_trait_fast_bomber_production }
+		position = { x = 0 y = 1 }
+		relative_position_id = GER_mio_trait_fast_bomber_production
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = GER_mio_trait_fast_bomber_production_air_2_tt
+				}
+				hidden_trigger = {
+					check_variable = { num_deployed_planes_with_type@fast_bomber_airframe > 299 }
+				}
+			}
+		}
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_3 = yes
+			}
+			FROM = {
+				mio_aluminium_refinery_1 = yes
+			}
+		}
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_junkers_bombers
+			mio_cat_eq_all_junkers_heavy_fighters
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.3
+		}
+	}
+
+	###
+
+	override_trait = {
+		token = mio_common_parts_usage
+
+		all_parents = { GER_mio_trait_heavy_factories }
+		position = { x = 0 y = 1 }
+		relative_position_id = GER_mio_trait_heavy_factories
+
+		on_complete = {
+			FROM = {
+				mio_military_factory_4 = yes
+			}
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+}
+
+GER_dornier_organization = {		#Strike Bombers - Heavy Fighters
+	include = generic_medium_aircraft_organization
+	icon = GFX_idea_dornier
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = dornier_lost }
+		}
+	}
+	equipment_type = {
+		mio_cat_eq_all_dornier_bombers
+		mio_cat_eq_all_dornier_heavy_fighters
+	}
+
+	research_categories = {
+		cat_dornier_planes
+	}
+
+	# remove_trait = { generic_mio_trait_multi_role_transport }
+
+	add_trait = {
+		token = GER_fighter_staff_committee
+		name = GER_fighter_staff_committee
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+
+		position = { x=@aircraft_1_X y=@aircraft_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_fighter_staff_committee
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @aircraft_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_jagernotprogram
+		name = GER_jagernotprogram
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@aircraft_2_X y=@aircraft_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_jagernotprogram
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+}
+
+GER_heinkel_organization = {		#Medium - Heavy bombers - Transport
+	include = generic_heavy_aircraft_organization
+	icon = GFX_idea_heinkel
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = heinkel_lost }
+		}
+	}
+	equipment_type = {
+		mio_cat_eq_all_heinkel_bombers
+		mio_cat_eq_all_heinkel_strat_bombers
+	}
+
+	research_categories = {
+		cat_heinkel_planes
+	}
+
+	add_trait = {
+		token = GER_fighter_staff_committee
+		name = GER_fighter_staff_committee
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+
+		position = { x=@aircraft_1_X y=@aircraft_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_fighter_staff_committee
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = @aircraft_production_capacity_factor
+		}
+	}
+
+	add_trait = {
+		token = GER_jagernotprogram
+		name = GER_jagernotprogram
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=@aircraft_2_X y=@aircraft_2_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_jagernotprogram
+			}
+		}
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+	}
+
+	###
+
+	add_trait = {
+		token = mio_improved_gyroscopes
+		name = improved_gyroscopes
+		icon = GFX_generic_mio_trait_icon_improved_gyroscopes
+
+		any_parent = { mio_dedicated_rd_division }
+		position = { x = -1 y = 1 }
+		relative_position_id = mio_dedicated_rd_division
+
+		equipment_bonus = {
+			air_ground_attack = 0.05
+			air_attack = 0.05
+		}
+	}
+
+	override_trait = {
+		token = mio_variable_dihedral
+		position = { x = 1 y = 1 }
+	}
+
+	override_trait = {
+		token = mio_reinforced_wing_fuselage_braces
+
+		any_parent = { mio_improved_gyroscopes mio_variable_dihedral }
+		position = { x = 1 y = 1 }
+		relative_position_id = mio_improved_gyroscopes
+	}
+
+	###
+
+	override_trait = {
+		token = mio_mass_plane_production
+
+		limit_to_equipment_type = {
+			mio_cat_eq_all_heinkel_bombers
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.3
+		}
+	}
+
+	override_trait = {
+		token = mio_heavy_aircraft_factories
+
+		production_bonus = {
+			production_cost_factor = -0.02
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+GER_ago_flugzeugwerke_organization = {		#Multirole - patrol - scout
+	include = generic_light_recon_aircraft_organization
+	icon = GFX_idea_ago_flugzeugwerke
+
+	allowed = {
+		original_tag = GER
+	}
+	available = {
+		FROM = {
+			NOT = { has_country_flag = focke_wulf_lost }
+		}
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_ago_scout
+	}
+
+	research_categories = {
+		cat_ago_scout_planes
+	}
+}
+
+##     ##    ###    ######## ######## ########  #### ######## ##
+###   ###   ## ##      ##    ##       ##     ##  ##  ##       ##
+#### ####  ##   ##     ##    ##       ##     ##  ##  ##       ##
+## ### ## ##     ##    ##    ######   ########   ##  ######   ##
+##     ## #########    ##    ##       ##   ##    ##  ##       ##
+##     ## ##     ##    ##    ##       ##    ##   ##  ##       ##
+##     ## ##     ##    ##    ######## ##     ## #### ######## ########
+
+GER_mauser_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_mauser
+
+	allowed = {
+		original_tag = GER
+	}
+}
+
+GER_ggl_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_ggl
+
+	allowed = {
+		original_tag = GER
+	}
+}
+
+GER_rheinmetall_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_rheinmetall
+
+	allowed = {
+		original_tag = GER
+	}
+
+	add_trait = {
+		token = GER_mio_trait_merge_with_borsig
+		name = GER_mio_trait_merge_with_borsig
+		icon = GFX_generic_mio_department_icon_tank_general_weapons
+		special_trait_background = yes
+
+		position = { x=@materiel_1_X y=@materiel_1_Y }
+
+		available = {
+			FROM = {
+				has_completed_focus = GER_mobilize_the_workforce
+			}
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+			production_efficiency_gain_factor = 0.01
+		}
+		organization_modifier = {
+			military_industrial_organization_size_up_requirement = -0.1
+		}
+	}
+}
+
+GER_opel_organization = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_opel
+
+	allowed = {
+			original_tag = GER
+	}
+
+	add_trait = {
+		token = GER_mio_trait_hanomag
+		name = GER_mio_trait_hanomag
+		icon = GFX_generic_mio_department_icon_mechanized_hull
+		special_trait_background = yes
+
+		position = { x=@materiel_1_X y=@materiel_1_Y }
+		visible = {
+			FROM = {original_tag = GER}
+		}
+
+		available = {
+			if = {
+				limit = { FROM = {original_tag = GER} }
+				FROM = {
+					has_completed_focus = GER_order_the_sonderkraftfahrzeug
+				}
+			}
+		}
+
+		limit_to_equipment_type = { ger_mechanized_equipment_1 ger_mechanized_equipment_2 ger_mechanized_equipment_3 ger_mechanized_equipment_4 }
+
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+	}
+
+	add_trait = {
+		token = GER_mio_trait_demag
+		name = GER_mio_trait_demag
+		icon = GFX_generic_mio_department_icon_mechanized_production
+		special_trait_background = yes
+
+		position = { x=@materiel_2_X y=@materiel_2_Y }
+		visible = {
+			FROM = {original_tag = GER}
+		}
+		available = {
+			if = {
+				limit = { FROM = {original_tag = GER} }
+				FROM = {
+					has_completed_focus = GER_order_the_sonderkraftfahrzeug
+				}
+			}
+		}
+
+		limit_to_equipment_type = { ger_mechanized_equipment_6 ger_mechanized_equipment_7 }
+
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+	}
+}
+
+ ######  ##     ## #### ########   ######
+##    ## ##     ##  ##  ##     ## ##    ##
+##       ##     ##  ##  ##     ## ##
+ ######  #########  ##  ########   ######
+	  ## ##     ##  ##  ##              ##
+##    ## ##     ##  ##  ##        ##    ##
+ ######  ##     ## #### ##         ######
+
+GER_deutsche_werke_organization = {
+	include = generic_heavy_task_force_ship_organization
+	icon = GFX_idea_deutsche_werke
+
+	allowed = {
+		original_tag = GER
+	}
+}
+
+GER_kriegsmarinewerft_organization = {
+	include = generic_heavy_battle_line_ship_organization
+	icon = GFX_idea_kriegsmarinewerft
+
+	allowed = {
+		original_tag = GER
+	}
+}
+
+GER_germaniawerft_organization = {
+	include = generic_medium_ship_organization
+	icon = GFX_idea_germaniawerft
+
+	allowed = {
+		original_tag = GER
+	}
+	#equipment_type = {
+	#	mio_cat_eq_all_carrier
+	#	mio_cat_eq_all_battleships
+	#	ship_hull_heavy_cruiser
+	#	screen_ship
+	#}
+	#research_categories = {
+	#	ff_tech
+	#	dd_tech
+	#	cl_tech
+	#	ca_tech
+	#	bb_tech
+	#	bc_tech
+	#	ship_modules_tech
+	#}
+}
+
+GER_blohm_und_voss_organization = {
+	include = generic_light_ship_organization
+	icon = GFX_idea_blohm_und_voss
+
+	allowed = {
+		original_tag = GER
+	}
+}
+
+GER_ag_weser_organization = {
+	include = generic_submarine_organization
+	icon = GFX_idea_ag_weser
+
+	allowed = {
+		original_tag = GER
+	}
+}

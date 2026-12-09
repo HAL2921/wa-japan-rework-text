@@ -1,0 +1,3403 @@
+@MAN_HUNT_BANDITS_EQUIPMENT_COST_TRIGGER = 499
+@MAN_HUNT_BANDITS_EQUIPMENT_COST_EFFECT = -500
+
+MAN_banditry_category = {
+
+	MAN_pacify_bandits_in_heilungkiang = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_country_flag = MAN_heilungkiang_bandits
+			divisions_in_state = {
+				state = 714
+				size > 5
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 714 } }
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 714
+					size > 5
+				}
+			}
+		}
+
+		visible = {
+			NOT = { has_active_mission = MAN_maintain_heilungkiang_control }
+			has_country_flag = MAN_heilungkiang_bandits
+		}
+
+		complete_effect = {
+			activate_mission = MAN_maintain_heilungkiang_control
+			custom_effect_tooltip = MAN_pacify_bandits_mission_explanation
+		}
+	}
+
+	MAN_hunt_down_heilungkiang_bandits = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_equipment = { infantry_equipment > @MAN_HUNT_BANDITS_EQUIPMENT_COST_TRIGGER }
+			has_country_flag = MAN_heilungkiang_bandits
+		}
+
+		cost = 0
+
+		highlight_states = { highlight_state_targets = { state = 714 } }
+		visible = {
+			has_country_flag = MAN_heilungkiang_bandits
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 714
+					size < 6
+				}
+			}
+		}
+
+		complete_effect = {
+			add_manpower = -1000
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = @MAN_HUNT_BANDITS_EQUIPMENT_COST_EFFECT
+			}
+
+			army_experience = 10
+
+			remove_mission = MAN_maintain_heilungkiang_control
+			clr_country_flag = MAN_heilungkiang_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_maintain_heilungkiang_control = {
+
+		icon = generic_civil_support
+
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = MAN_main_control_timer?180
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			divisions_in_state = {
+				state = 714
+				size < 6
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 714 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		timeout_effect = {
+			army_experience = 10
+			clr_country_flag = MAN_heilungkiang_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_pacify_bandits_in_hsingan = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_country_flag = MAN_hsingan_bandits
+			divisions_in_state = {
+				state = 951
+				size > 5
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 951 } }
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 951
+					size > 5
+				}
+			}
+		}
+
+		visible = {
+			NOT = { has_active_mission = MAN_maintain_hsingan_control }
+			has_country_flag = MAN_hsingan_bandits
+		}
+
+
+		complete_effect = {
+			activate_mission = MAN_maintain_hsingan_control
+			custom_effect_tooltip = MAN_pacify_bandits_mission_explanation
+		}
+	}
+
+	MAN_hunt_down_hsingan_bandits = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_equipment = { infantry_equipment > @MAN_HUNT_BANDITS_EQUIPMENT_COST_TRIGGER }
+			has_country_flag = MAN_hsingan_bandits
+		}
+
+		cost = 0
+
+		highlight_states = { highlight_state_targets = { state = 951 } }
+		visible = {
+			has_country_flag = MAN_hsingan_bandits
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 951
+					size < 6
+				}
+			}
+		}
+
+		complete_effect = {
+			add_manpower = -1000
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = @MAN_HUNT_BANDITS_EQUIPMENT_COST_EFFECT
+			}
+
+			army_experience = 10
+
+			remove_mission = MAN_maintain_hsingan_control
+			clr_country_flag = MAN_hsingan_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_maintain_hsingan_control = {
+
+		icon = generic_civil_support
+
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = MAN_main_control_timer?180
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			divisions_in_state = {
+				state = 951
+				size < 6
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 951 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		timeout_effect = {
+			army_experience = 10
+			clr_country_flag = MAN_hsingan_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_pacify_bandits_in_hulunbuir = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_country_flag = MAN_hulunbuir_bandits
+			divisions_in_state = {
+				state = 761
+				size > 5
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 761 } }
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 761
+					size > 5
+				}
+			}
+		}
+
+		visible = {
+			NOT = { has_active_mission = MAN_maintain_hulunbuir_control }
+			has_country_flag = MAN_hulunbuir_bandits
+		}
+
+		complete_effect = {
+			activate_mission = MAN_maintain_hulunbuir_control
+			custom_effect_tooltip = MAN_pacify_bandits_mission_explanation
+		}
+	}
+
+	MAN_hunt_down_hulunbuir_bandits = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_equipment = { infantry_equipment > @MAN_HUNT_BANDITS_EQUIPMENT_COST_TRIGGER }
+			has_country_flag = MAN_hulunbuir_bandits
+		}
+
+		cost = 0
+
+		highlight_states = { highlight_state_targets = { state = 761 } }
+		visible = {
+			has_country_flag = MAN_hulunbuir_bandits
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 761
+					size < 6
+				}
+			}
+		}
+
+		complete_effect = {
+			add_manpower = -1000
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = @MAN_HUNT_BANDITS_EQUIPMENT_COST_EFFECT
+			}
+
+			army_experience = 10
+
+			remove_mission = MAN_maintain_hulunbuir_control
+			clr_country_flag = MAN_hulunbuir_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_maintain_hulunbuir_control = {
+
+		icon = generic_civil_support
+
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = MAN_main_control_timer?180
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			divisions_in_state = {
+				state = 761
+				size < 6
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 761 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		timeout_effect = {
+			army_experience = 10
+			clr_country_flag = MAN_hulunbuir_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_pacify_bandits_in_hokiang = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_country_flag = MAN_hokiang_bandits
+			divisions_in_state = {
+				state = 942
+				size > 5
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 942 } }
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 942
+					size > 5
+				}
+			}
+		}
+
+		visible = {
+			NOT = { has_active_mission = MAN_maintain_hokiang_control }
+			has_country_flag = MAN_hokiang_bandits
+		}
+
+		complete_effect = {
+			activate_mission = MAN_maintain_hokiang_control
+			custom_effect_tooltip = MAN_pacify_bandits_mission_explanation
+		}
+	}
+
+	MAN_hunt_down_hokiang_bandits = {
+
+		icon = generic_oppression
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_pacify_the_countryside
+			has_equipment = { infantry_equipment > @MAN_HUNT_BANDITS_EQUIPMENT_COST_TRIGGER }
+			has_country_flag = MAN_hokiang_bandits
+		}
+
+		cost = 0
+
+		highlight_states = { highlight_state_targets = { state = 942 } }
+		visible = {
+			has_country_flag = MAN_hokiang_bandits
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 200
+				divisions_in_state = {
+					state = 942
+					size < 6
+				}
+			}
+		}
+
+		complete_effect = {
+			add_manpower = -1000
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = @MAN_HUNT_BANDITS_EQUIPMENT_COST_EFFECT
+			}
+
+			army_experience = 10
+
+			remove_mission = MAN_maintain_hokiang_control
+			clr_country_flag = MAN_hokiang_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	MAN_maintain_hokiang_control = {
+
+		icon = generic_civil_support
+
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = MAN_main_control_timer?180
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			divisions_in_state = {
+				state = 942
+				size < 6
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 942 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		timeout_effect = {
+			army_experience = 10
+			clr_country_flag = MAN_hokiang_bandits
+			MAN_banditry_down = yes
+		}
+	}
+
+	######
+
+	MAN_bandit_raids = {
+
+		icon = generic_civil_support
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			NOT = {
+				has_idea = MAN_banditry_1
+				has_idea = MAN_banditry_2
+				has_idea = MAN_banditry_3
+				has_idea = MAN_banditry_4
+			}
+		}
+
+		days_mission_timeout = 120
+
+		activation = {
+			OR = {
+				has_idea = MAN_banditry_1
+				has_idea = MAN_banditry_2
+				has_idea = MAN_banditry_3
+				has_idea = MAN_banditry_4
+			}
+		}
+
+		visible = {
+
+		}
+
+		fixed_random_seed = no
+
+		fire_only_once = no
+
+		is_good = no
+
+		timeout_effect = {
+			random_list = {
+				25 = {
+					country_event = wtt_manchukou_bandit_sabotage.21
+				}
+				25 = {
+					country_event = wtt_manchukou_bandit_sabotage.22
+				}
+				25 = {
+					country_event = wtt_manchukou_bandit_sabotage.23
+				}
+				25 = {
+
+				}
+			}
+		}
+	}
+	#MAN_recruit_bandits_north = {
+	#	icon = generic_civil_support
+	#	allowed = {
+	#		tag = MAN
+	#	}
+	#	available = {
+	#		has_country_flag = MAN_northern_bandits
+	#		has_completed_focus = MAN_bolster_nationalism
+	#	}
+	#	visible = {
+	#		has_country_flag = MAN_northern_bandits
+	#	}
+	#	ai_will_do = {
+	#		factor = 10
+	#	}
+	#	cost = 50
+	#	complete_effect = {
+	#		if = {
+	#			limit = {
+	#				not = {
+	#					has_country_flag = MAN_bandits_recruited
+	#				}
+	#			}
+	#			division_template = {
+	#				name = "Redemption Army"
+	#				priority = 1
+	#				is_locked = yes
+	#				division_names_group = MAN_CAV_01
+	#				regiments = {
+	#					cavalry = { x = 0 y = 0 }
+	#					cavalry = { x = 0 y = 1 }
+	#					cavalry = { x = 0 y = 2 }
+	#
+	#					cavalry = { x = 1 y = 0 }
+	#					cavalry = { x = 1 y = 1 }
+	#					cavalry = { x = 1 y = 2 }
+	#				}
+	#			}
+	#			set_country_flag = MAN_bandits_recruited
+	#		}
+	#		random_owned_controlled_state = {
+	#			limit = { ROOT = { has_full_control_of_state = PREV } }
+	#			prioritize = { 714 }
+	#			create_unit = {
+	#				division = "name = \"1. Northern Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#			create_unit = {
+	#				division = "name = \"2. Northern Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#		}
+	#		clr_country_flag = MAN_northern_bandits
+	#		if = {
+	#			limit = {
+	#				NOT = { has_country_flag = MAN_eastern_bandits }
+	#				NOT = { has_country_flag = MAN_western_bandits }
+	#			}
+	#			remove_ideas = MAN_banditry
+	#		}
+	#	}
+	#}
+	#MAN_recruit_bandits_west = {
+	#	icon = generic_civil_support
+	#	allowed = {
+	#		tag = MAN
+	#	}
+	#	available = {
+	#		has_country_flag = MAN_western_bandits
+	#		has_completed_focus = MAN_bolster_nationalism
+	#	}
+	#	visible = {
+	#		has_country_flag = MAN_western_bandits
+	#	}
+	#	ai_will_do = {
+	#		factor = 10
+	#	}
+	#	cost = 50
+	#	complete_effect = {
+	#		if = {
+	#			limit = {
+	#				not = {
+	#					has_country_flag = MAN_bandits_recruited
+	#				}
+	#			}
+	#			division_template = {
+	#				name = "Redemption Army"
+	#				priority = 1
+	#				is_locked = yes
+	#				division_names_group = MAN_CAV_01
+	#				regiments = {
+	#					cavalry = { x = 0 y = 0 }
+	#					cavalry = { x = 0 y = 1 }
+	#					cavalry = { x = 0 y = 2 }
+	#
+	#					cavalry = { x = 1 y = 0 }
+	#					cavalry = { x = 1 y = 1 }
+	#					cavalry = { x = 1 y = 2 }
+	#				}
+	#			}
+	#			set_country_flag = MAN_bandits_recruited
+	#		}
+	#		random_owned_controlled_state = {
+	#			limit = { ROOT = { has_full_control_of_state = PREV } }
+	#			prioritize = { 761 }
+	#			create_unit = {
+	#				division = "name = \"1. Western Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#			create_unit = {
+	#				division = "name = \"2. Western Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#		}
+	#		clr_country_flag = MAN_western_bandits
+	#		if = {
+	#			limit = {
+	#				NOT = { has_country_flag = MAN_eastern_bandits }
+	#				NOT = { has_country_flag = MAN_northern_bandits }
+	#			}
+	#			remove_ideas = MAN_banditry
+	#		}
+	#	}
+	#}
+	#MAN_recruit_bandits_east = {
+	#	icon = generic_civil_support
+	#	allowed = {
+	#		tag = MAN
+	#	}
+	#	available = {
+	#		has_country_flag = MAN_eastern_bandits
+	#		has_completed_focus = MAN_bolster_nationalism
+	#	}
+	#	visible = {
+	#		has_country_flag = MAN_eastern_bandits
+	#	}
+	#	ai_will_do = {
+	#		factor = 10
+	#	}
+	#	cost = 50
+	#	complete_effect = {
+	#		if = {
+	#			limit = {
+	#				not = {
+	#					has_country_flag = MAN_bandits_recruited
+	#				}
+	#			}
+	#			division_template = {
+	#				name = "Redemption Army"
+	#				priority = 1
+	#				is_locked = yes
+	#				division_names_group = MAN_CAV_01
+	#				regiments = {
+	#					cavalry = { x = 0 y = 0 }
+	#					cavalry = { x = 0 y = 1 }
+	#					cavalry = { x = 0 y = 2 }
+	#
+	#					cavalry = { x = 1 y = 0 }
+	#					cavalry = { x = 1 y = 1 }
+	#					cavalry = { x = 1 y = 2 }
+	#				}
+	#			}
+	#			set_country_flag = MAN_bandits_recruited
+	#		}
+	#		random_owned_controlled_state = {
+	#			limit = { ROOT = { has_full_control_of_state = PREV } }
+	#			prioritize = { 942 }
+	#			create_unit = {
+	#				division = "name = \"1. Eastern Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#			create_unit = {
+	#				division = "name = \"2. Eastern Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#		}
+	#		clr_country_flag = MAN_eastern_bandits
+	#		if = {
+	#			limit = {
+	#				NOT = { has_country_flag = MAN_western_bandits }
+	#				NOT = { has_country_flag = MAN_northern_bandits }
+	#			}
+	#			remove_ideas = MAN_banditry
+	#		}
+	#	}
+	#}
+	#MAN_recruit_bandits_generic = {
+	#	icon = generic_civil_support
+	#	allowed = {
+	#		tag = MAN
+	#	}
+	#	available = {
+	#	}
+	#	visible = {
+	#		has_completed_focus = MAN_bolster_nationalism
+	#	}
+	#	ai_will_do = {
+	#		factor = 10
+	#	}
+	#	cost = 50
+	#	fire_only_once = yes
+	#	complete_effect = {
+	#		if = {
+	#			limit = {
+	#				not = {
+	#					has_country_flag = MAN_bandits_recruited
+	#				}
+	#			}
+	#			division_template = {
+	#				name = "Redemption Army"
+	#				priority = 1
+	#				is_locked = yes
+	#				division_names_group = MAN_CAV_01
+	#				regiments = {
+	#					cavalry = { x = 0 y = 0 }
+	#					cavalry = { x = 0 y = 1 }
+	#					cavalry = { x = 0 y = 2 }
+	#
+	#					cavalry = { x = 1 y = 0 }
+	#					cavalry = { x = 1 y = 1 }
+	#					cavalry = { x = 1 y = 2 }
+	#				}
+	#			}
+	#			set_country_flag = MAN_bandits_recruited
+	#		}
+	#		random_owned_controlled_state = {
+	#			limit = { ROOT = { has_full_control_of_state = PREV } }
+	#			prioritize = { 328 }
+	#			create_unit = {
+	#				division = "name = \"1. Manchu Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#			create_unit = {
+	#				division = "name = \"2. Manchu Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#			create_unit = {
+	#				division = "name = \"3. Manchu Redemption Army\" division_template = \"Redemption Army\" start_experience_factor = 0.5"
+	#				owner = MAN
+	#			}
+	#		}
+	#	}
+	#}
+	#MAN_release_bandits = {
+	#	icon = generic_civil_support
+	#	allowed = {
+	#		tag = MAN
+	#	}
+	#	available = {
+	#
+	#	}
+	#	visible = {
+	#		has_country_flag = MAN_bandits_recruited
+	#	}
+	#	ai_will_do = {
+	#		factor = 1
+	#		modifier = {
+	#			OR = {
+	#				not = {
+	#					has_completed_focus = MAN_independence_war
+	#				}
+	#				has_war = yes
+	#			}
+	#			factor = 0
+	#		}
+	#	}
+	#	cost = 0
+	#
+	#	complete_effect = {
+	#		add_manpower = 10000
+	#		delete_unit_template_and_units = { division_template = "Redemption Army" }
+	#		clr_country_flag = MAN_bandits_recruited
+	#	}
+	#}
+}
+
+MAN_manchu_soviet_category = {
+
+	MAN_raid_chita = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+			has_completed_focus = MAN_form_raiding_parties
+			divisions_in_state = { state = 951 size > 3 }
+			army_manpower_in_state = { state = 951 amount > 38999 }
+			NOT = { SOV = { divisions_in_state = { state = 563 size > 4 } } }
+			NOT = { SOV = { army_manpower_in_state = { state = 563 amount > 64999 } } }
+			NOT = {
+				has_country_flag = MAN_raid_otw
+			}
+		}
+
+		visible = {
+			has_completed_focus = MAN_form_raiding_parties
+		}
+
+		highlight_states = { highlight_state_targets = { state = 563 } }
+
+		cost = 10
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_raid_otw
+				SOV = { activate_mission = SOV_chita_raid_underway }
+			}
+			activate_mission = MAN_chita_raid_launched
+		}
+	}
+
+	MAN_chita_raid_launched = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			OR = {
+				divisions_in_state = { state = 951 size < 5 }
+				army_manpower_in_state = { state = 951 amount < 39001 }
+				AND = {
+					SOV = { divisions_in_state = { state = 563 size > 4 } }
+					SOV = { army_manpower_in_state = { state = 563 amount > 64999 } }
+				}
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 563 } }
+
+		is_good = yes
+
+		cancel_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.803
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.802
+			effect_tooltip = {
+				army_experience = 25
+				economy_fatigue_level_down_1 = yes
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					563 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					SOV = { add_stability = -0.01 }
+					563 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SOV_chita_raid_underway = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			divisions_in_state = { state = 563 size > 4 }
+			army_manpower_in_state = { state = 563 amount > 64999 }
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		highlight_states = { highlight_state_targets = { state = 563 } }
+
+		is_good = no
+
+		complete_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.804
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.802
+			effect_tooltip = {
+				MAN = {
+					army_experience = 25
+					economy_fatigue_level_down_1 = yes
+				}
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					563 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					add_stability = -0.01
+					563 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	MAN_raid_amur = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+			has_completed_focus = MAN_form_raiding_parties
+			divisions_in_state = { state = 714 size > 2 }
+			army_manpower_in_state = { state = 714 amount > 38999 }
+			NOT = { SOV = { divisions_in_state = { state = 561 size > 3 } } }
+			NOT = { SOV = { army_manpower_in_state = { state = 561 amount > 51999 } } }
+			NOT = {
+				has_country_flag = MAN_raid_otw
+			}
+		}
+
+		visible = {
+			has_completed_focus = MAN_form_raiding_parties
+		}
+
+		highlight_states = { highlight_state_targets = { state = 561 } }
+
+		cost = 10
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_raid_otw
+				SOV = { activate_mission = SOV_amur_raid_underway }
+			}
+			activate_mission = MAN_amur_raid_launched
+		}
+	}
+
+	MAN_amur_raid_launched = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			OR = {
+				divisions_in_state = { state = 714 size < 4 }
+				army_manpower_in_state = { state = 714 amount < 39001 }
+				AND = {
+					SOV = { divisions_in_state = { state = 561 size > 3 } }
+					SOV = { army_manpower_in_state = { state = 561 amount > 51999 } }
+				}
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 561 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		cancel_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.806
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.805
+			effect_tooltip = {
+				army_experience = 25
+				economy_fatigue_level_down_1 = yes
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					561 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					SOV = { add_stability = -0.01 }
+					561 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SOV_amur_raid_underway = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			divisions_in_state = { state = 561 size > 3 }
+			army_manpower_in_state = { state = 561 amount > 51999 }
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		highlight_states = { highlight_state_targets = { state = 561 } }
+
+		visible = {
+
+		}
+
+		is_good = no
+
+		complete_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.807
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.805
+			effect_tooltip = {
+				MAN = {
+					army_experience = 25
+					economy_fatigue_level_down_1 = yes
+				}
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					561 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					add_stability = -0.01
+					561 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	MAN_raid_birobidzhan = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+			has_completed_focus = MAN_form_raiding_parties
+			divisions_in_state = { state = 714 size > 5 }
+			army_manpower_in_state = { state = 714 amount > 77999 }
+			NOT = { SOV = { divisions_in_state = { state = 657 size > 6 } } }
+			NOT = { SOV = { army_manpower_in_state = { state = 657 amount > 90999 } } }
+			NOT = {
+				has_country_flag = MAN_raid_otw
+			}
+		}
+
+		visible = {
+			has_completed_focus = MAN_form_raiding_parties
+		}
+
+		highlight_states = { highlight_state_targets = { state = 657 } }
+
+		cost = 10
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_raid_otw
+				SOV = { activate_mission = SOV_birobidzhan_raid_underway }
+			}
+			activate_mission = MAN_birobidzhan_raid_launched
+		}
+	}
+
+	MAN_birobidzhan_raid_launched = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			OR = {
+				divisions_in_state = { state = 714 size < 7 }
+				army_manpower_in_state = { state = 714 amount < 78001 }
+				AND = {
+					SOV = { divisions_in_state = { state = 657 size > 6 } }
+					SOV = { army_manpower_in_state = { state = 657 amount > 90999 } }
+				}
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 657 } }
+
+		is_good = yes
+
+		cancel_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.809
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.808
+			effect_tooltip = {
+				army_experience = 25
+				economy_fatigue_level_down_1 = yes
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					657 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					SOV = { add_stability = -0.01 }
+					657 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SOV_birobidzhan_raid_underway = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			divisions_in_state = { state = 657 size > 6 }
+			army_manpower_in_state = { state = 657 amount > 90999 }
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		highlight_states = { highlight_state_targets = { state = 657 } }
+
+		visible = {
+
+		}
+
+		is_good = no
+
+		complete_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.809
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.808
+			effect_tooltip = {
+				MAN = {
+					army_experience = 25
+					economy_fatigue_level_down_1 = yes
+				}
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					657 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					add_stability = -0.01
+					657 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	MAN_raid_khabarovsk = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+			has_completed_focus = MAN_form_raiding_parties
+			divisions_in_state = { state = 942 size > 0 }
+			army_manpower_in_state = { state = 942 amount > 12999 }
+			NOT = { SOV = { divisions_in_state = { state = 409 size > 1 } } }
+			NOT = { SOV = { army_manpower_in_state = { state = 409 amount > 25999 } } }
+			NOT = {
+				has_country_flag = MAN_raid_otw
+			}
+		}
+
+		visible = {
+			has_completed_focus = MAN_form_raiding_parties
+		}
+
+		highlight_states = { highlight_state_targets = { state = 409 } }
+
+		cost = 10
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_raid_otw
+				SOV = { activate_mission = SOV_khabarovsk_raid_underway }
+			}
+			activate_mission = MAN_khabarovsk_raid_launched
+		}
+	}
+
+	MAN_khabarovsk_raid_launched = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			OR = {
+				divisions_in_state = { state = 942 size < 2 }
+				army_manpower_in_state = { state = 942 amount < 13001 }
+				AND = {
+					SOV = { divisions_in_state = { state = 409 size > 1 } }
+					SOV = { army_manpower_in_state = { state = 409 amount > 25999 } }
+				}
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 409 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		cancel_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.812
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.811
+			effect_tooltip = {
+				army_experience = 25
+				economy_fatigue_level_down_1 = yes
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					409 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					SOV = { add_stability = -0.01 }
+					409 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SOV_khabarovsk_raid_underway = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			divisions_in_state = { state = 409 size > 1 }
+			army_manpower_in_state = { state = 409 amount > 25999 }
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		highlight_states = { highlight_state_targets = { state = 409 } }
+
+		visible = {
+
+		}
+
+		is_good = no
+
+		complete_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.813
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.811
+			effect_tooltip = {
+				MAN = {
+					army_experience = 25
+					economy_fatigue_level_down_1 = yes
+				}
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					409 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					add_stability = -0.01
+					409 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	MAN_raid_vladivostok = {
+		icon = generic_scorched_earth
+
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+			has_completed_focus = MAN_form_raiding_parties
+			divisions_in_state = { state = 942 size > 6 }
+			army_manpower_in_state = { state = 942 amount > 90999 }
+			NOT = { SOV = { divisions_in_state = { state = 408 size > 7 } } }
+			NOT = { SOV = { army_manpower_in_state = { state = 408 amount > 103999 } } }
+			NOT = {
+				has_country_flag = MAN_raid_otw
+			}
+		}
+
+		visible = {
+			has_completed_focus = MAN_form_raiding_parties
+		}
+
+		highlight_states = { highlight_state_targets = { state = 408 } }
+
+		cost = 10
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_raid_otw
+				SOV = { activate_mission = SOV_vladivostok_raid_underway }
+			}
+			activate_mission = MAN_vladivostok_raid_launched
+		}
+	}
+
+	MAN_vladivostok_raid_launched = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		cancel_trigger = {
+			OR = {
+				divisions_in_state = { state = 942 size < 8 }
+				army_manpower_in_state = { state = 942 amount < 91001 }
+				AND = {
+					SOV = { divisions_in_state = { state = 408 size > 7 } }
+					SOV = { army_manpower_in_state = { state = 408 amount > 103999 } }
+				}
+			}
+		}
+
+		highlight_states = { highlight_state_targets = { state = 408 } }
+
+		visible = {
+
+		}
+
+		is_good = yes
+
+		cancel_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.815
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.814
+			effect_tooltip = {
+				army_experience = 25
+				economy_fatigue_level_down_1 = yes
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					408 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					SOV = { add_stability = -0.01 }
+					408 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SOV_vladivostok_raid_underway = {
+		icon = generic_scorched_earth
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			divisions_in_state = { state = 408 size > 7 }
+			army_manpower_in_state = { state = 408 amount > 103999 }
+		}
+
+		days_mission_timeout = 30
+
+		activation = {
+			always = no #Triggered from effect
+		}
+
+		highlight_states = { highlight_state_targets = { state = 408 } }
+
+		visible = {
+
+		}
+
+		is_good = no
+
+		complete_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.816
+		}
+
+		timeout_effect = {
+			clr_country_flag = MAN_raid_otw
+			country_event = man_armor.814
+			effect_tooltip = {
+				MAN = {
+					army_experience = 25
+					economy_fatigue_level_down_1 = yes
+				}
+				if = {
+					limit = { has_global_flag = siberia_secured }
+					408 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+					}
+				}
+				else = {
+					add_stability = -0.01
+					408 = {
+						damage_building = {
+							type = infrastructure
+							damage = 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+MAN_war_preparations = {
+	MAN_raise_manchu_banner = {
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_war = yes
+		}
+		visible = {
+			has_completed_focus = MAN_five_people_armies
+			not = {
+				has_country_flag = MAN_manchu_banner_raised
+			}
+		}
+		cost = 25
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			division_template = {
+				name = "Manchu Banner"
+				priority = 1
+				is_locked = yes
+				division_names_group = MAN_INF_01
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 0 y = 4 }
+
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 1 y = 3 }
+					infantry = { x = 1 y = 4 }
+
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					infantry = { x = 2 y = 3 }
+					infantry = { x = 2 y = 4 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			set_country_flag = MAN_manchu_banner_raised
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 328 }
+				create_unit = {
+					division = "name = \"Yellow Banner \" division_template = \"Manchu Banner\" start_experience_factor = 0.5"
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"Red Banner \" division_template = \"Manchu Banner\" start_experience_factor = 0.5"
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"White Banner \" division_template = \"Manchu Banner\" start_experience_factor = 0.5"
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"Blue Banner \" division_template = \"Manchu Banner\" start_experience_factor = 0.5"
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"Black Banner \" division_template = \"Manchu Banner\" start_experience_factor = 0.5"
+					owner = MAN
+				}
+			}
+		}
+	}
+
+	MAN_disband_the_banners = {
+		allowed = {
+			tag = MAN
+		}
+		available = {
+
+		}
+		visible = {
+			has_country_flag = MAN_manchu_banner_raised
+		}
+		cost = 0
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_war = yes
+				factor = 0
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { has_template = "Manchu Banner" }
+				delete_unit_template_and_units = { division_template = "Manchu Banner" }
+			}
+			clr_country_flag = MAN_manchu_banner_raised
+		}
+	}
+	MAN_fund_underground_gun_shops = {
+
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_fund_the_black_market
+		}
+		visible = {
+			OR = {
+				has_completed_focus = MAN_fund_the_black_market
+
+			}
+			NOT = {
+				has_idea = MAN_underground_gun_shops
+			}
+
+		}
+		cost = 50
+		ai_will_do = {
+			factor = 1
+		}
+		complete_effect = {
+			add_ideas = MAN_underground_gun_shops
+			add_offsite_building = { type = arms_factory level = 4 }
+		}
+	}
+	MAN_remove_underground_gun_shops = {
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_idea = MAN_underground_gun_shops
+		}
+		visible = {
+			has_idea = MAN_underground_gun_shops
+		}
+		cost = 0
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_war = yes
+				factor = 0
+			}
+		}
+		complete_effect = {
+			remove_ideas = MAN_underground_gun_shops
+			add_offsite_building = { type = arms_factory level = -4 }
+		}
+	}
+	MAN_divert_machine_tools = {
+		allowed = {
+			tag = MAN
+		}
+
+		available = {
+
+		}
+
+		visible = {
+			has_completed_focus = MAN_staff_the_court_with_manchus
+			not = {
+				has_country_flag = {
+					flag = MAN_machine_tools
+					value = 4
+				}
+			}
+		}
+		cost = 50
+		ai_will_do = {
+			factor = 10
+		}
+		days_remove = 90
+		remove_effect = {
+			if = {
+				limit = {
+					not = {
+						has_country_flag = MAN_machine_tools
+					}
+				}
+				set_country_flag = {
+					flag = MAN_machine_tools
+					value = 1
+				}
+			}
+			else = {
+				modify_country_flag = {
+					flag = MAN_machine_tools
+					value = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	MAN_prepare_to_seize_arms = {
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_staff_the_court_with_manchus
+			command_power > 29
+		}
+		visible = {
+			always = no
+		}
+		cost = 0
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_command_power = -30
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 50 compare = less_than_or_equals }
+				}
+				custom_effect_tooltip = MAN_can_prepare_more_tt
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 10 compare = less_than }
+				}
+				set_variable = { var = MAN_seize_arms_prep value = 10 }
+			}
+			else = {
+				add_to_variable = { var = MAN_seize_arms_prep value = 10 }
+			}
+		}
+	}
+	MAN_seize_arms = {
+		allowed = {
+			tag = MAN
+		}
+		available = {
+			has_completed_focus = MAN_overthrow_the_kwantung
+			has_war_with = JAP
+		}
+		visible = {
+			check_variable = { var = MAN_seize_arms_prep value = 0 compare = greater_than }
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 50 compare = less_than_or_equals }
+				}
+				custom_effect_tooltip = MAN_can_prepare_more_tt
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 10 compare = greater_than_or_equals }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = JAP }
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 20 compare = greater_than_or_equals }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = JAP }
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 30 compare = greater_than_or_equals }
+				}
+				add_equipment_to_stockpile = { type = generic_art_1 amount = 400 producer = JAP }
+				if = {
+					limit = {
+						JAP = {
+							has_tech = improved_infantry_weapons
+						}
+					}
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 producer = JAP }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 40 compare = greater_than_or_equals }
+				}
+				add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 30 producer = JAP }
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = JAP }
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 50 compare = greater_than_or_equals }
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 30 producer = JAP }
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 10 compare = greater_than_or_equals }
+					check_variable = { var = MAN_seize_arms_prep value = 20 compare = less_than }
+				}
+				JAP = {
+					add_timed_idea = { idea = MAN_arms_seized_1 days = 30 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 20 compare = greater_than_or_equals }
+					check_variable = { var = MAN_seize_arms_prep value = 30 compare = less_than }
+				}
+				JAP = {
+					add_timed_idea = { idea = MAN_arms_seized_1 days = 60 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 30 compare = greater_than_or_equals }
+					check_variable = { var = MAN_seize_arms_prep value = 40 compare = less_than }
+				}
+				JAP = {
+					add_timed_idea = { idea = MAN_arms_seized_2 days = 60 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 40 compare = greater_than_or_equals }
+					check_variable = { var = MAN_seize_arms_prep value = 50 compare = less_than }
+				}
+				JAP = {
+					add_timed_idea = { idea = MAN_arms_seized_2 days = 90 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = MAN_seize_arms_prep value = 50 compare = greater_than_or_equals }
+					check_variable = { var = MAN_seize_arms_prep value = 60 compare = less_than }
+				}
+				JAP = {
+					add_timed_idea = { idea = MAN_arms_seized_3 days = 90 }
+				}
+			}
+		}
+	}
+	MAN_take_Zhanjiang = {
+		icon = GFX_decision_generic_bunker
+		allowed = {
+			original_tag = MAN
+		}
+		#Succeed trigger
+		available = {
+			612 = {
+				CONTROLLER = {
+					NOT = {
+					is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		days_mission_timeout = 20
+		fire_only_once = yes
+		is_good = no
+		activation = {
+		   has_war_with = JAP
+		}
+		#Fail
+		timeout_effect = {
+			custom_effect_tooltip = MAN_take_XX_fail_tt
+		}
+		#Success
+		complete_effect = {
+			custom_effect_tooltip = MAN_take_XX_success_tt
+			puppet = MEN
+		}
+	}
+}
+
+prospect_for_resources = {
+
+	MAN_develop_kirin_aluminium_deposits = { #328
+
+		icon = aluminium
+
+		allowed = {
+			original_tag = MAN
+		}
+
+		available = {
+			has_tech = excavation1
+		}
+		highlight_states = { highlight_state_targets = { state = 328 } }
+
+		visible = {
+			has_completed_focus = MAN_develop_aluminum_sources
+			controls_state = 328
+			328 = {
+				NOT = {
+					has_state_flag = man_kirin_aluminium_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 5
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		remove_effect = {
+			328 = { set_state_flag = man_kirin_aluminium_developed }
+			328 = {
+				add_resource = {
+					type = bauxite
+					amount = 12
+				}
+			}
+		}
+	}
+
+	MAN_develop_liaotung_iron_ore_deposits = { #716
+
+		icon = steel
+
+		allowed = {
+
+		}
+
+		highlight_states = { highlight_state_targets = { state = 716 } }
+
+		available = {
+			has_tech = construction2
+			has_tech = excavation1
+		}
+
+		visible = {
+			has_completed_focus = MAN_expand_showa_steel_works
+			controls_state = 716
+			716 = {
+				NOT = {
+					has_state_flag = liaotung_steel_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 5
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		remove_effect = {
+			716 = { set_state_flag = liaotung_steel_developed }
+			716 = {
+				add_resource = {
+					type = iron
+					amount = 16
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+war_measures = {
+
+	MAN_army_reform = {
+
+		icon = generic_prepare_civil_war
+
+        allowed = { tag = MAN }
+
+		available = {
+			has_army_experience > 99
+			has_completed_focus = MAN_central_training_school
+		}
+
+		cost = 0
+		ai_will_do = {
+			factor = 500
+		}
+		days_remove = 30
+
+		visible = {
+			has_idea = MAN_inadequate_military_3
+		}
+		remove_effect = {
+			remove_ideas = MAN_inadequate_military_3
+		}
+		complete_effect = {
+			army_experience = -100
+		}
+	}
+}
+
+
+MAN_legitimacy_struggle = {
+
+	MAN_rekindle_imperial_sentiments_in_north = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 941
+				state = 615
+				state = 621
+				state = 926
+				state = 746
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			941 = {
+				add_core_of = MAN
+			}
+			615 = {
+				add_core_of = MAN
+			}
+			621 = {
+				add_core_of = MAN
+			}
+			926 = {
+				add_core_of = MAN
+			}
+			746 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_northeastern_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 937
+				state = 743
+				state = 597
+				state = 614
+				state = 608
+				state = 949
+				state = 1011
+				state = 927
+				state = 950
+				state = 609
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 120
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			937 = {
+				add_core_of = MAN
+			}
+			743 = {
+				add_core_of = MAN
+			}
+			597 = {
+				add_core_of = MAN
+			}
+			614 = {
+				add_core_of = MAN
+			}
+			608 = {
+				add_core_of = MAN
+			}
+			949 = {
+				add_core_of = MAN
+			}
+			1011 = {
+				add_core_of = MAN
+			}
+			927 = {
+				add_core_of = MAN
+			}
+			950 = {
+				add_core_of = MAN
+			}
+			609 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_qinghai = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 756
+				state = 948
+				state = 939
+				state = 616
+				state = 283
+				state = 754
+				state = 755
+				state = 604
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 60
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			756 = {
+				add_core_of = MAN
+			}
+			948 = {
+				add_core_of = MAN
+			}
+			939 = {
+				add_core_of = MAN
+			}
+			616 = {
+				add_core_of = MAN
+			}
+			283 = {
+				add_core_of = MAN
+			}
+			754 = {
+				add_core_of = MAN
+			}
+			755 = {
+				add_core_of = MAN
+			}
+			604 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_northwestern_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 618
+				state = 760
+				state = 617
+				state = 759
+				state = 947
+				state = 287
+				state = 619
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 60
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			618 = {
+				add_core_of = MAN
+			}
+			760 = {
+				add_core_of = MAN
+			}
+			617 = {
+				add_core_of = MAN
+			}
+			759 = {
+				add_core_of = MAN
+			}
+			947 = {
+				add_core_of = MAN
+			}
+			287 = {
+				add_core_of = MAN
+			}
+			619 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_eastern_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 924
+				state = 613
+				state = 598
+				state = 925
+				state = 606
+				state = 749
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 40
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			924 = {
+				add_core_of = MAN
+			}
+			613 = {
+				add_core_of = MAN
+			}
+			598 = {
+				add_core_of = MAN
+			}
+			925 = {
+				add_core_of = MAN
+			}
+			606 = {
+				add_core_of = MAN
+			}
+			749 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_north_central_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 607
+				state = 936
+				state = 620
+				state = 935
+				state = 744
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 40
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			607 = {
+				add_core_of = MAN
+			}
+			936 = {
+				add_core_of = MAN
+			}
+			620 = {
+				add_core_of = MAN
+			}
+			935 = {
+				add_core_of = MAN
+			}
+			744 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_south_central_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 600
+				state = 602
+				state = 934
+				state = 750
+				state = 603
+				state = 748
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 20
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			600 = {
+				add_core_of = MAN
+			}
+			602 = {
+				add_core_of = MAN
+			}
+			934 = {
+				add_core_of = MAN
+			}
+			750 = {
+				add_core_of = MAN
+			}
+			603 = {
+				add_core_of = MAN
+			}
+			748 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_south_eastern_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 596
+				state = 595
+				state = 938
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 20
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			596 = {
+				add_core_of = MAN
+			}
+			595 = {
+				add_core_of = MAN
+			}
+			938 = {
+				add_core_of = MAN
+			}
+			524 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_southern_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 593
+				state = 592
+				state = 599
+				state = 932
+				state = 594
+				state = 931
+				state = 591
+				state = 728
+				state = 729
+				state = 326
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 20
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			593 = {
+				add_core_of = MAN
+			}
+			592 = {
+				add_core_of = MAN
+			}
+			599 = {
+				add_core_of = MAN
+			}
+			932 = {
+				add_core_of = MAN
+			}
+			594 = {
+				add_core_of = MAN
+			}
+			931 = {
+				add_core_of = MAN
+			}
+			591 = {
+				add_core_of = MAN
+			}
+			728 = {
+				add_core_of = MAN
+			}
+			729 = {
+				add_core_of = MAN
+			}
+			326 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_sichuan_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 753
+				state = 929
+				state = 605
+				state = 930
+				state = 928
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 20
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			753 = {
+				add_core_of = MAN
+			}
+			929 = {
+				add_core_of = MAN
+			}
+			605 = {
+				add_core_of = MAN
+			}
+			930 = {
+				add_core_of = MAN
+			}
+			928 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_rekindle_imperial_sentiments_in_south_western_china = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_revive_imperial_heritage
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 752
+				state = 751
+				state = 747
+				state = 325
+				state = 933
+			}
+		}
+
+		modifier = {
+			political_power_cost = 0.25
+		}
+
+		ai_will_do = {
+			base = 20
+
+		}
+
+		fire_only_once = yes
+
+		days_remove = 120
+		days_re_enable = 0
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = MAN_building_up_support
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = MAN_building_up_support
+			752 = {
+				add_core_of = MAN
+			}
+			751 = {
+				add_core_of = MAN
+			}
+			747 = {
+				add_core_of = MAN
+			}
+			325 = {
+				add_core_of = MAN
+			}
+			933 = {
+				add_core_of = MAN
+			}
+			add_manpower = 100000
+		}
+	}
+
+	MAN_appeal_to_Xibei = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			XSM = { exists = yes }
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			XSM = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_appeal_to_Xikang = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			XIK = { exists = yes }
+
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			XIK = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_appeal_to_tunganistan = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			TUG = { exists = yes }
+
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			TUG = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_appeal_to_Yunnan = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			YUN = { exists = yes }
+
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			YUN = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_appeal_to_Guangxi = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			GXC = { exists = yes }
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			GXC = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_appeal_to_Shanxi = {
+		allowed = {
+			tag = MAN
+		}
+		icon = infiltrate_state
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_appeal_to_the_warlords
+			SHX = { exists = yes }
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_appealing_to_warlord }
+		}
+
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			set_country_flag = MAN_appealing_to_warlord
+			country_event = man_armor.821
+			SHX = { country_event = {id = man_armor.822 days = 8}}
+		}
+	}
+
+	MAN_unification_war = {
+		allowed = {
+			tag = MAN
+		}
+
+		icon = infiltrate_state
+		visible = {
+			has_government = neutrality
+			has_completed_focus = MAN_war_of_unification
+			CHI = { exists = yes }
+			PRC = { exists = yes }
+
+		}
+
+		available = {
+			NOT = { has_war_with = event_target:WTT_current_china_leader }
+			NOT = { has_country_flag = MAN_building_up_support }
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+
+		fire_only_once = yes
+
+		cost = 10
+
+		cancel_trigger = {
+			has_war_with = event_target:WTT_current_china_leader
+		}
+
+		complete_effect = {
+			declare_war_on = {
+						target = CHI
+						type = annex_everything
+			}
+			declare_war_on = {
+						target = PRC
+						type = annex_everything
+			}
+		}
+	}
+
+}

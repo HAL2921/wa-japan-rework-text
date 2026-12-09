@@ -1,0 +1,52 @@
+﻿set_capital = { state = 976 }
+
+set_stability = 0.55
+set_war_support = 0.6
+
+set_research_slots = 2
+
+# Starting tech
+set_technology = {
+	standard_industry = 1
+	jap_infantry_weapons_1 = 1
+	jap_pack_artillery_1 = 1
+	jap_artillery_1 = 1
+	basic_train = 1
+	tech_support = 1
+}
+
+starting_train_buffer = 1
+
+activate_mission = economy_fatigue_low_economic_mobilisation_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	low_economic_mobilisation
+}
+set_variable = { economic_fatigue = 0 }
+
+set_convoys = 10
+
+set_politics = {
+	ruling_party = neutrality
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 8
+	fascism = 27
+	neutrality = 55
+	communism = 10
+}
+
+### Characters
+recruit_character = IPV_tran_dinh_nam
+recruit_character = IPV_tran_van_chuong
+recruit_character = IPV_vu_van_hien
+recruit_character = IPV_ho_ta_khanh
+recruit_character = IPV_nguyen_huu_thi
+recruit_character = IPV_luu_van_lang
+recruit_character = IPV_bao_dai

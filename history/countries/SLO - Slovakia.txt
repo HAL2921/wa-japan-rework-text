@@ -1,0 +1,75 @@
+﻿capital = 70
+
+oob = "SLO_1939"
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "SLO_1936_air_legacy" #set_air_oob = "SLO_1936_air_bba"
+    else = {
+        set_air_oob = "SLO_1936_air_legacy"
+    }
+}
+
+recruit_character = SLO_jozef_tiso
+recruit_character = SLO_jaroslav_kratochvil
+recruit_character = SLO_vojtech_daubner
+recruit_character = SLO_jozef_hora
+recruit_character = SLO_frano_kral
+recruit_character = SLO_jozef_snejdarek
+recruit_character = SLO_fritz_gejza
+recruit_character = SLO_frantisek_sadek
+recruit_character = SLO_stefan_tiso
+recruit_character = SLO_cyril_kuchta
+recruit_character = SLO_jindrich_honzl
+recruit_character = SLO_frantisek_straka
+recruit_character = SLO_karol_sidor
+recruit_character = SLO_emil_lendvay
+recruit_character = SLO_jozef_turanec
+recruit_character = SLO_gustav_malar
+recruit_character = SLO_rudolf_viest
+recruit_character = SLO_janko_jesensky
+recruit_character = SLO_ferdinand_catlos
+recruit_character = SLO_anton_pulanick
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	generic_artillery_1 = 1
+	generic_pack_artillery_1 = 1
+	generic_anti_air_1 = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_recon = 1
+	tech_special_forces = 1
+	tech_engineers = 1
+	early_fighter = 1
+	early_bomber = 1
+	# = 1
+	basic_train = 1
+}
+
+#starting_train_buffer = 1
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 15 producer = SLO }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 5
+	fascism = 90
+	communism = 5
+}

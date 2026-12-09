@@ -1,0 +1,11 @@
+characters = {
+	FRN_gustave_mesny = {
+		name = FRN_gustave_mesny
+		portraits = {
+			army = {
+				small = "GFX_idea_maxime_weygand"
+				large = "gfx/leaders/FRA/Portrait_France_Maxime_Weygand.dds"
+			}
+		}
+	}
+}

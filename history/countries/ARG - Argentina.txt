@@ -1,0 +1,93 @@
+﻿capital = 278
+
+oob = "ARG_1936"
+set_naval_oob = "ARG_1936_naval_mtg"
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "ARG_1936_air_legacy" #set_air_oob = "ARG_1936_air_bba"
+    else = {
+        set_air_oob = "ARG_1936_air_legacy"
+    }
+}
+
+recruit_character = ARG_agustín_pedro_justo
+recruit_character = ARG_nimo_de_anquín
+recruit_character = ARG_marcelo_t_de_alvear
+recruit_character = ARG_fanny_edelman
+recruit_character = ARG_arturo_rawson
+recruit_character = ARG_juan_pistarini
+recruit_character = ARG_alberto_teisaire
+recruit_character = ARG_uribaldi_diaz_brittenberg
+recruit_character = ARG_agustin_pedro_justo
+recruit_character = ARG_edelmiro_farrell
+recruit_character = ARG_francisco_m_velez
+recruit_character = ARG_jose_tamborni
+recruit_character = ARG_manuel_a_rodriguez
+recruit_character = ARG_hortensio_quijano
+recruit_character = ARG_pedro_s_casal
+recruit_character = ARG_antonio_parodi
+recruit_character = ARG_pedro_pablo_ramirez
+recruit_character = ARG_heriberto_la_galine
+recruit_character = ARG_thomas_martinez
+recruit_character = ARG_eleazar_videla
+recruit_character = ARG_manuel_maria_de_iriondo
+recruit_character = ARG_ramon_castillo
+recruit_character = ARG_luis_podesta_costa
+recruit_character = ARG_senor_hitler
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_limited_exports_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	state_capitalism
+	limited_exports
+	agrarian_economy
+	agrarian_society_2
+}
+set_variable = { economic_fatigue = 0 }
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	heavy_infantry_weapons = 1
+	generic_artillery_1 = 1
+	early_fighter = 1
+	basic_train = 1
+	tech_support = 1
+	# = 1
+	basic_naval_mines = 1
+	generic_destroyer_1 = 1
+	generic_destroyer_2 = 1
+	generic_destroyer_3 = 1
+	generic_submarine_1 = 1
+	generic_submarine_2 = 1
+	generic_light_cruiser_1 = 1
+	generic_heavy_cruiser_1 = 1
+	generic_coastal_battleship_1 = 1
+	depth_charges = 1
+}
+
+set_country_flag = monroe_doctrine
+
+set_convoys = 24
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1931.11.8"
+	election_frequency = 72
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 5
+	fascism = 5
+	communism = 12
+	neutrality = 78
+}
+
+### VARIANTS ###
+# 1936 Start #

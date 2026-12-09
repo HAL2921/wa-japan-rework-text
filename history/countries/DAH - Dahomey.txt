@@ -1,0 +1,54 @@
+﻿capital = 776
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+recruit_character = DAH_stc
+recruit_character = DAH_aco2
+recruit_character = DAH_aa2
+recruit_character = DAH_ncs
+recruit_character = DAH_nt
+recruit_character = DAH_acas
+recruit_character = DAH_acd2
+recruit_character = DAH_democratic_guy
+recruit_character = DAH_mt
+recruit_character = DAH_ai2
+recruit_character = DAH_coi
+recruit_character = DAH_acr
+recruit_character = DAH_pot
+recruit_character = DAH_awt
+recruit_character = DAH_communist_guy
+recruit_character = DAH_ncm
+recruit_character = DAH_acgs
+recruit_character = DAH_nccr
+recruit_character = DAH_fascist_guy
+recruit_character = DAH_ar
+
+set_convoys = 20
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 25
+	fascism = 20
+	communism = 5
+	neutrality = 50
+}

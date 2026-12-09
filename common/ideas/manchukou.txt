@@ -1,0 +1,1124 @@
+ideas = {
+
+	national_character = {
+
+		MAN_chinese_dragons = {
+
+			allowed = {
+				original_tag = "MAN"
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_completed_focus = MAN_five_people_armies
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.1
+				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.1
+				war_support_weekly = 0.001
+			}
+		}
+	}
+
+	joint_chief_of_staff = {
+
+		mukden_military_academy = {
+
+			allowed = {
+				original_tag = MAN
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_completed_focus = MAN_mukden_military_academy
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain = 0.2
+				army_org_Factor = 0.02
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+
+	country = {
+
+		MAN_inadequate_military_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_factor = -0.45
+				experience_gain_army_unit_factor = -0.45
+				training_time_factor = 0.2
+				planning_speed = -0.4
+				army_morale_factor = -0.15
+				mobilization_speed = -0.3
+			}
+		}
+
+		MAN_inadequate_military_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_factor = -0.3
+				experience_gain_army_unit_factor = -0.3
+				training_time_factor = 0.1
+				planning_speed = -0.2
+				army_morale_factor = -0.1
+				mobilization_speed = -0.2
+			}
+		}
+
+		MAN_inadequate_military_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_factor = -0.15
+				experience_gain_army_unit_factor = -0.15
+				training_time_factor = 0.05
+				planning_speed = -0.1
+				army_morale_factor = -0.05
+				mobilization_speed = -0.1
+			}
+		}
+
+		MAN_banditry_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.2
+				war_support_factor = -0.2
+			}
+		}
+
+		MAN_banditry_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.15
+			}
+		}
+
+		MAN_banditry_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.1
+			}
+		}
+
+		MAN_banditry_4 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		MAN_puyi_figurehead = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+
+		MAN_puyi_figurehead_puppet = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+			}
+		}
+
+		MAN_puyi_figurehead_god = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.2
+				political_power_gain = 0.15
+			}
+		}
+
+		MAN_puyi_emperor = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.5
+				war_support_factor = 0.4
+				political_power_gain = 0.25
+			}
+		}
+
+		MAN_low_legitimacy_5 = {
+
+			name = MAN_low_legitimacy
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_low_legitimacy
+
+			modifier = {
+				stability_factor = -0.25
+				war_support_factor = -0.5
+				political_power_gain = -0.5
+			}
+		}
+		MAN_low_legitimacy_4 = {
+
+			name = MAN_low_legitimacy
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_low_legitimacy2
+
+			modifier = {
+				stability_factor = -0.2
+				war_support_factor = -0.4
+				political_power_gain = -0.4
+			}
+		}
+		MAN_low_legitimacy_3 = {
+
+			name = MAN_low_legitimacy
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_low_legitimacy3
+
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.3
+				political_power_gain = -0.3
+			}
+		}
+		MAN_low_legitimacy_2 = {
+
+			name = MAN_low_legitimacy
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_low_legitimacy4
+
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.2
+				political_power_gain = -0.2
+			}
+		}
+		MAN_low_legitimacy_1 = {
+
+			name = MAN_low_legitimacy
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_low_legitimacy5
+
+			modifier = {
+				stability_factor = -0.05
+				war_support_factor = -0.1
+				political_power_gain = -0.1
+			}
+		}
+
+		MAN_exiled_imperial_family = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = state_shintoism
+
+			modifier = {
+				army_morale_factor = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.05
+			}
+		}
+
+		MAN_opium_farms = {
+			picture = prc_permit_opium_trade
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				stability_factor = -0.15
+			}
+		}
+
+		MAN_kwantung_veto = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_secret_police
+
+			modifier = {
+				foreign_minister_cost_factor = 0.25
+				interior_minister_cost_factor = 0.25
+				economic_minister_cost_factor = 0.25
+				transport_minister_cost_factor = 0.25
+				intelligence_minister_cost_factor = 0.25
+				political_advisor_cost_factor = 0.25
+				trade_laws_cost_factor = 0.25
+				mobilization_laws_cost_factor = 0.25
+				economy_cost_factor = 0.25
+			}
+		}
+
+		MAN_manchuria_film_association = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.2
+	            mobilization_speed = 0.1
+				war_support_weekly = 0.002
+			}
+		}
+
+		MAN_militarism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = warrior_traditions_idea
+
+			modifier = {
+				command_power_gain = 0.5
+				max_command_power = 100
+				army_core_defence_factor = 0.2
+				army_core_attack_factor = 0.2
+				war_support_factor = 0.2
+				mobilization_laws_cost_factor = -0.25
+				justify_war_goal_time = -0.2
+				research_speed_factor = -0.05
+				production_speed_industrial_complex_factor = -0.1
+			}
+		}
+
+		MAN_special_labour_force = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+				production_speed_steel_refinery_factor = 0.1
+				production_speed_hydro_steel_refinery_factor = 0.1
+				production_speed_aluminium_refinery_factor = 0.1
+				production_speed_hydro_aluminium_refinery_factor = 0.1
+				production_speed_air_base_factor = 0.10
+				production_speed_bunker_factor = 0.10
+				production_speed_coastal_bunker_factor = 0.10
+			}
+		}
+
+		MAN_special_labour_force_2 = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+				production_speed_steel_refinery_factor = 0.1
+				production_speed_hydro_steel_refinery_factor = 0.1
+				production_speed_air_base_factor = 0.15
+				production_speed_bunker_factor = 0.15
+				production_speed_coastal_bunker_factor = 0.15
+				production_speed_naval_base_factor = 0.15
+			}
+		}
+
+		aisin_gioro_puyi = {
+			removal_cost = -1
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				fascism_drift = 0.2
+			}
+		}
+
+		MAN_unsan_gold_mine = {
+			removal_cost = -1
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				consumer_goods_expected_value = -0.1
+			}
+		}
+
+		MAN_manchoukuoan_zaibatsu_empire = {
+
+			allowed = {
+				original_tag = RAJ
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					NOT = { has_idea = agrarian_economy }
+					NOT = { is_subject_of = JAP }
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				line_change_production_efficiency_factor = 0.2
+				production_factory_efficiency_gain_factor = 0.1
+				industrial_capacity_factory = 0.3
+				industrial_capacity_dockyard = 0.3
+			}
+		}
+
+		MAN_mukden_military_academy = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_army_war_college
+
+			modifier = {
+				max_command_power = 25
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+
+		MAN_national_defense_state = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = ast_naval_auxiliary_patrol
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		MAN_white_russian_advisers = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				army_morale_factor = 0.05
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		MAN_japanese_recruits = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.005
+			}
+		}
+
+		MAN_five_people_armies = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.02
+			}
+		}
+
+		MAN_five_year_plan_resource_excavation = {
+			name = MAN_five_year_plan
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_five_year_plan_air
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		MAN_five_year_plan_resource_refining = {
+			name = MAN_five_year_plan
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_five_year_plan_tank
+
+			modifier = {
+				production_speed_steel_refinery_factor = 0.10
+				production_speed_hydro_steel_refinery_factor = 0.10
+				production_speed_aluminium_refinery_factor = 0.10
+				production_speed_hydro_aluminium_refinery_factor = 0.10
+			}
+		}
+
+		MAN_five_year_plan_military_industry = {
+			name = MAN_five_year_plan
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = man_five_year_plan_industry
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+		MAN_underground_gun_shops = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_central_management
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.25
+					reliability = -0.2
+					instant = yes
+				}
+			}
+
+			modifier = {
+				stability_weekly = -0.001
+			}
+		}
+		MAN_arms_seized_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_army_problems
+
+			targeted_modifier = {
+				tag = MAN
+				attack_bonus_against = -0.02
+			}
+		}
+		MAN_arms_seized_2 = {
+
+			allowed = {
+				always = no
+			}
+			name = MAN_arms_seized_1
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+
+			picture = generic_army_problems
+
+			targeted_modifier = {
+				tag = MAN
+				attack_bonus_against = -0.05
+			}
+		}
+		MAN_arms_seized_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = MAN
+			}
+
+			removal_cost = -1
+			name = MAN_arms_seized_1
+			picture = generic_army_problems
+
+			targeted_modifier = {
+				tag = MAN
+				attack_bonus_against = -0.1
+			}
+		}
+
+		MAN_quest_for_independance = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				autonomy_gain = 1
+			}
+		}
+
+		MAN_worker_rights = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		MAN_intellectuals = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		MAN_local_police = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				conscription = 0.01
+			}
+		}
+
+		MAN_Imperial_army = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				conscription = 0.05
+				army_org_Factor = 0.02
+				planning_speed = 0.15
+				max_command_power = 50
+			}
+		}
+
+		MAN_imperial_court = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				political_power_gain = 0.1
+				drift_defence_factor = 0.1
+				command_power_gain = 0.1
+				war_support_weekly = 0.002
+			}
+		}
+
+		MAN_prosperity = {
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+
+			modifier = {
+				monthly_population = 0.1
+				consumer_goods_expected_value = -0.02
+				industry_free_repair_factor = 0.1
+			}
+		}
+
+		MAN_bolster_nationalism = {
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = chi_war_of_resistance
+
+			modifier = {
+				neutrality_drift = 0.1
+			}
+		}
+
+
+		MAN_form_the_peasants = {
+
+			picture = chi_war_of_resistance
+
+			modifier = {
+				minimum_training_level = -0.15
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+		designer = yes
+
+		MAN_mamc = {
+
+			picture = generic_air_manufacturer_1
+
+			available = {
+				has_completed_focus = MAN_mamc
+			}
+
+			allowed = {
+				original_tag = MAN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.1
+			}
+
+			traits = { fighter_manufacturer multirole_manufacturer cas_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	industrial_concern = {
+		MAN_south_manchuria_railway_company = {
+			picture = generic_industrial_concern_2
+
+			available = {
+
+			}
+
+			allowed = {
+				original_tag = MAN
+			}
+
+			cost = 75
+
+			traits = {
+				construction_company
+			}
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+}

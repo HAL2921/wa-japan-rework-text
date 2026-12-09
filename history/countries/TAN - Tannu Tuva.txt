@@ -1,0 +1,52 @@
+﻿capital = 329
+
+oob = "TAN_1936"
+
+recruit_character = TAN_salchak_toka
+recruit_character = TAN_rugalinskij
+recruit_character = TAN_v_i_kulikovskij
+recruit_character = TAN_grinchik
+recruit_character = TAN_tulberdiev
+recruit_character = TAN_tanchak_shoma
+recruit_character = TAN_alaverdov
+recruit_character = TAN_homushku_churguj_ool
+recruit_character = TAN_i_p_rugalinskij
+recruit_character = TAN_ruzhenko
+recruit_character = TAN_konstantinov
+recruit_character = TAN_kechir_ool
+recruit_character = TAN_democratic_guy
+recruit_character = TAN_communist_guy
+recruit_character = TAN_fascist_guy
+recruit_character = TAN_s_t_perilenko
+recruit_character = TAN_vladimir_sokoline
+recruit_character = TAN_sodmon_balchor
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	sov_infantry_weapons_1 = 1
+	tech_support = 1
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_limited_conscription_mission
+
+add_ideas = {
+	economy_fatigue_0
+	primative_economy
+	agrarian_society_1
+	limited_conscription
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 100
+}

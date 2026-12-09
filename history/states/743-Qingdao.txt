@@ -1,0 +1,33 @@
+state = {
+	id = 743
+	name ="STATE_743"
+	manpower = 2385000
+	state_category = city
+
+	history = {
+		owner = SHA
+		add_core_of = SHA
+		add_core_of = CHI
+		#
+		victory_points = {
+			10000 5
+		}
+		buildings = {
+			infrastructure = 4
+			industrial_complex = 3
+			air_base = 1
+			10000 = {
+				naval_base = 3
+				coastal_bunker = 1
+				bunker = 1
+			}
+		}
+
+		1938.10.25 = {
+			controller = JAP
+		}
+	}
+	provinces = {
+		10000
+	}
+}

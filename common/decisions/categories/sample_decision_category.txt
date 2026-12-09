@@ -1,0 +1,12 @@
+sample_category = {
+	icon = generic_political_actions
+
+	priority = 0
+
+	allowed = {
+		always = yes
+	}
+	visible = {
+		is_debug = yes
+	}
+}

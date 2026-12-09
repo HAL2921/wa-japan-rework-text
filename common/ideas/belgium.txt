@@ -1,0 +1,580 @@
+ideas = {
+
+	country = {
+
+		BEL_colonial_government = {
+
+			allowed = {
+				always = no
+			}
+			cancel = {
+				is_subject = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.25
+				resistance_target = -0.2
+				weekly_manpower = 500
+				foreign_subversive_activites = -0.3
+				non_core_manpower = 0.0
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.01
+				war_support_factor = 0.5
+				industry_free_repair_factor = 0.5
+			}
+		}
+
+		BEL_horror_of_the_great_war = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.1
+				conscription_factor = -0.1
+				war_support_factor = -0.25
+			}
+		}
+
+		BEL_horror_of_the_great_war2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.1
+				war_support_factor = -0.25
+			}
+		}
+
+		BEL_horror_of_the_great_war3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.1
+				war_support_factor = -0.15
+			}
+		}
+
+		BEL_belgian_stubbornness = {
+
+			allowed = {
+				original_tag = BEL
+				has_capitulated = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 0.9
+			}
+		}
+
+		BEL_lions_of_belgium = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.1
+			}
+		}
+
+		BEL_COMOPS = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.04
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+
+		BEL_civilian_works = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_infrastructure_factor = 0.1
+				experience_gain_army_factor = -0.25
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n25
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.25
+					tier_1_artillery_track_mastery_gain_factor = -0.25
+					tier_2_artillery_track_mastery_gain_factor = -0.25
+					tier_3_artillery_track_mastery_gain_factor = -0.25
+					tier_0_armour_track_mastery_gain_factor = -0.25
+					tier_1_armour_track_mastery_gain_factor = -0.25
+					tier_2_armour_track_mastery_gain_factor = -0.25
+					tier_3_armour_track_mastery_gain_factor = -0.25
+					tier_0_infantry_track_mastery_gain_factor = -0.25
+					tier_1_infantry_track_mastery_gain_factor = -0.25
+					tier_2_infantry_track_mastery_gain_factor = -0.25
+					tier_3_infantry_track_mastery_gain_factor = -0.25
+					#tier_0_operations_track_mastery_gain_factor = -0.25
+					tier_1_operations_track_mastery_gain_factor = -0.25
+					tier_2_operations_track_mastery_gain_factor = -0.25
+					tier_3_operations_track_mastery_gain_factor = -0.25
+				}
+			}
+		}
+
+		pillarized_politics = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.2
+				drift_defence_factor = 0.2
+			}
+		}
+
+		polarized_society_anger = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.2
+				political_power_gain = -0.15
+				training_time_factor = 0.5
+			}
+		}
+
+		polarized_society_supressed = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+				training_time_factor = 0.25
+			}
+		}
+
+		polarized_society_supportive = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				training_time_factor = 0.25
+			}
+		}
+
+		polarized_society_rebellion = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.4
+				training_time_factor = 0.5
+			}
+		}
+
+		policy_of_independance = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				guarantee_tension = 1.0
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+			}
+		}
+
+		policies_of_deterrence = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				guarantee_tension = 1.0
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.2
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+
+		national_labour_conference = {
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				stability_factor = 0.1
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		BEL_verdinaso_support = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.1
+				stability_weekly = -0.001
+			}
+		}
+	}
+
+	industrial_concern = {
+
+		cockrill = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			cost = 75
+
+			research_bonus = {
+				industry_not_resource = 0.10
+			}
+
+			traits = { industrial_concern }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 20
+			}
+		}
+	}
+
+	tank_manufacturer = {
+
+		designer = yes
+
+		BEL_frc = {
+			picture = generic_tank_manufacturer_1
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { tank_researcher }
+
+			cost = 75
+
+			modifier = {
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		avions_fairey = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			cost = 75
+
+			traits = { multirole_manufacturer }
+
+			equipment_bonus = {
+				# Tipsy B, firefly, fairey fox
+			}
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		renard = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			cost = 75
+
+			traits = { attacker_manufacturer }
+
+			equipment_bonus = {
+				# Tipsy B, firefly, fairey fox
+			}
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		gardec_shipyards = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { frigate_manufacturer destroyer_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		herstol = {
+
+			allowed = {
+				original_tag = BEL
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = BEL_invest_in_the_herstal_arms_industry
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.10
+				artillery = 0.05
+			}
+
+			cost = 75
+
+			traits = { infantry_equipment_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+}

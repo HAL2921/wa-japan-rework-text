@@ -1,0 +1,86 @@
+﻿capital = 306
+
+oob = "COL_1936"
+set_naval_oob = "COL_1936_naval_mtg"
+
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "COL_1936_air_legacy" #set_air_oob = "COL_1936_air_bba"
+    else = {
+        set_air_oob = "COL_1936_air_legacy"
+    }
+}
+
+recruit_character = COL_alfonso_lópez_pumarejo
+recruit_character = COL_mariano_ospina_pérez
+recruit_character = COL_gustavo_rojas_pinilla
+recruit_character = COL_david_de_vidal
+recruit_character = COL_isidoro_sotomayor
+recruit_character = COL_eduardo_poirier_escobar
+recruit_character = COL_luis_bernardo_andrade
+recruit_character = COL_luis_rodriguez
+recruit_character = COL_luis_acevedo
+recruit_character = COL_enrico_diaz_carias
+recruit_character = COL_guillermo_padilla_manrique
+recruit_character = COL_gabriel_paris_gordillo
+recruit_character = COL_mauricio_soto_gomez
+recruit_character = COL_salvador_tiaga_gonzalez
+recruit_character = COL_querista_sellor
+recruit_character = COL_camilo_daza_alvarez
+recruit_character = COL_manuel_quinones
+recruit_character = COL_german_olano_moreno
+recruit_character = COL_ruben_piedrahita_arango
+recruit_character = COL_jose_ellis_quinsado
+recruit_character = COL_m_e_rojas_de_moreno
+recruit_character = COL_raphael_hollmann
+recruit_character = COL_jorge_lopez_suyo
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+add_ideas = {
+	economy_fatigue_0
+	league_of_nations
+	agrarian_economy
+	agrarian_society_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_country_flag = League_of_nations_member_flag
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	generic_artillery_1 = 1
+	# = 1
+	early_fighter = 1
+	cv_early_fighter = 1
+}
+set_technology = {
+	basic_naval_mines = 1
+	generic_destroyer_1 = 1
+	generic_destroyer_2 = 1
+	depth_charges = 1
+}
+
+set_country_flag = monroe_doctrine
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1934.2.11"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 99
+	communism = 1
+}

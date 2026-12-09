@@ -1,0 +1,546 @@
+types = {
+
+	nuclear_strike_ai = {
+		days_to_prepare = 30
+
+		category = nuclear_raids
+
+		command_power = 0 # command power allocation cost
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_war_with = FROM
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					is_major = yes
+				}
+			}
+			modifier = {
+				factor = 0 # Dont keep spam nuking the same state
+				var:target_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = fallout_atomic
+						}
+						NOT = {
+							is_core_of = FROM
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 3 # Capital gets nuked first
+				var:target_state = {
+					is_capital = yes
+				}
+			}
+			modifier = {
+				factor = 2
+				var:target_state = {
+					OR = {
+						has_state_category = large_city
+						has_state_category = metropolis
+						has_state_category = large_metropolis
+						has_state_category = megalopolis
+					}
+				}
+			}
+			modifier = {
+				factor = 10 # Historical bombing of Japan
+				FROM = {
+					original_tag = JAP
+				}
+				OR = {
+					NOT = {
+						has_war_with = GER
+					}
+					has_global_flag = uk_evacuated
+				}
+				original_tag = USA
+				var:target_state = {
+					OR = {
+						state = 529
+						state = 528
+					}
+				}
+			}
+			modifier = {
+				factor = 5 # Bomb rest of Japan
+				FROM = {
+					original_tag = JAP
+				}
+				OR = {
+					NOT = {
+						has_war_with = GER
+					}
+					has_global_flag = uk_evacuated
+				}
+				original_tag = USA
+			}
+			modifier = {
+				factor = 100 # Germany First Policy
+				original_tag = USA
+				has_war_with = GER
+				FROM = {
+					original_tag = GER
+				}
+				NOT = {
+					has_global_flag = uk_evacuated # Need Airfields, Otherwise Nuke Japan
+				}
+			}
+		}
+
+		allowed = {
+			# is_ai = yes # PDX BUG, DO NOT UNCOMMENT. WILL NOT ALLOW A DROP
+		}
+		# Raid Type is visible
+		visible = {
+			is_ai = yes
+		}
+		# Specific Target is visible
+		show_target = {
+			has_war_with = FROM
+		}
+
+		# Can prepare
+		available = {
+			is_ai = yes
+		}
+		launchable = {
+			has_war_with = FROM
+			has_fuel > 24999
+		}
+
+		launch_sound = raid_launch_nuclear_strike
+
+		target_type = {
+			province = any
+		}
+		target_icon = GFX_other_target_icon
+		custom_map_icon = GFX_raid_type_icon_nuclear_strike
+
+		unit_requirements = {
+			equipment = {
+				type = { large_bomber_airframe large_heavy_bomber_airframe }
+				modules = {
+					bomb_2000kg_bomb_bay
+					bomb_2500kg_bomb_bay
+					bomb_3000kg_bomb_bay
+					bomb_5000kg_bomb_bay
+				}
+				amount = { min = 300 }
+			}
+		}
+		unit_requirements = {
+			equipment = {
+				type = { large_bomber_airframe large_heavy_bomber_airframe }
+				modules = {
+					bomb_1840kg_bomb_bay
+					bomb_2300kg_bomb_bay
+					bomb_2760kg_bomb_bay
+					bomb_3220kg_bomb_bay
+					bomb_3680kg_bomb_bay
+					bomb_4600kg_bomb_bay
+					bomb_5520kg_bomb_bay
+					bomb_8280kg_bomb_bay
+					bomb_9520kg_bomb_bay
+				}
+				amount = { min = 300 }
+			}
+		}
+		essential_equipment = {
+			nukes = 1
+		}
+
+		starting_point = {
+		    types = { air_base }
+		}
+
+		arrow = {
+			type = air
+		}
+
+		success_factors = {
+			success = {
+				base = 0.5
+
+				# Raiding unit modifiers
+				experience = {
+					reference = 1.0
+					weight = 0.1
+					start_weight = -0.1
+				}
+				# air_agility = {
+				# 	reference = 100
+				# 	start_weight = -0.1
+				# 	weight = 0.1
+				# }
+				reliability = {
+					reference = 1
+					weight = 0.1
+					start_weight = -0.1
+				}
+				air_defence = {
+					reference = 100
+					weight = 0.05
+					start_weight = -0.05
+				}
+
+				## Actor Modifiers
+				air_superiority = {
+					reference = 1
+					start_reference = 0.7
+					weight = 0.25
+					start_weight = -0.25
+				}
+
+				### Target Modifiers
+				interception = {
+					reference = 500 # More than 500 fighters won't really make any difference
+					weight = -0.25
+				}
+				anti_air = {
+					reference = 10
+					weight = -0.5
+				}
+				radar = {
+					weight = -0.05
+				}
+				intel = {
+					weight = 0.3
+					start_weight = -0.1
+					reference = 100
+				}
+			}
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = {
+						custom_effect_tooltip = raid_aborted_tt
+						add_political_power = -50
+						add_fuel = -25000
+					}
+					raid_damage_units = {
+						plane_loss = 0.25
+						ratio = yes
+					}
+				}
+			}
+			limited_success = {
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.15
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.1
+					var:actor_country = {
+						add_fuel = -25000
+					}
+				}
+				victim_effects = {
+					var:actor_country = {
+						if = {
+							limit = {
+								has_country_flag = nuclear_raid_dud
+							}
+							clr_country_flag = nuclear_raid_dud
+						}
+					}
+					hidden_effect = {
+						random_list = {
+							0 = {
+								modifier = {
+									add = 50 # Make it 33% likely to happen
+									var:actor_country = {
+										has_country_flag = sp_nuclear_bomb_no_test
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								modifier = {
+									add = 15 # Make it 7% likely to happen with above or 13% alone
+									var:actor_country = {
+										NOT = { has_country_flag = sp_nuclear_bomb_fuze_all }
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								var:actor_country = {
+									custom_effect_tooltip = nuclear_raid_dud_tt
+									set_country_flag = nuclear_raid_dud
+									set_country_flag = first_nuclear_raid
+									country_event = { id = afo_event.21 hours = 1 }
+								}
+								var:victim_country = {
+									country_event = { id = afo_event.22 hours = 1 }
+								}
+							}
+							100 = {
+								var:actor_country = {
+									custom_effect_tooltip = raid_nuclear_secondary_target_tt
+									launch_nuke = {
+										state = var:ROOT.target_state
+										use_nuke = no
+									}
+								}
+								var:victim_country = {
+									add_stability = -0.1
+									add_war_support = -0.2
+								}
+								var:target_state = {
+									custom_effect_tooltip = raid_nuclear_strike_tt
+									add_dynamic_modifier = {
+										modifier = fallout_atomic
+										days = 90
+									}
+								}
+							}
+						}
+					}
+					# Above effects repeated below for the correct tooltip to show up on the raid menu
+					if = {
+						limit = {
+							var:actor_country = { has_country_flag = nuclear_raid_dud }
+						}
+						effect_tooltip = {
+							var:actor_country = {
+								custom_effect_tooltip = nuclear_raid_dud_tt
+							}
+						}
+					}
+					else = {
+						effect_tooltip = {
+							var:actor_country = {
+								custom_effect_tooltip = raid_nuclear_secondary_target_tt
+								launch_nuke = {
+									state = var:ROOT.target_state
+									use_nuke = no
+								}
+							}
+							var:victim_country = {
+								add_stability = -0.1
+								add_war_support = -0.2
+							}
+							var:target_state = {
+								custom_effect_tooltip = raid_nuclear_strike_tt
+								add_dynamic_modifier = {
+									modifier = fallout_atomic
+									days = 90
+								}
+							}
+						}
+					}
+				}
+			}
+			success = {
+			    custom_sound = raid_result_success_nuclear
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.1
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.2
+					var:actor_country = {
+						add_fuel = -25000
+					}
+				}
+				victim_effects = {
+					var:actor_country = {
+						if = {
+							limit = {
+								has_country_flag = nuclear_raid_dud
+							}
+							clr_country_flag = nuclear_raid_dud
+						}
+					}
+					hidden_effect = {
+						random_list = {
+							0 = {
+								modifier = {
+									add = 50 # Make it 33% likely to happen
+									var:actor_country = {
+										has_country_flag = sp_nuclear_bomb_no_test
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								modifier = {
+									add = 15 # Make it 7% likely to happen with above or 13% alone
+									var:actor_country = {
+										NOT = { has_country_flag = sp_nuclear_bomb_fuze_all }
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								var:actor_country = {
+									custom_effect_tooltip = nuclear_raid_dud_tt
+									set_country_flag = nuclear_raid_dud
+									set_country_flag = first_nuclear_raid
+									country_event = { id = afo_event.21 hours = 1 }
+								}
+								var:victim_country = {
+									country_event = { id = afo_event.22 hours = 1 }
+								}
+							}
+							100 = {
+								var:actor_country = {
+									launch_nuke = {
+										province = var:ROOT.target_province #optional use either province or state
+										use_nuke = no
+									}
+								}
+								var:victim_country = {
+									add_stability = -0.15
+									add_war_support = -0.25
+								}
+								var:target_state = {
+									custom_effect_tooltip = raid_nuclear_strike_tt
+									add_dynamic_modifier = {
+										modifier = fallout_atomic
+										days = 120
+									}
+								}
+							}
+						}
+					}
+					# Above effects repeated below for the correct tooltip to show up on the raid menu
+					if = {
+						limit = {
+							var:actor_country = { has_country_flag = nuclear_raid_dud }
+						}
+						effect_tooltip = {
+							var:actor_country = {
+								custom_effect_tooltip = nuclear_raid_dud_tt
+							}
+						}
+					}
+					else = {
+						effect_tooltip = {
+							var:actor_country = {
+								launch_nuke = {
+									province = var:ROOT.target_province #optional use either province or state
+									use_nuke = no
+								}
+							}
+							var:victim_country = {
+								add_stability = -0.15
+								add_war_support = -0.25
+							}
+							var:target_state = {
+								custom_effect_tooltip = raid_nuclear_strike_tt
+								add_dynamic_modifier = {
+									modifier = fallout_atomic
+									days = 120
+								}
+							}
+						}
+					}
+				}
+			}
+			critical_success = {
+			    custom_sound = raid_result_critical_success_nuclear
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.05
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.35
+					var:actor_country = {
+						add_fuel = -25000
+					}
+				}
+				victim_effects = {
+					var:actor_country = {
+						if = {
+							limit = {
+								has_country_flag = nuclear_raid_dud
+							}
+							clr_country_flag = nuclear_raid_dud
+						}
+					}
+					hidden_effect = {
+						random_list = {
+							0 = {
+								modifier = {
+									add = 50 # Make it 33% likely to happen
+									var:actor_country = {
+										has_country_flag = sp_nuclear_bomb_no_test
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								modifier = {
+									add = 15 # Make it 7% likely to happen with above or 13% alone
+									var:actor_country = {
+										NOT = { has_country_flag = sp_nuclear_bomb_fuze_all }
+										NOT = { has_country_flag = first_nuclear_raid }
+									}
+								}
+								var:actor_country = {
+									custom_effect_tooltip = nuclear_raid_dud_tt
+									set_country_flag = nuclear_raid_dud
+									set_country_flag = first_nuclear_raid
+									country_event = { id = afo_event.21 hours = 1 }
+								}
+								var:victim_country = {
+									country_event = { id = afo_event.22 hours = 1 }
+								}
+							}
+							100 = {
+								var:actor_country = {
+									launch_nuke = {
+										province = var:ROOT.target_province #optional use either province or state
+										use_nuke = no
+									}
+								}
+								var:victim_country = {
+									add_stability = -0.2
+									add_war_support = -0.3
+								}
+								var:target_state = {
+									custom_effect_tooltip = raid_nuclear_strike_tt
+									add_dynamic_modifier = {
+										modifier = fallout_atomic
+										days = 180
+									}
+								}
+							}
+						}
+					}
+					# Above effects repeated below for the correct tooltip to show up on the raid menu
+					if = {
+						limit = {
+							var:actor_country = { has_country_flag = nuclear_raid_dud }
+						}
+						effect_tooltip = {
+							var:actor_country = {
+								custom_effect_tooltip = nuclear_raid_dud_tt
+							}
+						}
+					}
+					else = {
+						effect_tooltip = {
+							var:actor_country = {
+								launch_nuke = {
+									province = var:ROOT.target_province #optional use either province or state
+									use_nuke = no
+								}
+							}
+							var:victim_country = {
+								add_stability = -0.2
+								add_war_support = -0.3
+							}
+							var:target_state = {
+								custom_effect_tooltip = raid_nuclear_strike_tt
+								add_dynamic_modifier = {
+									modifier = fallout_atomic
+									days = 180
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

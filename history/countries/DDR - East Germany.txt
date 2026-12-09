@@ -1,0 +1,79 @@
+﻿capital = 810
+
+# Starting tech
+set_technology = {
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_special_forces = 1
+	motorised_infantry = 1
+	generic_artillery_1 = 1
+	generic_anti_air_1 = 1
+	early_fighter = 1
+	fighter1 = 1
+	early_bomber = 1
+	tactical_bomber1 = 1
+	naval_bomber1 = 1
+	synth_oil_experiments = 1
+	basic_train = 1
+}
+
+set_grand_doctrine = naval_combat
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = trade_interdiction
+
+set_sub_doctrine = formation_flying
+
+starting_train_buffer = 1
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_100
+}
+set_variable = { economic_fatigue = 100 }
+
+set_research_slots = 4
+set_convoys = 200
+set_stability = 0.75
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+
+}
+set_popularities = {
+	democratic = 30
+	fascism = 10
+	communism = 60
+}
+
+# create_country_leader = {
+# 	name = "Jake Richter"
+# 	desc = ""
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+# 	expire = "1965.1.1"
+# 	ideology = fascism_ideology
+# 	traits = {
+# 		political_dancer
+# 	}
+# }
+# create_country_leader = {
+# 	name = "Wilhelm Pieck"
+# 	desc = "POLITICS_WILHELM_PIECK_DESC"
+# 	picture = gfx/leaders/GER/Portrait_Germany_Wilhelm_Pieck.dds
+# 	expire = "1965.1.1"
+# 	ideology = stalinism
+# 	traits = {
+# 		#stalins_puppet # This will now be added in on_actions if SOV releases the country as a puppet via action or war conference
+# 		exiled # He left in 1933 so he should still be exiled
+# 	}
+# }

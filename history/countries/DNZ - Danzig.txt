@@ -1,0 +1,89 @@
+﻿capital = 85
+
+set_research_slots = 2
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	heavy_infantry_weapons = 1
+	tech_special_forces = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	generic_artillery_1 = 1
+	generic_anti_air_1 = 1
+	early_fighter = 1
+	early_bomber = 1
+	# = 1
+}
+
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	generic_destroyer_1 = 1
+	generic_submarine_1 = 1
+	generic_submarine_2 = 1
+	# = 1
+	# = 1
+	depth_charges = 1
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	women_in_the_workplace
+	national_socialism
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1935.4.7"
+	election_frequency = 36
+	elections_allowed = yes
+}
+
+set_popularities = { #popularities based on 1933 election statistics.
+	democratic = 22
+	fascism = 62
+	communism = 6
+	neutrality = 10
+}
+
+# create_country_leader = {
+# 	name = "Albert Forster"
+# 	desc = ""
+# 	picture = "GFX_portrait_DNZ_Albert_Forster"
+# 	expire = "1953.3.1"
+# 	ideology = nazism
+# 	traits = {
+
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Arthur Brill"
+# 	desc = ""
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds" #TODO
+# 	expire = "1953.3.1"
+# 	ideology = socialism
+# 	traits = {
+
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Anton Plenikowski"
+# 	desc = ""
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds" #TODO
+# 	expire = "1953.3.1"
+# 	ideology = stalinism
+# 	traits = {
+
+# 	}
+# }

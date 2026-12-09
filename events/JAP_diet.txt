@@ -1,0 +1,19 @@
+﻿add_namespace = jap_diet
+
+# The general election of 20 February 1936: the Minseito wins 205 seats and the Showakai 20, 225 of 466 behind the cabinet
+# (152 before it). Still short of a majority.
+country_event = {
+	id = jap_diet.1
+	title = jap_diet.1.t
+	desc = jap_diet.1.d
+	picture = GFX_report_event_election_vote
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_diet.1.a
+		JAP_diet_election_1936 = yes
+	}
+}

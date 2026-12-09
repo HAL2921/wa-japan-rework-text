@@ -1,0 +1,1365 @@
+
+#GREECE INVESTMENT DECISIONS
+# GRE_investment_decisions_category = {
+# }
+
+political_actions = {
+	GRE_modernization_efforts_mission = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			industrial_complex > 36
+			731 = {
+				infrastructure > 7
+			}
+			47 = {
+				infrastructure > 7
+			}
+			186 = {
+				infrastructure > 5
+			}
+		}
+
+		cancel_trigger = {
+			NOT = {
+				has_idea = civilian_economy
+			}
+		}
+
+		is_good = yes
+
+		days_mission_timeout = 780
+
+		complete_effect = {
+			economy_fatigue_level_down_10 = yes
+			add_stability = 0.2
+			set_country_flag = GRE_completed_modernization
+			custom_effect_tooltip = GRE_modernization_mission_tt
+		}
+
+		timeout_effect = {
+			economy_fatigue_level_up_10 = yes
+			add_stability = -0.15
+		}
+
+		cancel_effect = {
+			economy_fatigue_level_up_10 = yes
+			add_stability = -0.15
+		}
+	}
+}
+
+propaganda_efforts = {
+	GRE_metaxas_the_first_worker = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_leader = { character = GRE_ioannis_metaxas ruling_only = yes }
+		}
+
+		visible = {
+			has_completed_focus = GRE_the_propaganda_train
+		}
+
+		fire_only_once = yes
+
+		cost = 50
+
+		complete_effect = {
+			add_country_leader_trait = first_worker
+		}
+
+        ai_will_do = {
+            base = 1
+        }
+	}
+	GRE_metaxas_the_first_peaseant = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_leader = { character = GRE_ioannis_metaxas ruling_only = yes }
+		}
+
+		visible = {
+			has_completed_focus = GRE_the_propaganda_train
+		}
+
+		fire_only_once = yes
+
+		cost = 50
+
+		complete_effect = {
+			add_country_leader_trait = first_peaseant
+		}
+
+        ai_will_do = {
+            base = 1
+        }
+	}
+}
+
+war_measures = {
+	GRE_italian_war_mission_ita = {
+		allowed = {
+			tag = ITA
+		}
+
+		visible = {
+			always = no
+		}
+
+		days_remove = 150
+
+		modifier = {
+			ai_call_ally_desire_factor = -1000
+            ai_get_ally_desire_factor = -1000
+		}
+
+		cancel_trigger = {
+			OR = {
+				GRE = {
+					is_in_faction = yes
+				}
+			}
+			# any_country = { #TODO figure out how to make greece not give access
+			# 	has_military_access_to = GRE
+			# }
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					is_in_faction_with = GER
+				}
+				GER = {
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = GRE
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+			if = {
+				limit = {
+					is_in_faction_with = GER
+				}
+				GER = {
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = GRE
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+		}
+	}
+
+	GRE_call_for_british_aid = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		fire_only_once = yes
+
+		available = {
+			has_country_flag = GRE_british_gurantees_flag
+			has_war_with_major = yes
+            if = {
+                limit = {
+                    is_ai = yes
+                    any_enemy_country = {
+                        tag = ITA
+                    }
+                }
+                any_enemy_country = {
+                    NOT = {
+                        tag = ITA
+                    }
+                    is_major = yes
+                }
+            }
+		}
+
+		visible = {
+			has_country_flag = GRE_british_gurantees_flag
+			is_in_faction = no
+		}
+
+		complete_effect = {
+			ENG = {
+				add_to_faction = GRE
+			}
+            if = {
+                limit = {
+                    has_decision = GRE_italian_war_mission_gre
+                }
+                add_war_support = -0.05
+                add_stability = -0.05
+            }
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				surrender_progress > 0.40
+				add = 100
+			}
+            modifier = {
+				NOT = {
+                    has_full_control_of_state = 47
+                }
+				add = 100
+			}
+		}
+	}
+
+	GRE_italian_war_mission_gre = {
+		allowed = {
+			tag = GRE
+		}
+
+		visible = {
+			always = no
+		}
+
+		days_remove = 150
+
+		modifier = {
+			ai_call_ally_desire_factor = -1000
+			ai_get_ally_desire_factor = -1000
+		}
+
+		cancel_trigger = {
+            OR = {
+                any_enemy_country = {
+                    NOT = {
+                        original_tag = ITA
+                        is_subject_of = ITA
+                    }
+                }
+                NOT = {
+                    controls_state = 185
+                }
+                OR = {
+                    NOT = {
+                        controls_state = 731
+                    }
+                    NOT = {
+                        has_full_control_of_state = 47
+                    }
+                }
+            }
+		}
+
+		cancel_effect = {
+			if = {
+				limit = {
+					has_country_flag = GRE_british_gurantees_flag
+				}
+				ENG = {
+					add_to_faction = GRE
+				}
+			}
+		}
+
+		remove_effect = {
+            add_war_support = 0.2
+            add_stability = 0.1
+			if = {
+				limit = {
+					has_country_flag = GRE_british_gurantees_flag
+				}
+				ENG = {
+					add_to_faction = GRE
+				}
+			}
+		}
+	}
+	GRE_expand_shipyard_size = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 9
+			If = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_2
+				}
+				dockyard > 9
+			}
+			else_if = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_3
+				}
+				dockyard > 12
+			}
+			else_if = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_4
+				}
+				dockyard > 15
+			}
+			else_if = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_5
+				}
+				dockyard > 18
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_expand_scramage_naval_yard
+			OR = {
+				has_idea = GRE_no_capital_shipyards_2
+				has_idea = GRE_no_capital_shipyards_3
+				has_idea = GRE_no_capital_shipyards_4
+				has_idea = GRE_no_capital_shipyards_5
+			}
+		}
+
+		cost = 50
+
+		days_remove = 50
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		remove_effect = {
+			If = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_2
+				}
+				swap_ideas = {
+					remove_idea = GRE_no_capital_shipyards_2
+					add_idea = GRE_no_capital_shipyards_3
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_3
+				}
+				swap_ideas = {
+					remove_idea = GRE_no_capital_shipyards_3
+					add_idea = GRE_no_capital_shipyards_4
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = GRE_no_capital_shipyards_4
+				}
+				swap_ideas = {
+					remove_idea = GRE_no_capital_shipyards_4
+					add_idea = GRE_no_capital_shipyards_5
+				}
+			}
+			else = {
+				remove_ideas = GRE_no_capital_shipyards_5
+			}
+		}
+	}
+}
+
+economy_decisions = {
+	GRE_spanish_arms_sales = {
+		icon = economy_fatigue
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					any_country = {
+						original_tag = SPR
+						has_civil_war = yes
+					}
+				}
+				has_war = yes
+			}
+		}
+
+		activation = {
+		}
+
+		visible = {
+
+		}
+
+		days_mission_timeout = 50
+		is_good = yes
+
+		timeout_effect = {
+			activate_mission = GRE_spanish_arms_sales
+			every_other_country = {
+				limit = {
+					original_tag = SPR
+				}
+				add_equipment_to_stockpile = {
+					type = ger_inf_1
+					amount = 50
+					producer = GER
+				}
+			}
+			economy_fatigue_level_down_2 = yes
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:GRE_pyrkal_organization = {
+					add_mio_funds = 200
+				}
+			}
+		}
+
+		complete_effect = {
+
+		}
+
+	}
+	GRE_chinese_arms_sales = {
+		icon = economy_fatigue
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					any_country = {
+						is_literally_china = yes
+						has_war = yes
+					}
+				}
+				has_war = yes
+			}
+		}
+
+		activation = {
+		}
+
+		visible = {
+
+		}
+
+		days_mission_timeout = 80
+		is_good = yes
+
+		timeout_effect = {
+			activate_mission = GRE_chinese_arms_sales
+			every_other_country = {
+				limit = {
+					is_literally_china = yes
+				}
+				add_equipment_to_stockpile = {
+					type = ger_inf_1
+					amount = 100
+					producer = GER
+				}
+			}
+			economy_fatigue_level_down_1 = yes
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:GRE_pyrkal_organization = {
+					add_mio_funds = 200
+				}
+			}
+		}
+
+		complete_effect = {
+
+		}
+	}
+}
+
+
+GRE_equipment_purchases = {
+	purchase_planes_pol_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			POL = {
+				has_tech = pol_fighter_2
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			POL = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = GRE_purchased_plz24
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = pol_fighter_equipment_2
+				amount = 24
+				producer = POL
+			}
+		}
+	}
+
+	purchase_planes_pol_2 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_flag = {
+				flag = GRE_purchased_plz24
+				days > 420
+			}
+			POL = {
+				has_tech = pol_fighter_2
+			}
+			has_completed_focus = GRE_continue_purchasing_foreign_planes
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+			has_country_flag = GRE_purchased_plz24
+		}
+
+		cancel_trigger = {
+			POL = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = GRE_purchased_plz24
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = pol_fighter_equipment_2
+				amount = 70
+				producer = POL
+			}
+		}
+	}
+
+	purchase_planes_eng_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				ENG = {
+					has_tech = eng_fighter_ad_tech_2
+				}
+            }
+            else = {
+				ENG = {
+					has_tech = eng_fighter_2
+				}
+            }
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			ENG = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = GRE_purchased_gladiator
+			}
+		}
+
+		remove_effect = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				add_equipment_to_stockpile = {
+					type = ENG_gladiator_airframe
+					amount = 24
+					producer = ENG
+				}
+            }
+            else = {
+				add_equipment_to_stockpile = {
+					type = eng_fighter_equipment_2
+					amount = 24
+					producer = ENG
+				}
+            }
+		}
+	}
+
+	purchase_planes_eng_2 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_flag = {
+				flag = GRE_purchased_gladiator
+				days > 420
+			}
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				ENG = {
+					has_tech = eng_fighter_ad_tech_2
+				}
+            }
+            else = {
+				ENG = {
+					has_tech = eng_fighter_2
+				}
+            }
+			has_completed_focus = GRE_continue_purchasing_foreign_planes
+		}
+
+		visible = {
+			has_country_flag = GRE_purchased_gladiator
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			ENG = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = GRE_purchased_gladiator
+			}
+		}
+
+		remove_effect = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				add_equipment_to_stockpile = {
+					type = ENG_gladiator_airframe
+					amount = 90
+					producer = ENG
+				}
+            }
+            else = {
+				add_equipment_to_stockpile = {
+					type = eng_fighter_equipment_2
+					amount = 90
+					producer = ENG
+				}
+            }
+		}
+	}
+
+	purchase_planes_eng_3 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				ENG = {
+					has_tech = eng_fighter_multirole_ad_tech_1
+				}
+            }
+            else = {
+				ENG = {
+					has_tech = eng_fighter_multirole_1
+				}
+            }
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			ENG = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = GRE_purchased_hurricane
+			}
+		}
+
+		remove_effect = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				add_equipment_to_stockpile = {
+					type = ENG_hurricane_mki_airframe
+					amount = 10
+					producer = ENG
+				}
+            }
+            else = {
+				add_equipment_to_stockpile = {
+					type = eng_fighter_multirole_equipment_1
+					amount = 10
+					producer = ENG
+				}
+            }
+		}
+	}
+
+	purchase_planes_eng_4 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_flag = {
+				flag = GRE_purchased_hurricane
+				days > 420
+			}
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				ENG = {
+					has_tech = eng_fighter_multirole_ad_tech_1
+				}
+            }
+            else = {
+				ENG = {
+					has_tech = eng_fighter_multirole_1
+				}
+            }
+			has_completed_focus = GRE_continue_purchasing_foreign_planes
+		}
+
+		visible = {
+			has_country_flag = GRE_purchased_hurricane
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			ENG = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 7
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = GRE_purchased_hurricane
+			}
+		}
+
+		remove_effect = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				add_equipment_to_stockpile = {
+					type = ENG_hurricane_mki_airframe
+					amount = 70
+					producer = ENG
+				}
+            }
+            else = {
+				add_equipment_to_stockpile = {
+					type = eng_fighter_multirole_equipment_1
+					amount = 70
+					producer = ENG
+				}
+            }
+		}
+	}
+
+	purchase_planes_fra_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			FRA = {
+				has_tech = fra_fighter_3
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			FRA = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 4
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = GRE_purchased_406
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = fra_fighter_equipment_3
+				amount = 24
+				producer = FRA
+			}
+		}
+	}
+
+	purchase_planes_fra_2 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_flag = {
+				flag = GRE_purchased_406
+				days > 420
+			}
+			FRA = {
+				has_tech = fra_fighter_3
+			}
+		}
+
+		visible = {
+			has_country_flag = GRE_purchased_406
+			has_completed_focus = GRE_plane_purchases
+			has_completed_focus = GRE_continue_purchasing_foreign_planes
+		}
+
+		cancel_trigger = {
+			FRA = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 7
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = GRE_purchased_406
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = fra_fighter_equipment_3
+				amount = 70
+				producer = FRA
+			}
+		}
+	}
+
+	purchase_planes_eng_5 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				ENG = {
+					has_tech = eng_cv_naval_bomber_ad_tech_1
+				}
+            }
+            else = {
+				ENG = {
+					has_tech = eng_naval_bomber_1
+				}
+            }
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			ENG = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		remove_effect = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				add_equipment_to_stockpile = {
+					type = ENG_swordfish_airframe
+					amount = 20
+					producer = ENG
+				}
+            }
+            else = {
+				add_equipment_to_stockpile = {
+					type = eng_nav_bomber_equipment_1
+					amount = 20
+					producer = ENG
+				}
+            }
+		}
+	}
+
+	purchase_planes_ger_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				GER = {
+					has_tech = ger_fighter_ad_tech_1
+				}
+            }
+            else = {
+				GER = {
+					has_tech = ger_fighter_1
+				}
+            }
+		}
+
+		visible = {
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			GER = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = GRE_purchased_he51
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_equipment_to_stockpile = {
+					type = GER_he_51_airframe
+					amount = 24
+					producer = GER
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = ger_fighter_equipment_1
+					amount = 24
+					producer = GER
+				}
+			}
+		}
+	}
+
+	purchase_planes_ger_2 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			has_country_flag = {
+				flag = GRE_purchased_he51
+				days > 420
+			}
+			if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+				GER = {
+					has_tech = ger_fighter_ad_tech_1
+				}
+            }
+            else = {
+				GER = {
+					has_tech = ger_fighter_1
+				}
+            }
+			has_completed_focus = GRE_continue_purchasing_foreign_planes
+		}
+
+		visible = {
+			has_country_flag = GRE_purchased_he51
+			has_completed_focus = GRE_plane_purchases
+		}
+
+		cancel_trigger = {
+			GER = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = GRE_purchased_he51
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_equipment_to_stockpile = {
+					type = GER_he_51_airframe
+					amount = 70
+					producer = GER
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = ger_fighter_equipment_1
+					amount = 70
+					producer = GER
+				}
+			}
+		}
+	}
+
+	purchase_tanks_ger_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			GER = {
+				has_tech = ger_light_tank_chassis_1
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_aquire_foreign_tanks
+		}
+
+		cancel_trigger = {
+			GER = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = tank_ger_light_chassis_1
+				amount = 70
+				producer = GER
+			}
+		}
+	}
+
+	purchase_tanks_bel_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			BEL = {
+				has_tech = bel_light_tank_chassis_1
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_aquire_foreign_tanks
+		}
+
+		cancel_trigger = {
+			BEL = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = tank_bel_light_chassis_1
+				amount = 70
+				producer = BEL
+			}
+		}
+	}
+
+	purchase_tanks_ita_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			ITA = {
+				has_tech = ita_light_tank_chassis_1
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_aquire_foreign_tanks
+		}
+
+		cancel_trigger = {
+			ITA = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = tank_ita_light_chassis_2
+				amount = 70
+				producer = ITA
+			}
+		}
+	}
+
+	purchase_tanks_eng_1 = {
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			ENG = {
+				has_tech = eng_light_tank_chassis_1
+			}
+		}
+
+		visible = {
+			has_completed_focus = GRE_aquire_foreign_tanks
+		}
+
+		cancel_trigger = {
+			BEL = {
+				OR = {
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		complete_effect = {
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = tank_eng_light_chassis_2
+				amount = 70
+				producer = ENG
+			}
+		}
+	}
+}

@@ -1,0 +1,159 @@
+﻿capital = 629
+
+oob = "USP_1936"
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+set_research_slots = 3
+set_stability = 0.8
+set_war_support = 0
+
+add_manpower = 60000
+
+# Starting tech
+set_technology = {
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	heavy_infantry_weapons = 1
+	heavy_infantry_weapons2 = 1
+	usa_scout_car_1 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_logistics_company = 1
+	tech_field_hospital = 1
+	tech_maintenance_company = 1
+	tech_special_forces = 1
+	usa_artillery_1 = 1
+	usa_heavy_artillery_1 = 1
+	usa_anti_air_1 = 1
+	motorised_infantry = 1
+	usa_light_1 = 1
+	usa_fighter_0 = 1
+	usa_cv_fighter_1 = 1
+	usa_cas_1 = 1
+	usa_cv_naval_bomber_1 = 1
+	usa_tactical_bomber_1 = 1
+
+	fuel_silos = 1
+	fuel_refining = 1
+
+	electronic_mechanical_engineering = 1
+
+	basic_train = 1
+}
+
+set_grand_doctrine = overwhelming_firepower
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = zeroing_artillery
+add_mastery = {
+	amount = 100
+	sub_doctrine = zeroing_artillery
+}
+set_sub_doctrine = decisive_strategy
+add_mastery = {
+	amount = 200
+	sub_doctrine = decisive_strategy
+}
+
+set_sub_doctrine = dogfighting
+set_sub_doctrine = search_patterns
+set_sub_doctrine = bomber_formations
+
+set_sub_doctrine = battlegroup_primacy
+set_sub_doctrine = fleet_in_being
+set_sub_doctrine = carrier_primacy
+set_sub_doctrine = floating_airfield
+set_sub_doctrine = battlefleet_support
+set_sub_doctrine = trade_interdiction
+set_sub_doctrine = base_strike
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+		expanded_industry1_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+		expanded_industry1 = 1
+	}
+}
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	usa_destroyer_1 = 1
+	usa_destroyer_2 = 1
+	depth_charges = 1
+	mtg_transport = 1
+	improved_airplane_launcher = 1
+}
+
+starting_train_buffer = 1
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.11.8"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 99
+	communism = 1
+}
+
+add_ideas = {
+	economy_fatigue_0
+	women_in_the_workplace
+    full_privatization
+	undisturbed_isolation
+	volunteer_only
+	free_trade
+}
+set_variable = { economic_fatigue = 0 }
+
+# DIPLOMACY
+
+create_country_leader = {
+	name = "Joseph B. Poindexter"
+	desc = "POLITICS_JOSEPH_B_POINDEXTER_DESC"
+	picture = "gfx/leaders/USA/Portrait_USA_Generic_land_1.dds"
+	expire = "1965.1.1"
+	ideology = liberalism
+	traits = {
+		dislikes_germany
+	}
+}

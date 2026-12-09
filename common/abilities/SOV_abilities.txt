@@ -1,0 +1,104 @@
+ability = {
+	directive_no_1919 = {
+		name = ABILITY_DIRECTIVE_NO_1919
+		desc = ABILITY_DIRECTIVE_NO_1919_DESC
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				has_completed_focus = SOV_barrier_troops
+			}
+		}
+
+		cost = 0.02
+		duration = 240
+
+		unit_modifiers = {
+			offence = 0.1
+			defence = 0.1
+			org_damage_multiplier = -0.6
+			str_damage_multiplier = 0.6
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					surrender_progress > 0.1
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 50
+			}
+		}
+	}
+	vast_offensive = {
+		name = ABILITY_VAST_OFFENSIVE
+		desc = ABILITY_VAST_OFFENSIVE_DESC
+		icon = GFX_ability_vast_offensive
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+
+		allowed = {
+			is_border_war = no
+			#has_ability = vast_offensive
+			OWNER = {
+				has_doctrine = armoured_waves
+			}
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.1
+					command_power > 1.5
+				}
+				OR = {
+					NOT = {
+						FROM = {
+							original_tag = SOV
+						}
+					}
+					FROM = {
+						NOT = {
+							any_enemy_country = {
+								is_major = yes
+							}
+						}
+					}
+					FROM = {
+						has_completed_focus = SOV_deep_battle
+					}
+				}
+				check_variable = { num_units_offensive_combats > 5 }
+
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.45 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+		cost = 0.44
+		duration = 240
+
+		unit_modifiers = {
+			defence = -0.33
+			str_damage_multiplier = 1.0
+			cannot_retreat_while_attacking = 1.0
+			war_support_reduction_on_damage = 0.33
+			combat_width_factor = -0.33
+		}
+	}
+}

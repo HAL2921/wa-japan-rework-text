@@ -1,0 +1,230 @@
+USA_historical_plan = {
+	name = "US historical plan"
+	desc = "Historical behavior for US"
+
+	enable = {
+		original_tag = USA
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = USA_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = USA_AI_DEMOCRATIC_HISTORICAL
+			# has_country_flag = democratic_usa_won_civil_war
+			has_game_rule = {
+				rule = USA_ai_behavior
+				option = DEMOCRATIC_HISTORICAL
+			}
+		}
+	}
+	abort = {
+		OR = {
+			AND = {
+				has_game_rule = {
+					rule = USA_ai_behavior
+					option = DEFAULT
+				}
+				OR = {
+					GER = {
+						has_completed_focus = GER_prepare_the_opposition
+					}
+					#ENG = {
+					#	NOT = { has_government = democratic }
+					#}
+					has_war_with = CAN
+					has_war_with = MEX
+					JAP = {
+						NOT = {
+							OR = {
+								JAP_imperial_government_trigger = yes
+								has_government = neutrality
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_national_focuses = {
+
+		# Must Do ASAP (in case enemy players rush)
+
+		USA_join_the_allies
+
+		USA_rainbow_war_plans
+
+		USA_victory_at_all_costs
+		USA_behind_every_blade_of_grass
+		USA_desegregate_the_armed_forces
+		USA_full_desegregation
+
+		USA_spanish_civil_war_amendment
+		USA_quarantine_policy
+		USA_declare_limited_national_emergency
+		USA_global_superpower_potential
+		USA_cash_and_carry_act
+		USA_lend_lease_act
+		USA_the_giant_wakes
+		USA_arsenal_of_democracy
+		USA_militaristic_wpa
+		USA_office_of_production_management
+		USA_national_defense_advisory_committee
+		USA_limited_rearmament
+		USA_office_of_price_administration_and_civilian_supply
+		USA_declare_unlimited_national_emergency
+		USA_war_production_board
+		USA_smith_connally_war_labor_disputes_act
+		USA_keynesian_militarism
+		USA_synthetic_rubber_program
+		USA_tva_alcoa_cooperation
+		USA_emergency_price_control_act
+		USA_war_manpower_commission
+		USA_support_the_chinese
+		USA_the_hump
+
+		# Should do quickly when available
+
+		USA_domestic_usace_projects
+		USA_naval_act
+		USA_federal_works_agency
+		USA_revitalization_of_US_air_power
+		USA_second_vinson_act
+		USA_federalize_the_national_guard
+		USA_two_ocean_navy_act
+		USA_rubber_reserve_company
+		USA_national_defense_research_committee
+		USA_the_proximity_fuze
+		USA_advisory_committee_on_uranium
+		USA_office_of_scientific_research_and_development
+		# USA_manhattan_project
+		USA_us_british_staff_conference
+		USA_north_atlantic_charter
+		USA_the_arcadia_conference
+		USA_emergency_shipbuilding_program
+		USA_war_powers_act
+		USA_office_of_censorship
+		USA_service_extension_act
+		USA_ss_act_amendment_I
+		USA_ss_act_amendment_II
+		USA_womens_armed_service_integration_act
+
+		# Historical Order (relative)
+
+		USA_continue_the_new_deal
+		USA_adjusted_compensation_act
+		USA_soil_conservation_and_domestic_allotment_act
+		USA_renew_the_neutrality_act
+		USA_flood_control_act_I
+		USA_undistributed_profits_tax
+		USA_walsh_healey_public_contracts_act
+		USA_robinson_patman_act
+		USA_miller_tydings_act
+		USA_flood_control_act_II
+		USA_bankhead_jones_farm_tenant_act
+		USA_bankruptcy_act
+		USA_foreign_agents_registration_act
+		USA_maritime_commission
+		USA_alien_registration_act
+		USA_investment_company_act
+		USA_budget_balancing # 1937 (when you take into account USA_rainbow_war_plans)
+		USA_nationality_act
+		USA_investment_advisors_act
+		USA_fair_labor_standards_act
+		USA_civil_aeronautics_act
+		USA_educational_orders
+		USA_strategic_and_critical_materials_stock_piling_act
+		USA_hatch_act
+		USA_reorganization_act
+		USA_nlrb_reorganization
+		USA_reinforce_monroe_doctrine
+		USA_the_good_neighbor_policy
+		USA_revenue_act_I
+		USA_revenue_act_II
+		USA_reinforce_monroe_doctrine
+		USA_keynesian_economics	# 1938 (when you take into account USA_spanish_civil_war_amendment, USA_quarantine_policy, and USA_naval_act)
+		USA_second_agricultural_adjustment_act
+		USA_flood_control_act_II
+		USA_flood_control_act_III
+		USA_rural_electrification_act
+		USA_wagner_steagall_act
+		USA_national_housing_act_amendments
+		USA_WPA_roads
+		USA_tva_ford_cooperation
+		USA_progress_the_wpa
+		USA_invest_in_junior_colleges
+		USA_flood_control_act_IV
+		USA_flood_control_act_V
+		USA_revenue_act_III
+		USA_appoint_george_marshall
+		USA_build_the_pentagon
+		USA_the_90_division_plan
+		USA_creation_of_the_army_air_force
+		USA_bureau_of_ships
+		USA_selective_service_act
+		USA_individual_replacement_system
+		USA_army_ground_forces
+		USA_creation_of_the_armored_force
+		USA_louisiana_maneuvers
+		USA_arkansas_maneuvers
+		USA_carolina_maneuvers
+		USA_FY42_plan
+		# End serious focus path for now
+
+		# Make sure proper historical paths are taken
+		USA_the_future_of_naval_warfare
+		USA_focus_on_europe
+		USA_destroyers_for_bases
+		USA_prepare_asian_intervention
+
+		# Make sure proper mutually exclusive focuses are taken
+		USA_tank_destroyer_doctrine
+		USA_focus_on_naval_air_warfare
+		USA_airborne_training_for_europe
+		USA_train_for_island_hopping
+
+		#
+		USA_carrier_primacy
+		USA_advancements_in_undersea_technology
+		USA_raiding_submarines
+		USA_unrestricted_submarine_warfare
+		USA_new_ship_classes
+		USA_escort_frigates
+		USA_escort_carriers
+		USA_anti_wolfpack_tactics
+
+		# Rest is random for now
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+	traits = {
+		war_industrialist = 5
+		financial_expert = 10
+		silent_workhorse = 25
+	}
+
+	ai_strategy = {
+		type = support
+		id = "ENG"
+		value = 200
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

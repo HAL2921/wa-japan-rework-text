@@ -1,0 +1,1293 @@
+capital = 856
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_oob = "ITA_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "ITA_1936_land_nsb"
+}
+set_naval_oob = "ITA_1936_naval_mtg"
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "ITA_1936_air_bba"
+    else = {
+        set_air_oob = "ITA_1936_air_legacy"
+    }
+}
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	ita_infantry_weapons_0 = 1
+	ita_infantry_weapons_1 = 1
+	ita_infantry_weapons_upgrade_1 = 1
+	ita_heavy_infantry_weapons_1 = 1
+
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_military_police = 1
+	tech_logistics_company = 1
+	basic_train = 1
+
+	ita_tech_special_forces = 1
+	ita_motorised_infantry = 1
+
+	ita_pack_artillery_1 = 1
+	ita_artillery_1 = 1
+	ita_heavy_artillery_1 = 1
+	ita_anti_air_1 = 1
+	ita_heavy_anti_air_1 = 1
+	ita_anti_tank_1 = 1
+
+	# = 1
+
+	fuel_silos = 1
+	fuel_refining = 1
+	synth_oil_experiments = 1
+
+	fire_control_methods_1 = 1
+}
+
+set_grand_doctrine = rapid_decision
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 100
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = massed_artillery
+
+set_sub_doctrine = dogfighting
+set_sub_doctrine = target_acquisition
+set_sub_doctrine = search_patterns
+set_sub_doctrine = bomber_formations
+
+set_sub_doctrine = battlegroup_primacy
+set_sub_doctrine = battlefleet_support
+set_sub_doctrine = trade_interdiction
+
+set_sub_doctrine = fleet_in_being
+add_mastery = {
+	amount = 100
+	sub_doctrine = fleet_in_being
+}
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		ita_scout_car_1 = 1
+		ita_interwar = 1
+		ita_light_1 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		ita_scout_armoured_car_1 = 1
+		ita_light_tank_chassis_0 = 1
+		ita_light_tank_chassis_1 = 1
+	}
+}
+add_ideas = MTG_naval_treaty_adherent
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	depth_charges = 1
+	k_guns = 1
+	ita_frigate_1 = 1
+	ita_frigate_2 = 1
+	ita_frigate_3 = 1
+	ita_frigate_4 = 1
+	ita_frigate_5 = 1
+	ita_frigate_6 = 1
+	ita_destroyer_1 = 1
+	ita_destroyer_2 = 1
+	ita_destroyer_3 = 1
+	ita_destroyer_4 = 1
+	ita_destroyer_5 = 1
+	ita_destroyer_6 = 1
+	ita_destroyer_7 = 1
+	ita_destroyer_8 = 1
+	ita_light_cruiser_1 = 1
+	ita_light_cruiser_2 = 1
+	ita_light_cruiser_3 = 1
+	ita_light_cruiser_4 = 1
+	ita_light_cruiser_5 = 1
+	ita_heavy_cruiser_1 = 1
+	ita_heavy_cruiser_2 = 1
+	ita_heavy_cruiser_3 = 1
+	ita_heavy_cruiser_4 = 1
+	ita_carrier_1 = 1
+	ita_battleship_1 = 1
+	ita_battleship_2 = 1
+	ita_battleship_3 = 1
+	ita_submarine_1 = 1
+	ita_submarine_2 = 1
+	ita_submarine_3 = 1
+	ita_submarine_4 = 1
+	ita_submarine_5 = 1
+	ita_submarine_6 = 1
+	ita_cruiser_submarine_1 = 1
+	ita_cruiser_submarine_2 = 1
+	ita_cruiser_submarine_3 = 1
+	ita_cruiser_submarine_4 = 1
+	sonar = 1
+	mtg_transport = 1
+}
+
+#starting_train_buffer = 2
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 505 producer = ITA }
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 330 producer = ITA }
+}
+
+set_research_slots = 7
+set_stability = 0.45
+set_war_support = 0.55
+add_command_power = 20
+activate_mission = economy_fatigue_partial_economic_mobilisation_mission
+activate_mission = economy_fatigue_limited_exports_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+###### Mission Variables ######
+set_variable = { modernization_of_the_Regio_esercito_tanks = 0 }
+set_variable = { ITA_modernization_of_the_regio_aeronautica_fighters = 0 }
+set_variable = { ITA_modernization_of_the_regio_aeronautica_bombers = 0 }
+set_variable = { ITA_modernization_of_the_regio_marina_submarine = 0 }
+############# DIVISION CAP ###############
+set_variable = { ITA_militias_cap = 12 } #WARNING THIS NEEDS TOP MATCH THE division_cap for the template in the OOB
+
+add_ideas = {
+	economy_fatigue_35
+	vittoria_mutilata
+	limited_exports
+	volunteer_only
+	partial_economic_mobilisation
+	national_syndicalism
+	league_of_nations
+	ITA_industry_wide_naval_production
+	inferior_enemy
+	ITA_grand_council_of_fascism
+	victor_emmanuel
+	ITA_empire
+	ITA_decentralized_air_industry
+}
+set_variable = { economic_fatigue = 35 }
+add_timed_idea = { idea = military_contracts days = 1095 }
+military_contracts_effect = yes
+
+#INADEQUATE MILITARY
+set_variable = { ITA_inadequate_army_army_org_factor = -0.2 }
+set_variable = { ITA_inadequate_army_army_morale_factor = -0.2 }
+set_variable = { ITA_inadequate_army_training_time_factor = 0.4 }
+set_variable = { ITA_inadequate_army_planning_speed = -0.8 }
+set_variable = { ITA_inadequate_army_max_planning = -0.8 }
+
+add_dynamic_modifier = { modifier = ITA_inadequate_army_dynamic_modifier }
+
+set_variable = { ITA_inadequate_airforce_air_ace_generation_chance_factor = -0.4 }
+set_variable = { ITA_inadequate_airforce_air_night_penalty = 0.28 }
+set_variable = { ITA_inadequate_airforce_air_weather_penalty = 0.28 }
+set_variable = { ITA_inadequate_airforce_air_mission_efficiency = -0.2 }
+set_variable = { ITA_inadequate_airforce_air_nav_efficiency = -0.28 }
+
+add_dynamic_modifier = { modifier = ITA_inadequate_airforce_dynamic_modifier }
+
+set_variable = { ITA_inadequate_navy_naval_coordination = -0.12 }
+set_variable = { ITA_inadequate_navy_positioning = -0.12 }
+set_variable = { ITA_inadequate_navy_naval_speed_factor = -0.2 }
+
+add_dynamic_modifier = { modifier = ITA_inadequate_navy_dynamic_modifier }
+
+set_country_flag = League_of_nations_member_flag
+set_country_flag = lon_embargo_flag
+
+set_autonomy = {
+	target = ITL
+	autonomous_state = autonomy_integrated_puppet
+	freedom_level = 0.1
+}
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_intelligence_agency = yes
+
+	164 = {
+		add_dynamic_modifier = { modifier = island_state }
+	}
+}
+
+550 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+559 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+every_owned_state = {
+	limit = {
+		NOT = {
+			state = 115
+			state = 156
+			state = 114
+			state = 160
+			state = 39
+			state = 159
+			state = 158
+			state = 161
+		}
+	}
+	set_variable = { ITA_garrison_control = 3 }
+	SPA_garrison_control_cost_calculation = yes
+}
+every_owned_state = {
+	limit = {
+		OR = {
+			state = 160
+			state = 39
+			state = 159
+			state = 158
+			state = 161
+		}
+	}
+	set_variable = { ITA_garrison_control = 4 }
+	SPA_garrison_control_cost_calculation = yes
+}
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_dynamic_country = {
+	    original_tag = ITA
+	    set_country_flag = ITA_fascist_italy_flag
+		set_politics = {
+			ruling_party = fascism
+		}
+		set_cosmetic_tag = ITA_WAR
+		set_research_slots = 7
+	    reserve_dynamic_country = yes
+	}
+}
+
+# DIPLOMACY / WAR 36
+if = {
+	limit = {
+		has_start_date < 1936.01.02
+	}
+
+	declare_war_on = {
+		target = ETH
+		type = annex_everything
+	}
+	give_guarantee = ALB
+	give_guarantee = AUS
+}
+
+set_convoys = 340
+
+create_import = {
+	resource = coal
+	factories = 5
+	exporter = GER
+}
+
+create_import = {
+	resource = steel
+	factories = 6
+	exporter = GER
+}
+
+create_import = {
+	resource = iron
+	factories = 5
+	exporter = SPR
+}
+
+create_import = {
+	resource = tungsten
+	factories = 1
+	exporter = POR
+}
+
+create_import = {
+	resource = chromium
+	factories = 1
+	exporter = TUR
+}
+
+create_import = {
+	resource = rubber
+	factories = 1
+	exporter = BRA
+}
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1934.3.26"
+	election_frequency = 60
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 22
+	fascism = 76
+	communism = 2
+}
+
+recruit_character = ITA_palmiro_togliatti
+recruit_character = ITA_victor_emmanuel_iii
+recruit_character = ITA_ferruccio_parri
+recruit_character = ITA_benito_mussolini
+recruit_character = ITA_pietro_badoglio
+recruit_character = ITA_emilio_de_bono
+recruit_character = ITA_ugo_cavallero
+recruit_character = ITA_giovanni_messe
+recruit_character = ITA_sebastiano_visconti_prasca
+recruit_character = ITA_ubaldo_soddu
+recruit_character = ITA_italo_balbo
+recruit_character = ITA_rodolfo_graziani
+recruit_character = ITA_inigo_campioni
+recruit_character = ITA_alberto_da_zara
+recruit_character = ITA_giuseppe_fioravanzo
+recruit_character = ITA_carlo_bergamini
+recruit_character = ITA_angelo_iachino
+recruit_character = ITA_alfredo_guzzoni
+recruit_character = ITA_renato_sandalli
+recruit_character = ITA_guiseppe_fioravanzo
+recruit_character = ITA_francesco_pricolo
+recruit_character = ITA_silvio_scaroni
+recruit_character = ITA_vittorio_ambrosio
+recruit_character = ITA_arturo_riccardi
+recruit_character = ITA_mario_roatta
+recruit_character = ITA_marziale_cerutti
+recruit_character = ITA_ettore_muti
+recruit_character = ITA_gaetano_crocco
+recruit_character = ITA_luigi_mascherpa
+recruit_character = ITA_domenico_cavagnari
+recruit_character = ITA_amedeo_mecozzi
+recruit_character = ITA_rino_corso_fougier
+recruit_character = ITA_giacomo_acerbo
+recruit_character = ITA_giovanni_marinelli
+recruit_character = ITA_serafino_mazzolini
+recruit_character = ITA_roberto_farinacci
+recruit_character = ITA_ivanoe_bonomi
+recruit_character = ITA_junio_valerio_borghese
+recruit_character = ITA_luigi_einaudi
+recruit_character = ITA_amadeo_bordiga
+recruit_character = ITA_paolo_thaon_di_revel
+recruit_character = ITA_dino_grandi
+recruit_character = ITA_carlo_scorza
+recruit_character = ITA_gian_galeazzo_ciano
+recruit_character = ITA_sandro_pertini
+recruit_character = ITA_fausto_gullo
+recruit_character = ITA_ignazio_silone
+recruit_character = ITA_guido_de_ruggiero
+recruit_character = ITA_vittorio_emanuele_orlando
+
+recruit_character = ITA_italo_gariboldi
+recruit_character = ITA_pietro_pintor
+recruit_character = ITA_mario_berti
+recruit_character = ITA_carlo_geloso
+recruit_character = ITA_giuseppe_tellera
+recruit_character = ITA_francesco_zingales
+recruit_character = ITA_ezio_rosi
+recruit_character = ITA_mario_vercellino
+recruit_character = ITA_prince_filiberto
+recruit_character = ITA_prince_adalberto
+recruit_character = ITA_prince_umberto
+recruit_character = ITA_alessandro_pirzio_biroli
+recruit_character = ITA_carlo_vecchiarelli
+recruit_character = ITA_mario_robotti
+recruit_character = ITA_ettore_baldassarre
+recruit_character = ITA_annibale_bergonzoli
+recruit_character = ITA_antonio_gramsci
+recruit_character = ITA_alcide_de_gasperi
+#recruit_character = ITA_hamid_idris_awate
+#recruit_character = ITA_ibrahim_farag_mohammed
+recruit_character = ITA_enrico_fermi
+recruit_character = ITA_robert_longhi
+recruit_character = ITA_mario_castoldi
+recruit_character = ITA_giovanni_giorgi
+recruit_character = ITA_filippo_bonfiglietti
+recruit_character = ITA_curio_bernardis
+
+#WA
+recruit_character = ITA_raffaele_guariglia
+recruit_character = ITA_luigi_federzoni
+recruit_character = ITA_salvatore_aldisio
+recruit_character = ITA_stefano_siglienti
+recruit_character = ITA_antonio_pesenti
+recruit_character = ITA_giovanni_host_venturi
+recruit_character = ITA_giuseppe_romita
+recruit_character = ITA_umberto_tupini
+recruit_character = ITA_giuseppe_cobolli_gigli
+#recruit_character = ITA_guglielmo_pecori_giraldi	#last time he commanded anything was in 1923
+recruit_character = ITA_giuseppe_castellano
+recruit_character = ITA_ettore_bastico
+recruit_character = ITA_alberto_pariani
+recruit_character = ITA_ferdinando_umberto_filippo_adalberto
+#recruit_character = ITA_vittorio_emanuele_iii
+
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+
+	create_operative_leader = {
+		name = "Maurizio Giglio"
+		GFX = GFX_portrait_ITA_maurizio_giglio
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { ITA }
+	}
+}
+
+################
+### BBA vars ###
+################
+
+#set_variable = { ITA_cores_lost_for_modifiers = 0 } #TODO_Manu: This will be killed once there is code support for has_bop_modifier or something like that
+set_variable = { ITA_bop_take_over_ministry_cost = 25 }
+set_variable = { ITA_bop_resign_ministry_cost = 15 }
+set_variable = { ITA_bop_liturgical_reforms_cd = 365 }
+
+set_variable = { ITA_bop_concesions_to_the_bourgeoisie_cost = 100 } # Changes if going democratic
+set_variable = { ITA_bop_concesions_to_the_bourgeoisie_days = 180 } # Changes if going democratic
+
+
+set_variable = { ITA_bop_generic_council_cost = 25 }
+
+#Naval Cooperation Programs
+set_variable = { ITA_export_midget_submarines_days = 90 }
+
+# ETHIOPIAN STATES ARRAY
+every_state = {
+	limit = {
+		is_initial_ethiopian_state = yes
+	}
+	add_to_array = { ROOT.ITA_initial_ethiopian_states = THIS }
+}
+
+########################################
+##### MISSIOLINIS - TRIGGER EVENTS #####
+########################################
+
+### IF NOT BBA, trigger the first Missiolini from here #TODO_Manu: PLEASE CHECK IF THIS ACTUALLY WORKS (character has just been recruited)
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	country_event = {
+		id = BBA_italo_ethiopian_war_events.01
+		days = 14
+	}
+}
+
+country_event = { id = BBA_italy_missiolinis.11 days = 185 random_days = 5 } # JUN 36 - Conquer Ethiopia  - DEC 36 - (170 days)
+country_event = { id = BBA_italy_missiolinis.21 days = 370 random_days = 5 } # JAN 37 - Pacify Ethiopia - DEC 39 - (720 days) #TODO_Manu: This is now triggered after war with MTTH
+country_event = { id = BBA_italy_missiolinis.31 days = 370 random_days = 5 } # JAN 37 - Industrialization - DEC 37 - (350 days)
+country_event = { id = BBA_italy_missiolinis.41 days = 735 random_days = 5 } # JAN 38 - Increase Army - DEC 38 (350 days)
+country_event = { id = BBA_italy_missiolinis.00 days = 1105 random_days = 5 } # JAN 39 - Random mission dispatcher (350 days) - This event auto-triggers itself every 6 months
+# Next Missiolini is random and comes in JUN 39, next one in JUN 40.
+
+
+
+#######################################
+############ MISSIOLINIS ##############
+#######################################
+
+set_variable = { ITA_missiolinis_number_of_missions_triggered = 0 }
+set_variable = { ITA_missiolinis_number_of_missions_resolved = 0 }
+set_variable = { ITA_missiolinis_active_missions = 0 }
+set_variable = { ITA_missiolinis_successful_missions = 0 }
+set_variable = { ITA_missiolinis_failed_missions = 0 }
+
+set_variable = { ITA_missiolinis_min_cd_between_missions = 30 } #WARNING: IF THIS CHANGES IT*S NECESSARY TO UPDATE THE IN THE FLAG USED IN ITA_missiolinis_initialize_new_mission_effect
+
+set_country_flag = { flag = ITA_missiolinis_level_flag value = 1 } #Basic level - Default missions
+
+#DECISIONS values
+set_variable = { ITA_garrison_control_cost = 0 }
+
+#ETH_hold_the_north_time initialized in ETH scope inside the ETH history file
+set_variable = { ITA_missiolinis_pacify_ethiopia_days = 720 }
+set_variable = { ITA_missiolinis_default_days = 350 }
+
+set_variable = { ITA_missiolinis_number_of_mills_goal = 10 } #Used by Strengthen Heavy Industry Missiolini
+set_variable = { ITA_missiolinis_fielded_manpower_goal = 1000000 } # (1kk) Used by Strengthen the Army Missiolini
+set_variable = { ITA_missiolinis_fielded_manpower_goal_repeatable = 500000 } # (500k) Used by Strengthen the Army Missiolini
+set_variable = { ITA_missiolinis_trucks_to_produce = 500 } #Used by Stockpile Trucks Missiolini
+set_variable = { ITA_missiolinis_fighters_to_produce = 300 } #Used by Strengthened the Airforce Missiolini
+set_variable = { ITA_missiolinis_bombers_to_produce = 300 } #Used by Strengthened the Airforce Missiolini
+set_variable = { ITA_missiolinis_aircraft_to_produce = 300 } #Unused yet. Might be used in the future by Strengthened the Airforce Missiolini
+
+# Faction Modifiers
+# Non Modifiers
+set_variable = { ITA_bourgeoisie_attitude = -2 }
+set_variable = { ITA_bourgeoisie_influence = 1 }
+set_variable = { ITA_proletariat_attitude = 1 }
+set_variable = { ITA_proletariat_influence = 4 }
+set_variable = { ITA_vatican_attitude = 0 }
+set_variable = { ITA_vatican_influence = 3 }
+set_variable = { ITA_pci_attitude = -3 }
+set_variable = { ITA_pci_influence = 1 }
+
+# Bourgeoisie
+set_variable = { ITA_bourgeoisie_political_power_gain = -0.05 }
+set_variable = { ITA_bourgeoisie_stability_factor = -0.05 }
+
+add_dynamic_modifier = { modifier = ITA_bourgeoisie }
+
+# Proletariat
+set_variable = { ITA_proletariat_political_power_gain = 0 }
+set_variable = { ITA_proletariat_stability_factor = 0.05 }
+
+add_dynamic_modifier = { modifier = ITA_proletariat }
+
+# Vatican
+set_variable = { ITA_vatican_political_power_gain = 0 }
+set_variable = { ITA_vatican_stability_factor = 0.1 }
+
+add_dynamic_modifier = { modifier = ITA_vatican }
+
+# PCI
+set_variable = { ITA_pci_political_power_gain = -0.05 }
+set_variable = { ITA_pci_stability_factor = -0.05 }
+
+add_dynamic_modifier = { modifier = ITA_pci }
+
+### VARIANTS ###
+# 1936 Start #
+#plane variants
+
+#########################
+## STARTING PRODUCTION ##
+#########################
+### Land Production ###
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	##### Equipments #####
+	add_equipment_production = {
+		equipment = {
+			type = ita_inf_1
+			creator = "ITA"
+		}
+		requested_factories = 4
+		progress = 0.1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_inf_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_p_art_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_art_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_art_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_at_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_aa_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_aa_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_scout_car_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_motorized_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_light_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.2
+		efficiency = 100
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	##### Equipments #####
+	add_equipment_production = {
+		equipment = {
+			type = ita_inf_1
+			creator = "ITA"
+		}
+		requested_factories = 6
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_beretta_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_inf_1
+			creator = "ITA"
+		}
+		requested_factories = 8
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_beretta_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 6
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_breda_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_p_art_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_art_1
+			creator = "ITA"
+		}
+		requested_factories = 3
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_art_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_at_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_aa_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_hv_aa_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_oto_melara_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = tank_ita_scout_car_chassis_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_fiat_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ita_motorized_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 2
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_lancia_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = tank_ita_light_chassis_2
+			creator = "ITA"
+		}
+		requested_factories = 4
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_fiat_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "ITA"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 100
+		industrial_manufacturer = mio:ITA_breda_organization
+	}
+}
+### Air Production ###
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		AD_bombs_metric = 1
+		ita_fighter_ad_tech_1 = 1
+		ita_cv_naval_bomber_ad_tech_1 = 1
+		ita_tactical_bomber_ad_tech_1 = 1
+		ita_cas_ad_tech_1 = 1
+		ita_transport_plane_1 = 1
+	}
+	##### Equipments #####
+	add_equipment_production = {
+		equipment = {
+			type = ITA_cr_32_airframe
+			creator = "ITA"
+		}
+		requested_factories = 3
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_fiat_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ITA_ca_307_airframe
+			creator = "ITA"
+		}
+		requested_factories = 3
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_breda_aircraft_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ITA_sm_81_airframe
+			creator = "ITA"
+		}
+		requested_factories = 4
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:ITA_crda_cant_organization
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		ita_fighter_1 = 1
+		ita_tactical_bomber_1 = 1
+		ita_cas_1 = 1
+		ita_transport_plane_1 = 1
+	}
+	##### Equipments #####
+	add_equipment_production = {
+		equipment = {
+			type = ita_fighter_equipment_1
+			creator = "ITA"
+		}
+
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ita_cas_equipment_1
+			creator = "ITA"
+		}
+
+		requested_factories = 1
+		progress = 0.2
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ita_tac_bomber_equipment_1
+			creator = "ITA"
+		}
+
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 50
+	}
+}
+add_equipment_production = { #June 1937
+	equipment = {
+		type = ita_battleship_hull_1
+		creator = "ITA"
+	}
+	name = "RN Conte di Cavour"
+	requested_factories = 1
+	progress = 0.5
+	amount = 1
+	industrial_manufacturer = mio:ITA_crda_organization
+}
+add_equipment_production = { #June 1937
+	equipment = {
+		type = ita_battleship_hull_1
+		creator = "ITA"
+	}
+	name = "RN Giulio Cesare"
+	requested_factories = 1
+	progress = 0.4
+	amount = 1
+	industrial_manufacturer = mio:ITA_crda_organization
+}
+add_equipment_production = { #July 1937
+	equipment = {
+		type = ita_battleship_hull_3
+		creator = "ITA"
+	}
+	name = "RN Vittorio Veneto"
+	requested_factories = 3
+	progress = 0.62
+	amount = 1
+	industrial_manufacturer = mio:ITA_crda_organization
+}
+add_equipment_production = {  #August 1937
+	equipment = {
+		type = ita_battleship_hull_3
+		creator = "ITA"
+	}
+	name = "RN Littorio"
+	requested_factories = 3
+	progress = 0.61
+	amount = 1
+	industrial_manufacturer = mio:ITA_crda_organization
+}
+add_equipment_production = { #Apiril 1936
+	equipment = {
+		type = ita_light_cruiser_hull_5
+		creator = "ITA"
+	}
+	name = "RI Duca degli Abruzzi"
+	requested_factories = 1
+	progress = 0.95
+	amount = 1
+	industrial_manufacturer = mio:ITA_navalmeccanica_organization
+}
+add_equipment_production = { #Apiril 1936
+	equipment = {
+		type = ita_light_cruiser_hull_5
+		creator = "ITA"
+	}
+	name = "RI Giuseppe Garibaldi"
+	requested_factories = 1
+	progress = 0.95
+	amount = 1
+	industrial_manufacturer = mio:ITA_navalmeccanica_organization
+}
+add_equipment_production = { #July 1936
+	equipment = {
+		type = ita_destroyer_hull_8
+		creator = "ITA"
+	}
+	name = "RCT Alfredo Oriani"
+	requested_factories = 1
+	progress = 0.65
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #Dec 1936
+	equipment = {
+		type = ita_destroyer_hull_8
+		creator = "ITA"
+	}
+	name = "RCT Vittorio Alfieri"
+	requested_factories = 1
+	progress = 0.65
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { # Feb 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Canopo"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { # Feb 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Castore"
+	requested_factories = 1
+	progress = 0.20
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Cassiopea"
+	requested_factories = 1
+	progress = 0.80
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #April 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Climene"
+	requested_factories = 1
+	progress = 0.70
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #June 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Centauro"
+	requested_factories = 1
+	progress = 0.50
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #May 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Perla"
+	requested_factories = 1
+	progress = 0.60
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #May 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Gemma"
+	requested_factories = 1
+	progress = 0.60
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #May 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Ambra"
+	requested_factories = 1
+	progress = 0.60
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #June 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Berillo"
+	requested_factories = 1
+	progress = 0.45
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #June 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Onice"
+	requested_factories = 1
+	progress = 0.45
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #June 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Diaspro"
+	requested_factories = 1
+	progress = 0.45
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #July 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Malachite"
+	requested_factories = 1
+	progress = 0.30
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #July 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Turchese"
+	requested_factories = 1
+	progress = 0.30
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #July 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Iride"
+	requested_factories = 1
+	progress = 0.30
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #August 1936
+	equipment = {
+		type = ita_submarine_hull_6
+		creator = "ITA"
+	}
+	name = "RSmg Corallo"
+	requested_factories = 1
+	progress = 0.15
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantieri_navali_tosi_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Aldebaran"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Altair"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Andromeda"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Antares"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Sagittario"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}
+add_equipment_production = { #March 1936
+	equipment = {
+		type = ita_frigate_hull_6
+		creator = "ITA"
+	}
+	name = "RCT Vega"
+	requested_factories = 1
+	progress = 0.1
+	amount = 1
+	industrial_manufacturer = mio:ITA_cantiere_navale_di_ancona_organization
+}

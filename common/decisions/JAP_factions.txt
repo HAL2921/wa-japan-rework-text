@@ -1,0 +1,1960 @@
+JAP_internal_factions = {
+	JAP_Toseiha_divine_sword = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			has_war = yes
+			NOT = { JAP_has_gekokujo_trigger = yes }
+			custom_trigger_tooltip = {
+				tooltip = JAP_army_divine_sword_tt
+				check_variable = { JAP_toseiha_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+
+		days_remove = TOSEIHA_INFLUENCE_LEVEL
+		days_re_enable = 90
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			tag = JAP
+			# 統制派が失脚したら欄から消す(影響力>=0は常に真で無意味だった)
+			JAP_toseiha_faction_alive_trigger = yes
+		}
+
+		modifier = {
+			army_attack_factor = 0.1
+			air_cas_efficiency = 0.05
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { JAP_toseiha_influence > 4 }
+					}
+					set_variable = { TOSEIHA_INFLUENCE_LEVEL = 35 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_toseiha_influence > 3 }
+					}
+					set_variable = { TOSEIHA_INFLUENCE_LEVEL = 28 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_toseiha_influence > 2 }
+					}
+					set_variable = { TOSEIHA_INFLUENCE_LEVEL = 21 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_toseiha_influence > 1 }
+					}
+					set_variable = { TOSEIHA_INFLUENCE_LEVEL = 14 }
+				}
+				else = {
+					set_variable = { TOSEIHA_INFLUENCE_LEVEL = 7 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 0
+
+				NOT = {
+					has_war_with = SOV
+					has_war_with = ENG
+					has_war_with = USA
+				}
+			}
+
+			modifier = {
+				factor = 100
+
+				OR = {
+					has_war_with = SOV
+					has_war_with = ENG
+					has_war_with = USA
+				}
+			}
+		}
+	}
+
+	JAP_Kodoha_modernization_efforts = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			NOT = { JAP_has_gekokujo_trigger = yes }
+			custom_trigger_tooltip = {
+				tooltip = JAP_Kodoha_modernization_efforts_tt
+				check_variable = { JAP_kodoha_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+
+		days_re_enable = 90
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			# 皇道派が粛清されたら欄から消す(影響力>=0は常に真で無意味だった)
+			JAP_kodoha_faction_alive_trigger = yes
+		}
+
+		modifier = {
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_kodoha_influence > 4 }
+				}
+				add_tech_bonus = {
+					name = FRA_Army_modernization_efforts
+					bonus = 0.5
+					uses = 3
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kodoha_influence > 3 }
+				}
+				add_tech_bonus = {
+					name = FRA_Army_modernization_efforts
+					bonus = 0.5
+					uses = 2
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kodoha_influence > 2 }
+				}
+				add_tech_bonus = {
+					name = FRA_Army_modernization_efforts
+					bonus = 0.5
+					uses = 1
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kodoha_influence > 1 }
+				}
+				add_tech_bonus = {
+					name = FRA_Army_modernization_efforts
+					bonus = 0.2
+					uses = 2
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = FRA_Army_modernization_efforts
+					bonus = 0.2
+					uses = 1
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_kantaiha_naval_war_games = {
+		icon = generic_naval
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			OR = {
+				has_war = no
+				any_enemy_country = {
+					has_navy_size = {
+						size < 199
+					}
+				}
+			}
+			has_navy_size = {
+				size > 199
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_navy_war_games_tt
+				check_variable = { JAP_kantaiha_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		visible = {
+			check_variable = { JAP_kantaiha_influence = 0 compare = greater_than_or_equals }
+		}
+
+		cost = 50
+
+		fire_only_once = no
+
+		days_re_enable = 365
+
+		# 5 mastery in each naval track (capital ships, carriers, screens, submarines) for every level of influence,
+		# 35 at most (common/scripted_effects/JAP_naval_war_games_effects.txt). It used to give naval experience.
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 6 }
+				}
+				JAP_naval_war_games_mastery_35 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 5 }
+				}
+				JAP_naval_war_games_mastery_30 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 4 }
+				}
+				JAP_naval_war_games_mastery_25 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 3 }
+				}
+				JAP_naval_war_games_mastery_20 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 2 }
+				}
+				JAP_naval_war_games_mastery_15 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_kantaiha_influence > 1 }
+				}
+				JAP_naval_war_games_mastery_10 = yes
+			}
+			else = {
+				JAP_naval_war_games_mastery_5 = yes
+			}
+		}
+	}
+
+	JAP_Zaibatsus_fund_r_and_d = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_zaibatsu_fund_r_and_d_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+
+		days_remove = ZAIBATSUS_DECISION_CONSTRUCTION_DAYS
+		days_re_enable = 60
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			tag = JAP
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			consumer_goods_expected_value = 0.01
+			production_speed_buildings_factor = 0.1
+            research_speed_factor = 0.1
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 6 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 140 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 5 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 120 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 4 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 100 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 3 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 80 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 2 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 1 }
+				}
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 40 }
+			}
+			else = {
+				set_variable = { ZAIBATSUS_DECISION_CONSTRUCTION_DAYS = 20 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+
+            modifier = {
+                factor = 0
+                NOT = { has_war_with = FRA }
+                NOT = { has_war_with = ITA }
+                NOT = { has_war_with = GER }
+                NOT = { has_war_with = SOV }
+                NOT = { has_war_with = ENG }
+                NOT = { has_war_with = USA }
+            }
+		}
+	}
+
+	JAP_Zaibatsus_issue_material_contracts = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_zaibatsu_issue_material_contracts_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+
+		days_remove = ZAIBATSUS_DECISION_OUTPUT_DAYS
+		days_re_enable = 60
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			tag = JAP
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			consumer_goods_expected_value = 0.01
+			industrial_capacity_factory = 0.2
+			industrial_capacity_dockyard = 0.1
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 6 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 140 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 5 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 120 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 4 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 100 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 3 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 80 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 2 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 60 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_zaibatsus_influence > 1 }
+					}
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 40 }
+				}
+				else = {
+					set_variable = { ZAIBATSUS_DECISION_OUTPUT_DAYS = 20 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+
+            modifier = {
+                factor = 0
+                NOT = { has_war_with = FRA }
+                NOT = { has_war_with = ITA }
+                NOT = { has_war_with = GER }
+                NOT = { has_war_with = SOV }
+                NOT = { has_war_with = ENG }
+                NOT = { has_war_with = USA }
+            }
+		}
+	}
+
+	JAP_Zaibatsus_yasuda = {
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_Zaibatsus_yasuda_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+			has_completed_focus = JAP_ind_zaibatsu_conversion
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			tag = JAP
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 6 }
+				}
+				economy_fatigue_level_down_6 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 5 }
+				}
+				economy_fatigue_level_down_5 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 4 }
+				}
+				economy_fatigue_level_down_4 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 3 }
+				}
+				economy_fatigue_level_down_3 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 2 }
+				}
+				economy_fatigue_level_down_2 = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 1 }
+				}
+				economy_fatigue_level_down_1 = yes
+			}
+			else = {
+				economy_fatigue_level_down_1 = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_Zaibatsus_toyota = {
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_Zaibatsus_toyota_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+			has_completed_focus = JAP_ind_zaibatsu_conversion
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			tag = JAP
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 6 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 700 producer = JAP }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 5 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 600 producer = JAP }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 4 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 500 producer = JAP }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 3 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 400 producer = JAP }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 2 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 300 producer = JAP }
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 1 }
+				}
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 200 producer = JAP }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 100 producer = JAP }
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_Zaibatsus_sumitomo = {
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_Zaibatsus_sumitomo_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+			has_completed_focus = JAP_ind_zaibatsu_conversion
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			tag = JAP
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+		}
+
+		complete_effect = {
+			random_owned_controlled_state = {
+				prioritize = { 536 }
+				limit = {
+					is_core_of = ROOT
+					NOT = {
+						has_state_category = tiny_island
+						has_state_category = small_island
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+			}
+			random_owned_controlled_state = {
+				prioritize = { 533 }
+				limit = {
+					is_core_of = ROOT
+					NOT = {
+						has_state_category = tiny_island
+						has_state_category = small_island
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+			}
+			random_owned_controlled_state = {
+				prioritize = { 534 }
+				limit = {
+					is_core_of = ROOT
+					NOT = {
+						has_state_category = tiny_island
+						has_state_category = small_island
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+			}
+			random_owned_controlled_state = {
+				prioritize = { 535 }
+				limit = {
+					is_core_of = ROOT
+					NOT = {
+						has_state_category = tiny_island
+						has_state_category = small_island
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+			}
+			random_owned_controlled_state = {
+				prioritize = { 530 }
+				limit = {
+					is_core_of = ROOT
+					NOT = {
+						has_state_category = tiny_island
+						has_state_category = small_island
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+			}
+		}
+
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_Zaibatsus_mitsui = {
+		icon = generic_decision
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_Zaibatsus_mitsui_tt
+				check_variable = { JAP_zaibatsus_influence = 1 compare = greater_than_or_equals }
+			}
+			has_completed_focus = JAP_ind_zaibatsu_conversion
+		}
+
+		visible = {
+			check_variable = { JAP_zaibatsus_influence = 0 compare = greater_than_or_equals }
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		modifier = {
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 6 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = dockyard
+						level = 3
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 5 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 4 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 3 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 2 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { JAP_zaibatsus_influence > 1 }
+				}
+				529 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				529 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	############################################################################################################
+	############################################################################################################
+	############################################################################################################
+
+
+	############################################################################################################
+	############################################################################################################
+	############################################################################################################
+
+	# Subjects: the Thought Criminals Protection and Surveillance Act of 29 May 1936 takes their influence down one level,
+	# once (more political power the lower it is, common/scripted_effects/JAP_shinmin_effects.txt). The rest of the
+	# way down is meant to come from the political tree.
+	JAP_shinmin_curb_influence = {
+		icon = generic_decision
+		allowed = {
+			tag = JAP
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_shinmin_curb_influence_tt
+				check_variable = { JAP_shinmin_influence = 1 compare = greater_than_or_equals }
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		visible = {
+			tag = JAP
+		}
+		complete_effect = {
+			JAP_shinmin_influence_down_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Subjects: Blackout, repeatable, once the Neighbourhood Associations focus is done (JAP_neighborhood_associations;
+	# the political tree is to be rebuilt, so check the id then). Less civilian intel leaks out and factories take less
+	# bomb damage; how long it lasts follows the Subjects' attitude (20 days on Worried, 20 more a level, 80 on Loyal),
+	# built like the USA's fireside chats.
+	JAP_shinmin_blackout = {
+		icon = generic_decision
+		allowed = {
+			tag = JAP
+		}
+		available = {
+			has_completed_focus = JAP_neighborhood_associations
+			custom_trigger_tooltip = {
+				tooltip = JAP_shinmin_blackout_tt
+				check_variable = { JAP_shinmin_attitude > -2 }
+			}
+		}
+		visible = {
+			tag = JAP
+		}
+		cost = 25
+		days_remove = SHINMIN_ATTITUDE_DAYS
+		days_re_enable = 90
+		fire_only_once = no
+		modifier = {
+			civilian_intel_to_others = -5
+			industry_air_damage_factor = -0.1
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { JAP_shinmin_attitude > 1 }
+					}
+					set_variable = { SHINMIN_ATTITUDE_DAYS = 80 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_attitude > 0 }
+					}
+					set_variable = { SHINMIN_ATTITUDE_DAYS = 60 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_attitude > -1 }
+					}
+					set_variable = { SHINMIN_ATTITUDE_DAYS = 40 }
+				}
+				else = {
+					set_variable = { SHINMIN_ATTITUDE_DAYS = 20 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Subjects: Labour Service, repeatable. The same bonus as the other countries' "mobilize the public" decisions, but
+	# the other way round: the less influence the Subjects have, the longer it lasts (14 days on Total, 14 more for
+	# every level below, 112 on None).
+	JAP_shinmin_labour_service = {
+		icon = generic_decision
+		allowed = {
+			tag = JAP
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_shinmin_labour_service_tt
+				always = yes
+			}
+		}
+		visible = {
+			tag = JAP
+		}
+		cost = 25
+		days_remove = SHINMIN_INFLUENCE_DAYS
+		days_re_enable = 90
+		fire_only_once = no
+		modifier = {
+			mobilization_speed = 0.25
+			production_factory_efficiency_gain_factor = 0.2
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 6 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 14 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 5 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 28 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 4 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 3 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 2 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 1 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 84 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_shinmin_influence > 0 }
+					}
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 98 }
+				}
+				else = {
+					set_variable = { SHINMIN_INFLUENCE_DAYS = 112 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_young_officers_coup = {
+
+		icon = generic_tank
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+		}
+
+		days_mission_timeout = 57
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			tag = JAP
+		}
+
+		complete_effect = {
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_completed_focus = JAP_pol_february_26_incident    # the same focus in the new political tree
+					}
+				}
+				country_event = { id = jap_armor.815 days = 2 }
+			}
+			else = {
+				country_event = { id = jap_armor.814 days = 2 }
+				add_stability = -0.2
+				# The Hirota cabinet in the Diet: what the focus would have done (it is bypassed from here on)
+				JAP_diet_gov_national_unity = yes
+			}
+			remove_unit_leader_role = JAP_sadao_araki
+			remove_unit_leader_role = JAP_shigeru_honjo
+			add_political_power = 120
+			set_country_flag = young_officers_coup_fired
+			custom_effect_tooltip = JAP_purge_the_kodoha_faction_tt
+			hidden_effect = {
+				set_variable = { JAP_kodoha_influence = 0 }
+				set_variable = { JAP_kodoha_production_speed_arms_factory_factor = 0 }
+				set_variable = { JAP_kodoha_industrial_capacity_factory = 0 }
+				set_variable = { JAP_kodoha_stability_factor = 0 }
+				country_event = { id = jap_armor.830 days = 9 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_renegade_officers = {
+
+		icon = generic_assassination
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			OR = {
+				has_war_with = CHI
+			}
+		}
+
+		visible = {
+			tag = JAP
+		}
+
+		days_mission_timeout = 553
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			tag = JAP
+		}
+
+		timeout_effect = {
+			hidden_effect = {
+				country_event = { id = jap_armor.800 }
+			}
+			custom_effect_tooltip = JAP_renegade_officers_tt
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+equipment_missions = {
+
+
+	JAP_Form_Tank_Corps = {
+		icon = generic_tank
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_creation_of_the_armoured_corps_tt
+				check_variable = { JAP_creation_of_the_armoured_corps_tanks > 800 }
+			}
+			has_army_size = {
+				size > 3
+				type = armor
+			}
+		}
+
+		days_mission_timeout = 730
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			army_experience = 50
+			add_political_power = 50
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = JAP_Tank_MIO_Funds_tt
+				effect_tooltip = {
+					mio:JAP_sagami_arsenal_organization = {
+						add_mio_funds = 1800
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							mio:JAP_sagami_arsenal_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_sagami_arsenal_organization = {
+							add_mio_funds = 1800
+						}
+					}
+				}
+			}
+			WA_add_mastery_armour_100 = yes
+
+			hidden_effect = {
+				clear_variable = JAP_creation_of_the_armoured_corps_tanks
+				clear_variable = JAP_cur_ht
+				clear_variable = JAP_cur_mt
+				clear_variable = JAP_cur_sh
+				clear_variable = JAP_cur_mist
+			}
+			if = {
+				limit = {
+					JAP_kodoha_faction_alive_trigger = no
+				}
+				custom_effect_tooltip = JAP_kantaiha_mission_influence_down_tt
+				custom_effect_tooltip = JAP_toseiha_mission_influence_up_tt_ij
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { JAP_kantaiha_influence > 0 } }
+						add_to_variable = { JAP_kantaiha_influence = -1 }
+						add_to_variable = { JAP_kantaiha_industrial_capacity_dockyard = -0.1 }
+					}
+					if = {
+						limit = { check_variable = { JAP_toseiha_influence < 7 } }
+						add_to_variable = { JAP_toseiha_influence = 1 }
+						add_to_variable = { JAP_toseiha_industrial_capacity_factory = 0.1 }
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = JAP_kantaiha_mission_influence_down_tt
+				custom_effect_tooltip = JAP_kodoha_mission_influence_up_tt_ij
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { JAP_kantaiha_influence > 0 } }
+						add_to_variable = { JAP_kantaiha_influence = -1 }
+						add_to_variable = { JAP_kantaiha_industrial_capacity_dockyard = -0.1 }
+					}
+					if = {
+						limit = { check_variable = { JAP_kodoha_influence < 7 } }
+						add_to_variable = { JAP_kodoha_influence = 1 }
+						add_to_variable = { JAP_kodoha_industrial_capacity_factory = 0.1 }
+					}
+				}
+			}
+			#hidden_effect = {
+			#	clear_variable = armor variables
+			#}
+		}
+		timeout_effect = {
+			add_war_support = -0.1
+			add_stability = -0.1
+			army_experience = -50
+			add_political_power = -50
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	JAP_Army_versus_Navy_Airforce = {
+		icon = generic_air
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_Army_versus_Navy_Airforce_army_small_engine_tt
+				check_variable = { JAP_Army_versus_Navy_Airforce_army_small_engine > 999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_Army_versus_Navy_Airforce_navy_small_engine_tt
+				check_variable = { JAP_Army_versus_Navy_Airforce_navy_small_engine > 2499 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_Army_versus_Navy_Airforce_army_large_engine_tt
+				check_variable = { JAP_Army_versus_Navy_Airforce_army_large_engine > 499 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_Army_versus_Navy_Airforce_navy_large_engine_tt
+				check_variable = { JAP_Army_versus_Navy_Airforce_navy_large_engine > 999 }
+			}
+		}
+
+		days_mission_timeout = 1500
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			air_experience = 50
+			add_political_power = 50
+			WA_add_mastery_fighter_100 = yes
+			WA_add_mastery_strike_100 = yes
+			add_tech_bonus = {
+				name = JAP_heavy_fighter_modernization
+				bonus = 0.5
+				uses = 2
+				category = cat_heavy_fighter
+			}
+			add_tech_bonus = {
+				name = JAP_attacker_modernization
+				bonus = 0.5
+				uses = 2
+				category = cat_attacker
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = ENG_military_missions_tt
+				effect_tooltip = {
+					mio:JAP_nakajima_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_mitsubishi_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_yokosuka_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_kawasaki_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_aichi_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_kawanishi_organization = {
+						add_mio_funds = 1200
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							mio:JAP_nakajima_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_nakajima_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_mitsubishi_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_mitsubishi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_yokosuka_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_yokosuka_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_kawasaki_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_kawasaki_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_aichi_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_aichi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_kawanishi_organization = {
+								has_mio_size > 1
+							}
+						}
+						mio:JAP_kawanishi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					JAP_kodoha_faction_alive_trigger = no
+				}
+				custom_effect_tooltip = JAP_kantaiha_mission_air_influence_up_tt
+				custom_effect_tooltip = JAP_toseiha_mission_air_influence_up_tt_ij
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+						add_to_variable = { JAP_kantaiha_influence = 1 }
+					}
+					if = {
+						limit = { check_variable = { JAP_toseiha_influence < 7 } }
+						add_to_variable = { JAP_toseiha_influence = 1 }
+						add_to_variable = { JAP_toseiha_industrial_capacity_factory = 0.2 }
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = JAP_kantaiha_mission_air_influence_up_tt
+				custom_effect_tooltip = JAP_kodoha_mission_air_influence_up_tt_ij
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+						add_to_variable = { JAP_kantaiha_influence = 1 }
+					}
+					if = {
+						limit = { check_variable = { JAP_kodoha_influence < 7 } }
+						add_to_variable = { JAP_kodoha_influence = 1 }
+						add_to_variable = { JAP_kodoha_industrial_capacity_factory = 0.2 }
+					}
+				}
+			}
+			#hidden_effect = {
+			#	clear_variable = air variables
+			#}
+
+		}
+		timeout_effect = {
+			add_war_support = -0.2
+			add_stability = -0.2
+			air_experience = -100
+			add_political_power = -100
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ── 五十個師団構想: 平時段階(27個師団体制) ──
+	# 盧溝橋事件(japanese_china_showdown)で未達成のまま開戦した場合、
+	# on_actions/JAP_rework_on_actions.txt がこれを取り下げて戦時段階を起動する。
+	# 砲の合計(野砲+山砲+重砲)は同 on_actions が毎日 JAP_army_artillery_total へ書き込む。
+	JAP_fifty_division_plan_mission = {
+		icon = generic_operation
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			# SOV_the_greatest_tank_army と同じ「現在値/目標値」表示。
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_manpower_tt
+				has_army_manpower = { size > 749999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_inf_eq_tt
+				check_variable = { num_equipment_in_armies@infantry_equipment > 65000 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_heavy_eq_tt
+				check_variable = { num_equipment_in_armies@heavy_infantry_equipment > 11000 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_artillery_tt
+				check_variable = { JAP_army_artillery_total > 1499 }
+			}
+		}
+
+		days_mission_timeout = 1460
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			JAP_fifty_division_plan_reward_effect = yes
+		}
+		timeout_effect = {
+			JAP_fifty_division_plan_timeout_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ── 五十個師団構想: 戦時段階(50個師団体制) ──
+	# 対中開戦後にNFを取った場合、または平時段階が未達成のまま開戦した場合に走る。
+	JAP_fifty_division_plan_wartime_mission = {
+		icon = generic_operation
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			# SOV_the_greatest_tank_army と同じ「現在値/目標値」表示。
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_war_manpower_tt
+				has_army_manpower = { size > 1149999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_war_inf_eq_tt
+				check_variable = { num_equipment_in_armies@infantry_equipment > 95000 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_war_heavy_eq_tt
+				check_variable = { num_equipment_in_armies@heavy_infantry_equipment > 19000 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_fifty_div_war_artillery_tt
+				check_variable = { JAP_army_artillery_total > 2599 }
+			}
+		}
+
+		days_mission_timeout = 1460
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			JAP_fifty_division_plan_reward_effect = yes
+		}
+		timeout_effect = {
+			JAP_fifty_division_plan_timeout_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# Naval armaments plans. The Third Circle Plan starts the first; taking the Fourth Circle Plan while it
+	# runs merges both into one mission with 700 more days, otherwise it starts the second on its own.
+
+	# Third Naval Armaments Replenishment Plan (Maru 3)
+	JAP_third_naval_replenishment_plan = {
+		icon = generic_naval
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_battleship_tt
+				has_navy_size = {
+					size > 7
+					archetype = ship_hull_heavy_battleship
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_battlecruiser_tt
+				has_navy_size = {
+					size > 3
+					archetype = ship_hull_heavy
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_carrier_tt
+				has_navy_size = {
+					size > 5
+					archetype = ship_hull_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_light_carrier_tt
+				has_navy_size = {
+					size > 5
+					archetype = ship_hull_light_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_heavy_cruiser_tt
+				has_navy_size = {
+					size > 21
+					archetype = ship_hull_heavy_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_light_cruiser_tt
+				has_navy_size = {
+					size > 21
+					archetype = ship_hull_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_destroyer_tt
+				has_navy_size = {
+					size > 123
+					archetype = ship_hull_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_frigate_tt
+				has_navy_size = {
+					size > 15
+					archetype = ship_hull_very_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_submarine_tt
+				has_navy_size = {
+					size > 60
+					archetype = ship_hull_submarine
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_3_cruiser_submarine_tt
+				has_navy_size = {
+					size > 11
+					archetype = sub_hull_cruiser_submarine
+				}
+			}
+		}
+
+		days_mission_timeout = 1400
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			JAP_third_naval_plan_reward_effect = yes
+		}
+
+		timeout_effect = {
+			JAP_naval_plan_failure_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Both plans merged: the time left on the Third plus 700 days (set by the Fourth Circle Plan focus)
+	JAP_third_and_fourth_naval_plans = {
+		icon = generic_naval
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_battleship_tt
+				has_navy_size = {
+					size > 9
+					archetype = ship_hull_heavy_battleship
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_battlecruiser_tt
+				has_navy_size = {
+					size > 3
+					archetype = ship_hull_heavy
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_carrier_tt
+				has_navy_size = {
+					size > 6
+					archetype = ship_hull_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_light_carrier_tt
+				has_navy_size = {
+					size > 7
+					archetype = ship_hull_light_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_heavy_cruiser_tt
+				has_navy_size = {
+					size > 21
+					archetype = ship_hull_heavy_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_light_cruiser_tt
+				has_navy_size = {
+					size > 23
+					archetype = ship_hull_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_destroyer_tt
+				has_navy_size = {
+					size > 145
+					archetype = ship_hull_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_frigate_tt
+				has_navy_size = {
+					size > 15
+					archetype = ship_hull_very_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_submarine_tt
+				has_navy_size = {
+					size > 84
+					archetype = ship_hull_submarine
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_cruiser_submarine_tt
+				has_navy_size = {
+					size > 11
+					archetype = sub_hull_cruiser_submarine
+				}
+			}
+		}
+
+		days_mission_timeout = JAP_naval_plans_merged_days
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			JAP_third_naval_plan_reward_effect = yes
+			JAP_fourth_naval_plan_reward_effect = yes
+		}
+
+		timeout_effect = {
+			JAP_naval_plans_merged_failure_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Fourth Naval Armaments Expansion Plan (Maru 4) on its own
+	JAP_fourth_naval_expansion_plan = {
+		icon = generic_naval
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_battleship_tt
+				has_navy_size = {
+					size > 9
+					archetype = ship_hull_heavy_battleship
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_battlecruiser_tt
+				has_navy_size = {
+					size > 3
+					archetype = ship_hull_heavy
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_carrier_tt
+				has_navy_size = {
+					size > 6
+					archetype = ship_hull_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_light_carrier_tt
+				has_navy_size = {
+					size > 7
+					archetype = ship_hull_light_carrier
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_heavy_cruiser_tt
+				has_navy_size = {
+					size > 21
+					archetype = ship_hull_heavy_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_light_cruiser_tt
+				has_navy_size = {
+					size > 23
+					archetype = ship_hull_cruiser
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_destroyer_tt
+				has_navy_size = {
+					size > 145
+					archetype = ship_hull_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_frigate_tt
+				has_navy_size = {
+					size > 15
+					archetype = ship_hull_very_light
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_submarine_tt
+				has_navy_size = {
+					size > 84
+					archetype = ship_hull_submarine
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_plan_4_cruiser_submarine_tt
+				has_navy_size = {
+					size > 11
+					archetype = sub_hull_cruiser_submarine
+				}
+			}
+		}
+
+		days_mission_timeout = 700
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			JAP_fourth_naval_plan_reward_effect = yes
+		}
+
+		timeout_effect = {
+			JAP_naval_plan_failure_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Naval air service, started by Build-Up of Naval Air Strength, built like the Soviet Union's greatest air force.
+	# The counts are kept up by JAP_CALC_naval_air_effect (common/scripted_effects/mission_calculations_effects.txt).
+	JAP_naval_air_expansion = {
+		icon = generic_air
+
+		allowed = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_air_expansion_fighters_tt
+				check_variable = { JAP_naval_air_fighters > 999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_air_expansion_carrier_strike_tt
+				check_variable = { JAP_naval_air_carrier_strike > 999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_air_expansion_land_attack_tt
+				check_variable = { JAP_naval_air_land_attack > 499 }
+			}
+		}
+
+		days_mission_timeout = 1800
+		is_good = no
+		fire_only_once = yes
+
+		complete_effect = {
+			add_political_power = 100
+			air_experience = 100
+			WA_add_mastery_naval_aviation_100 = yes
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = ENG_military_missions_tt
+				effect_tooltip = {
+					mio:JAP_aichi_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_yokosuka_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_kawanishi_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_nakajima_organization = {
+						add_mio_funds = 1200
+					}
+					mio:JAP_mitsubishi_organization = {
+						add_mio_funds = 1200
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							mio:JAP_aichi_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:JAP_aichi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_yokosuka_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:JAP_yokosuka_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_kawanishi_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:JAP_kawanishi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_nakajima_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:JAP_nakajima_organization = {
+							add_mio_funds = 1200
+						}
+					}
+					if = {
+						limit = {
+							mio:JAP_mitsubishi_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:JAP_mitsubishi_organization = {
+							add_mio_funds = 1200
+						}
+					}
+				}
+			}
+		}
+
+		timeout_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

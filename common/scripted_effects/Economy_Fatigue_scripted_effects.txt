@@ -1,0 +1,926 @@
+##########################################################################################################
+economy_fatigue_level_up_10 = {
+	custom_effect_tooltip = economy_fatigue_level_up_10_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 10 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_9 = {
+	custom_effect_tooltip = economy_fatigue_level_up_9_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 9 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_8 = {
+	custom_effect_tooltip = economy_fatigue_level_up_8_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 8 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_7 = {
+	custom_effect_tooltip = economy_fatigue_level_up_7_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 7 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_6 = {
+	custom_effect_tooltip = economy_fatigue_level_up_6_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 6 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_5 = {
+	custom_effect_tooltip = economy_fatigue_level_up_5_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 5 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_4 = {
+	custom_effect_tooltip = economy_fatigue_level_up_4_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 4 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_3 = {
+	custom_effect_tooltip = economy_fatigue_level_up_3_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 3 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_2 = {
+	custom_effect_tooltip = economy_fatigue_level_up_2_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 2 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+##########################################################################################################
+economy_fatigue_level_up_1 = {
+	custom_effect_tooltip = economy_fatigue_level_up_1_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = 1 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_1 = {
+	custom_effect_tooltip = economy_fatigue_level_down_1_afo
+	# log = "[ROOT.GetName]: Economic Fatigue: [?economic_fatigue]"
+	# clamp_variable = { var = economic_fatigue min = 0 max = 100 }
+	# log = "[ROOT.GetName]: Clamped Economic Fatigue: [?economic_fatigue]"
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	# log = "[ROOT.GetName]: i1: [?i1.GetTokenLocalizedKey]"
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	# log = "[ROOT.GetName]: Economic Fatigue Temp: [?economic_fatigue_t]"
+	add_to_temp_variable = { economic_fatigue_t = -1 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	# log = "[ROOT.GetName]: Clamped Economic Fatigue Temp: [?economic_fatigue_t]"
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	# log = "[ROOT.GetName]: i2: [?i2.GetTokenLocalizedKey]"
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_2 = {
+	custom_effect_tooltip = economy_fatigue_level_down_2_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -2 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_3 = {
+	custom_effect_tooltip = economy_fatigue_level_down_3_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -3 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_4 = {
+	custom_effect_tooltip = economy_fatigue_level_down_4_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -4 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_5 = {
+	custom_effect_tooltip = economy_fatigue_level_down_5_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -5 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_6 = {
+	custom_effect_tooltip = economy_fatigue_level_down_6_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -6 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_7 = {
+	custom_effect_tooltip = economy_fatigue_level_down_7_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -7 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_8 = {
+	custom_effect_tooltip = economy_fatigue_level_down_8_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -8 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_10 = {
+	custom_effect_tooltip = economy_fatigue_level_down_10_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -10 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+economy_fatigue_level_down_20 = {
+	custom_effect_tooltip = economy_fatigue_level_down_20_afo
+	set_temp_variable = { i1 = global.economic_fatigue^economic_fatigue }
+	set_temp_variable = { economic_fatigue_t = economic_fatigue }
+	add_to_temp_variable = { economic_fatigue_t = -20 }
+	clamp_temp_variable = { var = economic_fatigue_t min = 0 max = 100 }
+	set_temp_variable = { i2 = global.economic_fatigue^economic_fatigue_t }
+	if = {
+		limit = {
+			NOT = { check_variable = { global.economic_fatigue^0 = token:economy_fatigue_0 } }
+		}
+		create_economic_fatigue_array = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { economic_fatigue = economic_fatigue_t } }
+		}
+		swap_ideas = {
+			remove_idea = temp_var:i1
+			add_idea = temp_var:i2
+		}
+		set_variable = { economic_fatigue = economic_fatigue_t }
+	}
+}
+
+###########################################################################################################
+create_economic_fatigue_array = {
+	clear_array = global.economic_fatigue
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_0
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_1
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_2
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_3
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_4
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_5
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_6
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_7
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_8
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_9
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_10
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_11
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_12
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_13
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_14
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_15
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_16
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_17
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_18
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_19
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_20
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_21
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_22
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_23
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_24
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_25
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_26
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_27
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_28
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_29
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_30
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_31
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_32
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_33
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_34
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_35
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_36
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_37
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_38
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_39
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_40
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_41
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_42
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_43
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_44
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_45
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_46
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_47
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_48
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_49
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_50
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_51
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_52
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_53
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_54
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_55
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_56
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_57
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_58
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_59
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_60
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_61
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_62
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_63
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_64
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_65
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_66
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_67
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_68
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_69
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_70
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_71
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_72
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_73
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_74
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_75
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_76
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_77
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_78
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_79
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_80
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_81
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_82
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_83
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_84
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_85
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_86
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_87
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_88
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_89
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_90
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_91
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_92
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_93
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_94
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_95
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_96
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_97
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_98
+	}
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_99
+	}
+
+	add_to_array = {
+		global.economic_fatigue = token:economy_fatigue_100
+	}
+}
+
+###########################################################################################################
+check_and_fire_auto_warbond_event = {
+	if = {
+		limit = { NOT = { has_country_flag = no_auto_upgrade_warbonds } }
+		if = {
+			limit = { has_country_flag = auto_upgrade_warbonds }
+			upgrade_warbonds = yes
+		}
+		else = {
+			country_event = { id = afo_event.23 days = 1 }
+		}
+	}
+}
+
+upgrade_warbonds = {
+	if = {
+		limit = {
+			has_idea = Series_A_bonds
+			WA_series_b_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_A_bonds
+			add_idea = Series_B_bonds
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = Series_B_bonds
+			WA_series_c_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_B_bonds
+			add_idea = Series_C_bonds
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = Series_C_bonds
+			WA_series_d_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_C_bonds
+			add_idea = Series_D_bonds
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = Series_D_bonds
+			WA_series_e_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_D_bonds
+			add_idea = Series_E_bonds
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = Series_E_bonds
+			WA_series_f_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_E_bonds
+			add_idea = Series_F_bonds
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = Series_G_bonds
+			WA_series_g_bonds_trigger = yes
+			check_variable = { economic_fatigue > 0 }
+		}
+		swap_ideas = {
+			remove_idea = Series_F_bonds
+			add_idea = Series_G_bonds
+		}
+	}
+}

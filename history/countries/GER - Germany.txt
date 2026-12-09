@@ -1,0 +1,1269 @@
+capital = 810
+
+GER = { GER = { set_occupation_law = military_governor_occupation } } #sets default to harsh quotas for germany
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_oob = "GER_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "GER_1936_land_nsb"
+}
+
+set_naval_oob = "GER_1936_naval_mtg"
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "By Blood Alone"
+		}
+	}
+	set_air_oob = "GER_1936_air_legacy"
+}
+if = {
+    limit = {
+		has_dlc = "By Blood Alone"
+	}
+    set_air_oob = "GER_1936_air_bba"
+}
+
+set_country_flag = RCZ_garrison_flag
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	concentrated_industry = 1
+	basic_train = 1
+	ger_infantry_weapons_0 = 1
+	ger_infantry_weapons_1 = 1
+	ger_infantry_weapons_2 = 1
+	ger_infantry_weapons_upgrade_1 = 1
+	ger_heavy_infantry_weapons_1 = 1
+	ger_heavy_infantry_weapons_2 = 1
+	ger_heavy_infantry_weapons_upgrade_1 = 1
+	ger_heavy_infantry_weapons_upgrade_2 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_military_police = 1
+	tech_logistics_company = 1
+	tech_field_hospital = 1
+	tech_maintenance_company = 1
+	ger_tech_special_forces = 1
+	ger_motorised_infantry = 1
+	ger_pack_artillery_1 = 1
+	ger_artillery_1 = 1
+	ger_heavy_artillery_1 = 1
+	ger_anti_air_1 = 1
+	ger_aa_tower_1 = 1
+	ger_anti_tank_1 = 1
+	ger_heavy_anti_air_1 = 1
+	ger_transport_plane_1 = 1
+	# = 1
+
+	synth_oil_experiments = 1
+	fuel_silos = 1
+	fuel_refining = 1
+
+	electronic_mechanical_engineering = 1
+	mechanical_computing = 1
+	radio = 1
+
+	damage_control_1 = 1
+	fire_control_methods_1 = 1
+	fire_control_methods_2 = 1
+
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	ger_frigate_1 = 1
+	ger_frigate_2 = 1
+	ger_destroyer_1 = 1
+	ger_destroyer_2 = 1
+	ger_light_cruiser_1 = 1
+	ger_light_cruiser_2 = 1
+	ger_light_cruiser_3 = 1
+	ger_light_cruiser_4 = 1
+	ger_heavy_cruiser_1 = 1
+	ger_heavy_cruiser_2 = 1
+	ger_battleship_1 = 1
+	ger_battleship_2 = 1
+	ger_submarine_1 = 1
+	ger_submarine_2 = 1
+	ger_cruiser_submarine_1 = 1
+
+	mtg_transport = 1
+	depth_charges = 1
+	k_guns = 1
+	sonar = 1
+	smoke_generator = 1
+}
+
+set_grand_doctrine = auftragstaktik
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = zeroing_artillery
+set_sub_doctrine = advanced_squad_tactics
+add_mastery = {
+	amount = 100
+	sub_doctrine = advanced_squad_tactics
+}
+
+set_sub_doctrine = dogfighting
+set_sub_doctrine = target_acquisition
+set_sub_doctrine = search_patterns
+set_sub_doctrine = bomber_formations
+
+set_sub_doctrine = battlegroup_primacy
+set_sub_doctrine = trade_interdiction
+
+set_sub_doctrine = fleet_in_being
+set_sub_doctrine = ship_identification
+add_mastery = {
+	amount = 200
+	sub_doctrine = ship_identification
+}
+
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		ger_scout_car_0 = 1
+		ger_scout_car_1 = 1
+		ger_light_0 = 1
+		ger_medium_0 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		ger_scout_armoured_car_1 = 1
+		ger_scout_armoured_car_3 = 1
+		ger_light_tank_chassis_1 = 1
+		ger_medium_tank_chassis_1 = 1
+	}
+}
+###### Faction Variables ######
+set_variable = { ger_gateway_to_europe_influence = 0 }
+set_variable = { GER_SS_start_equipment_factor = 0.05 }
+
+set_research_slots = 7
+###### Mission Variables ######
+set_variable = { creation_of_the_panzer_core_tanks = 0 }
+###### Alt history Variables ######
+set_variable = { GER_the_opposition_political_power_cost = 0.5 }
+set_variable = { GER_the_opposition_industrial_capacity_factory = -0.8 }
+
+set_variable = { GER_nn_experience_gain_navy_factor = -0.2 }
+set_variable = { GER_nn_naval_mastery_gain_factor = -0.2 }
+set_variable = { GER_nn_naval_doctrine_cost_factor = 0.2 }
+set_variable = { GER_nn_navy_leader_start_level = -1 }
+set_variable = { GER_nn_navy_leader_cost_factor = 10 }
+set_variable = { GER_nn_assign_navy_leader_cp_cost = -0.2 }
+set_variable = { GER_nn_experience_gain_navy_unit_factor = -0.2 }
+set_variable = { GER_nn_naval_morale_factor = 0.3 }
+set_variable = { GER_nn_invasion_preparation = 0.3 }
+
+#starting_train_buffer = 2
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 543 producer = GER }
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 852 producer = GER }
+}
+
+set_convoys = 180
+set_stability = 0.51
+set_war_support = 0.2
+
+#Trade
+
+add_opinion_modifier = { target = SWE modifier = swedish_resource_monopoly }
+add_opinion_modifier = { target = SWE modifier = swedish_resource_monopoly_trade }
+
+give_guarantee = SWE
+
+create_import = {
+	resource = rubber
+	factories = 2
+	exporter = HOL
+}
+
+create_import = {
+	resource = oil
+	factories = 1
+	exporter = INS
+}
+
+create_import = {
+	resource = oil
+	factories = 1
+	exporter = VEN
+}
+
+create_import = {
+	resource = bauxite
+	factories = 3
+	exporter = HUN
+}
+
+create_import = {
+	resource = iron
+	factories = 24
+	exporter = SWE
+}
+
+create_import = {
+	resource = tungsten
+	factories = 1
+	exporter = CHI
+}
+
+create_import = {
+	resource = chromium
+	factories = 2
+	exporter = TUR
+}
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 20
+	fascism = 60
+	communism = 20
+}
+
+activate_mission = economy_fatigue_low_economic_mobilisation_mission
+activate_mission = economy_fatigue_limited_exports_mission
+activate_mission = economy_fatigue_limited_conscription_mission
+
+add_ideas = {
+	economy_fatigue_38
+	limited_exports
+	limited_conscription
+	low_economic_mobilisation
+	national_socialism
+	GER_bitter_loser
+	GER_okh
+	economic_divide
+	GER_fractious_abwehr
+	relaxed_industry
+	GER_autarky_idea
+	GER_ineffective_air_minstry
+	MTG_anglo_german_naval_agreement
+	GER_schachtplan
+	GER_sinogerman_cooperation
+}
+add_ideas = GER_mefo_bills_1
+add_timed_idea = { idea = military_contracts days = 730 }
+military_contracts_effect = yes
+
+set_variable = { economic_fatigue = 38 }
+
+activate_mission = GER_mefo_bills_mission
+
+recruit_character = GER_wilhelm_pieck
+recruit_character = GER_konrad_adenauer
+recruit_character = GER_adolf_hitler
+recruit_character = GER_albert_kesselring
+recruit_character = GER_alfred_saalwachter
+recruit_character = GER_erhard_milch
+recruit_character = GER_robert_knauss
+recruit_character = GER_erich_bey
+recruit_character = GER_erich_raeder
+recruit_character = GER_erich_von_manstein
+recruit_character = GER_ernst_udet
+recruit_character = GER_ernsteberhard_hell
+recruit_character = GER_erwin_rommel
+recruit_character = GER_erwin_von_witzleben
+recruit_character = GER_ewald_von_kleist
+recruit_character = GER_fedor_von_bock
+recruit_character = GER_felix_steiner
+recruit_character = GER_ferdinand_schorner
+recruit_character = GER_franz_halder
+recruit_character = GER_friedrich_paulus
+recruit_character = GER_friedrich_schulz
+recruit_character = GER_georg_von_kuchler
+recruit_character = GER_georghans_reinhardt
+recruit_character = GER_gerd_von_rundstedt
+recruit_character = GER_hermann_goring
+recruit_character = GER_gotthard_heinrici
+recruit_character = GER_gunther_lutjens
+recruit_character = GER_gunther_von_kluge
+recruit_character = GER_hasso_von_manteuffel
+recruit_character = GER_heinz_guderian
+recruit_character = GER_heisenberg
+recruit_character = GER_hermann_boehm
+recruit_character = GER_hermann_hoth
+recruit_character = GER_hugo_sperrle
+recruit_character = GER_johannes_blaskowitz
+recruit_character = GER_karl_donitz
+recruit_character = GER_kurt_student
+recruit_character = GER_ludwig_beck
+recruit_character = GER_maximilian_von_weichs
+recruit_character = GER_otto_ciliax
+recruit_character = GER_paul_hausser
+recruit_character = GER_ritter_von_greim
+recruit_character = GER_sepp_dietrich
+recruit_character = GER_viktor_schutze
+recruit_character = GER_von_braun
+recruit_character = GER_walter_kruger
+recruit_character = GER_walter_model
+recruit_character = GER_walther_von_brauchitsch
+recruit_character = GER_hans_jeschonnek
+recruit_character = GER_werner_von_fritsch
+recruit_character = GER_wilhelm_keitel
+recruit_character = GER_wilhelm_list
+recruit_character = GER_wilhelm_marschall
+recruit_character = GER_eduard_dietl
+recruit_character = GER_werner_kempf
+recruit_character = GER_walter_weiss
+recruit_character = GER_hermann_balck
+recruit_character = GER_nikolaus_von_falkenhorst
+recruit_character = GER_walter_von_reichenau
+recruit_character = GER_heinrich_bruning
+recruit_character = GER_ernst_busch
+recruit_character = GER_erich_hoepner
+recruit_character = GER_adolf_strauss
+recruit_character = GER_gustav_anton_von_wietersheim
+recruit_character = GER_kurt_zeitzler
+recruit_character = GER_wilhelm_ritter_von_leeb
+recruit_character = GER_wolfram_von_richthofen
+recruit_character = GER_friedrich_eberhard_von_mackensen
+recruit_character = GER_heinrich_himmler
+recruit_character = GER_walther_funk
+recruit_character = GER_hjalmar_schacht
+recruit_character = GER_julius_leber
+recruit_character = GER_albert_speer
+recruit_character = GER_hans_oster
+recruit_character = GER_theodor_heuss
+recruit_character = GER_fritz_todt
+recruit_character = GER_joachim_von_ribbentrop
+recruit_character = GER_ernst_thalmann
+recruit_character = GER_rudolf_hess
+recruit_character = GER_martin_bormann
+recruit_character = GER_wilhelm_canaris
+recruit_character = GER_joseph_goebbels
+recruit_character = GER_konstantin_von_neurath
+recruit_character = GER_alfred_hugenberg
+recruit_character = GER_kurt_schumacher
+recruit_character = GER_wilhelm_ii
+recruit_character = GER_wilhelm_iii
+recruit_character = GER_victoria
+recruit_character = GER_august_von_mackensen
+recruit_character = GER_wilhelm_frick
+recruit_character = GER_wilhelm_stuckart
+recruit_character = GER_paul_freiherr
+recruit_character = GER_julius_dorpmuller
+recruit_character = GER_hans_luther
+recruit_character = GER_karl_steinhoff
+recruit_character = GER_gustav_heinemann
+recruit_character = GER_wilhelm_von_gayl
+recruit_character = GER_wilhelm_groener
+recruit_character = GER_ludwig_erhard
+recruit_character = GER_hans_christoph_seebohm
+recruit_character = GER_heinrich_von_brentano
+recruit_character = GER_anton_ackermann
+recruit_character = GER_wilhelm_burgdorf
+recruit_character = GER_friedrich_olbricht
+recruit_character = GER_walther_nehring
+recruit_character = GER_peter_adolf_thiessen
+recruit_character = GER_gustav_ludwig_hertz
+recruit_character = GER_eduard_grote
+recruit_character = GER_ferdinand_porsche
+recruit_character = GER_erwin_aders
+recruit_character = GER_hermann_burkhardt
+recruit_character = GER_ulrich_gabler
+recruit_character = GER_hans_von_ohain
+recruit_character = GER_max_kramer
+recruit_character = GER_kurt_tank
+recruit_character = GER_hellmuth_walter
+recruit_character = GER_manfred_von_ardenne
+recruit_character = GER_konrad_zuse
+
+#recruit_character = GER_alexander_von_falkenhausen #Not visible unless recalled from China
+recruit_character = GER_alfred_jodl #Not visible until Selection of OKW is done
+recruit_character = GER_kurt_meyer
+recruit_character = GER_herbert_gille
+recruit_character = GER_oskar_karl
+recruit_character = GER_military_junta
+#recruit_character = GER_reinhard_heydrich
+#recruit_character = GER_otto_skorzeny
+#recruit_character = GER_theodor_von_hippel
+#recruit_character = GER_ernst_kaltenbrunner
+#recruit_character = GER_heinrich_muller
+#recruit_character = GER_fritz_sauckel
+#recruit_character = GER_alfried_krupp
+#recruit_character = GER_karl_blessing
+#recruit_character = GER_robert_ley
+#recruit_character = GER_julius_streicher
+#recruit_character = GER_oswald_pohl
+
+activate_advisor = GER_werner_von_fritsch
+activate_advisor = konstantin_von_neurath
+activate_advisor = GER_hjalmar_schacht
+activate_advisor = GER_rudolf_hess
+
+GER_ernst_thalmann = {
+	set_character_flag = imprisoned_flag
+}
+
+65 = {
+	add_dynamic_modifier = {
+		modifier = uranium_deposits
+	}
+}
+
+# Faction Modifiers
+# Non Modifiers
+set_variable = { GER_wehrmacht_attitude = 15 }
+set_variable = { GER_SS_attitude = 5 }
+set_variable = { GER_industrialists_attitude = 0 }
+set_variable = { GER_public_attitude = 0 }
+set_variable = { GER_wehrmacht_influence = 35 }
+set_variable = { GER_SS_influence = 5 }
+set_variable = { GER_industrialists_influence = 3 }
+set_variable = { GER_public_influence = 1 }
+
+# Wehrmacht
+set_variable = { GER_wehrmacht_political_power_gain = 0 }
+set_variable = { GER_wehrmacht_stability_factor = 0 }
+
+add_dynamic_modifier = { modifier = GER_wehrmacht }
+
+# SS
+set_variable = { GER_ss_political_power_gain = 0 }
+set_variable = { GER_ss_stability_factor = 0 }
+
+add_dynamic_modifier = { modifier = GER_ss }
+
+# Industrialists
+set_variable = { GER_industrialists_research_speed_factor = 0 }
+set_variable = { GER_industrialists_stability_factor = 0 }
+
+add_dynamic_modifier = { modifier = GER_industrialists }
+
+# Public
+set_variable = { GER_public_war_support_factor = 0 }
+set_variable = { GER_public_stability_factor = 0 }
+
+add_dynamic_modifier = { modifier = GER_public }
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_intelligence_agency = yes
+	upgrade_intelligence_agency = upgrade_form_department
+	upgrade_intelligence_agency = upgrade_crypto_strength
+	upgrade_intelligence_agency = upgrade_crypto_strength
+	upgrade_intelligence_agency = upgrade_crypto_strength_2
+
+	create_operative_leader = {
+		name = "Otto Skorzeny"
+		GFX = GFX_portrait_otto_skorenzy
+		traits = { operative_commando operative_tough operative_demolition_expert }
+		skill = 2
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { GER }
+	}
+
+	create_operative_leader = {
+		name = "Nikolaus Ritter"
+		GFX = GFX_portrait_nikolaus_ritter
+		traits = { operative_safe_cracker }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { GER }
+	}
+	create_operative_leader = {
+		name = "Eleysa Bazna"
+		GFX = GFX_portrait_eleysa_bazna
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { GER }
+	}
+	create_dynamic_country = {
+	    original_tag = GER
+	    set_country_flag = GER_hitler_flag
+		set_politics = {
+			ruling_party = fascism
+		}
+		set_cosmetic_tag = GER_hitler
+		set_research_slots = 7
+	    reserve_dynamic_country = yes
+	}
+}
+
+
+
+#########################
+## STARTING PRODUCTION ##
+#########################
+### Land Production ###
+if = {
+	limit = {
+		NOT = {has_dlc = "No Step Back"}
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ger_inf_2
+			creator = "GER"
+		}
+		requested_factories = 15
+		progress = 0.1
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_inf_2
+			creator = "GER"
+		}
+		requested_factories = 20
+		progress = 0.1
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 15
+		progress = 0.3
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_art_1
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.3
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_art_1
+			creator = "GER"
+		}
+		requested_factories = 2
+		progress = 0.3
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_at_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.3
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_aa_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_aa_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 20
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_light_equipment_0
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.4
+		efficiency = 30
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_motorized_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.4
+		efficiency = 50
+	}
+
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_scout_car_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 2
+		progress = 0.1
+		efficiency = 100
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ger_inf_2
+			creator = "GER"
+		}
+		requested_factories = 12
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_mauser_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_inf_2
+			creator = "GER"
+		}
+		requested_factories = 18
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_mauser_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 15
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_ggl_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_art_1
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_p_art_1
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_art_1
+			creator = "GER"
+		}
+		requested_factories = 2
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_at_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_aa_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_hv_aa_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 20
+		industrial_manufacturer = mio:GER_rheinmetall_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = tank_ger_light_chassis_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:GER_man_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_motorized_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:GER_opel_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = tank_ger_combat_car_chassis_3
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_bussing_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = tank_ger_scout_car_chassis_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_bussing_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 2
+		progress = 0.1
+		efficiency = 100
+		industrial_manufacturer = mio:GER_ggl_organization
+	}
+}
+### Air Production ###
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		ger_fighter_ad_tech_1 = 1
+		ger_cas_ad_tech_1 = 1
+		ger_fast_bomber_ad_tech_1 = 1
+		ger_strike_bomber_ad_tech_1 = 1
+		ger_tactical_bomber_ad_tech_1 = 1
+		ger_scout_plane_ad_tech_1 = 1
+		ger_transport_plane_1 = 1
+		AD_bombs_metric = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = GER_he_51_airframe
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.15
+		efficiency = 50
+		industrial_manufacturer = mio:GER_messerschmitt_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = GER_hs_123_airframe
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:GER_junkers_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = GER_ju_86_airframe
+			creator = "GER"
+		}
+		requested_factories = 5
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_junkers_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = GER_he_70_airframe
+			creator = "GER"
+		}
+		requested_factories = 4
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_heinkel_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = GER_he_46c_airframe
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_ago_flugzeugwerke_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ger_transport_plane_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_junkers_organization
+	}
+}
+if = {
+	limit = {
+		NOT = {has_dlc = "By Blood Alone"}
+	}
+	set_technology = {
+		ger_fighter_1 = 1
+		ger_cas_1 = 1
+		ger_tactical_bomber_1 = 1
+		ger_strike_bomber_1 = 1
+		ger_scout_plane_1 = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ger_fighter_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.15
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_cas_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.2
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_tac_bomber_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 3
+		progress = 0.1
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_strike_bomber_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 2
+		progress = 0.1
+		efficiency = 50
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = ger_scout_plane_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ger_transport_plane_equipment_1
+			creator = "GER"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+	}
+}
+### Ship Variants and Production ###
+add_equipment_production = {
+	equipment = {
+		type = ger_battleship_hull_2
+		creator = "GER"
+	}
+	name = "Scharnhorst"
+	requested_factories = 2
+	progress = 0.9
+	amount = 1
+	industrial_manufacturer = mio:GER_kriegsmarinewerft_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_battleship_hull_2
+		creator = "GER"
+	}
+	name = "Gneisenau"
+	requested_factories = 2
+	progress = 0.88
+	amount = 1
+	industrial_manufacturer = mio:GER_kriegsmarinewerft_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_heavy_cruiser_hull_2
+		creator = "GER"
+	}
+	name = "Admiral Hipper"
+	requested_factories = 2
+	progress = 0.52
+	amount = 1
+	industrial_manufacturer = mio:GER_germaniawerft_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_heavy_cruiser_hull_2
+		creator = "GER"
+	}
+	name = "Blücher"
+	requested_factories = 2
+	progress = 0.4
+	amount = 1
+	industrial_manufacturer = mio:GER_germaniawerft_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z5 Paul Jacobi"
+	requested_factories = 1
+	progress = 0.85					# March
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z6 Theodor Riedel"
+	requested_factories = 1
+	progress = 0.85					# March
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z7 Hermann Schoemann"
+	requested_factories = 1
+	progress = 0.80					# April
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z8 Bruno Heinemann"
+	requested_factories = 1
+	progress = 0.75					# May
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z9 Wolfgang Zenker"
+	requested_factories = 1
+	progress = 0.65					# July
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z10 Hans Lody"
+	requested_factories = 1
+	progress = 0.65					# July
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z11 Bernd von Arnim"
+	requested_factories = 1
+	progress = 0.55					# September
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z12 Erich Giese"
+	requested_factories = 1
+	progress = 0.25					# March 37
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z13 Erich Koellner"
+	requested_factories = 1
+	progress = 0.25					# March 37
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z15 Erich Steinbrinck"
+	requested_factories = 1
+	progress = 0.25					# March 37
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_destroyer_hull_2
+		creator = "GER"
+	}
+	name = "Z16 Friedrich Eckoldt"
+	requested_factories = 1
+	progress = 0.25					# March 37
+	amount = 1
+	industrial_manufacturer = mio:GER_blohm_und_voss_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-18"
+	requested_factories = 1
+	progress = 0.75
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-19"
+	requested_factories = 1
+	progress = 0.65
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-20"
+	requested_factories = 1
+	progress = 0.55
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-21"
+	requested_factories = 1
+	progress = 0.55
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-22"
+	requested_factories = 1
+	progress = 0.55
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_2
+		creator = "GER"
+	}
+	name = "U-23"
+	requested_factories = 1
+	progress = 0.28
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_2
+		creator = "GER"
+	}
+	name = "U-24"
+	requested_factories = 1
+	progress = 0.28
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_2
+		creator = "GER"
+	}
+	name = "U-25"
+	requested_factories = 1
+	progress = 0.28
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_submarine_hull_2
+		creator = "GER"
+	}
+	name = "U-26"
+	requested_factories = 1
+	progress = 0.28
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_cruiser_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-27"
+	requested_factories = 1
+	progress = 0.35
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}
+add_equipment_production = {
+	equipment = {
+		type = ger_cruiser_submarine_hull_1
+		creator = "GER"
+	}
+	name = "U-28"
+	requested_factories = 1
+	progress = 0.35
+	amount = 1
+	industrial_manufacturer = mio:GER_ag_weser_organization
+}

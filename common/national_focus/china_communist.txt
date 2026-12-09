@@ -1,0 +1,6628 @@
+#!gfx:interface\afo_focuses.gfx
+focus_tree = {
+	id = china_communist_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = PRC
+		}
+	}
+
+
+	default = no
+
+	continuous_focus_position = { x = 2000 y = 1600 }
+
+#	focus = {
+#		id = PRC_
+#		icon = GFX_
+#		prerequisite = { focus = }
+#		mutually_exclusive = { focus =  }
+#		x = -3
+#		y = 0
+#		relative_position_id =
+#
+#		cost = 10
+#
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available = {
+#
+#		}
+#
+#		bypass = {
+#
+#		}
+#
+#		cancel_if_invalid = yes
+#		continue_if_invalid = no
+#		available_if_capitulated = no
+#
+#		complete_tooltip = {
+#
+#		}
+#
+#		completion_reward = {
+#
+#		}
+#	}
+
+	focus = {
+		id = PRC_conference_of_the_central_committee
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 3
+		y = 0
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 120
+			add_ideas = PRC_divided_politics
+		}
+	}
+
+	focus = {
+		id = PRC_marxist_orthodoxy
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = PRC_conference_of_the_central_committee }
+		mutually_exclusive = { focus = PRC_agrarian_socialism focus = PRC_social_democracy focus = PRC_trotskyism }
+		x = -3
+		y = 1
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				has_war_with = SOV
+				factor = 0
+			}
+		}
+
+		available = {
+			has_government = communism
+			OR = {
+				is_subject = no
+				is_subject_of = SOV
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_is_not_currently_finished
+			add_country_leader_role = {
+				character = PRC_wang_ming
+				promote_leader = yes
+				country_leader = {
+					ideology = marxism
+					expire = "1965.1.1.1"
+					traits = { }
+					desc = "POLITICS_WANG_MING_DESC"
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_reuniting_the_28_bolsheviks
+		icon = GFX_goal_PRC_4
+		prerequisite = { focus = PRC_marxist_orthodoxy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_marxist_orthodoxy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			NOT = {
+				has_war_with = SOV
+			}
+			OR = {
+				is_subject = no
+				is_subject_of = SOV
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			remove_ideas = PRC_power_struggles
+		}
+	}
+
+	focus = {
+		id = PRC_appeal_to_the_workers
+		icon = GFX_focus_generic_soviet_politics
+		prerequisite = { focus = PRC_reuniting_the_28_bolsheviks }
+		x = 0
+		y = 1
+		relative_position_id = PRC_reuniting_the_28_bolsheviks
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			remove_ideas = PRC_divided_politics
+		}
+	}
+
+	focus = {
+		id = PRC_soviet_economic_aid
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = PRC_appeal_to_the_workers }
+		x = 0
+		y = 1
+		relative_position_id = PRC_appeal_to_the_workers
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			NOT = { has_war_with = SOV }
+			OR = {
+				is_subject = no
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = PRC_the_long_march_1 }
+				remove_ideas = PRC_the_long_march_1
+			}
+			else = {
+				remove_ideas = PRC_the_long_march_2
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_internationalism
+		icon = GFX_focus_generic_join_comintern
+		prerequisite = { focus = PRC_soviet_economic_aid }
+		x = 0
+		y = 1
+		relative_position_id = PRC_soviet_economic_aid
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			SOV = { has_government = ROOT }
+			NOT = {
+				has_war_with = SOV
+			}
+			OR = {
+				is_subject = no
+				is_subject_of = SOV
+			}
+			is_in_faction = no
+		}
+
+		bypass = {
+			is_in_faction_with = SOV
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			SOV = { country_event = generic.2 }
+		}
+	}
+
+	focus = {
+		id = PRC_agrarian_socialism
+		icon = GFX_focus_prc_agrarian_socialism
+		prerequisite = { focus = PRC_conference_of_the_central_committee }
+		mutually_exclusive = { focus = PRC_marxist_orthodoxy focus = PRC_social_democracy focus = PRC_trotskyism }
+		x = -1
+		y = 1
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_country_leader = {
+						character = PRC_mao_zedong
+						ruling_only = yes
+					}
+				}
+				add_country_leader_trait = chairman
+			}
+			add_ideas = agrarian_socialism
+		}
+	}
+
+	focus = {
+		id = PRC_rectification_campaign
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = PRC_agrarian_socialism }
+		x = 0
+		y = 1
+		relative_position_id = PRC_agrarian_socialism
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = rectification_campaign
+			remove_ideas = PRC_divided_politics
+		}
+	}
+
+	focus = {
+		id = PRC_appeal_to_the_peasants
+		icon = GFX_goal_PRC_feed_the_peasants
+		prerequisite = { focus = PRC_rectification_campaign}
+		x = 0
+		y = 2
+		relative_position_id = PRC_agrarian_socialism
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = PRC_maoism
+			custom_effect_tooltip = PRC_peoples_power_struggle_10_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 10
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_socialism_with_chinese_characteristics
+		icon = GFX_focus_prc_maoism
+		prerequisite = { focus = PRC_appeal_to_the_peasants }
+		x = 0
+		y = 3
+		relative_position_id = PRC_agrarian_socialism
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				is_faction_leader = yes
+				factor = 0
+			}
+		}
+
+		available = {
+			is_subject = no
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_maoism
+				add_idea = PRC_maoism_2
+			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_deng_xiaoping
+		}
+	}
+
+	focus = {
+		id = PRC_cult_of_mao
+		icon = GFX_focus_PRC_embrace_change_in_leadership
+		prerequisite = { focus = PRC_socialism_with_chinese_characteristics }
+		x = 0
+		y = 4
+		relative_position_id = PRC_agrarian_socialism
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_maoism_2
+				add_idea = PRC_maoism_3
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_social_democracy
+		icon = GFX_focus_prc_social_democracy
+		prerequisite = { focus = PRC_conference_of_the_central_committee }
+		mutually_exclusive = { focus = PRC_agrarian_socialism focus = PRC_marxist_orthodoxy focus = PRC_trotskyism }
+		x = 1
+		y = 1
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				has_war_with = event_target:WTT_current_china_leader
+				factor = 0
+			}
+		}
+
+		available = {
+			has_government = communism
+			OR = {
+				is_subject = no
+				is_subject_of = event_target:WTT_current_china_leader
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_is_not_currently_finished
+			add_country_leader_role = {
+				character = PRC_zhang_lan
+				promote_leader = yes
+				country_leader = {
+					ideology = marxism
+					expire = "1965.1.1.1"
+					traits = { }
+					desc = "POLITICS_ZHANG_LAN_DESC"
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_purge_the_radicals
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = PRC_social_democracy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_social_democracy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			remove_ideas = PRC_divided_politics
+		}
+	}
+
+	focus = {
+		id = PRC_appeal_to_the_moderates
+		icon = GFX_goal_PRC_1
+		prerequisite = { focus = PRC_purge_the_radicals }
+		x = 0
+		y = 2
+		relative_position_id = PRC_social_democracy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				has_war_with = event_target:WTT_current_china_leader
+				factor = 0
+			}
+		}
+
+		available = {
+			has_government = communism
+			OR = {
+				is_subject = no
+				is_subject_of = event_target:WTT_current_china_leader
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = a_new_china
+		}
+	}
+
+	focus = {
+		id = PRC_coalition_government
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = PRC_appeal_to_the_moderates }
+		x = 0
+		y = 3
+		relative_position_id = PRC_social_democracy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					WTT_not_taking_over_national_leadership = no
+				}
+				WTT_not_taking_over_national_leadership = yes
+			}
+			if = {
+				limit = {
+					WTT_not_china_leader_refused_to_give_up_national_leadership = no
+				}
+				WTT_not_china_leader_refused_to_give_up_national_leadership = yes
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			event_target:WTT_current_china_leader = {
+				country_event = wtt_prc.1
+			}
+			custom_effect_tooltip = enable_power_struggle
+			hidden_effect = {
+				WTT_setup_political_struggle = yes
+				WTT_add_ROOT_to_political_struggle = yes
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_a_democratic_republic
+		icon = GFX_goal_PRC_3
+		prerequisite = { focus = PRC_coalition_government }
+		x = 0
+		y = 4
+		relative_position_id = PRC_social_democracy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = PRC_trotskyism
+		icon = GFX_goal_SOV_trotsky_cult
+		prerequisite = { focus = PRC_conference_of_the_central_committee }
+		mutually_exclusive = { focus = PRC_agrarian_socialism focus = PRC_marxist_orthodoxy focus = PRC_social_democracy }
+		x = 3
+		y = 1
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				has_war_with = event_target:WTT_current_china_leader
+				factor = 0
+			}
+		}
+
+		available = {
+			has_government = communism
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_is_not_currently_finished
+		}
+	}
+
+	focus = {
+		id = PRC_welcome_trotskyite_exiles
+		icon = GFX_goal_PRC_stage_uprisings
+		prerequisite = { focus = PRC_trotskyism }
+		x = 0
+		y = 1
+		relative_position_id = PRC_trotskyism
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = PRC_appeal_to_the_extremists
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = PRC_welcome_trotskyite_exiles }
+		x = 0
+		y = 1
+		relative_position_id = PRC_welcome_trotskyite_exiles
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = PRC_spark_the_revolution
+		icon = GFX_focus_spr_masters_of_our_own_fate
+		prerequisite = { focus = PRC_appeal_to_the_extremists }
+		x = 0
+		y = 1
+		relative_position_id = PRC_appeal_to_the_extremists
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = PRC_a_militant_state
+		icon = GFX_focus_YUG_pan_slavic_congress
+		prerequisite = { focus = PRC_spark_the_revolution }
+		x = 0
+		y = 1
+		relative_position_id = PRC_spark_the_revolution
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_proclaim_the_peoples_republic_of_china
+		icon = GFX_focus_prc_proclaim_the_peoples_republic
+		prerequisite = { focus = PRC_cult_of_mao focus = PRC_a_democratic_republic focus = PRC_a_militant_state focus = PRC_internationalism }
+		x = 0
+		y = 6
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			num_of_controlled_states > 49
+			num_of_factories > 99
+			controls_state = 716
+			controls_state = 608
+			controls_state = 605
+			controls_state = 620
+			controls_state = 598
+			controls_state = 613
+			controls_state = 592
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_stability = 0.1
+			set_rule = { can_create_factions = yes }
+			set_cosmetic_tag = PRC_proclaimed
+			hidden_effect = {
+				news_event = { id = wtt_news.37 days = 3 random_hours = 72 }
+			}
+			if = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction = PRC_mao_faction
+			}
+			country_event = { id = prc_armor.806 }
+			remove_ideas = PRC_protracted_warfare
+			remove_ideas = PRC_mobile_warfare
+		}
+	}
+
+	focus = {
+		id = PRC_one_china_policy
+		icon = GFX_focus_chi_one_china_policy
+		prerequisite = { focus = PRC_proclaim_the_peoples_republic_of_china }
+		x = -2
+		y = 1
+		relative_position_id = PRC_proclaim_the_peoples_republic_of_china
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			if = {
+				limit = { NOT = { original_tag = PRC } }
+				PRC = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = GXC } }
+				GXC = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = YUN } }
+				YUN = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = SHX } }
+				SHX = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = XSM } }
+				XSM = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = SIC } }
+				SIC = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = XIK } }
+				XIK = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = TUG } }
+				TUG = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { original_tag = GUC } }
+				GUC = {
+					OR = {
+						exists = no
+						has_war_with = ROOT
+						is_subject_of = ROOT
+						ROOT = { has_wargoal_against = PREV }
+					}
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					any_other_country = {
+						is_literally_china = yes
+						is_in_faction_with = ROOT
+					}
+				}
+				remove_from_faction = ROOT
+			}
+			hidden_effect = {
+				news_event = { id = wtt_news.46 days = 3 }
+			}
+			every_other_country = {
+				limit = {
+					is_literally_china = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+					NOT = { ROOT = { has_wargoal_against = PREV } }
+					NOT = { tag = ROOT }
+					NOT = { tag = CHI }
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = PREV
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_sinkiang_issue
+		icon = GFX_goal_generic_befriend_sinkiang
+		prerequisite = { focus = PRC_one_china_policy }
+		x = 2
+		y = 1
+		relative_position_id = PRC_one_china_policy
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = SIK }
+				has_war_with = SIK
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			SIK = { country_event = { id = prc_armor.806 } }
+		}
+	}
+
+	focus = {
+		id = PRC_integrate_tibet
+		icon = GFX_goal_generic_attack_tibet
+		prerequisite = { focus = PRC_one_china_policy }
+		x = -2
+		y = 1
+		relative_position_id = PRC_one_china_policy
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			TIB = {
+				OR = {
+					exists = no
+					has_war_with = ROOT
+					is_subject_of = ROOT
+					ROOT = { has_wargoal_against = PREV }
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					TIB = { is_in_faction_with = PRC }
+				}
+				remove_from_faction = TIB
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = TIB
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_complete_the_five_fingers_of_tibet
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = PRC_integrate_tibet }
+		x = 0
+		y = 1
+		relative_position_id = PRC_integrate_tibet
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		available = {
+			controls_state = 322
+			controls_state = 757
+			controls_state = 758
+			controls_state = 601
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			958 = { add_claim_by = PRC }
+			323 = { add_claim_by = PRC }
+			959 = { add_claim_by = PRC }
+			324 = { add_claim_by = PRC }
+			434 = { add_claim_by = PRC }
+		}
+	}
+
+	focus = {
+		id = PRC_the_official_china
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = PRC_one_china_policy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_one_china_policy
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			NOT = { has_war_with = CHI }
+			controls_state = 716
+			controls_state = 608
+			controls_state = 605
+			controls_state = 620
+			controls_state = 598
+			controls_state = 613
+			controls_state = 592
+			controls_state = 604
+			controls_state = 750
+			controls_state = 325
+			controls_state = 594
+		}
+
+		bypass = {
+			NOT = { country_exists = CHI }
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			CHI = {
+				add_ideas = CHI_low_legitamacy
+				dismantle_faction = yes
+			}
+			if = {
+				limit = {
+					CHI = { has_idea = CHI_nationalist_unity_1 }
+				}
+				remove_ideas = CHI_nationalist_unity_1
+			}
+			if = {
+				limit = {
+					CHI = { has_idea = CHI_nationalist_unity_2 }
+				}
+				remove_ideas = CHI_nationalist_unity_2
+			}
+			if = {
+				limit = {
+					CHI = { has_idea = CHI_nationalist_unity_3 }
+				}
+				remove_ideas = CHI_nationalist_unity_3
+			}
+			if = {
+				limit = {
+					CHI = { has_idea = CHI_nationalist_unity_4 }
+				}
+				remove_ideas = CHI_nationalist_unity_4
+			}
+			if = {
+				limit = {
+					CHI = { has_idea = CHI_nationalist_unity_5 }
+				}
+				remove_ideas = CHI_nationalist_unity_5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_reclaiming_treaty_ports
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus = PRC_the_official_china }
+		x = 2
+		y = 1
+		relative_position_id = PRC_the_official_china
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_war = no
+			OR = {
+				NOT = { controls_state = 728 }
+				NOT = { controls_state = 729 }
+				NOT = { controls_state = 326 }
+				NOT = { controls_state = 924 }
+				NOT = { controls_state = 743 }
+				NOT = { controls_state = 745 }
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { controls_state = 728 }
+				}
+				728 = {
+					controller = {
+						country_event = { id = prc_armor.810 hours = 11 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { controls_state = 729 }
+				}
+				729 = {
+					controller = {
+						country_event = { id = prc_armor.811 hours = 9 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { controls_state = 326 }
+				}
+				326 = {
+					controller = {
+						country_event = { id = prc_armor.812 hours = 7 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { controls_state = 924 }
+				}
+				924 = {
+					controller = {
+						country_event = { id = prc_armor.813 hours = 5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { controls_state = 743 }
+				}
+				743 = {
+					controller = {
+						country_event = { id = prc_armor.814 hours = 3 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { controls_state = 745 }
+				}
+				745 = {
+					controller = {
+						country_event = { id = prc_armor.815 hours = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_conquer_mongolia
+		icon = GFX_goal_generic_attack_mongolia
+		prerequisite = { focus = PRC_reclaiming_treaty_ports }
+		x = 0
+		y = 1
+		relative_position_id = PRC_reclaiming_treaty_ports
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		available = {
+			if = {
+				limit = {
+					MON = { is_in_faction_with = SOV }
+					NOT = { has_war_with = SOV }
+				}
+				NOT = { has_country_flag = PRC_sino_soviet_treaty }
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = MON
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_highlight_kmt_corruption
+		icon = GFX_focus_hol_the_foundations_of_defense
+		prerequisite = { focus = PRC_the_official_china }
+		x = 0
+		y = 1
+		relative_position_id = PRC_the_official_china
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = PRC_secure_the_taiwan_strait
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = PRC_highlight_kmt_corruption }
+		x = 0
+		y = 1
+		relative_position_id = PRC_highlight_kmt_corruption
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			NOT = { country_exists = CHI }
+			NOT = {
+				any_country = {
+					has_guaranteed = CHI
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					has_guaranteed = CHI
+				}
+				country_event = { id = prc_armor.818 hours = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_finish_off_the_nationalists
+		icon = GFX_focus_attack_china
+		prerequisite = { focus = PRC_secure_the_taiwan_strait }
+		x = 0
+		y = 1
+		relative_position_id = PRC_secure_the_taiwan_strait
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				any_country = {
+					has_guaranteed = CHI
+				}
+			}
+		}
+
+		available = {
+		}
+
+		bypass = {
+			NOT = { country_exists = CHI }
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = CHI
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_central_department_of_social_affairs
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = PRC_proclaim_the_peoples_republic_of_china }
+		x = 2
+		y = 1
+		relative_position_id = PRC_proclaim_the_peoples_republic_of_china
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				has_intelligence_agency = yes
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				add_ideas = PRC_central_department_of_social_affairs
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_study_the_nkvd
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = PRC_central_department_of_social_affairs }
+		x = 0
+		y = 1
+		relative_position_id = PRC_central_department_of_social_affairs
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_study_the_nkvd
+				bonus = 0.5
+				uses = 2
+				category = military_police_tech
+			}
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				swap_ideas = {
+					remove_idea = PRC_central_department_of_social_affairs
+					add_idea = PRC_central_department_of_social_affairs_2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_institute_the_laogai_system
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = PRC_study_the_nkvd }
+		x = 0
+		y = 1
+		relative_position_id = PRC_study_the_nkvd
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_laogai_system
+		}
+	}
+
+	focus = {
+		id = PRC_sponsor_korean_communists
+		icon = GFX_goal_generic_befriend_north_korea
+		prerequisite = { focus = PRC_central_department_of_social_affairs }
+		x = 2
+		y = 1
+		relative_position_id = PRC_central_department_of_social_affairs
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			OR = {
+				has_war_With = NKO
+				has_war_With = KOR
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NKO
+				}
+				NKO = {
+					add_stability = 0.1
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = {
+						KOR = {
+							controls_state = 846
+							controls_state = 845
+							controls_state = 527
+							controls_state = 525
+							controls_state = 847
+							controls_state = 848
+						}
+					}
+					NOT = {
+						NKO = {
+							controls_state = 846
+							controls_state = 845
+							controls_state = 527
+							controls_state = 525
+							controls_state = 847
+							controls_state = 848
+						}
+					}
+				}
+				846 = {
+					add_resistance = 20
+				}
+				845 = {
+					add_resistance = 20
+				}
+				527 = {
+					add_resistance = 20
+				}
+				525 = {
+					add_resistance = 20
+				}
+				847 = {
+					add_resistance = 20
+				}
+				848 = {
+					add_resistance = 20
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_incite_revolution_in_indochina
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = PRC_sponsor_korean_communists }
+		x = 0
+		y = 1
+		relative_position_id = PRC_sponsor_korean_communists
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_is_not_currently_finished
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+
+	focus = {
+		id = PRC_fortify_our_position
+		icon = GFX_goal_generic_defence
+		x = 12
+		y = 0
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = local_logistics
+			add_ideas = guerilla_warfare_corps_spirit
+			add_command_power = 50
+			1080 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 13793
+						id = 14240
+						id = 13639
+						id = 1458
+					}
+				}
+			}
+			1077 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 7659
+						id = 13760
+						id = 13636
+						id = 7314
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_the_yanan_base_area
+		icon = GFX_focus_PRC_usurp_control_over_yanan
+		prerequisite = { focus = PRC_fortify_our_position }
+		x = 0
+		y = 1
+		relative_position_id = PRC_fortify_our_position
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			622 = { is_fully_controlled_by = ROOT }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			set_capital = { state = 622 }
+			622 = { add_core_of = PRC }
+			622 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 14077
+						id = 14078
+						id = 13655
+						id = 13792
+						id = 13653
+					}
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = 8049
+					instant_build = yes
+				}
+			}
+			940 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = no
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_civilian_donations
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = PRC_the_yanan_base_area }
+		x = -3
+		y = 1
+		relative_position_id = PRC_the_yanan_base_area
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_1
+				}
+				NOT = { has_idea = PRC_low_popular_support_1 }
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_2
+				}
+				NOT = { has_idea = PRC_low_popular_support_2 }
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_3
+				}
+				NOT = { has_idea = PRC_low_popular_support_3 }
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_4
+				}
+				NOT = { has_idea = PRC_low_popular_support_4 }
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_5
+				}
+				NOT = { has_idea = PRC_low_popular_support_5 }
+			}
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_collectivize_local_industries
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = PRC_civilian_donations }
+		x = 0
+		y = 1
+		relative_position_id = PRC_civilian_donations
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			controls_state = 622
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			economy_fatigue_level_down_10 = yes
+			622 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			1080 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			940 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_foster_our_economic_capital
+		icon = GFX_focus_PRC_develop_yanan_soviet
+		prerequisite = { focus = PRC_the_yanan_base_area }
+		x = -1
+		y = 1
+		relative_position_id = PRC_the_yanan_base_area
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_full_control_of_state = 622
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = closed_economy
+				}
+				add_ideas = limited_exports
+			}
+			622 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			economy_fatigue_level_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_rudimentary_weapon_facilities
+		icon = GFX_goal_generic_military_economy_medium
+		prerequisite = { focus = PRC_the_yanan_base_area }
+		x = 1
+		y = 1
+		relative_position_id = PRC_the_yanan_base_area
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_full_control_of_state = 622
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			1080 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			622 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_reform_education_standards
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = PRC_foster_our_economic_capital }
+		prerequisite = { focus = PRC_rudimentary_weapon_facilities }
+		prerequisite = { focus = PRC_collectivize_local_industries }
+		x = 0
+		y = 3
+		relative_position_id = PRC_the_yanan_base_area
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = PRC_standardization_of_modern_chinese
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = PRC_reform_education_standards }
+		x = 0
+		y = 1
+		relative_position_id = PRC_reform_education_standards
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = PRC_permit_opium_trade
+		icon = GFX_goal_PRC_opium
+		prerequisite = { focus = PRC_collectivize_local_industries }
+		x = 0
+		y = 1
+		relative_position_id = PRC_collectivize_local_industries
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_permit_opium_trade
+			economy_fatigue_level_down_10 = yes
+			if = {
+				limit = {
+					has_idea = closed_economy
+				}
+				add_ideas = limited_exports
+			}
+			else = {
+				add_political_power = 150
+			}
+			custom_effect_tooltip = PRC_peoples_power_struggle_5_l_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = -5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ban_the_opium_trade
+		icon = GFX_goal_PRC_opium_block
+		prerequisite = { focus = PRC_permit_opium_trade }
+		x = 0
+		y = 1
+		relative_position_id = PRC_permit_opium_trade
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+			custom_trigger_tooltip = {
+				tooltip = less_than_10_economy_fatigue
+				check_variable = { economic_fatigue < 10 }
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			remove_ideas = PRC_permit_opium_trade
+			custom_effect_tooltip = PRC_peoples_power_struggle_20_g_tt
+			add_timed_idea = { idea = PRC_ban_the_opium_trade days = 240 }
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 20
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_scavenge_for_weapons
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = PRC_rudimentary_weapon_facilities }
+		x = 0
+		y = 1
+		relative_position_id = PRC_rudimentary_weapon_facilities
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			OR = {
+				has_war_with = JAP
+				has_war_with = CHI
+			}
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = PRC_scavenge_for_weapons
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_first_five_year_plan
+		icon = GFX_goal_PRC_start_the_first_five_year_plan
+		x = 12
+		y = 6
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+			has_war = no
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_first_five_year_plan
+			if = {
+				limit = {
+					NOT = { has_idea = civilian_economy }
+				}
+				add_ideas = civilian_economy
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_expansion_of_the_agrarian_industry
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = PRC_first_five_year_plan }
+		x = -3
+		y = 1
+		relative_position_id = PRC_first_five_year_plan
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 610
+			controls_state = 946
+			controls_state = 715
+			controls_state = 717
+			controls_state = 944
+			controls_state = 943
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			610 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			946 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			715 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			717 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			944 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			943 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_expansion_of_our_heavy_industry
+		icon = GFX_goal_generic_military_economy_large
+		prerequisite = { focus = PRC_expansion_of_the_agrarian_industry }
+		x = 0
+		y = 1
+		relative_position_id = PRC_expansion_of_the_agrarian_industry
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 610
+			controls_state = 946
+			controls_state = 715
+			controls_state = 717
+			controls_state = 944
+			controls_state = 943
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			328 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			716 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			608 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			949 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_coastal_development_plans
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = PRC_expansion_of_our_heavy_industry }
+		x = 0
+		y = 1
+		relative_position_id = PRC_expansion_of_our_heavy_industry
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 931
+			controls_state = 592
+			controls_state = 593
+			controls_state = 595
+			controls_state = 596
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			931 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			592 = {
+				add_extra_state_shared_building_slots = 14
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			593 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			595 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			596 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_migration_to_the_coast
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = PRC_coastal_development_plans }
+		x = 0
+		y = 1
+		relative_position_id = PRC_coastal_development_plans
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			929 = {
+				remove_building = {
+					type = industrial_complex
+					level = 5
+				}
+			}
+			605 = {
+				remove_building = {
+					type = industrial_complex
+					level = 5
+				}
+			}
+			931 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			592 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 12
+					instant_build = yes
+				}
+				add_victory_points = {
+					value = 25
+					province = 1047
+				}
+			}
+			593 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			595 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			596 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_set_up_new_mines
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = PRC_first_five_year_plan }
+		x = -1
+		y = 1
+		relative_position_id = PRC_first_five_year_plan
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				controls_state = 597
+				controls_state = 615
+				controls_state = 925
+				controls_state = 606
+				controls_state = 620
+				controls_state = 602
+				controls_state = 934
+				controls_state = 929
+				controls_state = 595
+				controls_state = 593
+				controls_state = 592
+				controls_state = 599
+				controls_state = 594
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 597
+					597 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				597 = {
+					add_resource = {
+						type = iron
+						amount = 7
+					}
+					add_resource = {
+						type = coal
+						amount = 23
+					}
+					add_resource = {
+						type = bauxite
+						amount = 15
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 615
+					615 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				615 = {
+					add_resource = {
+						type = coal
+						amount = 43
+					}
+					add_resource = {
+						type = bauxite
+						amount = 3
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 925
+					925 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				925 = {
+					add_resource = {
+						type = coal
+						amount = 33
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 606
+					606 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				606 = {
+					add_resource = {
+						type = iron
+						amount = 3
+					}
+					add_resource = {
+						type = coal
+						amount = 7
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 620
+					620 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				620 = {
+					add_resource = {
+						type = rubber
+						amount = 2
+					}
+					add_resource = {
+						type = iron
+						amount = 5
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 602
+					602 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				602 = {
+					add_resource = {
+						type = tungsten
+						amount = 2
+					}
+					add_resource = {
+						type = coal
+						amount = 15
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 934
+					934 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				934 = {
+					add_resource = {
+						type = tungsten
+						amount = 10
+					}
+					add_resource = {
+						type = iron
+						amount = 13
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 929
+					929 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				929 = {
+					add_resource = {
+						type = coal
+						amount = 36
+					}
+					add_resource = {
+						type = iron
+						amount = 19
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 595
+					595 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				595 = {
+					add_resource = {
+						type = tungsten
+						amount = 2
+					}
+					add_resource = {
+						type = iron
+						amount = 8
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 593
+					593 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				593 = {
+					add_resource = {
+						type = tungsten
+						amount = 7
+					}
+					add_resource = {
+						type = chromium
+						amount = 1
+					}
+					add_resource = {
+						type = iron
+						amount = 12
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 592
+					592 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				592 = {
+					add_resource = {
+						type = chromium
+						amount = 3
+					}
+					add_resource = {
+						type = iron
+						amount = 15
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 599
+					599 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				599 = {
+					add_resource = {
+						type = chromium
+						amount = 3
+					}
+					add_resource = {
+						type = iron
+						amount = 15
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 594
+					594 = { NOT = { has_state_flag = CHI_expand_the_mines_flag } }
+				}
+				594 = {
+					add_resource = {
+						type = chromium
+						amount = 2
+					}
+					add_resource = {
+						type = iron
+						amount = 10
+					}
+					set_state_flag = CHI_expand_the_mines_flag
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_subsidize_new_steel_companies
+		icon = GFX_goal_generic_build_steel
+		prerequisite = { focus = PRC_set_up_new_mines }
+		x = 0
+		y = 1
+		relative_position_id = PRC_set_up_new_mines
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 716
+			controls_state = 608
+			controls_state = 620
+			controls_state = 926
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			716 = {
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			608 = {
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			620 = {
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			926 = {
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_subsidize_new_chemical_industries
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = PRC_subsidize_new_steel_companies }
+		x = 0
+		y = 1
+		relative_position_id = PRC_subsidize_new_steel_companies
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_subsidize_new_chemical_industries
+				bonus = 0.5
+				uses = 4
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_form_the_academy_of_sciences
+		icon = GFX_goal_generic_research
+		prerequisite = { focus = PRC_subsidize_new_chemical_industries }
+		x = 0
+		y = 1
+		relative_position_id = PRC_subsidize_new_chemical_industries
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = PRC_integration_of_manchurian_railways
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = PRC_first_five_year_plan }
+		x = 1
+		y = 1
+		relative_position_id = PRC_first_five_year_plan
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 328
+			controls_state = 716
+			controls_state = 946
+			controls_state = 715
+			controls_state = 610
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_expansion_of_the_coastal_railways
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = PRC_integration_of_manchurian_railways }
+		x = 0
+		y = 1
+		relative_position_id = PRC_integration_of_manchurian_railways
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 596
+			controls_state = 595
+			controls_state = 593
+			controls_state = 592
+			controls_state = 931
+			controls_state = 594
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			596 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			595 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			593 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			592 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			931 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			594 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_baoji_chengdu_railway
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = PRC_expansion_of_the_coastal_railways }
+		x = 0
+		y = 1
+		relative_position_id = PRC_expansion_of_the_coastal_railways
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 744
+			controls_state = 605
+			controls_state = 928
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			744 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			605 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			928 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_lanzhou_xinjiang_railway
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = PRC_baoji_chengdu_railway }
+		x = 0
+		y = 1
+		relative_position_id = PRC_baoji_chengdu_railway
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 617
+			controls_state = 760
+			controls_state = 939
+			controls_state = 283
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			617 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			760 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			939 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			283 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_urbanization
+		icon = GFX_goal_generic_civilian_economy_large
+		prerequisite = { focus = PRC_first_five_year_plan }
+		x = 3
+		y = 1
+		relative_position_id = PRC_first_five_year_plan
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 328
+			controls_state = 716
+			controls_state = 608
+			controls_state = 949
+			controls_state = 592
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			328 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			716 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			608 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			949 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			592 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_soviet_economic_assistance
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = PRC_urbanization }
+		x = 0
+		y = 1
+		relative_position_id = PRC_urbanization
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+			OR = {
+				has_war_with = SOV
+				NOT = { has_government = communism }
+				NOT = { SOV = { has_government = communism } }
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_danwei_work_groups
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = PRC_soviet_economic_assistance }
+		x = 0
+		y = 1
+		relative_position_id = PRC_soviet_economic_assistance
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = danwei_work_groups
+		}
+	}
+
+	focus = {
+		id = PRC_continue_agricultural_collectivisation
+		icon = GFX_goal_generic_agrarian_reform
+		prerequisite = { focus = PRC_danwei_work_groups }
+		x = 0
+		y = 1
+		relative_position_id = PRC_danwei_work_groups
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_10 = yes
+			add_timed_idea = { idea = PRC_resistance_from_landlords days = 140 }
+		}
+	}
+
+	focus = {
+		id = PRC_finish_the_five_year_plan
+		icon = GFX_goal_SOV_first_five_year_plan
+		prerequisite = { focus = PRC_migration_to_the_coast }
+		prerequisite = { focus = PRC_form_the_academy_of_sciences }
+		prerequisite = { focus = PRC_lanzhou_xinjiang_railway }
+		prerequisite = { focus = PRC_continue_agricultural_collectivisation }
+		x = 0
+		y = 5
+		relative_position_id = PRC_first_five_year_plan
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			remove_ideas = PRC_first_five_year_plan
+			agrarian_society_removal = yes
+			if = {
+				limit = {
+					has_idea = agrarian_economy
+				}
+				swap_ideas = {
+					remove_idea = agrarian_economy
+					add_idea = planned_economy
+				}
+			}
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_recovery_from_the_long_march
+		icon = GFX_focus_PRC_long_march_to_recovery
+		x = 20
+		y = 0
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			NOT = { PRC_has_low_popular_support = yes }
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_the_long_march_1
+				add_idea = PRC_the_long_march_2
+			}
+		}
+	}
+	focus = {
+		id = PRC_the_westward_expedition
+		icon = GFX_focus_PRC_westward_expansion
+		prerequisite = { focus = PRC_recovery_from_the_long_march }
+		x = -4
+		y = 1
+		relative_position_id = PRC_recovery_from_the_long_march
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			1081 = { is_controlled_by = XSM }
+		}
+
+		bypass = {
+			NOT = { 1081 = { is_controlled_by = XSM } }
+		}
+
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			transfer_state = 1081
+			1081 = { add_core_of = ROOT }
+		}
+	}
+
+
+	focus = {
+		id = PRC_the_eastward_expedition
+		icon = GFX_focus_PRC_eastward_expansion
+		prerequisite = { focus = PRC_recovery_from_the_long_march }
+		x = 4
+		y = 1
+		relative_position_id = PRC_recovery_from_the_long_march
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			1085 = { is_controlled_by = SHX }
+		}
+
+		bypass = {
+			NOT = { 1085 = { is_controlled_by = SHX } }
+		}
+
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			transfer_state = 1085
+			1085 = { add_core_of = ROOT }
+		}
+	}
+
+	focus = {
+		id = PRC_enforce_the_three_rules
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = PRC_recovery_from_the_long_march }
+		x = 0
+		y = 1
+		relative_position_id = PRC_recovery_from_the_long_march
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			NOT = { PRC_has_low_popular_support = yes }
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			PRC_low_popular_support_level_down = yes
+			custom_effect_tooltip = PRC_peoples_power_struggle_10_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 10
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_initial_land_reforms
+		icon = GFX_focus_renounce_the_treaty_of_trianon
+		prerequisite = { focus = PRC_enforce_the_three_rules }
+		x = 0
+		y = 1
+		relative_position_id = PRC_enforce_the_three_rules
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			PRC_low_popular_support_level_down = yes
+			add_timed_idea = { idea = PRC_land_reforms days = 140 }
+			custom_effect_tooltip = PRC_peoples_power_struggle_5_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_abolish_the_land_rent
+		icon = GFX_focus_PRC_land_revolution_expedited
+		prerequisite = { focus = PRC_initial_land_reforms }
+		x = 0
+		y = 1
+		relative_position_id = PRC_initial_land_reforms
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_1
+				}
+				has_idea = PRC_low_popular_support_1
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_2
+				}
+				has_idea = PRC_low_popular_support_2
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_3
+				}
+				has_idea = PRC_low_popular_support_3
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_4
+				}
+				has_idea = PRC_low_popular_support_4
+			}
+			if = {
+				limit = {
+					has_idea = PRC_low_popular_support_5
+				}
+				has_idea = PRC_low_popular_support_5
+			}
+			NOT = { has_idea = PRC_land_reforms }
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = { limit = { has_idea = PRC_low_popular_support_1 } remove_ideas = PRC_low_popular_support_1 }
+			else_if = { limit = { has_idea = PRC_low_popular_support_2 } remove_ideas = PRC_low_popular_support_2 }
+			else_if = { limit = { has_idea = PRC_low_popular_support_3 } remove_ideas = PRC_low_popular_support_3 }
+			else_if = { limit = { has_idea = PRC_low_popular_support_4 } remove_ideas = PRC_low_popular_support_4 }
+			else = { remove_ideas = PRC_low_popular_support_5 }
+			custom_effect_tooltip = PRC_peoples_power_struggle_25_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 25
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_union_of_the_three_armies
+		icon = GFX_focus_PRC_he_long_second_army
+		prerequisite = { focus = PRC_recovery_from_the_long_march }
+		x = -2
+		y = 1
+		relative_position_id = PRC_recovery_from_the_long_march
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_full_control_of_state = 622
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_red_army_weakened_1
+				add_idea = PRC_red_army_weakened_2
+			}
+			custom_effect_tooltip = PRC_union_of_the_three_armies_tt
+			PRC = {
+				hidden_effect = {
+					random_owned_controlled_state = {
+						prioritize = { 622 }
+						create_unit = {
+							division = "division_template = \"Renmin Jundui\" start_experience_factor = 0.7 start_equipment_factor = 1"
+							owner = PRC
+							count = 4
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_northwest_anti_japanese_red_army_university
+		icon = GFX_focus_YUG_pan_slavic_congress
+		prerequisite = { focus = PRC_union_of_the_three_armies }
+		x = 0
+		y = 1
+		relative_position_id = PRC_union_of_the_three_armies
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_full_control_of_state = 622
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					622	 = {
+						has_dynamic_modifier = { modifier = agrarian_state }
+					}
+				}
+				622 = {
+					remove_dynamic_modifier = { modifier = agrarian_state }
+				}
+			}
+			if = {
+				limit = {
+					has_idea = volunteer_only
+				}
+				add_ideas = limited_conscription
+			}
+			swap_ideas = {
+				remove_idea = PRC_red_army_weakened_2
+				add_idea = PRC_red_army_weakened_3
+			}
+			custom_effect_tooltip = PRC_peoples_power_struggle_5_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_studying_the_chinese_revolutionary_war
+		icon = GFX_focus_hol_the_foundations_of_defense
+		prerequisite = { focus = PRC_northwest_anti_japanese_red_army_university }
+		x = 0
+		y = 1
+		relative_position_id = PRC_northwest_anti_japanese_red_army_university
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_red_army_weakened_3
+				add_idea = PRC_red_army_weakened_4
+			}
+			WA_add_mastery_infantry_100 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_literacy_programs
+		icon = GFX_focus_generic_socialist_science
+		prerequisite = { focus = PRC_recovery_from_the_long_march }
+		x = 2
+		y = 1
+		relative_position_id = PRC_recovery_from_the_long_march
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			PRC_low_popular_support_level_down = yes
+			custom_effect_tooltip = PRC_peoples_power_struggle_5_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_china_medical_university
+		icon = GFX_goal_generic_research
+		prerequisite = { focus = PRC_literacy_programs }
+		x = 0
+		y = 1
+		relative_position_id = PRC_literacy_programs
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 2.0
+				uses = 1
+				category = hospital_tech
+			}
+			PRC_low_popular_support_level_down = yes
+			custom_effect_tooltip = PRC_peoples_power_struggle_10_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 10
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_improve_land_usage
+		icon = GFX_focus_hol_abandon_the_gold_standard
+		prerequisite = { focus = PRC_initial_land_reforms }
+		prerequisite = { focus = PRC_china_medical_university }
+		x = 0
+		y = 1
+		relative_position_id = PRC_china_medical_university
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_full_control_of_state = 622
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			622 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = PRC_peoples_power_struggle_10_g_tt
+			add_to_variable = {
+			    var = prc_peoples_power_struggle_influence
+			    value = 10
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_final_recovery_measures
+		icon = GFX_goal_PRC_4
+		prerequisite = { focus = PRC_improve_land_usage }
+		prerequisite = { focus = PRC_abolish_the_land_rent }
+		prerequisite = { focus = PRC_studying_the_chinese_revolutionary_war }
+		x = 0
+		y = 1
+		relative_position_id = PRC_abolish_the_land_rent
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+			remove_ideas = PRC_the_long_march_2
+			if = {
+				limit = {
+					is_major = no
+				}
+				set_major = yes
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_expanding_our_support_base
+		icon = GFX_focus_chi_cooperation_with_the_communists
+		prerequisite = { focus = PRC_final_recovery_measures }
+		x = 0
+		y = 1
+		relative_position_id = PRC_final_recovery_measures
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			custom_effect_tooltip = PRC_expanding_our_support_base_tt
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_prepare_for_war_with_japan
+		icon = GFX_focus_PRC_raid_weapon_depots
+		prerequisite = { focus = PRC_union_of_the_three_armies }
+		x = -3
+		y = 1
+		relative_position_id = PRC_union_of_the_three_armies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				JAP = {
+					has_government = communism
+				}
+				factor = 0
+			}
+		}
+
+		available = {
+			not = {
+				is_subject_of = JAP
+			}
+		}
+
+		bypass = {
+			has_war_with = JAP
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_war_support = 0.1
+			custom_effect_tooltip = PRC_prepare_for_war_with_japan_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						1085 = {
+							is_controlled_by = ROOT
+						}
+					}
+					1085 = {
+						add_building_construction = {
+							type = bunker
+							level = 4
+							instant_build = yes
+							province = {
+								all_provinces = yes
+								limit_to_border = no
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						622 = {
+							is_controlled_by = ROOT
+						}
+					}
+					622 = {
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 4
+								province = 7208
+								instant_build = yes
+							}
+							add_building_construction = {
+								type = bunker
+								level = 4
+								province = 13655
+								instant_build = yes
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						1080 = {
+							is_controlled_by = ROOT
+						}
+					}
+					1080 = {
+						add_building_construction = {
+							type = bunker
+							level = 4
+							instant_build = yes
+							province = {
+								id = 1458
+								id = 13641
+								id = 14240
+								id = 13793
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						1077 = {
+							is_controlled_by = ROOT
+						}
+					}
+					1077 = {
+						add_building_construction = {
+							type = bunker
+							level = 4
+							instant_build = yes
+							province = {
+								id = 13636
+								id = 13760
+								id = 7659
+								id = 7314
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						940 = {
+							is_controlled_by = ROOT
+						}
+					}
+					940 = {
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 13654
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 5007
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_anti_japanese_expedition
+		icon = GFX_focus_AST_war_japan
+		prerequisite = { focus = PRC_prepare_for_war_with_japan }
+		x = 1
+		y = 2
+		relative_position_id = PRC_prepare_for_war_with_japan
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				JAP = {
+					has_government = communism
+				}
+				factor = 0
+			}
+		}
+
+		available = {
+			has_war_with = JAP
+			OR = {
+				608 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				949 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				597 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				743 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				613 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				598 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+				596 = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+			}
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = PRC_anti_japanese_expedition
+		}
+	}
+
+	focus = {
+		id = PRC_conquer_our_neighbours
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus = PRC_prepare_for_war_with_japan }
+		x = -2
+		y = 1
+		relative_position_id = PRC_prepare_for_war_with_japan
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 0
+				has_completed_focus = PRC_agrarian_socialism
+			}
+		}
+
+		available = {
+			has_government = communism
+			NOT = {
+				is_in_faction_with = SHX
+			}
+			NOT = {
+				is_in_faction_with = XSM
+			}
+			is_subject = no
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = SHX }
+				has_war_with = SHX
+			}
+			OR = {
+				NOT = { country_exists = XSM }
+				has_war_with = XSM
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = SHX
+				expire = 0
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = XSM
+				expire = 0
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_unite_all_chinese_communists
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = PRC_conquer_our_neighbours }
+		x = 0
+		y = 2
+		relative_position_id = PRC_conquer_our_neighbours
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_government = communism
+			any_country = {
+				OR = {
+					tag = SHX
+					tag = XSM
+					tag = SIK
+					tag = SIC
+					tag = XIK
+					tag = TUG
+					tag = YUN
+					tag = GXC
+					tag = GUC
+				}
+				has_government = communism
+			}
+		}
+
+		bypass = {
+			NOT = {
+				any_country = {
+					OR = {
+						tag = SHX
+						tag = XSM
+						tag = SIK
+						tag = SIC
+						tag = XIK
+						tag = TUG
+						tag = YUN
+						tag = GXC
+						tag = GUC
+					}
+					has_government = communism
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					SHX = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = SHX
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					XSM = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = XSM
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					SIK = {
+						has_government = communism
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SIK
+					expire = 0
+				}
+			}
+			if = {
+				limit = {
+					SIC = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = SIC
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					XIK = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = XIK
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					TUG = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = TUG
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					YUN = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = YUN
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					GXC = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = GXC
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					GUC = {
+						has_government = communism
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = GUC
+						expire = 0
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_government_of_national_defense
+		icon = GFX_focus_chi_united_front
+		prerequisite = { focus = PRC_prepare_for_war_with_japan }
+		x = 0
+		y = 1
+		relative_position_id = PRC_prepare_for_war_with_japan
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			NOT = {
+				has_war_with = CHI
+			}
+			is_subject = no
+		}
+
+		bypass = {
+			is_in_faction = yes
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			event_target:WTT_current_china_leader = { country_event = wtt_prc.1 }
+		}
+	}
+
+	focus = {
+		id = PRC_confrontation_with_the_warlords
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = PRC_government_of_national_defense }
+		x = 0
+		y = 2
+		relative_position_id = PRC_government_of_national_defense
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject = no
+			is_faction_leader = yes
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					is_in_faction = yes
+					not = { is_in_faction_with = CHI } #in any other faction that doesn't include CHI
+				}
+				AND = {
+					YUN = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					GXC = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					SHX = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					XSM = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					SIK = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					SIC = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					XIK = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					TUG = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+					GUC = {
+						OR = {
+							exists = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_in_faction = no
+					}
+					set_rule = { can_create_factions = yes }
+					create_faction_from_template = faction_template_chinese_united_front
+				}
+			}
+			every_country = {
+				limit = {
+					is_literally_china = yes
+					is_in_faction = no
+					NOT = {
+						tag = ROOT
+						tag = HPC
+						tag = SHA
+					}
+				}
+				country_event = wtt_prc.10
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_request_japanese_arms_and_territories
+		icon = GFX_goal_PRC_request_manchuria
+		prerequisite = { focus = PRC_expanding_our_support_base }
+		x = 0
+		y = 1
+		relative_position_id = PRC_expanding_our_support_base
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				761 = { is_owned_by = SOV }
+				951 = { is_owned_by = SOV }
+				714 = { is_owned_by = SOV }
+				945 = { is_owned_by = SOV }
+				610 = { is_owned_by = SOV }
+				715 = { is_owned_by = SOV }
+				946 = { is_owned_by = SOV }
+				328 = { is_owned_by = SOV }
+				717 = { is_owned_by = SOV }
+				942 = { is_owned_by = SOV }
+				716 = { is_owned_by = SOV }
+				745 = { is_owned_by = SOV }
+				944 = { is_owned_by = SOV }
+				943 = { is_owned_by = SOV }
+			}
+			NOT = { SOV = { has_war_with = JAP } }
+			NOT = { SOV = { has_war_with = MEN } }
+			NOT = { SOV = { has_war_with = MAN } }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			SOV = { country_event = { days = 1 id = prc_armor.804 } }
+		}
+	}
+
+	focus = {
+		id = PRC_destroy_the_imperials
+		icon = GFX_focus_attack_japan
+		prerequisite = { focus = PRC_expanding_our_support_base }
+		x = -3
+		y = 1
+		relative_position_id = PRC_expanding_our_support_base
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				JAP = {
+					has_government = communism
+				}
+				factor = 0
+			}
+		}
+
+		available = {
+			NOT = {
+				is_subject_of = JAP #was fun while it lasted
+			}
+		}
+
+		bypass = {
+			OR = {
+				has_war_with = JAP
+				AND = {
+					MAN = {
+						is_subject = no
+					}
+					JAP = {
+						NOT = {
+							owns_state = 525
+							owns_state = 527
+							owns_state = 845
+							owns_state = 846
+							owns_state = 847
+							owns_state = 848
+						}
+					}
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = { decision = PRC_provoke_japan show_effect_tooltip = yes }
+		}
+	}
+
+	focus = {
+		id = PRC_peoples_war
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = PRC_destroy_the_imperials }
+		x = -1
+		y = 1
+		relative_position_id = PRC_destroy_the_imperials
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = PRC_peoples_war
+		}
+	}
+
+	focus = {
+		id = PRC_100_regiments_campaign
+		icon = GFX_focus_PRC_hundred_regiments_offensive
+		prerequisite = { focus = PRC_destroy_the_imperials }
+		x = 1
+		y = 1
+		relative_position_id = PRC_destroy_the_imperials
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = PRC_launch_100_regiments_campaign
+		}
+	}
+
+	focus = {
+		id = PRC_protracted_warfare
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = PRC_peoples_war }
+		x = 0
+		y = 1
+		relative_position_id = PRC_peoples_war
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			NOT = { has_completed_focus = PRC_proclaim_the_peoples_republic_of_china }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_protracted_warfare
+		}
+	}
+
+	focus = {
+		id = PRC_mobile_warfare
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = PRC_peoples_war }
+		x = 0
+		y = 1
+		relative_position_id = PRC_100_regiments_campaign
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			NOT = { has_completed_focus = PRC_proclaim_the_peoples_republic_of_china }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_mobile_warfare
+		}
+	}
+
+	focus = {
+		id = PRC_and_the_traitors
+		icon = GFX_focus_attack_china
+		prerequisite = { focus = PRC_expanding_our_support_base }
+		x = 3
+		y = 1
+		relative_position_id = PRC_expanding_our_support_base
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 0
+				date < 1945.1.1
+			}
+		}
+
+		available = {
+			country_exists = event_target:WTT_current_china_leader
+			NOT = {
+				is_subject_of = event_target:WTT_current_china_leader
+			}
+			NOT = { has_war_With = JAP }
+			NOT = { is_in_faction_with = CHI }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = PRC_infiltrate_nationalist_areas
+			set_country_flag = {
+				flag = CHI_delay_sweep_for_communists
+				days = 90
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_reignite_the_civil_war
+		icon = GFX_focus_PRC_raid_weapon_depots
+		prerequisite = { focus = PRC_and_the_traitors }
+		x = 0
+		y = 1
+		relative_position_id = PRC_and_the_traitors
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 150
+			unlock_decision_tooltip = PRC_uprising
+		}
+	}
+
+	focus = {
+		id = PRC_raid_nra_weapon_caches
+		icon = GFX_focus_prc_infiltration
+		prerequisite = { focus = PRC_reignite_the_civil_war }
+		x = -1
+		y = 1
+		relative_position_id = PRC_reignite_the_civil_war
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_war_With = CHI
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			CHI = {
+				send_equipment = {
+					target = PRC
+					type = infantry_equipment
+					amount = 25000
+				}
+			}
+			CHI = {
+				send_equipment = {
+					target = PRC
+					type = heavy_infantry_equipment
+					amount = 10000
+				}
+			}
+			CHI = {
+				send_equipment = {
+					target = PRC
+					type = support_equipment
+					amount = 5000
+				}
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_controlled_by = CHI
+					}
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_maintain_fair_treatment_of_pows
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = PRC_reignite_the_civil_war }
+		x = 0
+		y = 2
+		relative_position_id = PRC_reignite_the_civil_war
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war_With = CHI
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			if = {
+				limit = {
+					is_ai = no
+				}
+				hidden_effect = {
+					division_template = {
+					name = "PLA Regiment"
+					division_names_group = PRC_INF_01
+					priority = 1
+
+					regiments = {
+						heavy_infantry = { x = 0 y = 0 }
+						heavy_infantry = { x = 0 y = 1 }
+						heavy_infantry = { x = 0 y = 2 }
+
+						heavy_infantry = { x = 1 y = 0 }
+						heavy_infantry = { x = 1 y = 1 }
+						heavy_infantry = { x = 1 y = 2 }
+
+						heavy_infantry = { x = 2 y = 0 }
+						heavy_infantry = { x = 2 y = 1 }
+						heavy_infantry = { x = 2 y = 2 }
+					}
+
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+						horse_logistics_company = { x = 0 y = 2 }
+
+						recon = { x = 1 y = 0 }
+					}
+				}
+				}
+			}
+			622 = {
+				create_unit = {
+					division = "division_template = \"PLA Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1"
+					owner = PRC
+					count = 12
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_encourage_popular_revolution
+		icon = GFX_focus_PRC_revolutionary_war_of_the_masses
+		prerequisite = { focus = PRC_reignite_the_civil_war }
+		x = 1
+		y = 1
+		relative_position_id = PRC_reignite_the_civil_war
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		available = {
+			has_war_With = CHI
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			CHI = {
+				transfer_units_fraction = {
+					target = PRC
+					size = 0.9
+					stockpile_ratio = 0.3
+					army_ratio = 0.3
+					navy_ratio = 0.0
+					air_ratio = 0.0
+					keep_unit_leaders_trigger = {
+						has_character_flag = is_literaly_chiang_kaishek
+					}
+				}
+			}
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_analyse_the_autumn_harvest_uprising
+		icon = GFX_goal_generic_construction
+		x = 29
+		y = 0
+		relative_position_id = PRC_conference_of_the_central_committee
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_100 = yes
+			custom_effect_tooltip = PRC_union_of_the_three_armies_tt
+			PRC = {
+				hidden_effect = {
+					random_owned_controlled_state = {
+						prioritize = { 622 }
+						create_unit = {
+							division = "division_template = \"Renmin Jundui\" start_experience_factor = 0.5 start_equipment_factor = 1"
+							owner = PRC
+							count = 4
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_adoption_of_soviet_technology
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		prerequisite = { focus = PRC_analyse_the_autumn_harvest_uprising }
+		x = 2
+		y = 1
+		relative_position_id = PRC_analyse_the_autumn_harvest_uprising
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			num_of_factories > 74
+		}
+
+		bypass = {
+			OR = {
+				has_war_with = SOV
+				NOT = { has_government = communism }
+				NOT = { SOV = { has_government = communism } }
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_unlock_technologies
+		}
+	}
+
+	focus = {
+		id = PRC_cooperation_with_the_united_front
+		icon = GFX_focus_chi_cooperation_with_the_nationalists
+		prerequisite = { focus = PRC_analyse_the_autumn_harvest_uprising }
+		x = -2
+		y = 1
+		relative_position_id = PRC_analyse_the_autumn_harvest_uprising
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			is_in_faction_with = CHI
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			CHI = { country_event = { days = 1 id = prc_armor.801 } }
+		}
+	}
+
+	focus = {
+		id = PRC_take_roc_equipment_designs
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = PRC_cooperation_with_the_united_front }
+		x = 0
+		y = 1
+		relative_position_id = PRC_cooperation_with_the_united_front
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_country_flag = CHI_PRC_coop_flag
+			is_in_faction_with = CHI
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			set_technology = {
+				CHI_infantry_weapons_1 = 1
+			}
+			add_tech_bonus = {
+				name = PRC_cooperation_with_the_united_front
+				category = support_tech
+				bonus = 0.5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_supplies_from_the_soviets
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = PRC_take_roc_equipment_designs }
+		x = 0
+		y = 1
+		relative_position_id = PRC_take_roc_equipment_designs
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			NOT = { has_war_with = SOV }
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = PRC_purchase_weapons_from_soviet_union
+		}
+	}
+
+	focus = {
+		id = PRC_the_workers_and_peasants_red_army
+		icon = GFX_goal_PRC_chinese_red_army
+		prerequisite = { focus = PRC_analyse_the_autumn_harvest_uprising }
+		x = 0
+		y = 1
+		relative_position_id = PRC_analyse_the_autumn_harvest_uprising
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			if = {
+				limit = { has_idea = PRC_the_long_march_1 }
+				NOT = { has_idea = PRC_the_long_march_1 }
+			}
+			if = {
+				limit = { has_idea = PRC_the_long_march_2 }
+				NOT = { has_idea = PRC_the_long_march_2 }
+			}
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			remove_ideas = PRC_red_army_weakened_4
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = PRC_revolutionary_military_commission
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = {  focus = PRC_the_workers_and_peasants_red_army }
+		x = 0
+		y = 1
+		relative_position_id = PRC_the_workers_and_peasants_red_army
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_revolutionary_military_commission
+		}
+	}
+
+	focus = {
+		id = PRC_fluid_strategy
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = PRC_revolutionary_military_commission }
+		x = 0
+		y = 1
+		relative_position_id = PRC_revolutionary_military_commission
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_revolutionary_military_commission
+				add_idea = PRC_revolutionary_military_commission_2
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_central_military_commission
+		icon = GFX_goal_SOV_central_military_commision
+		prerequisite = { focus = PRC_fluid_strategy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_fluid_strategy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_army_manpower = { size > 999999 } #80 div
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = has_army_eq_tt
+					num_eq = "55.00K"
+				}
+				check_variable = { num_equipment_in_armies@infantry_equipment > 55000 }
+		   	}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = infantry_modernization_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = infantry_modernization_spirit
+				set_technology = { infantry_modernization_tech = 1 }
+			}
+			swap_ideas = {
+				remove_idea = PRC_revolutionary_military_commission_2
+				add_idea = PRC_central_military_commission
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_study_past_wars
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = PRC_the_workers_and_peasants_red_army }
+		x = 2
+		y = 1
+		relative_position_id = PRC_the_workers_and_peasants_red_army
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_100 = yes
+		}
+	}
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	####################                          #                              ####################
+
+	########                                      #                                          ########
+
+	focus = {
+		id = PRC_PLA_Acadamy_of_military_science
+		icon = GFX_goal_PRC_pla
+		x = -3
+		y = 4
+		relative_position_id = PRC_central_military_commission
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = PRC_second_artillery_corps
+		icon = GFX_goal_generic_artillery
+		prerequisite = { focus = PRC_PLA_Acadamy_of_military_science }
+		x = 0
+		y = 1
+		relative_position_id = PRC_PLA_Acadamy_of_military_science
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_second_artillery_corps
+				bonus = 0.5
+				uses = 2
+				category = artillery
+				category = rocketry
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_peoples_liberation_army_airforce
+		icon = GFX_goal_PRC_pla_air
+		x = -1
+		y = 2
+		relative_position_id = PRC_central_military_commission
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = irregular_army
+				}
+				swap_ideas = {
+					remove_idea = irregular_army
+					add_idea = irregular_army_3
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_2
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_2
+					add_idea = irregular_army_5
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_4
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_4
+					add_idea = irregular_army_6
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_7
+				}
+				remove_ideas = irregular_army_7
+			}
+			add_tech_bonus = {
+				name = PRC_peoples_liberation_army_airforce
+				bonus = 0.5
+				uses = 2
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_buildup_the_regional_airspace
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = PRC_peoples_liberation_army_airforce }
+		x = 0
+		y = 1
+		relative_position_id = PRC_peoples_liberation_army_airforce
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			controls_state = 598
+			controls_state = 595
+			controls_state = 933
+			controls_state = 617
+			controls_state = 622
+			controls_state = 929
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_up_5 = yes
+			598 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+			595 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+			933 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+			617 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+			622 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+			929 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 4
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 5
+						instant_build = yes
+					}
+					set_state_flag = PRC_buildup_the_regional_airspace
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_early_warning_systems
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = PRC_buildup_the_regional_airspace }
+		x = 0
+		y = 1
+		relative_position_id = PRC_buildup_the_regional_airspace
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_early_warning_systems
+				bonus = 0.5
+				uses = 2
+				category = radar_tech
+				category = computing_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_red_airforce_cooperation
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = PRC_early_warning_systems }
+		x = 0
+		y = 1
+		relative_position_id = PRC_early_warning_systems
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+			OR = {
+				has_war_with = SOV
+				NOT = { has_government = communism }
+				NOT = { SOV = { has_government = communism } }
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_peoples_liberation_army_airforce
+				bonus = 0.5
+				uses = 2
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_peoples_liberation_army
+		icon = GFX_goal_PRC_pla_army
+		x = 1
+		y = 2
+		relative_position_id = PRC_central_military_commission
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = irregular_army
+				}
+				swap_ideas = {
+					remove_idea = irregular_army
+					add_idea = irregular_army_2
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_3
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_3
+					add_idea = irregular_army_5
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_4
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_4
+					add_idea = irregular_army_7
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_6
+				}
+				remove_ideas = irregular_army_6
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_introduction_of_heavy_firepower
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = PRC_peoples_liberation_army }
+		x = 0
+		y = 1
+		relative_position_id = PRC_peoples_liberation_army
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = firepower_induction_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = firepower_induction_spirit
+				set_technology = { firepower_induction_tech = 1 }
+			}
+			add_tech_bonus = {
+				name = PRC_introduction_of_heavy_firepower
+				bonus = 0.5
+				uses = 3
+				category = heavy_artillery
+				category = heavy_infantry_weapons
+			}
+			WA_add_mastery_artillery_100 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_introduction_of_armoured_units
+		icon = GFX_goal_generic_tanks
+		prerequisite = { focus = PRC_introduction_of_heavy_firepower }
+		x = 0
+		y = 1
+		relative_position_id = PRC_introduction_of_heavy_firepower
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = mobile_warfare_drive_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = mobile_warfare_drive_spirit
+				set_technology = { mobile_warfare_drive_tech = 1 }
+			}
+			add_tech_bonus = {
+				name = PRC_introduction_of_armoured_units
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+			WA_add_mastery_armour_100 = yes
+			custom_effect_tooltip = PRC_create_armoured_division_tt
+			hidden_effect = {
+				division_template = {
+					name = "PLA Armored Division"
+					division_names_group = PRC_ARM_01
+					priority = 1
+
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+
+						medium_armor = { x = 2 y = 0 }
+						medium_armor = { x = 2 y = 1 }
+						medium_armor = { x = 2 y = 2 }
+
+						mechanized = { x = 3 y = 0 }
+						mechanized = { x = 3 y = 1 }
+						mechanized = { x = 3 y = 2 }
+
+						motorized_artillery_brigade = { x = 4 y = 0 }
+						motorized_artillery_brigade = { x = 4 y = 1 }
+						motorized_artillery_brigade = { x = 4 y = 2 }
+					}
+
+					support = {
+						engineer = { x = 0 y = 0 }
+						motorized_logistics_company = { x = 0 y = 1 }
+						maintenance_company = { x = 0 y = 2 }
+						signal_company = { x = 0 y = 3 }
+
+						mot_recon = { x = 1 y = 0 }
+		        		field_hospital = { x = 1 y = 1 }
+		        		heavy_artillery = { x = 1 y = 2 }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_mechanization_of_the_pla
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = PRC_introduction_of_armoured_units }
+		x = 0
+		y = 1
+		relative_position_id = PRC_introduction_of_armoured_units
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_introduction_of_armoured_units
+				bonus = 0.5
+				uses = 2
+				category = motorized_equipment
+			}
+			WA_add_mastery_infantry_100 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_peoples_liberation_navy
+		icon = GFX_goal_PRC_pla_navy
+		x = 3
+		y = 2
+		relative_position_id = PRC_central_military_commission
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic_of_china
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = irregular_army
+				}
+				swap_ideas = {
+					remove_idea = irregular_army
+					add_idea = irregular_army_4
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_2
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_2
+					add_idea = irregular_army_7
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_3
+				}
+				swap_ideas = {
+					remove_idea = irregular_army_3
+					add_idea = irregular_army_6
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = irregular_army_5
+				}
+				remove_ideas = irregular_army_5
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_establishing_a_brown_water_navy
+		icon = GFX_goal_generic_ships_destroyer
+		prerequisite = { focus = PRC_peoples_liberation_navy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_peoples_liberation_navy
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_establishing_a_brown_water_navy
+				bonus = 0.5
+				uses = 2
+				category = ff_tech
+				category = dd_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_secure_our_coastline
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = PRC_establishing_a_brown_water_navy }
+		x = 0
+		y = 1
+		relative_position_id = PRC_establishing_a_brown_water_navy
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_secure_our_coastline
+				bonus = 0.5
+				uses = 1
+				category = naval_mines
+			}
+			add_tech_bonus = {
+				name = PRC_secure_our_coastline
+				bonus = 0.5
+				uses = 1
+				category = tp_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_fund_new_dockyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = PRC_secure_our_coastline }
+		x = 0
+		y = 1
+		relative_position_id = PRC_secure_our_coastline
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			controls_state = 949
+			controls_state = 613
+			controls_state = 592
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			949 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			613 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			592 = {
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_peoples_volunteer_army
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = PRC_second_artillery_corps }
+		prerequisite = { focus = PRC_red_airforce_cooperation }
+		prerequisite = { focus = PRC_mechanization_of_the_pla }
+		prerequisite = { focus = PRC_fund_new_dockyards }
+		x = 0
+		y = 1
+		relative_position_id = PRC_mechanization_of_the_pla
+
+		cost = 6
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_ideas = PRC_peoples_volunteer_army
+		}
+	}
+
+	focus = {
+		id = PRC_central_security_bureau
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = PRC_second_artillery_corps }
+		prerequisite = { focus = PRC_red_airforce_cooperation }
+		prerequisite = { focus = PRC_mechanization_of_the_pla }
+		prerequisite = { focus = PRC_fund_new_dockyards }
+		x = 0
+		y = 1
+		relative_position_id = PRC_red_airforce_cooperation
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_kang_sheng
+		}
+	}
+}

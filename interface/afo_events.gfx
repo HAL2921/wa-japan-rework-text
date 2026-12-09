@@ -1,0 +1,835 @@
+spriteTypes = {
+
+	#################################################################### Events GFX ####################################################################
+
+	#news
+
+	frameAnimatedSpriteType = {
+  		name = "GFX_D_Day"
+  		texturefile = "gfx/event_pictures/D_Day.dds"
+        noOfFrames = 16
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 10
+        looping = yes
+        play_on_show = yes
+    }
+
+    spriteType = {
+		name = "GFX_tab_welcome"
+		texturefile = "gfx/interface/tab_welcome.dds"
+        noOfFrames = 2
+    }
+
+    spriteType = {
+		name = "GFX_welcome_world_ablaze_logo"
+		texturefile = "gfx/interface/world_ablaze_welcome_banner.dds"
+    }
+
+    spriteType = {
+		name = "GFX_world_ablaze_icon"
+		texturefile = "gfx/interface/wa_icon.dds"
+    }
+
+	spriteType = {
+		name = "GFX_news_event_torch"
+		textureFile = "gfx/event_pictures/news_event_torch.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_ITA_victor_emmanuel_execution"
+		textureFile = "gfx/event_pictures/news_event_ITA_victor_emmanuel_execution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_nuclear_fission"
+		textureFile = "gfx/event_pictures/news_event_nuclear_fission.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_french_fleet_scuttled"
+  		texturefile = "gfx/event_pictures/news_event_french_fleet_scuttled.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_fall_of_sevastopol"
+  		texturefile = "gfx/event_pictures/news_event_fall_of_sevastopol.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_german_reichstag_ruins_2"
+  		texturefile = "gfx/event_pictures/news_event_german_reichstag_ruins_02.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_hungarian_civil_war"
+  		texturefile = "gfx/event_pictures/news_event_hungarian_civil_war.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_death_of_wilhelm_ii"
+  		texturefile = "gfx/event_pictures/news_event_death_of_wilhelm_ii.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_adolf_hitler_1944"
+  		texturefile = "gfx/leaders/GER/adolf_hitler_1944.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_adolf_hitler_1945"
+  		texturefile = "gfx/leaders/GER/adolf_hitler_1945.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_speer_appointed"
+  		texturefile = "gfx/event_pictures/news_event_speer_appointed.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_captain_america_comic"
+  		texturefile = "gfx/event_pictures/news_event_captain_america_comic.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_no_oranges"
+  		texturefile = "gfx/event_pictures/news_event_no_oranges.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_mediterranean_balkan_assistance_bloc"
+  		texturefile = "gfx/event_pictures/news_event_mediterranean_balkan_assistance_bloc.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_eng_imperial_conference"
+  		texturefile = "gfx/event_pictures/news_event_eng_imperial_conference.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_clement_attlee_election"
+  		texturefile = "gfx/event_pictures/news_event_clement_attlee_election.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_winston_churchill_election"
+  		texturefile = "gfx/event_pictures/news_event_winston_churchill_election.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_soviet_victory_parade"
+  		texturefile = "gfx/event_pictures/news_event_soviet_victory_parade.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_german_mark_speech"
+  		texturefile = "gfx/event_pictures/news_event_german_mark_speech.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_berlin_airlift"
+  		texturefile = "gfx/event_pictures/news_event_berlin_airlift.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_hitler_suicide"
+  		texturefile = "gfx/event_pictures/news_event_hitler_suicide.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_besserabia"
+  		texturefile = "gfx/event_pictures/news_event_besserabia.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_polish_army"
+  		texturefile = "gfx/event_pictures/news_event_polish_army.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_events_cede_bessarabia"
+  		texturefile = "gfx/event_pictures/news_events_cede_bessarabia.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_Xian_Incident"
+  		texturefile = "gfx/event_pictures/news_event_Xian_Incident.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_total_war"
+  		texturefile = "gfx/event_pictures/total_war.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_chiang_speech"
+  		texturefile = "gfx/event_pictures/news_event_chiang_speech.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_kmt_victory"
+  		texturefile = "gfx/event_pictures/news_event_kmt_victory.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_death_of_stalin"
+  		texturefile = "gfx/event_pictures/news_event_death_of_stalin.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_news_event_soviet_offensive"
+  		texturefile = "gfx/event_pictures/news_event_soviet_offensive.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_world_ablaze_logo"
+		texturefile = "gfx/event_pictures/news_event_world_ablaze_logo.dds"
+    }
+
+	spriteType = {
+  		name = "GFX_Allied_Africa_victory"
+  		texturefile = "gfx/event_pictures/allied_africa_victory.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_attack_on_pearl_harbour"
+  		texturefile = "gfx/event_pictures/attack_on_pearl_harbour.dds"
+	}
+
+	spriteType = {
+		name = "GFX_italy_airforce_strengthened"
+		texturefile = "gfx/event_pictures/italy_airforce_strengthened.dds"
+	}
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_stalingrad"
+        texturefile = "gfx/event_pictures/fall_of_stalingrad.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_anschluss"
+        texturefile = "gfx/event_pictures/anschluss.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_moscow"
+        texturefile = "gfx/event_pictures/fall_of_moscow.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_marcopolo"
+        texturefile = "gfx/event_pictures/marcopolo.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_arsenal_of_democracy"
+        texturefile = "gfx/event_pictures/arsenal.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_Axis_Africa_victory"
+        texturefile = "gfx/event_pictures/axisafrica.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_chinese_united_front"
+        texturefile = "gfx/event_pictures/chinese_united_front.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_wuhan"
+        texturefile = "gfx/event_pictures/fall_of_wuhan.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_rhineland"
+        texturefile = "gfx/event_pictures/rhineland.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_beijing"
+        texturefile = "gfx/event_pictures/fall_of_beijing.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_nukewa"
+        texturefile = "gfx/event_pictures/nuke.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_end_of_russia"
+        texturefile = "gfx/event_pictures/end_of_russia.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_compiegne"
+        texturefile = "gfx/event_pictures/compiegne.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_washington"
+        texturefile = "gfx/event_pictures/fall_of_washington.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_endsieg"
+        texturefile = "gfx/event_pictures/endsieg.dds"
+        noOfFrames = 24
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 9
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_leningrad"
+        texturefile = "gfx/event_pictures/fall_of_leningrad.dds"
+        noOfFrames = 25
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 9
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_london"
+        texturefile = "gfx/event_pictures/fall_of_london.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_olympics"
+        texturefile = "gfx/event_pictures/olympics.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_kiev"
+        texturefile = "gfx/event_pictures/fall_of_kiev.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_paris"
+        texturefile = "gfx/event_pictures/fall_of_paris.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_barbarossa"
+        texturefile = "gfx/event_pictures/barbarossa.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	frameAnimatedSpriteType = {
+        name = "GFX_news_event_fall_of_baku"
+        texturefile = "gfx/event_pictures/fall_of_baku.dds"
+        noOfFrames = 40
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 18
+        looping = yes
+        play_on_show = yes
+    }
+
+	spriteType = {
+  		name = "GFX_news_event_haile_selassie_speech"
+  		texturefile = "gfx/event_pictures/news_event_haile_selassie_speech.dds"
+	}
+
+	frameAnimatedSpriteType = {
+  		name = "GFX_news_event_battle_of_wuhan"
+  		texturefile = "gfx/event_pictures/news_event_battle_of_wuhan.dds"
+        noOfFrames = 18
+        loadType = "INGAME"
+        transparencecheck = no
+        animation_rate_fps = 5
+        looping = yes
+        play_on_show = yes
+    }
+
+	################## events
+
+	spriteType = {
+		name = "GFX_report_event_defense_of_the_motherland"
+		texturefile = "gfx/event_pictures/report_event_defense_of_the_motherland.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_mussolini_and_king_flight"
+		texturefile = "gfx/event_pictures/report_event_mussolini_and_king_flight.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_mussolini_reprisals"
+		texturefile = "gfx/event_pictures/report_event_mussolini_reprisals.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_victor_emmanuel_speech"
+		texturefile = "gfx/event_pictures/report_event_victor_emmanuel_speech.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_ustasha"
+		texturefile = "gfx/event_pictures/report_event_ustasha.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_british_american_visit"
+		texturefile = "gfx/event_pictures/report_event_british_american_visit.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_uk_unemployment"
+		texturefile = "gfx/event_pictures/report_event_uk_unemployment.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_assassination_of_bakr_sidqi"
+		texturefile = "gfx/event_pictures/report_event_assassination_of_bakr_sidqi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_attack_on_habbaniya_airfield"
+		texturefile = "gfx/event_pictures/report_event_attack_on_habbaniya_airfield.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_death_of_ghazi_i"
+		texturefile = "gfx/event_pictures/report_event_death_of_ghazi_i.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_iraq_1936_coup"
+		texturefile = "gfx/event_pictures/report_event_iraq_1936_coup.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_iraq_1941_coup"
+		texturefile = "gfx/event_pictures/report_event_iraq_1941_coup.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_dreams_of_iraqi"
+		texturefile = "gfx/event_pictures/report_event_dreams_of_iraq.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_new_zealand_1938_elections"
+		texturefile = "gfx/event_pictures/report_event_new_zealand_1938_elections.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_maori_battalions"
+		texturefile = "gfx/event_pictures/report_event_maori_battalions.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_death_of_michael_joseph_savage"
+		texturefile = "gfx/event_pictures/report_event_death_of_michael_joseph_savage.dds"
+	}
+
+
+	spriteType = {
+		name = "GFX_report_event_german_coup_failed"
+		texturefile = "gfx/event_pictures/report_event_german_coup_failed.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_august_von_mackensen"
+		texturefile = "gfx/event_pictures/report_event_august_von_mackensen.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_soldier_surrender"
+		texturefile = "gfx/event_pictures/report_event_soldier_surrender.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_war_refugees"
+		texturefile = "gfx/event_pictures/report_event_war_refugees.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_communists_in_france"
+		texturefile = "gfx/event_pictures/report_event_communists_in_france.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_fra_leon_blum_attacked"
+		texturefile = "gfx/event_pictures/report_event_fra_leon_blum_attacked.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_fra_french_far_right_violence"
+		texturefile = "gfx/event_pictures/report_event_fra_french_far_right_violence.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_usa_joins_the_war"
+		texturefile = "gfx/event_pictures/report_event_usa_joins_the_war.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_mussolini_demands"
+		texturefile = "gfx/event_pictures/report_event_mussolini_demands.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_hungarian_civil_war"
+		texturefile = "gfx/event_pictures/report_event_hungarian_civil_war.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_stormjaers"
+		texturefile = "gfx/event_pictures/report_event_stormjaers.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_ossewabrandwag"
+		texturefile = "gfx/event_pictures/report_event_ossewabrandwag.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_stormjaers"
+		texturefile = "gfx/event_pictures/report_event_stormjaers.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_south_africa_joins_the_war"
+		texturefile = "gfx/event_pictures/report_event_south_africa_joins_the_war.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_jan_smuts_the_field_marshal"
+		texturefile = "gfx/event_pictures/report_event_jan_smuts_the_field_marshal.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_reciprocal_trade_agreement"
+		texturefile = "gfx/event_pictures/report_event_reciprocal_trade_agreement.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_rowell_sirois_report"
+		texturefile = "gfx/event_pictures/report_event_rowell_sirois_report.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_canadian_aluminium_company"
+		texturefile = "gfx/event_pictures/report_event_canadian_aluminium_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_carol_abdication"
+		texturefile = "gfx/event_pictures/report_event_carol_abdication.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_iron_guard"
+		texturefile = "gfx/event_pictures/report_event_iron_guard.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_rom_fascist_elections"
+		texturefile = "gfx/event_pictures/report_event_rom_fascist_elections.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_mausoleum_of_marasesti"
+		texturefile = "gfx/event_pictures/report_event_mausoleum_of_marasesti.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_armand_calinescu"
+		texturefile = "gfx/event_pictures/report_event_armand_calinescu.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_hun_magyar_elet_mozgalom"
+		texturefile = "gfx/event_pictures/report_event_hun_magyar_elet_mozgalom.dds"
+  	}
+
+    spriteType = {
+        name = "GFX_report_event_hun_horthy_succession"
+        texturefile = "gfx/event_pictures/report_event_hun_horthy_succession.dds"
+    }
+
+	spriteType = {
+		name = "GFX_report_event_quit_india_resolution"
+		texturefile = "gfx/event_pictures/report_event_quit_india_resolution.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_cripps_mission"
+		texturefile = "gfx/event_pictures/report_event_cripps_mission.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_lahore_resolution"
+		texturefile = "gfx/event_pictures/report_event_lahore_resolution.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_indian_national_congress_resigns"
+		texturefile = "gfx/event_pictures/report_event_indian_national_congress_resigns.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_naval_shipbuilding"
+		texturefile = "gfx/event_pictures/report_event_naval_shipbuilding.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_japanese_appointment_of_koki_hirota"
+		texturefile = "gfx/event_pictures/report_event_japanese_appointment_of_koki_hirota.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_atomic_bomb_dud"
+		texturefile = "gfx/event_pictures/report_event_atomic_bomb_dud.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_atomic_bomb_nagasaki"
+		texturefile = "gfx/event_pictures/report_event_atomic_bomb_nagasaki.dds"
+	}
+
+    spriteType = {
+        name = "GFX_report_event_british_bef"
+        texturefile = "gfx/event_pictures/report_event_british_bef.dds"
+    }
+
+    spriteType = {
+        name = "GFX_report_event_blomberg_fritsch_affair"
+        texturefile = "gfx/event_pictures/report_event_blomberg_fritsch_affair.dds"
+    }
+
+	spriteType = {
+		name = "GFX_report_event_downfall_of_the_solf_kreis"
+		texturefile = "gfx/event_pictures/report_event_downfall_of_the_solf_kreis.dds"
+  	}
+
+    spriteType = {
+        name = "GFX_report_event_death_before_defeat"
+        texturefile = "gfx/event_pictures/report_event_death_before_defeat.dds"
+    }
+
+	spriteType = {
+		name = "GFX_report_event_declaration_of_war_on_the_usa"
+		texturefile = "gfx/event_pictures/report_event_declaration_of_war_on_the_usa.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_mussolini_war_speech"
+		texturefile = "gfx/event_pictures/report_event_mussolini_war_speech.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_german_mark_speech_small"
+		texturefile = "gfx/event_pictures/report_event_german_mark_speech_small.dds"
+  	}
+
+	spriteType = {
+		name = "GFX_report_event_berlin_airlift_small"
+		texturefile = "gfx/event_pictures/report_event_berlin_airlift_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_dismissal_of_mussolini"
+		texturefile = "gfx/event_pictures/report_event_dismissal_of_mussolini.dds"
+  	}
+
+	spriteType = {
+  		name = "GFX_report_event_italian_kings_speech"
+  		texturefile = "gfx/event_pictures/report_event_italian_kings_speech.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_report_event_italian_civil_war"
+  		texturefile = "gfx/event_pictures/report_event_italian_civil_war.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_report_event_febuary_incident"
+  		texturefile = "gfx/event_pictures/report_event_febuary_incident.dds"
+	}
+
+	spriteType = {
+  		name = "GFX_report_event_einstein"
+  		texturefile = "gfx/event_pictures/report_event_einstein.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_hitler_speech_reichstag"
+		texturefile = "gfx/event_pictures/report_event_hitler_speech_reichstag.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_battle_of_shanghai"
+		texturefile = "gfx/event_pictures/report_event_battle_of_shanghai.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_chiang_inspecting"
+		texturefile = "gfx/event_pictures/report_event_chiang_inspecting.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_chiang_speech"
+		texturefile = "gfx/event_pictures/report_event_chiang_speech.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_liu_xiang"
+		texturefile = "gfx/event_pictures/report_liu_xiang.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_pal_teleki"
+		texturefile = "gfx/event_pictures/report_event_pal_teleki.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_gyula_gombos"
+		texturefile = "gfx/event_pictures/report_event_gyula_gombos.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_jap_ugaki_kazushige"
+		texturefile = "gfx/event_pictures/report_event_jap_ugaki_kazushige.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_jap_yuasa_kurahei"
+		texturefile = "gfx/event_pictures/report_event_jap_yuasa_kurahei.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_jap_hayashi_cabinet"
+		texturefile = "gfx/event_pictures/report_event_jap_hayashi_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_jap_national_diet_1936"
+		texturefile = "gfx/event_pictures/report_event_jap_national_diet_1936.dds"
+	}
+
+	spriteType = {
+		name = "GFX_report_event_jap_hayashi_press"
+		texturefile = "gfx/event_pictures/report_event_jap_hayashi_press.dds"
+	}
+}
+

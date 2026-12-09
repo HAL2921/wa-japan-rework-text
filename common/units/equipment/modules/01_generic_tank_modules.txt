@@ -1,0 +1,686 @@
+equipment_modules = {
+
+	###Armor Types
+
+	#tank_riveted_armor = {
+	#	abbreviation = "riv"
+	#	category = tank_armor_type
+	#	sfx = sfx_ui_sd_module_sonar
+	#
+	#	add_stats = {
+	#		hardness = -0.2
+	#	}
+	#	xp_cost = 8
+	#	multiply_stats = {
+	#		build_cost_ic = -0.2
+	#	}
+	#}
+	#
+	#tank_cast_armor = {
+	#	abbreviation = "cas"
+	#	category = tank_armor_type
+	#	sfx = sfx_ui_sd_module_sonar
+	#
+	#	add_stats = {
+	#		hardness = -0.1
+	#	}
+	#	xp_cost = 8
+	#	multiply_stats = {
+	#		build_cost_ic = 0.2
+	#	}
+	#}
+	#
+	#tank_welded_armor = {
+	#	abbreviation = "wel"
+	#	category = tank_armor_type
+	#	sfx = sfx_ui_sd_module_sonar
+	#	xp_cost = 8
+	#	add_stats = {
+	#	}
+	#
+	#	multiply_stats = {
+	#	}
+	#}
+
+	tank_armor_plate_5 = { #armour plate
+		abbreviation = "A05"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			armor_value = 5
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+		multiply_stats = {
+			maximum_speed = -0.01
+		}
+	}
+	tank_armor_plate_10 = { #armour plate
+		abbreviation = "A10"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+		parent = tank_armor_plate_5
+
+		add_stats = {
+			armor_value = 10
+			build_cost_ic = 1
+		}
+		xp_cost = 4
+		multiply_stats = {
+			maximum_speed = -0.02
+		}
+	}
+	tank_armor_plate_15 = { #armour plate
+		abbreviation = "A15"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+		parent = tank_armor_plate_10
+
+		add_stats = {
+			armor_value = 15
+			build_cost_ic = 1.5
+		}
+		xp_cost = 6
+		multiply_stats = {
+			maximum_speed = -0.03
+		}
+	}
+	tank_armor_plate_20 = { #armour plate
+		abbreviation = "A20"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+		parent = tank_armor_plate_15
+
+		add_stats = {
+			armor_value = 20
+			build_cost_ic = 2
+		}
+		xp_cost = 8
+		multiply_stats = {
+			maximum_speed = -0.04
+		}
+	}
+	tank_armor_plate_25 = { #armour plate
+		abbreviation = "A25"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+		parent = tank_armor_plate_20
+
+		add_stats = {
+			armor_value = 25
+			build_cost_ic = 2.5
+		}
+		xp_cost = 10
+		multiply_stats = {
+			maximum_speed = -0.05
+		}
+	}
+	tank_armor_plate_30 = { #armour plate
+		abbreviation = "A30"
+		category = tank_armor_type
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_sonar
+		parent = tank_armor_plate_25
+
+		add_stats = {
+			armor_value = 30
+			build_cost_ic = 3
+		}
+		xp_cost = 12
+		multiply_stats = {
+			maximum_speed = -0.06
+		}
+	}
+
+	###Suspension Types
+
+	tank_christie_suspension = { #Christie
+		abbreviation = "chr"
+		category = tank_light_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 3
+		}
+		multiply_stats = {
+			breakthrough = 0.08
+			maximum_speed = 0.1
+			reliability = 0.01
+		}
+	}
+
+	tank_volute_spring_suspension = { #Volute Spring
+		abbreviation = "vol"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 3.5
+			reliability = 0.025
+		}
+		multiply_stats = {
+			breakthrough = 0.05
+			hard_attack = 0.04
+			soft_attack = 0.04
+		}
+	}
+
+	tank_vertical_spring_suspension = { #Vertical Springs
+		abbreviation = "vsp"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 3
+			reliability = 0.025
+		}
+		multiply_stats = {
+		}
+	}
+
+	tank_horstmann_suspension = { #Horstmann
+		abbreviation = "hst"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 3.5
+			reliability = 0.025
+		#	terrain_penalty_reduction = 0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.1
+		}
+	}
+
+	tank_torsion_bar_suspension = { #Torsion Bar
+		abbreviation = "tor"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 3.5
+			reliability = 0.05
+		}
+		multiply_stats = {
+			breakthrough = 0.03
+			hard_attack = 0.06
+			soft_attack = 0.06
+		}
+	}
+
+	tank_interleaved_suspension = { #Interleaved Torsion Bar
+		abbreviation = "int"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 4.5
+			reliability = -0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.05
+			breakthrough = 0.08
+			hard_attack = 0.06
+			soft_attack = 0.06
+		}
+	}
+
+	tank_bogie_suspension = { #Bogie
+		abbreviation = "bog"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 2.0
+			reliability = 0.025
+		}
+		multiply_stats = {
+			maximum_speed = -0.05
+			breakthrough = -0.05
+		}
+	}
+
+	tank_bell_crank_suspension = { #Bell Crank
+		abbreviation = "bel"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 2.5
+		}
+		multiply_stats = {
+		}
+	}
+
+	tank_leaf_spring_suspension = { #Leaf Spring
+		abbreviation = "lfs"
+		category = tank_light_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 2.5
+			reliability = 0.025
+		}
+		multiply_stats = {
+			breakthrough = -0.05
+		}
+	}
+
+	tank_belleville_washer_suspension = { #Belleville Washer
+		abbreviation = "blw"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 5
+			reliability = 0.075
+		}
+		multiply_stats = {
+			breakthrough = 0.08
+			hard_attack = 0.06
+			soft_attack = 0.06
+		}
+	}
+
+	tank_unsprung_suspension = { #unsprung
+		abbreviation = "uns"
+		category = tank_light_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 0
+		#	terrain_penalty_reduction = -0.05
+		}
+		multiply_stats = {
+			maximum_speed = -0.15
+			hard_attack = -0.1
+			soft_attack = -0.1
+			breakthrough = -0.15
+			reliability = -0.2
+		}
+	}
+
+	tank_hydropneumatic_suspension = { #Hydropneumatic
+		abbreviation = "hyp"
+		category = tank_heavy_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 5
+			reliability = 0.05
+			#	terrain_penalty_reduction = 0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.05
+			breakthrough = 0.08
+			hard_attack = 0.04
+			soft_attack = 0.04
+		}
+	}
+
+	tank_wheeled_suspension = {
+		abbreviation = "whe"
+		category = tank_wheeled_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 1
+			reliability = -0.1
+		#	terrain_penalty_reduction = 0.15
+		}
+		multiply_stats = {
+			#build_cost_ic = -0.1
+			#hardness = -0.3
+		}
+		build_cost_resources = {
+			rubber = 1
+		}
+	}
+
+	tank_half_track_suspension = {
+		abbreviation = "htr"
+		category = tank_half_tracked_suspension_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 1.5
+			reliability = -0.05
+		#	terrain_penalty_reduction = 0.05
+		}
+		multiply_stats = {
+			#build_cost_ic = -0.05
+			#hardness = -0.2
+		}
+	}
+
+	###OTHER
+
+	rangefinder = { #rangefinder
+		abbreviation = "rngf"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+			hard_attack = 0.18
+			breakthrough = 0.04
+			maximum_speed = -0.04
+		}
+		add_stats = {
+			build_cost_ic = 3
+		}
+		#xp_cost = 5
+
+	}
+
+	stabilizer = { #stabilizer
+		abbreviation = "stab"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+			hard_attack = 0.12
+			soft_attack = 0.06
+			breakthrough = 0.08
+			defense = 0.08
+			air_attack = 0.1
+			maximum_speed = -0.04
+		}
+		add_stats = {
+			build_cost_ic = 3
+		}
+		#xp_cost = 5
+
+	}
+
+	auto_loader = { #Autoloader
+		abbreviation = "auto"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+			hard_attack = 0.1
+			soft_attack = 0.08
+			breakthrough = 0.1
+			defense = -0.4
+			reliability = -0.05
+			air_attack = 0.3
+			maximum_speed = -0.08
+		}
+		add_stats = {
+			build_cost_ic = 5
+		}
+		#xp_cost = 5
+
+	}
+
+	assisted_turret_drive = { #Assisted Turret Drive
+		abbreviation = "astd"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			artillery
+			flame
+		}
+
+		multiply_stats = {
+			hard_attack = 0.08
+			soft_attack = 0.08
+			breakthrough = 0.02
+			defense = 0.02
+			air_attack = 0.1
+		}
+		add_stats = {
+			build_cost_ic = 1.0
+		}
+		#xp_cost = 5
+
+	}
+
+	wet_ammo_storage = {
+		abbreviation = "wet"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = 0.06
+			build_cost_ic = 2
+			defense = 2
+			breakthrough = 2
+		}
+		#xp_cost = 5
+		multiply_stats = {
+
+		}
+	}
+
+	easy_maintenance = {
+		abbreviation = "easy"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = 0.04
+			build_cost_ic = 0.5
+		}
+		#xp_cost = 5
+		multiply_stats = {
+		}
+	}
+
+	rubber_tracks = {
+		abbreviation = "easy"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = 0.04
+		}
+		xp_cost = 1
+		multiply_stats = {
+			maximum_speed = 0.06
+			breakthrough = 0.12
+		}
+		build_cost_resources = {
+			rubber = 1
+		}
+	}
+
+	smoke_launchers = { #Smoke Launcher
+		abbreviation = "smok"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+		}
+		add_stats = {
+			defense = 3
+			build_cost_ic = 0.5
+			suppression = 1
+		}
+		xp_cost = 1
+		multiply_stats = {
+
+		}
+	}
+
+	tank_crew_radios = { #crew radio
+		abbreviation = "crad"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+			hard_attack = 0.12
+			soft_attack = 0.12
+			breakthrough = 0.06
+			defense = 0.06
+		}
+		add_stats = {
+			build_cost_ic = 2
+		}
+		#xp_cost = 5
+	}
+
+	additional_machine_gun = {
+		abbreviation = "mg"
+		category = tank_special_module
+		forbid_equipment_type = {
+			artillery
+			anti_air
+		}
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			soft_attack = 2
+			build_cost_ic = 0.5
+			hardness = -0.04
+		}
+		xp_cost = 1
+	}
+
+	cutting_corners = {
+		abbreviation = "cheaper"
+		category = tank_special_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = -0.1
+		}
+		multiply_stats = {
+			build_cost_ic = -0.2
+		}
+	}
+
+	###Shells
+
+	armour_piercing = {
+		abbreviation = "ap"
+		category = tank_ammo_type_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			flame
+			amphibious
+			artillery
+			anti_air
+		}
+
+		multiply_stats = {
+		}
+		add_stats = {
+		}
+		xp_cost = 1
+
+	}
+
+	armour_piercing_composite_rigid = {
+		abbreviation = "apcr"
+		category = tank_ammo_type_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			flame
+			amphibious
+			artillery
+			anti_air
+		}
+
+		multiply_stats = {
+			hard_attack = -0.15
+			ap_attack = 0.1
+		}
+		add_stats = {
+			build_cost_ic = 6
+		}
+		xp_cost = 1
+		build_cost_resources = {
+			tungsten = 1
+		}
+	}
+
+	concrete = {
+		abbreviation = "conc"
+		category = tank_ammo_type_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			anti_tank
+			artillery
+			anti_air
+			armor
+			rocket
+		}
+
+		multiply_stats = {
+			hard_attack = -0.5
+			soft_attack = 0.25
+		}
+		add_stats = {
+			build_cost_ic = 0.5
+		}
+		xp_cost = 1
+	}
+
+	high_explosive = {
+		abbreviation = "he"
+		category = tank_ammo_type_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			anti_tank
+			amphibious
+			anti_air
+			armor
+			rocket
+		}
+
+		multiply_stats = {
+		}
+		add_stats = {
+		}
+		xp_cost = 1
+	}
+
+	high_explosive_anti_tank = {
+		abbreviation = "heat"
+		category = tank_ammo_type_module
+		sfx = sfx_ui_sd_module_turret
+		forbid_equipment_type = {
+			anti_tank
+			artillery
+			amphibious
+			anti_air
+			armor
+			rocket
+		}
+
+		multiply_stats = {
+			hard_attack = 0.25
+			ap_attack = 0.4
+		}
+		add_stats = {
+			build_cost_ic = 4
+		}
+		xp_cost = 1
+	}
+}

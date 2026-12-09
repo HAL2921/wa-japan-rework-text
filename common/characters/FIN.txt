@@ -1,0 +1,1947 @@
+characters= {
+	FIN_pehr_evind_svinhufvud = {
+		name = FIN_pehr_evind_svinhufvud
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_pehr_evind_svinhufvud
+			}
+		}
+		country_leader = {
+			ideology = conservatism #National Coalition Party
+			traits = { member_of_the_suojeluskunta conservative_nationalist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FIN_kyosti_kallio= {
+		name =FIN_kyosti_kallio
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/Portrait_Finland_Kyosti_Kallio.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { anti_communist stout_defender }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FIN_risto_heikki_ryti= {
+		name =FIN_risto_heikki_ryti
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/Portrait_Finland_Risto_Heikki_Ryti.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { white_liberal_leader }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	FIN_juho_kusti_paasikivi = {
+		name = FIN_juho_kusti_paasikivi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_juho_kusti_paasikivi
+			}
+		}
+		country_leader = {
+			ideology = conservatism #National Coalition Party
+			traits = { paasikivi_doctrine }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	FIN_aimo_aaltonen = {
+		instance = {
+			allowed = {
+				has_dlc = "Arms Against Tyranny"
+				has_dlc = "La Resistance"
+			}
+			name = FIN_aimo_aaltonen
+			portraits = {
+				civilian = {
+					large = GFX_portrait_FIN_aimo_aaltonen
+					small = GFX_portrait_FIN_aimo_aaltonen_small
+				}
+			}
+			country_leader = {
+				ideology = marxism # SKP
+				expire = "1965.1.1.1"
+				id = -1
+				traits = { committed_anti_fascist }
+			}
+			advisor = {
+				slot = interior_minister
+				idea_token = FIN_aimo_aaltonen
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					is_country_leader = no
+					has_completed_focus = FIN_citizens_of_two_nations
+				}
+				cost = 70
+				traits = {
+					ideological_crusader
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				has_dlc = "Arms Against Tyranny"
+				NOT = { has_dlc = "La Resistance" }
+			}
+			name = FIN_aimo_aaltonen
+			portraits = {
+				civilian = {
+					large = GFX_portrait_FIN_aimo_aaltonen
+					small = GFX_portrait_FIN_aimo_aaltonen_small
+				}
+			}
+			country_leader = {
+				ideology = marxism # SKP
+				expire = "1965.1.1.1"
+				id = -1
+				traits = { committed_anti_fascist_no_lar }
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = FIN_aimo_aaltonen
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					is_country_leader = no
+					has_completed_focus = FIN_approach_the_soviets
+				}
+				cost = 70
+				traits = {
+					ideological_crusader
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			name = FIN_aimo_aaltonen
+			portraits = {
+				civilian = {
+					large = GFX_portrait_FIN_aimo_aaltonen
+				}
+			}
+			country_leader = {
+				ideology = marxism # SKP
+				expire = "1965.1.1.1"
+				id = -1
+				traits = { ideological_crusader }
+			}
+		}
+	}
+
+	FIN_yrjo_leino = {
+		instance = {
+			allowed = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			name = FIN_yrjo_leino
+			portraits = {
+				civilian = {
+					large = GFX_portrait_FIN_yrjo_leino
+					small = GFX_portrait_FIN_yrjo_leino_small
+				}
+			}
+			country_leader = {
+				ideology = marxism # SKP
+				expire = "1965.1.1.1"
+				id = -1
+				traits = { veteran_communist personal_agenda_leino }
+			}
+			advisor = {
+				slot = interior_minister #SKP
+				idea_token = FIN_yrjo_leino
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					is_country_leader = no
+					has_completed_focus = FIN_suomalainen_sosialismi
+				}
+				cost = 100
+				traits = {
+					prince_of_terror_communism
+				}
+				ai_will_do = {
+					base = 0
+					modifier = {
+						add = 100
+						FIN_is_communist_ai = yes
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			name = FIN_yrjo_leino
+			portraits = {
+				civilian = {
+					small = GFX_portrait_FIN_yrjo_leino_small
+				}
+			}
+			advisor = {
+				slot = political_advisor #SKP
+				idea_token = FIN_yrjo_leino
+				allowed = {
+					original_tag = FIN
+				}
+				traits = {
+					prince_of_terror_communism
+				}
+				ai_will_do = {
+					base = 0
+				}
+			}
+		}
+	}
+	FIN_phillip_landgrave = {
+		name = FIN_aimo_aaltonen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/Portrait_Finland_phillip_landgrave.dds"
+			}
+		}
+	}
+
+	FIN_friedrick_charles = {
+		name = FIN_friedrick_charles
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/Portrait_Finland_friedrick_charles.dds"
+			}
+		}
+	}
+
+	FIN_prince_wolfgang_von_hesse = {
+		name = FIN_prince_wolfgang_von_hesse
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_prince_wolfgang_von_hesse
+			}
+		}
+		#Country Leader added when completing appropriate focus
+	}
+
+	FIN_paavo_susitaival = {
+		instance = {
+			allowed = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			name = FIN_paavo_susitaival
+			portraits = {
+				army = {
+					large = GFX_portrait_FIN_paavo_susitaival
+					small = GFX_portrait_FIN_paavo_susitaival_small
+				}
+				civilian = {
+					small = GFX_portrait_FIN_paavo_susitaival_civilian_small
+				}
+			}
+			corps_commander = {
+				traits = { infantry_officer politically_connected }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+				legacy_id = -1
+				visible = {
+					has_completed_focus = FIN_military_promotions
+					NOT = { has_government = communism }
+				}
+			}
+			advisor = {
+				slot = intelligence_minister
+				idea_token = FIN_paavo_susitaival
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					has_completed_focus = FIN_right_wing_policies
+					NOT = { has_government = communism }
+				}
+				cost = 100
+				traits = {
+					fascist_demagogue
+				}
+				ai_will_do = {
+					base = 1
+					modifier = {
+						factor = 200
+						FIN_is_fascist_ai = yes
+						NOT = { has_completed_focus = FIN_a_fascist_regime }
+					}
+					modifier = {
+						factor = 0
+						FIN_is_historical_ai = yes
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			name = FIN_paavo_susitaival
+			portraits = {
+				civilian = {
+					small = GFX_portrait_FIN_paavo_susitaival_civilian_small
+				}
+			}
+			advisor = {
+				slot = intelligence_minister
+				idea_token = FIN_paavo_susitaival
+				allowed = {
+					original_tag = FIN
+				}
+				traits = {
+					fascist_demagogue
+				}
+				ai_will_do = {
+					base = 0
+				}
+			}
+		}
+	}
+	FIN_vilho_annala = {
+		name = FIN_vilho_annala
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/portrait_FIN_vilho_annala.dds"
+			}
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_vilho_annala.dds"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology #IKL
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { economic_reformer personal_agenda_annala }
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = FIN_vilho_annala
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				is_country_leader = no
+				has_completed_focus = FIN_national_unity
+				NOT = { has_government = communism }
+			}
+			traits = {
+				fascist_corporatist
+			}
+			ai_will_do = {
+				factor = 100
+
+				modifier = {
+					factor = 0
+					NOT = {
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = FASCIST_FIN
+						}
+					}
+				}
+			}
+		}
+	}
+	FIN_miina_sillanpaa = {
+		instance = {
+			allowed = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			name = FIN_miina_sillanpaa
+			portraits = {
+				civilian = {
+					small = GFX_portrait_FIN_miina_sillanpaa_small
+				}
+			}
+			advisor = {
+				slot = political_advisor #SDP
+				idea_token = FIN_miina_sillanpaa
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					has_completed_focus = FIN_cooperate_with_social_democrats
+				}
+				cost = 70
+				traits = {
+					champion_of_equality
+				}
+				ai_will_do = {
+					base = 1.000
+					modifier = {
+						factor = 10
+						FIN_is_democratic_ai = yes
+					}
+					modifier = {
+						factor = 0
+						FIN_is_historical_ai = yes
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			name = FIN_miina_sillanpaa
+			portraits = {
+				civilian = {
+					small = GFX_portrait_FIN_miina_sillanpaa_small
+				}
+			}
+			advisor = {
+				slot = political_advisor #SDP
+				idea_token = FIN_miina_sillanpaa
+				allowed = {
+					original_tag = FIN
+				}
+				available = {
+					has_government = communism
+				}
+				traits = {
+					champion_of_equality
+				}
+				ai_will_do = {
+					base = 0
+				}
+			}
+		}
+	}
+	FIN_karl_august_fagerholm = {
+		name = FIN_karl_august_fagerholm
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_karl_august_fagerholm_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #SDP
+			idea_token = FIN_karl_august_fagerholm
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				has_completed_focus = FIN_suomalainen_sosialismi
+			}
+			cost = 100
+			traits = {
+				human_rights_activist
+			}
+			ai_will_do = {
+				base = 0.01
+				modifier = {
+					add = 10
+					FIN_is_democratic_ai = yes
+				}
+				modifier = {
+					factor = 0
+					FIN_is_communist_ai = yes
+				}
+			}
+		}
+	}
+
+	FIN_elias_simojoki = {
+		name = FIN_elias_simojoki
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_elias_simojoki_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #IKL
+			idea_token = FIN_elias_simojoki
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				if= {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					OR = {
+						has_completed_focus = FIN_political_unity
+						has_completed_focus = FIN_patriotic_peoples_movement
+					}
+				}
+				else = {
+					has_completed_focus = FIN_political_unity
+				}
+				NOT = { has_government = communism }
+			}
+			cost = 70
+			traits = {
+				nationalist_lutheran_priest
+			}
+
+			ai_will_do = {
+				base = 1.000
+				modifier = {
+					factor = 0.01
+					FIN_is_historical_ai = yes
+				}
+				modifier = {
+					factor = 100
+					FIN_is_fascist_ai = yes
+				}
+			}
+		}
+	}
+
+	FIN_vilho_helanen = {
+		name = FIN_vilho_helanen
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_vilho_helanen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #Academic Karelia Society
+			idea_token = FIN_vilho_helanen
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				has_completed_focus = FIN_maan_turva
+				NOT = { has_government = communism }
+			}
+			cost = 70
+			traits = {
+				maan_turva_headman
+			}
+		}
+	}
+	FIN_ilmari_kianto = {
+		name = FIN_ilmari_kianto
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_ilmari_kianto_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_ilmari_kianto
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					OR = {
+						has_completed_focus = FIN_political_unity
+						has_completed_focus = FIN_finnish_irredentism
+						has_completed_focus = FIN_intellectual_elite
+					}
+				}
+				else = {
+					has_completed_focus = FIN_political_unity
+				}
+			}
+			cost = 70
+			traits = {
+				karelian_irredentist_writer #Korpikirjailijana?
+			}
+		}
+	}
+	FIN_arvo_tuominen = {
+		name = FIN_arvo_tuominen
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_arvo_tuominen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #
+			idea_token = FIN_arvo_tuominen
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				has_completed_focus = FIN_antagonize_the_soviets
+				OR = {
+					has_government = democratic
+					has_government = communism
+				}
+			}
+			cost = 70
+			traits = {
+				anti_soviet_socialist
+			}
+		}
+	}
+	FIN_mandi_hannula = {
+		name = FIN_mandi_hannula
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_mandi_hannula_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #SDP
+			idea_token = FIN_mandi_hannula
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				has_completed_focus = FIN_social_democratic_womens_union
+			}
+			cost = 70
+			traits = {
+				womens_rights_activist
+			}
+		}
+	}
+	FIN_karl_harald_wiik = {
+		name = FIN_karl_harald_wiik
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_karl_harald_wiik_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #
+			idea_token = FIN_karl_harald_wiik
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				OR = {
+					has_completed_focus = FIN_the_peoples_democratic_league
+					#has_completed_focus = FIN_sosialistinen_eduskuntaryhma
+				}
+			}
+			cost = 70
+			traits = {
+				kautskyian_socialist
+			}
+			ai_will_do = {
+				base = 1.000
+				modifier = {
+					factor = 0.5
+					FIN_is_democratic_ai = yes
+				}
+			}
+		}
+	}
+	FIN_kaisu_mirjami_rydberg = {
+		name = FIN_kaisu_mirjami_rydberg
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_kaisu_mirjami_rydberg_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #
+			idea_token = FIN_kaisu_mirjami_rydberg
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				OR = {
+					has_completed_focus = FIN_the_peoples_democratic_league
+					#has_completed_focus = FIN_sosialistinen_eduskuntaryhma
+				}
+			}
+			cost = 70
+			traits = {
+				 socialist_journalist
+			}
+			ai_will_do = {
+				base = 1.000
+				modifier = {
+					factor = 0.5
+					FIN_is_democratic_ai = yes
+				}
+			}
+		}
+	}
+	FIN_sandra_lehtinen = {
+		name = FIN_sandra_lehtinen
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_sandra_lehtinen_small
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_sandra_lehtinen
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				OR = {
+					has_completed_focus = FIN_the_workers_state
+					has_completed_focus = FIN_social_democratic_womens_union
+				}
+			}
+			cost = 70
+			traits = {
+				veteran_trade_unionist
+			}
+		}
+	}
+	FIN_hilja_riipinen = {
+		name = FIN_hilja_riipinen
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_hilja_riipinen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor #Lotta Svärd
+			idea_token = FIN_hilja_riipinen
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				has_completed_focus = FIN_arm_the_lotta_svard
+				NOT = {
+					has_government = communism
+					has_government = democratic
+				}
+			}
+			cost = 70
+			traits = {
+				hurja_hilja
+			}
+			ai_will_do = {
+				base = 1.000
+				modifier = {
+					factor = 0.100
+					FIN_is_historical_ai = yes
+				}
+			}
+		}
+	}
+
+	FIN_carl_mannerheim = {
+		name = FIN_carl_mannerheim
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_fin_carl_mannerheim.dds"
+				small = "GFX_idea_carl_mannerheim"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_carl_mannerheim
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_chief_defensive_3
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		field_marshal = {
+			traits = { inflexible_strategist trait_cautious war_hero trickster winter_specialist defensive_doctrine }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+			legacy_id = 58
+		}
+	}
+
+	FIN_erik_heinrichs= {
+		name = FIN_erik_heinrichs
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_fin_erik_heinrichs.dds"
+				small = "gfx/interface/ideas/idea_europe_generic_land_2.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer brilliant_strategist winter_specialist ranger }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	FIN_vilho_petter_nenonen = {
+		name = FIN_vilho_petter_nenonen
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_fin_vilho_petter_nenonen.dds"
+				small = "gfx/interface/ideas/idea_europe_generic_land_3.dds"
+			}
+		}
+		corps_commander = {
+			traits = { old_guard career_officer bearer_of_artillery artillery_expert }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+
+	FIN_viljo_einar_tuompo = {
+		name = FIN_viljo_einar_tuompo
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_FIN_wiljo_einar_tuompo.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait irregulars_officer winter_specialist ranger }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+
+	FIN_juho_henrik_heiskanen = {
+		name = FIN_juho_henrik_heiskanen
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_FIN_juho_heiskanen.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait skilled_staffer ranger }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	FIN_johan_woldemar_hagglund = {
+		name = FIN_johan_woldemar_hagglund
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_FIN_woldemar_hagglund.dds"
+			}
+		}
+		corps_commander = {
+			traits = { war_hero corps_commander_trait organizer infantry_officer ranger }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+
+	FIN_aarne_edward_juutilainen = {
+		name = FIN_aarne_edward_juutilainen
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/portrait_FIN_aarne_juutilainen.dds"
+			}
+		}
+		corps_commander = {
+			traits = { war_hero trait_reckless new_blood corps_commander_trait irregulars_officer trickster guerilla_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+
+	FIN_aksel_airo = {
+		name = FIN_aksel_airo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_aksel_airo
+				small = GFX_portrait_FIN_aksel_airo_small
+			}
+		}
+		# this guy should be made an advisor
+		# corps_commander = {
+		# 	traits = { brilliant_strategist organizer winter_specialist }
+		# 	skill = 3
+		# 	attack_skill = 2
+		# 	defense_skill = 2
+		# 	planning_skill = 3
+		# 	logistics_skill = 3
+		# 	legacy_id = -1
+		# }
+	}
+
+	FIN_aarne_juutilainen = {
+		name = FIN_aarne_juutilainen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_aarne_juutilainen
+				small = GFX_portrait_FIN_aarne_juutilainen_small
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait trait_mountaineer commando guerilla_fighter trait_reckless }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	FIN_taavetti_laatikainen = {
+		name = FIN_taavetti_laatikainen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_taavetti_laatikainen
+				small = GFX_portrait_FIN_taavetti_laatikainen_small
+			}
+		}
+		corps_commander = {
+			traits = { unyielding_defender ranger jaeger }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+			# visible = { has_completed_focus = FIN_jaeger_movement }
+		}
+	}
+
+	FIN_hjalmar_siilasvuo = {
+		name = FIN_hjalmar_siilasvuo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_hjalmar_siilasvuo
+				small = GFX_portrait_FIN_hjalmar_siilasvuo_small
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait trait_engineer scavenger ranger jaeger }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+			# visible = { has_completed_focus = FIN_jaeger_movement }
+		}
+	}
+
+	FIN_hannu_hannuksela = {
+		name = FIN_hannu_hannuksela
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_hannu_hannuksela
+				small = GFX_portrait_FIN_hannu_hannuksela_small
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait inflexible_strategist winter_specialist ranger jaeger }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+			# visible = { has_completed_focus = FIN_jaeger_movement }
+		}
+	}
+
+	FIN_paavo_talvela = {
+		name = FIN_paavo_talvela
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_paavo_talvela
+				small = GFX_portrait_FIN_paavo_talvela_small
+			}
+		}
+		corps_commander = {
+			traits = { inflexible_strategist infantry_officer jaeger }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+			visible = {
+				has_completed_focus = FIN_union_of_finnish_brothers_in_arms
+				NOT = { has_government = communism }
+			}
+		}
+	}
+
+	FIN_kurt_martti_wallenius = { #DLC
+		name = FIN_kurt_martti_wallenius
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_kurt_martti_wallenius
+				small = GFX_portrait_FIN_kurt_martti_wallenius_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer ranger jaeger }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				has_completed_focus = FIN_patriotic_peoples_movement
+				NOT = { has_government = communism }
+			}
+		}
+	}
+	FIN_aarne_sihvo = {
+		name = FIN_aarne_sihvo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_aarne_sihvo
+				small = GFX_portrait_FIN_aarne_sihvo_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				OR = {
+					#has_completed_focus = FIN_social_democracy
+					has_completed_focus = FIN_political_unity
+					has_completed_focus = FIN_cooperate_with_social_democrats
+				}
+				NOT = { has_government = fascism }
+			}
+		}
+	}
+
+	FIN_ragnar_hakola = {
+		name = FIN_ragnar_hakola
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_ragnar_hakola
+				small = GFX_portrait_FIN_ragnar_hakola_small
+			}
+		}
+		navy_leader = {
+			traits = { navy_career_officer inshore_fighter }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = 0
+		}
+	}
+
+	FIN_svante_sundman = {
+		name = FIN_svante_sundman
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_svante_sundman
+				small = GFX_portrait_FIN_svante_sundman_small
+			}
+		}
+		navy_leader = {
+			traits = { navy_career_officer gunnery_expert arctic_water_expert }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			maneuvering_skill = 1
+			coordination_skill = 2
+			legacy_id = 0
+			visible = { has_completed_focus = FIN_coastal_defense }
+		}
+	}
+
+	### THEORISTS ###
+
+	FIN_akseli_anttila = {
+		name = FIN_akseli_anttila
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = army_theorist
+			idea_token = FIN_akseli_anttila
+			ledger = army
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				military_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_gustaf_magnusson = {
+		name = FIN_gustaf_magnusson
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = FIN_gustaf_magnusson
+			ledger = air
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				has_completed_focus = FIN_vitalize_the_finnish_airforce
+			}
+			traits = {
+				close_air_support_proponent
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_vaino_valve = {
+		name =FIN_vaino_valve
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_2"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = FIN_vaino_valve
+			ledger = navy
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### ARMY CHIEFS ###
+
+	# Mannerheim up there
+
+	FIN_lauri_malmberg= {
+		name =FIN_lauri_malmberg
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_lauri_malmberg
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_hugo_osterman = {
+		name =FIN_hugo_osterman
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_hugo_osterman
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### NAVY CHIEFS ###
+
+	FIN_olavi_arho= {
+		name =FIN_olavi_arho
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_2"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FIN_olavi_arho
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_eero_rahola= {
+		name =FIN_eero_rahola
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FIN_eero_rahola
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### AIR CHIEFS ###
+
+	FIN_jarl_lundqvist= {
+		name =FIN_jarl_lundqvist
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FIN_jarl_lundqvist
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_olavi_sarko= {
+		name =FIN_olavi_sarko
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FIN_olavi_sarko
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				air_chief_ground_support_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### MILITARY HIGH COMMAND ###
+
+	FIN_karl_oesch= {
+		name =FIN_karl_oesch
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_karl_oesch
+			ledger = army
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_regrouping_3
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_valio_porvari= {
+		name =FIN_valio_porvari
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_valio_porvari
+			ledger = air
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_lauri_tiainen = {
+		name =FIN_lauri_tiainen
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_lauri_tiainen
+			ledger = army
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_commando_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	FIN_harald_ohquist= {
+		name =FIN_harald_ohquist
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_5"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_harald_ohquist
+			ledger = army
+			allowed = {
+				original_tag = FIN
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### FOREIGN MINISTER ###
+
+	FIN_rudolf_holsti = {
+		name = FIN_rudolf_holsti
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_rudolf_holsti.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = FIN_rudolf_holsti
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			cost = 100
+			traits = {
+				peace_advocate
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+	}
+
+	FIN_rolf_witting = {
+		name = FIN_rolf_witting
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_rolf_witting.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = FIN_rolf_witting
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				tenacious_negotiator
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_carl_enckell = {
+		name = FIN_carl_enckell
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_carl_enckell.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = FIN_carl_enckell
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			cost = 100
+			traits = {
+				honest smooth_talking_charmer
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### INTERIOR MINISTER ###
+
+	FIN_kaarlo_hillila = {
+		name = FIN_kaarlo_hillila
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_kaarlo_hillila.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = FIN_kaarlo_hillila
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			cost = 100
+			traits = {
+				liberal_reformer
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_toivo_horelli = {
+		name = FIN_toivo_horelli
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_toivo_horelli.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = FIN_toivo_horelli
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				nazi_sympathizer propaganda_expert
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_urho_kekkonen = {
+		name = FIN_urho_kekkonen
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_urho_kekkonen.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = FIN_urho_kekkonen
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				nationalist
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	### ECONOMIC MINISTER ###
+
+	FIN_juho_niukkanen = {
+		name = FIN_juho_niukkanen
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_juho_niukkanen.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = FIN_juho_niukkanen
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				economist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_vaino_tanner = {
+		name = FIN_vaino_tanner
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_vaino_tanner.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = FIN_vaino_tanner
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				economic_reformer
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	### TRANSPORT MINISTER ###
+
+	FIN_vaino_voionmaa = {
+		name = FIN_vaino_voionmaa
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_vaino_voionmaa.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_vaino_voionmaa
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				captain_of_industry
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_mauno_pekkala = {
+		name = FIN_mauno_pekkala
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_mauno_pekkala.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_mauno_pekkala
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				war_industrialist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_uuno_takki = {
+		name = FIN_uuno_takki
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_uuno_takki.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_uuno_takki
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				NOT = { has_government = communism }
+			}
+			cost = 100
+			traits = {
+				technocrat
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+	FIN_aarne_saarinen = {
+		name = FIN_aarne_saarinen
+		portraits = {
+			civilian = {
+				small = GFX_portrait_FIN_aarne_saarinen_small
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_aarne_saarinen
+			allowed = {
+				original_tag = FIN
+				has_dlc = "Arms Against Tyranny"
+			}
+			available = {
+				has_completed_focus = FIN_citizens_of_two_nations
+			}
+			cost = 70
+			traits = {
+				technocrat
+			}
+			ai_will_do = {
+				base = 50 #Only available to commies
+			}
+		}
+	}
+
+
+	FIN_ake_henrik_gartz = {
+		name = FIN_ake_henrik_gartz
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_ake_henrik_gartz.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = FIN_ake_henrik_gartz
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				captain_of_manufacturing
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### INTELLIGENCE MINISTER ###
+
+	FIN_viljami_kalliokoski = {
+		name = FIN_viljami_kalliokoski
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_viljami_kalliokoski.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = FIN_viljami_kalliokoski
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				has_completed_focus = FIN_citizens_of_one_kingdom
+			}
+			cost = 100
+			traits = {
+				staunch_monarchist
+			}
+			ai_will_do = {
+				factor = 100
+
+				modifier = {
+					factor = 0
+					NOT = {
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = NEUTRALITY_MONARCHIST_FIN
+						}
+					}
+				}
+			}
+		}
+	}
+
+	FIN_otto_wille_kuusinen = {
+		name = FIN_otto_wille_kuusinen
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_otto_wille_kuusinen.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = FIN_otto_wille_kuusinen
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				has_completed_focus = FIN_the_peoples_government
+			}
+			cost = 100
+			traits = {
+				communist_revolutionary
+			}
+			ai_will_do = {
+				factor = 100
+
+				modifier = {
+					factor = 0
+					NOT = {
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = COMMUNIST_COMINTERN_FIN
+						}
+					}
+					NOT = {
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = COMMUNIST_SOLO
+						}
+					}
+				}
+			}
+		}
+	}
+
+	FIN_aimo_cajander = {
+		name = FIN_aimo_cajander
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_aimo_cajander.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = FIN_aimo_cajander
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+			}
+			cost = 100
+			traits = {
+				democratic_reformer
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+	}
+
+	### POLITICAL ADVISORS ###
+
+	FIN_fanni_luukkonen = {
+		name = FIN_fanni_luukkonen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_fanni_luukkonen
+				small = GFX_portrait_FIN_fanni_luukkonen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_fanni_luukkonen
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				has_completed_focus = FIN_arm_the_lotta_svard
+			}
+			cost = 100
+			traits = {
+				nationalist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	FIN_ralf_torngren = {
+		name = FIN_ralf_torngren
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_ralf_torngren.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_ralf_torngren
+			allowed = {
+				original_tag = FIN
+			}
+			cost = 100
+			traits = {
+				ideological_crusader
+			}
+			ai_will_do = {
+				factor = 100
+
+				modifier = {
+					factor = 0
+					OR = {
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = NEUTRALITY_MONARCHIST_FIN
+						}
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = COMMUNIST_COMINTERN_FIN
+						}
+						has_game_rule = {
+							rule = FIN_AI_BEHAVIOR
+							option = COMMUNIST_SOLO
+						}
+					}
+				}
+			}
+		}
+	}
+
+	FIN_antti_hackzell = {
+		name = FIN_antti_hackzell
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_FIN_antti_hackzell.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_antti_hackzell
+			allowed = {
+				original_tag = FIN
+			}
+			available = {
+				NOT = { has_government = communism }
+			}
+			cost = 100
+			traits = {
+				silent_workhorse
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+}

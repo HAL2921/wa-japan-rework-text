@@ -1,0 +1,271 @@
+
+
+########    ###    ##    ## ##    ##  ######
+   ##      ## ##   ###   ## ##   ##  ##    ##
+   ##     ##   ##  ####  ## ##  ##   ##
+   ##    ##     ## ## ## ## #####     ######
+   ##    ######### ##  #### ##  ##         ##
+   ##    ##     ## ##   ### ##   ##  ##    ##
+   ##    ##     ## ##    ## ##    ##  ######
+
+GRE_biamax_organization = {
+	include = generic_tank_organization
+	icon = GFX_idea_gre_biamax
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+
+	available = {
+		FROM = { has_completed_focus = GRE_expand_GPCC }
+	}
+
+	equipment_type = {
+		combat_car_chassis
+		scout_car_chassis
+		mio_cat_eq_all_light_tank_and_variants
+		mio_cat_eq_all_medium_tank_and_variants
+		mio_cat_eq_all_modern_tank_and_variants
+	}
+
+	research_categories = {
+		cat_armored_cars
+		cat_light_armor
+		cat_medium_armor
+		cat_modern_armor
+		cat_light_infantry_support
+		cat_medium_infantry_support
+		cat_heavy_infantry_support
+		cat_light_assault_spg
+		cat_medium_assault_spg
+		cat_modern_assault_spg
+		cat_light_td
+		cat_medium_td
+		cat_modern_td
+		cat_heavy_td
+		cat_light_spg
+		cat_medium_spg
+		cat_modern_spg
+		cat_light_spaa
+		cat_medium_spaa
+		cat_modern_spaa
+	}
+
+	initial_trait = {
+
+		limit_to_equipment_type = {
+			light_tank_chassis
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.15
+		}
+	}
+}
+
+
+########  ##          ###    ##    ## ########  ######
+##     ## ##         ## ##   ###   ## ##       ##    ##
+##     ## ##        ##   ##  ####  ## ##       ##
+########  ##       ##     ## ## ## ## ######    ######
+##        ##       ######### ##  #### ##             ##
+##        ##       ##     ## ##   ### ##       ##    ##
+##        ######## ##     ## ##    ## ########  ######
+
+GRE_phaliron_aircraft_organization = {
+	include = generic_light_multi_role_aircraft_organization
+	icon = GFX_idea_gre_phaliron_aircraft
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+
+	equipment_type = {
+		small_fighter_airframe
+		small_fighter_multirole_airframe
+		small_bomber_airframe
+	}
+
+	research_categories = {
+		cat_fighter
+		cat_multirole
+		cas_bomber
+	}
+}
+GRE_aekkea_organization = {
+	include = generic_medium_multi_role_aircraft_organization
+	icon = GFX_idea_gre_phaliron_aekka
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+
+	equipment_type = {
+		medium_fighter_airframe
+		medium_fighter_multirole_airframe
+		medium_bomber_airframe
+		medium_heavy_bomber_airframe
+	}
+
+	research_categories = {
+		cat_heavy_fighter
+		cat_attacker
+		strike_bomber
+		tactical_bomber
+	}
+}
+
+##     ##    ###    ######## ######## ########  #### ######## ##
+###   ###   ## ##      ##    ##       ##     ##  ##  ##       ##
+#### ####  ##   ##     ##    ##       ##     ##  ##  ##       ##
+## ### ## ##     ##    ##    ######   ########   ##  ######   ##
+##     ## #########    ##    ##       ##   ##    ##  ##       ##
+##     ## ##     ##    ##    ##       ##    ##   ##  ##       ##
+##     ## ##     ##    ##    ######## ##     ## #### ######## ########
+
+GRE_pyrkal_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_gre_pyrkal
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+	available = {
+	}
+	initial_trait = {
+		name = generic_mio_initial_trait_infantry_manufacturer
+
+		limit_to_equipment_type = {
+			infantry_equipment
+			heavy_infantry_equipment
+			mio_cat_eq_all_artillery
+			mio_cat_eq_all_antitank
+			mio_cat_eq_all_antiair
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.30
+		}
+	}
+	equipment_type = {
+		mio_cat_eq_all_artillery
+		mio_cat_eq_all_antitank
+		mio_cat_eq_all_antiair
+		mio_cat_eq_all_infantry_equipment
+	}
+	research_categories = {
+		artillery
+		infantry_weapons
+		heavy_infantry_weapons
+	}
+
+	add_trait = {
+		token = gre_retooling_light_weapons
+		name = gre_retooling_light_weapons
+		icon = GFX_generic_mio_trait_icon_reliability
+
+		position = { x=0 y=0 }
+
+		limit_to_equipment_type = { heavy_infantry_equipment infantry_equipment }
+
+		production_bonus = {
+			production_conversion_speed_factor = 0.2
+		}
+	}
+}
+GRE_hellenic_state_railways_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_GRE_hellenic_state_railways
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+	available = {
+	}
+}
+GRE_econ_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_GRE_econ
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+	available = {
+		FROM = { has_completed_focus = GRE_expand_GPCC }
+	}
+}
+GRE_petropoulos_organization = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_gre_petropoulos
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+	available = {
+	}
+}
+
+ ######  ##     ## #### ########   ######
+##    ## ##     ##  ##  ##     ## ##    ##
+##       ##     ##  ##  ##     ## ##
+ ######  #########  ##  ########   ######
+      ## ##     ##  ##  ##              ##
+##    ## ##     ##  ##  ##        ##    ##
+ ######  ##     ## #### ##         ######
+
+GRE_royal_hellenic_naval_shipyard_organization = {
+	include = generic_medium_ship_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		tag = GRE
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_cruiser
+		mio_cat_eq_all_battleships
+	}
+
+	research_categories = {
+		bb_tech
+		bc_tech
+		cl_tech
+		ca_tech
+		ship_modules_tech
+	}
+}
+
+GRE_astilleros_onassis_organization = {
+	include = generic_light_ship_organization
+	icon = GFX_idea_gre_astilleros_onassis
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+	available = {
+		owner = {
+			OR = {
+				has_country_leader = {
+					character = GRE_aristotle_onassis
+					ruling_only = yes
+				}
+				has_idea = GRE_aristotle_onassis
+			}
+		}
+	}
+}
+
+GRE_basileiades_organization = {
+	include = generic_submarine_organization
+	icon = GFX_idea_gre_basileiades
+	allowed = {
+		tag = GRE
+		has_dlc = "Battle for the Bosporus"
+	}
+
+	equipment_type = {
+		mio_cat_eq_all_submarine
+	}
+	research_categories = {
+		ss_tech
+	}
+}

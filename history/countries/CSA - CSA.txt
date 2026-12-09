@@ -1,0 +1,228 @@
+﻿capital = 361
+
+oob = "USA_1936"
+
+recruit_character = CSA_georges_vereecken
+recruit_character = CSA_raoul_overstraeten
+recruit_character = CSA_rene_lagrou
+recruit_character = CSA_paul_van_zeeland
+recruit_character = CSA_victor_van_strydonck_de_burkel
+recruit_character = CSA_fritz_conrad
+recruit_character = CSA_fritz_lob
+recruit_character = CSA_georges_deffontaine
+recruit_character = CSA_victor_strydonck_burkel
+recruit_character = CSA_charles_bastin
+recruit_character = CSA_paul-henri_spaak
+recruit_character = CSA_gaston_eyskens
+recruit_character = CSA_leon_degrelle
+recruit_character = CSA_jules_iserentant
+recruit_character = CSA_jules_pire
+recruit_character = CSA_oscar_michiels
+recruit_character = CSA_yvan_gerard
+
+set_research_slots = 3
+set_stability = 0.75
+set_war_support = 0
+set_variable = { var = senators_support value = 48 }
+set_variable = { var = senators_total value = 96 }
+set_variable = { var = representatives_support value = 218 }
+set_variable = { var = representatives_total value = 435 }
+set_variable = { var = quorum_low value = 39 }
+set_variable = { var = quorum_medium value = 49 }
+set_variable = { var = quorum_high value = 58 }
+# Starting tech
+set_technology = {
+	standard_industry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	generic_artillery_1 = 1
+	early_fighter = 1
+	cv_early_fighter = 1
+	cv_naval_bomber1 = 1
+	naval_bomber1 = 1
+	early_bomber = 1
+	generic_submarine_1 = 1
+	generic_submarine_2 = 1
+	generic_destroyer_1 = 1
+	generic_light_cruiser_1 = 1
+	generic_light_cruiser_2 = 1
+	generic_heavy_cruiser_1 = 1
+	generic_coastal_battleship_1 = 1
+	generic_carrier_1 = 1
+	generic_carrier_2 = 1
+	mtg_transport = 1
+	basic_train = 1
+}
+
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = base_strike
+
+starting_train_buffer = 2
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.11.8"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 80
+	fascism = 10
+	communism = 10
+}
+
+add_ideas = {
+	economy_fatigue_0
+	civilian_economy
+	volunteer_only
+	free_trade
+	home_of_the_free
+	women_in_the_workplace
+}
+set_variable = { economic_fatigue = 0 }
+
+# create_country_leader = {
+# 	name = "William Dudley Pelley"
+# 	desc = "POLITICS_WILLIAM_DUDLEY_PELLEY_DESC"
+# 	picture = "gfx/leaders/USA/Portrait_USA_William_Dudley_Pelley.dds"
+# 	expire = "1965.1.1"
+# 	ideology = fascism_ideology
+# 	traits = {
+
+# 	}
+# }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+### Ship Variants ###
+
+create_equipment_variant = {
+	name = "Barracuda Class"
+	type = generic_submarine_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_sub_ship_engine_1
+		torpedo_tube_slot_1 = generic_sub_torpedo_1_2x1
+		torpedo_tube_slot_2 = generic_sub_torpedo_1_2x1
+	}
+	obsolete = yes
+}
+
+create_equipment_variant = {
+	name = "Farragut Class"
+	type = generic_destroyer_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_small_ship_engine_1
+		fixed_ship_fire_control_system_slot = empty
+		fixed_ship_radar_slot = empty
+		ship_battery_slot_1 = generic_ship_light_battery_2_x1
+		ship_battery_slot_2 = generic_ship_light_battery_2_x1
+		ship_battery_slot_3 = generic_ship_light_battery_2_x1
+		torpedo_slot_1 = generic_ship_torpedo_1_1x1
+		torpedo_slot_2 = generic_ship_torpedo_1_1x1
+	}
+}
+
+create_equipment_variant = {
+	name = "Portland Class"
+	type = generic_heavy_cruiser_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_medium_ship_engine_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_80_40
+		ship_battery_slot_1 = generic_ship_medium_battery_1_x3
+		ship_battery_slot_2 = generic_ship_medium_battery_1_x2
+		ship_battery_slot_3 = generic_ship_medium_battery_1_x2
+		ship_secondaries_slot_1 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_2 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_3 = generic_ship_light_secondaries_1_2x1
+		ship_anti_air_slot_1 = generic_ship_anti_air_1_10x1
+		ship_anti_air_slot_2 = generic_ship_anti_air_1_2x2
+		ship_anti_air_slot_3 = generic_ship_anti_air_1_2x2
+	}
+}
+
+create_equipment_variant = {
+	name = "Pennsylvania Class"
+	type = generic_battleship_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_large_ship_engine_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_240_60
+		ship_battery_slot_1 = generic_ship_heavy_battery_1_x2
+		ship_battery_slot_2 = generic_ship_heavy_battery_1_x2
+		ship_secondaries_slot_1 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_2 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_3 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_4 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_5 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_6 = generic_ship_light_secondaries_1_2x1
+	}
+	obsolete = yes
+}
+
+create_equipment_variant = {
+	name = "New Mexico Class"
+	type = generic_battleship_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_large_ship_engine_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_240_60
+		ship_battery_slot_1 = generic_ship_heavy_battery_1_x2
+		ship_battery_slot_2 = generic_ship_heavy_battery_1_x2
+		ship_secondaries_slot_1 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_2 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_3 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_4 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_5 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_6 = generic_ship_light_secondaries_1_2x1
+	}
+}
+
+create_equipment_variant = {
+	name = "Colorado Class"
+	type = generic_battleship_hull_1
+	modules = {
+		fixed_ship_engine_slot = generic_large_ship_engine_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_240_60
+		ship_battery_slot_1 = generic_ship_heavy_battery_1_x2
+		ship_battery_slot_2 = generic_ship_heavy_battery_1_x2
+		ship_secondaries_slot_1 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_2 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_3 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_4 = generic_ship_semi_medium_casemate_secondaries_5_2x1
+		ship_secondaries_slot_5 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_6 = generic_ship_light_secondaries_1_2x1
+	}
+}
+
+create_equipment_variant = {
+	name = "Yorktown Class"
+	type = generic_carrier_hull_2
+	modules = {
+		fixed_ship_engine_slot = generic_large_carrier_ship_engine_1
+		fixed_ship_fire_control_system_slot = empty
+		fixed_ship_radar_slot = empty
+		fixed_ship_armor_slot = ship_armor_60_40
+		ship_secondaries_slot_1 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_2 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_3 = generic_ship_light_secondaries_1_2x1
+		ship_secondaries_slot_4 = generic_ship_light_secondaries_1_2x1
+		ship_anti_air_slot_1 = generic_ship_anti_air_2_10x1
+		ship_anti_air_slot_2 = generic_ship_large_anti_air_3_2x2
+		ship_anti_air_slot_3 = generic_ship_large_anti_air_3_2x2
+	}
+
+}

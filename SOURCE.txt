@@ -1,0 +1,3 @@
+World-Ablaze/world-ablaze-beta Japan-Rework
+bc5c4460571ccdf31a6e2b4953b142807baf2675
+2026-12-09 Rewrite JAP political turmoil event flavor and add event pictures

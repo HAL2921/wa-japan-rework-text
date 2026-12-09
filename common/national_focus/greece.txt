@@ -1,0 +1,3319 @@
+#!gfx:interface\afo_focuses.gfx
+focus_tree = {
+	id = greek_focus
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 10
+			tag = GRE
+			has_dlc = "Battle for the Bosporus"
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1700 }
+
+	focus = {
+		id = GRE_hold_the_1936_elections
+		icon = GFX_focus_ETH_re-convene_the_parliament
+		#mutually_exclusive = { focus = GRE_bring_home_the_exiled_republicans }
+		x = 5
+		y = 0
+
+		cost = 5
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancelable = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		select_effect = {
+
+		}
+
+		completion_reward = {
+			hidden_effect = {
+				set_country_flag = GRE_had_elections
+
+			}
+			if = {
+				limit = {
+					check_variable = { GRE_King_influence > 0 }
+				}
+				subtract_from_variable = { GRE_King_influence = 1 }
+				add_to_variable = { GRE_king_stability_factor = 0.025 }
+				custom_effect_tooltip = GRE_king_influence_down_tt
+			}
+			if = {
+				limit = {
+					check_variable = { GRE_Army_influence > 0 }
+				}
+				subtract_from_variable = { GRE_Army_influence = 1 }
+				subtract_from_variable = { GRE_army_pp_factor = 0.05 }
+				custom_effect_tooltip = GRE_army_influence_down_tt
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_the_broad_coalition
+		icon = GFX_focus_generic_industrialists
+		prerequisite = { focus = GRE_hold_the_1936_elections }
+		mutually_exclusive = { focus = GRE_the_government_crisis }
+		x = -3
+		y = 1
+		relative_position_id = GRE_hold_the_1936_elections
+
+		cost = 2
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			always = no
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_coming_in_98
+		}
+	}
+
+
+
+ ###  ##   ##  ##  ###  ## ###     ###   ##  ### #  #
+ #   #  # #   #  #  #  #    #      #  # #  #  #  #  # {~._.~}
+ ##  ####  #  #     #   #   #      ###  ####  #  ####  ( Y )
+ #   #  #   # #  #  #    #  #      #    #  #  #  #  # ()~*~()
+ #   #  # ##   ##  ### ##   #      #    #  #  #  #  # (_)-(_)
+
+	focus = {
+		id = GRE_the_government_crisis
+		icon = GFX_focus_generic_strike_at_democracy2
+		prerequisite = { focus = GRE_hold_the_1936_elections }
+		mutually_exclusive = { focus = GRE_the_broad_coalition }
+		x = -1
+		y = 1
+		relative_position_id = GRE_hold_the_1936_elections
+
+		cost = 2
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					check_variable = { GRE_Army_attitude > -2 }
+				}
+				subtract_from_variable = { GRE_Army_attitude = 1 }
+				subtract_from_variable = { GRE_army_stability_factor = 0.025 }
+				custom_effect_tooltip = GRE_army_negative_tt
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_appoint_metaxas
+		icon = GFX_focus_GRE_metaxism
+		prerequisite = { focus = GRE_hold_the_1936_elections }
+		x = 1
+		y = 1
+		relative_position_id = GRE_hold_the_1936_elections
+
+		cost = 2
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			activate_advisor = GRE_ioannis_metaxas
+			custom_effect_tooltip = GRE_army_effective_tt
+			add_to_variable = { GRE_army_stats = 0.025 }
+		}
+	}
+
+	focus = {
+		id = GRE_continue_demertzis_government
+		icon = GFX_goal_generic_constitution
+		prerequisite = { focus = GRE_the_government_crisis }
+		prerequisite = { focus = GRE_appoint_metaxas }
+		x = 1
+		y = 1
+		relative_position_id = GRE_the_government_crisis
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancelable = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		select_effect = {
+
+		}
+
+		completion_reward = {
+			remove_country_leader_trait = temporary_leader
+			remove_country_leader_trait = monarchist_puppet
+			add_country_leader_trait = appointed_government
+		}
+	}
+
+	focus = {
+		id = GRE_vote_of_confidence
+		icon = GFX_goal_generic_new_elections
+		prerequisite = { focus = GRE_continue_demertzis_government }
+		x = 0
+		y = 1
+		relative_position_id = GRE_continue_demertzis_government
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		select_effect = {
+			hidden_effect = {
+				country_event = { id = gre_focus.001 days = 13 }
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			effect_tooltip = {
+				remove_country_leader_trait = appointed_government
+			}
+
+			if = {
+				limit = {
+					check_variable = { GRE_King_influence > 0 }
+				}
+				subtract_from_variable = { GRE_King_influence = 1 }
+				add_to_variable = { GRE_king_stability_factor = 0.025 }
+				custom_effect_tooltip = GRE_king_influence_down_tt
+			}
+		}
+	}
+
+	focus = {
+		#4th of august regime
+		id = GRE_declare_state_of_emergency
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = GRE_vote_of_confidence }
+		x = 0
+		y = 1
+		relative_position_id = GRE_vote_of_confidence
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			has_idea = GRE_strikes
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			promote_character = {
+				character = GRE_ioannis_metaxas
+				ideology = fascism_ideology
+			}
+			set_party_name = {
+				ideology = fascism
+				long_name = GRE_metaxas_party_long
+				name = GRE_metaxas_party
+			}
+			set_politics = {
+				ruling_party = fascism
+			}
+			hidden_effect = {
+				set_cosmetic_tag = GRE_neutrality
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_ban_all_parties
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = -2
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					check_variable = { GRE_Army_influence < 7 }
+				}
+				add_to_variable = { GRE_Army_influence = 1 }
+				add_to_variable = { GRE_army_pp_factor = 0.05 }
+				custom_effect_tooltip = GRE_army_influence_up_tt
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_press_censorship
+		icon = GFX_goal_generic_dissolve_the_nationalist_assembly
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = 0
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = GRE_press_censorship_idea
+		}
+	}
+
+	focus = {
+		id = GRE_expand_the_secret_police
+		icon = GFX_goal_generic_military_police
+		prerequisite = { focus = GRE_press_censorship }
+		prerequisite = { focus = GRE_ban_all_parties }
+		x = -1
+		y = 1
+		relative_position_id = GRE_press_censorship
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_intelligence_agency = yes
+				}
+				upgrade_intelligence_agency = upgrade_army_department
+			}
+			else = {
+				create_intelligence_agency = yes
+			}
+			activate_advisor = GRE_konstantinos_maniadakis
+		}
+	}
+
+	focus = {
+		id = GRE_the_new_greek_man
+		icon = GFX_focus_GRE_an_orthodox_state
+		prerequisite = { focus = GRE_press_censorship }
+		prerequisite = { focus = GRE_supress_communists }
+		x = 1
+		y = 1
+		relative_position_id = GRE_press_censorship
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = GRE_the_new_greek_man_idea
+			custom_effect_tooltip = GRE_public_recruit_tt
+			add_to_variable = { GRE_public_recruit_factor = 0.1 }
+		}
+	}
+
+	focus = {
+		id = GRE_third_hellenic_civilization
+		icon = GFX_focus_GRE_following_in_the_footsteps_of_giants
+		prerequisite = { focus = GRE_form_EON focus = GRE_expand_the_secret_police focus = GRE_the_new_greek_man focus = GRE_the_propaganda_train }
+		x = 1
+		y = 1
+		relative_position_id = GRE_expand_the_secret_police
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = GRE_memories_of_the_anatolian_catastrophe
+				add_idea = GRE_the_third_hellenic_civilization
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_supress_communists
+		icon = GFX_goal_generic_destroy_communism
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = 2
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.03
+			add_popularity = {
+				ideology = communism
+				popularity = -0.2
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_the_propaganda_train
+		icon = GFX_goal_generic_propaganda_democracy
+		prerequisite = { focus = GRE_supress_communists }
+		x = 1
+		y = 1
+		relative_position_id = GRE_supress_communists
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = GRE_propaganda_decisions_fake_cat_tt
+		}
+	}
+
+	focus = {
+		id = GRE_form_EON # Ethniki Organosi Neolaias
+		icon = GFX_goal_GRE_form_EON
+		prerequisite = { focus = GRE_ban_all_parties }
+		x = -1
+		y = 1
+		relative_position_id = GRE_ban_all_parties
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			economy_fatigue_level_up_1 = yes
+			add_ideas = GRE_eon
+		}
+	}
+
+	focus = {
+		id = GRE_armed_neutrality
+		icon = GFX_goal_generic_armed_neutrality
+		prerequisite = { focus = GRE_third_hellenic_civilization }
+		mutually_exclusive = { focus = GRE_ask_for_german_protection }
+		x = -1
+		y = 1
+		relative_position_id = GRE_third_hellenic_civilization
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = armed_neutrality
+			ENG = {
+				diplomatic_relation = {
+					country = GRE
+					relation = guarantee
+					active = no
+				}
+			}
+			ROM = {
+				diplomatic_relation = {
+					country = GRE
+					relation = guarantee
+					active = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_ask_for_german_protection
+		icon = GFX_focus_chi_mission_to_germany
+		prerequisite = { focus = GRE_third_hellenic_civilization }
+		mutually_exclusive = { focus = GRE_armed_neutrality }
+		x = 1
+		y = 1
+		relative_position_id = GRE_third_hellenic_civilization
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			GER = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			GER = {
+				diplomatic_relation = {
+					country = GRE
+					relation = guarantee
+					active = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_british_gurantees
+		icon = GFX_focus_chi_british_cooperation
+		prerequisite = { focus = GRE_armed_neutrality }
+		x = -3
+		y = 1
+		relative_position_id = GRE_armed_neutrality
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			effect_tooltip = {
+				ENG = {
+					diplomatic_relation = {
+						country = GRE
+						relation = guarantee
+						active = yes
+					}
+				}
+			}
+			hidden_effect = {
+				set_country_flag = GRE_british_gurantees_flag
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_build_the_metaxas_line
+		icon = GFX_goal_GRE_build_the_metaxas_line
+		prerequisite = { focus = GRE_armed_neutrality focus = GRE_ask_for_german_protection }
+		x = -1
+		y = 1
+		relative_position_id = GRE_armed_neutrality
+
+		cost = 10
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			731 = {
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = 3526
+				}
+			}
+			184 = {
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = 6990
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = 9791
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = 9930
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_secure_the_aegean
+		icon = GFX_focus_generic_aegean_sea_focus
+		prerequisite = { focus = GRE_armed_neutrality focus = GRE_ask_for_german_protection }
+		x = 1
+		y = 1
+		relative_position_id = GRE_armed_neutrality
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			economy_fatigue_level_up_5 = yes
+			182 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_naval_base = yes
+					}
+				}
+			}
+			187 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_naval_base = yes
+					}
+				}
+			}
+			186 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_naval_base = yes
+					}
+				}
+			}
+			731 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_naval_base = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_secure_the_albanian_border
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = GRE_build_the_metaxas_line }
+		x = 0
+		y = 1
+		relative_position_id = GRE_build_the_metaxas_line
+
+		cost = 6
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			any_neighbor_country = {
+				OR = {
+					is_major = yes
+					if = {
+						limit = { is_subject = yes }
+						overlord = {
+							is_major = yes
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			economy_fatigue_level_up_3 = yes
+			185 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+			731 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = 9837
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_prepare_the_army
+		icon = GFX_goal_generic_build_army_usa
+		prerequisite = { focus = GRE_ask_for_german_protection focus = GRE_armed_neutrality }
+		x = 1
+		y = 1
+		relative_position_id = GRE_ask_for_german_protection
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = GRE_accelerated_training
+				days = 360
+			}
+			WA_add_mastery_infantry_100 = yes
+			WA_add_mastery_artillery_50 = yes
+			custom_effect_tooltip = GRE_army_effective_tt
+			add_to_variable = { GRE_army_stats = 0.025 }
+			if = {
+				limit = {
+					NOT = {
+						has_idea = offer_better_wages
+						has_idea = mandatory_army_service
+						has_idea = factory_conscription
+						has_idea = incentivise_employability_oppertunities
+					}
+				}
+				add_ideas = mandatory_army_service
+			}
+			else = {
+				add_political_power = 150
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_looming_threat
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = GRE_prepare_the_army }
+		x = 0
+		y = 1
+		relative_position_id = GRE_prepare_the_army
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			any_neighbor_country = {
+				OR = {
+					is_major = yes
+					if = {
+						limit = { is_subject = yes }
+						overlord = {
+							is_major = yes
+						}
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = partial_economic_mobilisation
+		}
+	}
+
+	focus = {
+		id = GRE_spirit_of_sparta
+		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
+		prerequisite = { focus = GRE_secure_the_albanian_border focus = GRE_looming_threat }
+		x = 2
+		y = 1
+		relative_position_id = GRE_secure_the_albanian_border
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_war_support = 0.2
+			swap_ideas = {
+				remove_idea = GRE_the_third_hellenic_civilization
+				add_idea = GRE_the_third_hellenic_civilization_2
+			}
+		}
+	}
+
+
+
+ ### #  # ###  #  #  ## ### ###  #   #     ### ###  ### ###
+  #  ## # #  # #  # #    #  #  #  # #       #  #  # #   #
+  #  # ## #  # #  #  #   #  ###    #        #  ###  ##  ##
+  #  #  # #  # #  #   #  #  #  #   #        #  #  # #   #
+ ### #  # ###   ##  ##   #  #  #   #        #  #  # ### ###
+
+	focus = {
+		id = GRE_danza_de_la_muerte #weapon sales to spain. this can be integrated with the future mio system as the GPCC profiteered massivly
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = 5
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			SPR_scw_in_progress = yes
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			activate_mission = GRE_spanish_arms_sales
+		}
+	}
+
+	focus = {
+		id = GRE_every_warlord_a_customer #weapon sales to china. this can be integrated with the future mio system as the GPCC profiteered massivly
+		icon = GFX_goal_generic_equip_troops
+		prerequisite = { focus = GRE_danza_de_la_muerte }
+		x = 0
+		y = 1
+		relative_position_id = GRE_danza_de_la_muerte
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			any_country = {
+				is_literally_china = yes
+				has_war = yes
+			}
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			activate_mission = GRE_chinese_arms_sales
+		}
+	}
+
+	focus = {
+		id = GRE_profit_from_the_schachtplan
+		icon = GFX_goal_GER_continue_with_schacht
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = 7
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = GRE_schachtplan
+				add_idea = GRE_schachtplan_2
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_stabelize_the_drachma
+		icon = GFX_focus_GRE_reevaluating_the_drachma
+		prerequisite = { focus = GRE_declare_state_of_emergency }
+		x = 10
+		y = 1
+		relative_position_id = GRE_declare_state_of_emergency
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			swap_ideas = {
+				remove_idea = GRE_budget_deficit
+				add_idea = GRE_budget_deficit_2
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_expand_worker_rights
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = GRE_stabelize_the_drachma }
+		x = 1
+		y = 1
+		relative_position_id = GRE_stabelize_the_drachma
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = {
+					has_idea = GRE_strikes
+				}
+				swap_ideas = {
+					remove_idea  = GRE_strikes
+					add_idea = GRE_strikes_2
+				}
+			}
+			else = {
+				remove_ideas = GRE_strikes_2
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_prohibit_strikes
+		icon = GFX_goal_generic_military_inspection
+		prerequisite = { focus = GRE_stabelize_the_drachma }
+		x = -1
+		y = 1
+		relative_position_id = GRE_stabelize_the_drachma
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.15
+			if = {
+				limit = {
+					has_idea = GRE_strikes
+				}
+				swap_ideas = {
+					remove_idea = GRE_strikes
+					add_idea = GRE_strikes_2
+				}
+			}
+			else = {
+				remove_ideas = GRE_strikes_2
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_10_years_of_modernization
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = GRE_expand_worker_rights focus = GRE_prohibit_strikes }
+		x = 1
+		y = 1
+		relative_position_id = GRE_prohibit_strikes
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			has_idea = civilian_economy
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = GRE_modernization_efforts
+				days = 1800
+			}
+			activate_mission = GRE_modernization_efforts_mission
+			add_timed_idea = {
+				idea = GRE_modernization_efforts_idea
+				days = 600
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_repay_bodosakis
+		icon = GFX_goal_generic_contract_ratify
+		prerequisite = { focus = GRE_10_years_of_modernization }
+		x = 0
+		y = 1
+		relative_position_id = GRE_10_years_of_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			activate_advisor = GRE_prodromos_bodosakis
+		}
+	}
+
+	focus = {
+		id = GRE_public_works_programs
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = GRE_10_years_of_modernization }
+		x = -3
+		y = 1
+		relative_position_id = GRE_10_years_of_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+					NOT = {
+						check_variable = { GRE_high_unemployment_consumer_goods = 0 }
+					}
+				}
+				subtract_from_variable = { GRE_high_unemployment_consumer_goods = 0.1 }
+				subtract_from_variable = { GRE_high_unemployment_pp = 0.2 }
+				subtract_from_variable = { GRE_high_unemployment_output = -0.2 }
+				custom_effect_tooltip = GRE_Unemployment_tt
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+				remove_dynamic_modifier = { modifier = GRE_high_unemployment }
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_railroad_expansion
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = GRE_public_works_programs }
+		x = -2
+		y = 1
+		relative_position_id = GRE_public_works_programs
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+					NOT = {
+						check_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+					}
+				}
+				subtract_from_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+				subtract_from_variable = { GRE_high_unemployment_pp = 0.1 }
+				subtract_from_variable = { GRE_high_unemployment_output = -0.1 }
+				custom_effect_tooltip = GRE_Unemployment_tt_2
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+				remove_dynamic_modifier = { modifier = GRE_high_unemployment }
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_province  = 13525
+				target_province = 11965
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_province  = 7211
+				target_province = 4078
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_province  = 13525
+				target_province = 13526
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				path = { 976 11895 12001 9916 9805 10203 }
+				start_province  = 976
+				target_province = 10203
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_province  = 9805
+				target_province = 3914
+			}
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_province  = 4109
+				target_province = 11818
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_road_works
+		icon = GFX_goal_generic_roads
+		prerequisite = { focus = GRE_public_works_programs }
+		x = 0
+		y = 1
+		relative_position_id = GRE_public_works_programs
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+					NOT = {
+						check_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+					}
+				}
+				subtract_from_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+				subtract_from_variable = { GRE_high_unemployment_pp = 0.1 }
+				subtract_from_variable = { GRE_high_unemployment_output = -0.1 }
+				custom_effect_tooltip = GRE_Unemployment_tt_2
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+				remove_dynamic_modifier = { modifier = GRE_high_unemployment }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 47 }
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 2
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_telecomunication_initiative
+		icon = GFX_goal_generic_electronics
+		prerequisite = { focus = GRE_public_works_programs }
+		x = 2
+		y = 1
+		relative_position_id = GRE_public_works_programs
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 47 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = GRE_telecomunication_initiative
+				category = electronics
+				bonus = 3
+				uses = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_agricultural_efforts
+		icon = GFX_goal_generic_agrarian_reform
+		prerequisite = { focus = GRE_10_years_of_modernization }
+		x = 2
+		y = 1
+		relative_position_id = GRE_10_years_of_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = export_focus
+			random_owned_controlled_state = {
+				prioritize = { 184 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 186 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_land_drainage_programs
+		icon = GFX_goal_generic_urbanization
+		prerequisite = { focus = GRE_agricultural_efforts }
+		x = 1
+		y = 1
+		relative_position_id = GRE_agricultural_efforts
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+					NOT = {
+						check_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+					}
+				}
+				subtract_from_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+				subtract_from_variable = { GRE_high_unemployment_pp = 0.1 }
+				subtract_from_variable = { GRE_high_unemployment_output = -0.1 }
+				custom_effect_tooltip = GRE_Unemployment_tt_2
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+				remove_dynamic_modifier = { modifier = GRE_high_unemployment }
+			}
+			184 = {
+				set_state_category = rural
+			}
+			731 = {
+				set_state_category = large_town
+			}
+			186 = {
+				set_state_category = large_town
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_KEPES #Central Committee for the Protection of Domestic Wheat Production  price support for food
+		icon = GFX_goal_generic_education
+		prerequisite = { focus = GRE_agricultural_efforts }
+		x = -1
+		y = 1
+		relative_position_id = GRE_agricultural_efforts
+
+		cost = 3
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+					NOT = {
+						check_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+					}
+				}
+				subtract_from_variable = { GRE_high_unemployment_consumer_goods = 0.05 }
+				subtract_from_variable = { GRE_high_unemployment_pp = 0.1 }
+				subtract_from_variable = { GRE_high_unemployment_output = -0.1 }
+				custom_effect_tooltip = GRE_Unemployment_tt_2
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+				remove_dynamic_modifier = { modifier = GRE_high_unemployment }
+			}
+			add_ideas = GRE_KEPES_idea
+		}
+	}
+
+	focus = {
+		id = GRE_economic_boom
+		icon = GFX_focus_GRE_bedrock_of_balkan_stability
+		prerequisite = { focus = GRE_railroad_expansion focus = GRE_road_works focus = GRE_telecomunication_initiative }
+		prerequisite = { focus = GRE_KEPES focus = GRE_land_drainage_programs }
+		x = 5
+		y = 1
+		relative_position_id = GRE_railroad_expansion
+
+		cost = 6
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = GRE_high_unemployment_tt
+					has_dynamic_modifier = { modifier =  GRE_high_unemployment }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = less_than_20_economy_fatigue
+				check_variable = { economic_fatigue < 20 }
+			}
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 186 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 731 }
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 731 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 47 }
+				limit = {
+					free_building_slots = {
+						building = steel_refinery
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 47 }
+				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			economy_fatigue_level_down_10 = yes
+			IF = {
+				limit = {
+					has_idea = GRE_budget_deficit_2
+				}
+				remove_ideas = GRE_budget_deficit_2
+			}
+			else = {
+				remove_ideas = GRE_budget_deficit
+			}
+			add_to_variable = { GRE_Public_attitude = 1 }
+			add_to_variable = { GRE_Public_influence = 2 }
+		}
+	}
+
+	focus = {
+		id = GRE_fund_athens_academy
+		icon = GFX_goal_generic_research
+		prerequisite = { focus = GRE_economic_boom }
+		x = -3
+		y = 1
+		relative_position_id = GRE_economic_boom
+
+		cost = 10
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = GRE_expand_GPCC
+		icon = GFX_goal_generic_military_economy_large
+		prerequisite = { focus = GRE_economic_boom }
+		x = -1
+		y = 1
+		relative_position_id = GRE_economic_boom
+
+		cost = 4
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			not = { has_active_mission = GRE_modernization_efforts_mission }
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = GRE_biamax_organization
+			show_mio_tooltip = GRE_econ_organization
+			IF = {
+				limit = { has_country_flag = GRE_completed_modernization }
+				random_owned_controlled_state = {
+					prioritize = { 731 }
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 3
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = arms_factory
+						level = 4
+						instant_build = yes
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 47 }
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 47 }
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+
+		}
+	}
+
+	focus = {
+		id = GRE_mobilisation_efforts
+		icon = GFX_goal_generic_rearmament
+		prerequisite = { focus = GRE_economic_boom }
+		x = 1
+		y = 1
+		relative_position_id = GRE_economic_boom
+
+		cost = 4
+
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = low_economic_mobilisation
+		}
+	}
+
+ ##  ###  #   # ### ###      ###  ##  ###   ##  ###  ##     ### ###  ### ###
+ #  # #  # ## ## #   #  #     #   #  # #  # #  # #   #        #  #  # #   #
+ #### ###  # # # ##  #  #     ##  #  # ###  #    ##   #       #  ###  ##  ##
+ #  # #  # #   # #   #  #     #   #  # #  # #  # #     #      #  #  # #   #
+ #  # #  # #   # ### ###      #    ##  #  #  ##  ### ##       #  #  # ### ###
+
+	focus = {
+		id = GRE_hellenic_armed_forces
+		icon = GFX_goal_GRE_hellenic_armed_forces
+		x = 24
+		y = 0
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			has_completed_focus = GRE_vote_of_confidence
+		}
+
+		completion_reward = {
+			army_experience = 10
+			navy_experience = 10
+			air_experience = 10
+		}
+	}
+
+	focus = {
+		id = GRE_the_hellenic_air_force
+		icon = GFX_goal_GRE_the_hellenic_air_force
+		prerequisite = { focus = GRE_hellenic_armed_forces }
+		x = -7
+		y = 1
+		relative_position_id = GRE_hellenic_armed_forces
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			OR = {
+				has_full_control_of_state = 182
+				has_full_control_of_state = 185
+				has_full_control_of_state = 47
+			}
+		}
+
+		completion_reward = {
+			air_experience = 25
+			WA_add_mastery_fighter_100 = yes
+			WA_add_mastery_strike_50 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_plane_purchases
+		icon = GFX_goal_generic_license_planes
+		prerequisite = { focus = GRE_the_hellenic_air_force }
+		x = 0
+		y = 1
+		relative_position_id = GRE_the_hellenic_air_force
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = GRE_plane_purchases_tt
+		}
+	}
+
+	focus = {
+		id = GRE_expand_airbases
+		icon = GFX_goal_generic_build_airbases
+		prerequisite = { focus = GRE_the_hellenic_air_force }
+		x = -2
+		y = 1
+		relative_position_id = GRE_the_hellenic_air_force
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 182 }
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 185 }
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 47 }
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_flying_boats
+		icon = GFX_goal_generic_patrol_planes
+		prerequisite = { focus = GRE_expand_airbases }
+		x = 0
+		y = 1
+		relative_position_id = GRE_expand_airbases
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			ENG = {
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					create_production_license = {
+						target = GRE
+						cost_factor = 0
+						equipment = {
+							type = ENG_london_airframe
+							version = 0
+						}
+					}
+				}
+				else = {
+					create_production_license = {
+						target = GRE
+						cost_factor = 0
+						equipment = {
+							type = eng_patrol_equipment_1
+							version = 0
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_pilot_training_in_britain
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = GRE_the_hellenic_air_force }
+		x = 2
+		y = 1
+		relative_position_id = GRE_the_hellenic_air_force
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_ideas = GRE_british_pilot_training
+			WA_add_mastery_fighter_100 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_icarus_school
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = GRE_pilot_training_in_britain }
+		x = 0
+		y = 1
+		relative_position_id = GRE_pilot_training_in_britain
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+		cancelable = no
+		available = {
+			has_air_experience > 99
+		}
+
+		select_effect = {
+			air_experience = -100
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = GRE_british_pilot_training
+				add_idea = GRE_icarus_school_idea
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_develop_domestic_planes
+		icon = GFX_goal_generic_research_planes
+		prerequisite = { focus = GRE_icarus_school focus = GRE_flying_boats }
+		mutually_exclusive = { focus = GRE_continue_purchasing_foreign_planes }
+		x = -1
+		y = 1
+		relative_position_id = GRE_icarus_school
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = GRE_develop_domestic_planes
+				bonus = 1
+				uses = 5
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_continue_purchasing_foreign_planes
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = GRE_icarus_school focus = GRE_flying_boats }
+		mutually_exclusive = { focus = GRE_develop_domestic_planes }
+		x = -3
+		y = 1
+		relative_position_id = GRE_icarus_school
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = GRE_plane_purchases_tt
+		}
+	}
+
+	focus = {
+		id = GRE_the_hellenic_army
+		icon = GFX_goal_GRE_the_hellenic_army
+		prerequisite = { focus = GRE_hellenic_armed_forces }
+		x = 0
+		y = 1
+		relative_position_id = GRE_hellenic_armed_forces
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 25
+			WA_add_mastery_infantry_100 = yes
+			WA_add_mastery_artillery_100 = yes
+			WA_add_mastery_armour_100 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_establish_heraklion_artillery_testing
+		icon = GFX_goal_generic_research
+		prerequisite = { focus = GRE_the_hellenic_army }
+		x = 0
+		y = 1
+		relative_position_id = GRE_the_hellenic_army
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = GRE_form_DMPS
+		icon = GFX_focus_generic_secret_service_agency
+		prerequisite = { focus = GRE_establish_heraklion_artillery_testing }
+		x = 0
+		y = 1
+		relative_position_id = GRE_establish_heraklion_artillery_testing
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_intelligence_agency = yes
+				}
+				upgrade_intelligence_agency = upgrade_army_department
+			}
+			else = {
+				create_intelligence_agency = yes
+			}
+			upgrade_intelligence_agency = upgrade_army_department
+			upgrade_intelligence_agency = upgrade_airforce_department
+			upgrade_intelligence_agency = upgrade_form_department
+		}
+	}
+
+	focus = {
+		id = GRE_domestic_small_arms
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = GRE_the_hellenic_army }
+		x = -2
+		y = 1
+		relative_position_id = GRE_the_hellenic_army
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = GRE_domestic_small_arms
+				uses = 3
+				bonus = 0.5
+				category = infantry_weapons
+				category = heavy_infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_aquire_foreign_tanks
+		icon = GFX_goal_generic_license_tanks
+		prerequisite = { focus = GRE_domestic_small_arms }
+		x = 0
+		y = 1
+		relative_position_id = GRE_domestic_small_arms
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = GRE_aquire_foreign_tanks_tt
+		}
+	}
+
+	focus = {
+		id = GRE_build_up_mobile_forces
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = GRE_aquire_foreign_tanks }
+		x = 0
+		y = 1
+		relative_position_id = GRE_aquire_foreign_tanks
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = mobile_warfare_drive_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = mobile_warfare_drive_spirit
+				set_technology = { mobile_warfare_drive_tech = 1 }
+			}
+			#			custom_effect_tooltip = GRE_build_up_mobile_forces_tt
+			#			division_template = {
+			#				name = "Motorized Brigade"
+			#				division_names_group = GRE_MOT_01
+			#				is_locked = yes
+			#				regiments = {
+			#					motorized = { x = 0 y = 0 }
+			#					motorized = { x = 0 y = 1 }
+			#					motorized = { x = 0 y = 2 }
+			#
+			#					motorized = { x = 1 y = 0 }
+			#
+			#					motorized = { x = 2 y = 0 }
+			#
+			#					motorized_artillery_brigade = { x = 3 y = 0 }
+			#					motorized_artillery_brigade = { x = 3 y = 1 }
+			#					motorized_anti_tank_brigade = { x = 3 y = 2 }
+			#				}
+			#				support = {
+			#					field_hospital = { x = 0 y = 0 }
+			#					motorized_logistics_company = { x = 0 y = 1 }
+			#					signal_company = { x = 0 y = 2 }
+			#					engineer = { x = 0 y = 3 }
+			#					motorized_anti_air = { x = 0 y = 4 }
+			#
+			#					mobile_recon = { x = 1 y = 0 }
+			#				}
+			#			}
+			#			division_template = {
+			#				name = "Cavalary Detachment"
+			#				division_names_group = GRE_CAV_01
+			#				is_locked = yes
+			#				regiments = {
+			#					heavy_cavalry = { x = 0 y = 0 }
+			#					heavy_cavalry = { x = 0 y = 1 }
+			#					heavy_cavalry = { x = 0 y = 2 }
+			#
+			#					heavy_cavalry = { x = 1 y = 0 }
+			#
+			#					motorized_artillery_brigade = { x = 2 y = 0 }
+			#					motorized_anti_tank_brigade = { x = 2 y = 1 }
+			#				}
+			#				support = {
+			#					field_hospital = { x = 0 y = 0 }
+			#					horse_logistics_company = { x = 0 y = 1 }
+			#					signal_company = { x = 0 y = 2 }
+			#					engineer = { x = 0 y = 3 }
+			#
+			#					recon = { x = 1 y = 0 }
+			#				}
+			#			}
+			WA_add_mastery_armour_100 = yes
+			WA_add_mastery_infantry_100 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_expand_our_infantry
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = GRE_the_hellenic_army }
+		x = 2
+		y = 1
+		relative_position_id = GRE_the_hellenic_army
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = infantry_modernization_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = infantry_modernization_spirit
+				set_technology = { infantry_modernization_tech = 1 }
+			}
+			WA_add_mastery_infantry_200 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_mountain_warfare_expertise
+		icon = GFX_focus_GRE_a_land_of_mountains
+		prerequisite = { focus = GRE_expand_our_infantry }
+		x = 0
+		y = 1
+		relative_position_id = GRE_expand_our_infantry
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = ITA_elite_mountaineers_training_effect
+			hidden_effect = { set_technology = { elite_mountaineers_training = 1 } }
+			add_tech_bonus = {
+				name = GRE_mountain_warfare_expertise
+				bonus = 0.5
+				uses = 3
+				category = mountaineers_tech
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_artillery_gods
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = GRE_mountain_warfare_expertise }
+		x = 0
+		y = 1
+		relative_position_id = GRE_mountain_warfare_expertise
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = firepower_induction_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = firepower_induction_spirit
+				set_technology = { firepower_induction_tech = 1 }
+			}
+			add_ideas = GRE_artillery_gods_idea
+			WA_add_mastery_artillery_200 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_greek_highcommand
+		icon = GFX_focus_GRE_hellenic_armed_forces
+		prerequisite = { focus = GRE_mountain_warfare_expertise focus = GRE_aquire_foreign_tanks }
+		x = -2
+		y = 1
+		relative_position_id = GRE_mountain_warfare_expertise
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_ideas = GRE_hellenic_army_general_staff
+		}
+	}
+
+	focus = {
+		id = GRE_prepare_for_winter_warfare
+		icon = GFX_goal_generic_winter_experts
+		prerequisite = { focus = GRE_greek_highcommand }
+		x = 0
+		y = 1
+		relative_position_id = GRE_greek_highcommand
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_ideas = winter_experts
+		}
+	}
+
+	focus = {
+		id = GRE_first_ski_battalion
+		icon = GFX_focus_generic_winter_warfare
+		prerequisite = { focus = GRE_prepare_for_winter_warfare }
+		x = 0
+		y = 1
+		relative_position_id = GRE_prepare_for_winter_warfare
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = GRE_first_ski_battalion_tt
+			division_template = {
+				name = "Ski Division"
+				regiments = {
+					mountaineers = { x = 0 y = 0 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 0 y = 3 }
+
+					mountaineers = { x = 1 y = 0 }
+					mountaineers = { x = 1 y = 1 }
+					mountaineers = { x = 1 y = 2 }
+
+					pack_artillery_brigade = { x = 2 y = 0 }
+					pack_artillery_brigade = { x = 2 y = 1 }
+					pack_artillery_brigade = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					horse_logistics_company = { x = 0 y = 3 }
+					field_hospital = { x = 0 y = 4 }
+				}
+			}
+			47 = {
+				create_unit = {
+					division = "name = \"1st Ski Division\" division_template = \"Ski Division\" start_experience_factor = 0.5"
+					owner = GRE
+				}
+			}
+			custom_effect_tooltip = FIN_winter_warfare_battalion_tt
+			hidden_effect = {
+				set_technology = {
+					winter_logistics_support_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_the_hellenic_navy
+		icon = GFX_goal_GRE_the_hellenic_navy
+		prerequisite = { focus = GRE_hellenic_armed_forces }
+		x = 7
+		y = 1
+		relative_position_id = GRE_hellenic_armed_forces
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			navy_experience = 25
+			WA_add_mastery_capital_ship_100 = yes
+			WA_add_mastery_screen_100 = yes
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_navy_air_fleet
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = GRE_the_hellenic_navy }
+		x = -3
+		y = 1
+		relative_position_id = GRE_the_hellenic_navy
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			WA_add_mastery_naval_aviation_100 = yes
+			ENG = {
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					create_production_license = {
+						target = THIS
+						cost_factor = 0
+						equipment = {
+							type = ENG_swordfish_airframe
+							version = 0
+						}
+					}
+				}
+				else = {
+					create_production_license = {
+						target = THIS
+						cost_factor = 0
+						equipment = {
+							type = eng_nav_bomber_equipment_1
+							version = 0
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_expand_tatoi_aerodrome
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = GRE_navy_air_fleet }
+		x = 0
+		y = 1
+		relative_position_id = GRE_navy_air_fleet
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			47 = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			navy_experience = 25
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = GRE_replenish_naval_stores
+		icon = GFX_goal_generic_fuel_silo
+		prerequisite = { focus = GRE_expand_tatoi_aerodrome }
+		x = 0
+		y = 1
+		relative_position_id = GRE_expand_tatoi_aerodrome
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			economy_fatigue_level_up_2 = yes
+			47 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+				}
+			}
+			add_fuel = 200000
+		}
+	}
+
+	focus = {
+		id = GRE_expand_scramage_naval_yard
+		icon = GFX_goal_generic_construct_naval_shipyard
+		prerequisite = { focus = GRE_the_hellenic_navy }
+		x = 3
+		y = 1
+		relative_position_id = GRE_the_hellenic_navy
+		cost = 5
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			economy_fatigue_level_up_3 = yes
+			swap_ideas = {
+				remove_idea = GRE_no_capital_shipyards
+				add_idea = GRE_no_capital_shipyards_2
+			}
+			47 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_improve_officer_schools
+		icon = GFX_goal_generic_admiral
+		prerequisite = { focus = GRE_expand_scramage_naval_yard }
+		x = 0
+		y = 1
+		relative_position_id = GRE_expand_scramage_naval_yard
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_ideas = gre_greek_naval_acadamy
+			WA_add_mastery_screen_100 = yes
+			WA_add_mastery_submarine_100 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_scrap_kilkis_and_lemnos
+		icon = GFX_focus_generic_refit_civilian_ships
+		prerequisite = { focus = GRE_improve_officer_schools }
+		mutually_exclusive = { focus = GRE_floating_batteries focus = GRE_refit_the_pre_dreadnoughts }
+		x = -1
+		y = 1
+		relative_position_id = GRE_improve_officer_schools
+		cost = 4
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			destroy_ships = {
+				type = gre_missippi_class
+				count = all
+			}
+			add_timed_idea = {
+				idea = GRE_repurpose_ship_guns
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_floating_batteries
+		icon = GFX_focus_FIN_coastal_defense
+		prerequisite = { focus = GRE_improve_officer_schools }
+		mutually_exclusive = { focus = GRE_scrap_kilkis_and_lemnos focus = GRE_refit_the_pre_dreadnoughts }
+		x = 1
+		y = 1
+		relative_position_id = GRE_improve_officer_schools
+		cost = 2
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			destroy_ships = {
+				type = gre_missippi_class
+				count = all
+			}
+			186 = {
+				add_province_modifier = {
+					static_modifiers = { GRE_kilkis_and_lemnos }
+					province = {
+						id = 3988
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_refit_the_pre_dreadnoughts
+		icon = GFX_focus_generic_navy_battleship2
+		prerequisite = { focus = GRE_improve_officer_schools }
+		mutually_exclusive = { focus = GRE_scrap_kilkis_and_lemnos focus = GRE_floating_batteries }
+		x = 0
+		y = 2
+		relative_position_id = GRE_improve_officer_schools
+		cost = 4
+		ai_will_do = {
+			base = 1
+		}
+
+		allow_branch = {
+			always = no
+		}
+
+		available = {
+			always = no
+			OR = {
+				FRA = {
+					has_opinion = {
+						target = GRE
+						value > 75
+					}
+				}
+				GER = {
+					has_opinion = {
+						target = GRE
+						value > 75
+					}
+				}
+				USA = {
+					has_opinion = {
+						target = GRE
+						value > 75
+					}
+				}
+				ENG = {
+					has_opinion = {
+						target = GRE
+						value > 75
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			country_event = gre_focus.003
+			economy_fatigue_level_up_5 = yes
+			186 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_a_new_british_naval_mission
+		icon = GFX_goal_generic_admiral
+		prerequisite = { focus = GRE_the_hellenic_navy }
+		x = 0
+		y = 1
+		relative_position_id = GRE_the_hellenic_navy
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = available_navy_theorist
+			show_ideas_tooltip = GRE_charles_edward_turle
+		}
+	}
+
+	focus = {
+		id = GRE_continue_british_advice
+		icon = GFX_goal_ENG_the_admiralty
+		prerequisite = { focus = GRE_a_new_british_naval_mission }
+		mutually_exclusive = { focus = GRE_a_greek_battlecruiser }
+		x = -1
+		y = 1
+		relative_position_id = GRE_a_new_british_naval_mission
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			#add_ideas = jeune_ecole_spirit
+			WA_add_mastery_screen_200 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_a_greek_battlecruiser
+		icon = GFX_focus_GRE_a_long_and_proud_tradition
+		prerequisite = { focus = GRE_a_new_british_naval_mission }
+		mutually_exclusive = { focus = GRE_continue_british_advice }
+		x = 1
+		y = 1
+		relative_position_id = GRE_a_new_british_naval_mission
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			#add_ideas = capital_focus_navy_spirit
+			WA_add_mastery_capital_ship_200 = yes
+		}
+	}
+
+	focus = {
+		id = GRE_procure_foreign_ships
+		icon = GFX_goal_generic_license_ships
+		prerequisite = { focus = GRE_continue_british_advice focus = GRE_a_greek_battlecruiser }
+		x = 1
+		y = 1
+		relative_position_id = GRE_continue_british_advice
+		cost = 6
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = GRE_continue_british_advice
+				}
+				hidden_effect = {
+					set_technology = {
+						eng_frigate_1 = 1
+						fra_submarine_8 = 1
+						usa_light_cruiser_1 = 1
+						eng_destroyer_7 = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						type = eng_destroyer_hull_7
+						name = "Thesseus Class"
+						name_group = GRE_DD_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot = eng_small_ship_engine_5
+							fixed_ship_fire_control_system_slot = ship_sonar_2
+							fixed_ship_radar_slot = ship_radar_1
+							ship_battery_slot_1 = eng_ship_light_battery_9_x2
+							ship_battery_slot_2 = eng_ship_light_battery_9_x2
+							ship_battery_slot_3 = eng_ship_light_battery_9_x2
+							ship_anti_air_slot_1 = eng_ship_anti_air_5_4x1
+							ship_anti_air_slot_2 = eng_ship_anti_air_1_2x4
+							torpedo_slot_1 = eng_ship_torpedo_2_2x5
+							depth_charge_rail_slot_1 = ship_rail
+							ky_gun_slot_1 = ship_2_k_gun
+						}
+						allow_without_tech = yes
+					}
+					create_equipment_variant = {
+						type = eng_frigate_hull_1
+						name = "Satyr Class"
+						name_group = GRE_DD_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot =  eng_tiny_ship_engine_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = empty
+							ship_battery_slot_1 = eng_ship_light_battery_5_x1
+							ship_battery_slot_2 = eng_ship_light_battery_5_x1
+							depth_charge_rail_slot_1 = ship_mine_layer_1
+						}
+						allow_without_tech = yes
+					}
+					create_equipment_variant = {
+						type = fra_submarine_hull_8
+						name = "Poseidon Class"
+						name_group = GRE_SS_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot = generic_sub_ship_engine_1
+							fixed_ship_radar_slot = empty
+							torpedo_tube_slot_1 = fra_sub_torpedo_2_2x1
+							torpedo_tube_slot_2 = fra_sub_torpedo_2_2x1
+							torpedo_tube_slot_3 = fra_sub_torpedo_2_2x1
+							torpedo_tube_slot_4 = fra_sub_torpedo_2_2x1
+							torpedo_tube_slot_5 = fra_sub_torpedo_2_1x1
+						}
+						allow_without_tech = yes
+					}
+					create_equipment_variant = {
+						type = usa_light_cruiser_hull_1
+						name = "Votis Class"
+						name_group = GRE_CL_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot = usa_semi_medium_ship_engine_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_armor_slot = ship_armor_80_25
+							ship_battery_slot_1 = usa_ship_semi_medium_battery_9_x2
+							ship_battery_slot_2 = usa_ship_semi_medium_battery_9_x2
+							ship_secondaries_slot_1 = usa_ship_semi_medium_casemate_secondaries_9_4x1
+							ship_secondaries_slot_2 = usa_ship_semi_medium_casemate_secondaries_9_4x1
+							ship_secondaries_slot_3 = usa_ship_light_secondaries_1_4x1
+							torpedo_slot_1 = usa_ship_torpedo_2_2x4
+							torpedo_slot_2 = usa_ship_torpedo_2_1x4
+							depth_charge_rail_slot_1 = ship_rail
+							depth_charge_rail_slot_2 = ship_rail
+						}
+						allow_without_tech = yes
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Thesseus"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Vermio"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Agrafa"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Askio"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Ossa"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				create_ship = {
+					type = eng_frigate_hull_1
+					equipment_variant = "Satyr Class"
+					creator = GRE
+					name = "RHS Satyr"
+				}
+				create_ship = {
+					type = eng_frigate_hull_1
+					equipment_variant = "Satyr Class"
+					creator = GRE
+					name = "RHS Satyr"
+				}
+				create_ship = {
+					type = eng_frigate_hull_1
+					equipment_variant = "Satyr Class"
+					creator = GRE
+					name = "RHS Satyr"
+				}
+				create_ship = {
+					type = eng_frigate_hull_1
+					equipment_variant = "Satyr Class"
+					creator = GRE
+					name = "RHS Satyr"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Papanikolis"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Pipinos"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Glavkos"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Nirefs"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Triton"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Protefs"
+				}
+				create_ship = {
+					type = fra_submarine_hull_8
+					equipment_variant = "Poseidon Class"
+					creator = GRE
+					name = "RHS Poseidon"
+				}
+				create_ship = {
+					type = usa_light_cruiser_hull_1
+					equipment_variant = "Votis Class"
+					creator = GRE
+					name = "RHS Votis"
+				}
+				economy_fatigue_level_up_5 = yes
+			}
+			else_if = {
+				limit = {
+					has_completed_focus = GRE_a_greek_battlecruiser
+				}
+				hidden_effect = {
+					set_technology = {
+						gre_salamis_class_tech = 1
+						eng_destroyer_7 = 1
+						usa_light_cruiser_2 = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						type = eng_destroyer_hull_7
+						name = "Thesseus Class"
+						name_group = GRE_DD_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot = eng_small_ship_engine_5
+							fixed_ship_fire_control_system_slot = ship_sonar_2
+							fixed_ship_radar_slot = ship_radar_1
+							ship_battery_slot_1 = eng_ship_light_battery_9_x2
+							ship_battery_slot_2 = eng_ship_light_battery_9_x2
+							ship_battery_slot_3 = eng_ship_light_battery_9_x2
+							ship_anti_air_slot_1 = eng_ship_anti_air_5_4x1
+							ship_anti_air_slot_2 = eng_ship_anti_air_1_2x4
+							torpedo_slot_1 = eng_ship_torpedo_2_2x5
+							depth_charge_rail_slot_1 = ship_rail
+							ky_gun_slot_1 = ship_2_k_gun
+						}
+						allow_without_tech = yes
+					}
+					create_equipment_variant = {
+						type = usa_light_cruiser_hull_2
+						name = "Votis Class"
+						name_group = GRE_CV_HISTORICAL
+						modules = {
+							fixed_ship_engine_slot = usa_medium_ship_engine_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_armor_slot = ship_armor_130_50
+							ship_battery_slot_1 = ger_ship_semi_medium_battery_12_x3
+							ship_battery_slot_2 = ger_ship_semi_medium_battery_12_x3
+							ship_battery_slot_3 = ger_ship_semi_medium_battery_12_x3
+							ship_battery_slot_4 = ger_ship_semi_medium_battery_12_x3
+							ship_battery_slot_5 = ger_ship_semi_medium_battery_12_x3
+							ship_secondaries_slot_1 = ger_ship_light_secondaries_4_4x1
+							ship_secondaries_slot_2 = ger_ship_light_secondaries_4_4x1
+							ship_anti_air_slot_1 = ger_ship_anti_air_1_10x1
+							ship_anti_air_slot_2 = ger_ship_3_anti_air_2_2x2
+							ship_anti_air_slot_3 = ger_ship_2_anti_air_2_2x2
+							airplane_catapult_slot_1 = ship_airplane_launcher_1
+							airplane_catapult_slot_2 = empty
+						}
+						allow_without_tech = yes
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = gre_salamis_class
+					}
+					name = "RHS Salamis"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Thesseus"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Olympus"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Smolikas"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Tymfi"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Ida"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Parnassus"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Oeta"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Vermio"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Agrafa"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Askio"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_destroyer_hull_7
+						version_name = "Thesseus Class"
+					}
+					name = "RHS Ossa"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = usa_light_cruiser_hull_2
+						version_name = "Votis Class"
+					}
+					name = "RHS Skaramagas"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = usa_light_cruiser_hull_2
+						version_name = "Votis Class"
+					}
+					name = "RHS Votis"
+					requested_factories = 1
+					progress = 0.90
+					amount = 1
+				}
+				economy_fatigue_level_up_10 = yes
+				economy_fatigue_level_up_10 = yes #TODO: replace with a single effect once i decided how much
+			}
+			else = {
+				custom_effect_tooltip = GRE_procure_foreign_ships_tt
+			}
+
+		}
+	}
+
+	focus = {
+		id = GRE_rule_the_agean
+		icon = GFX_goal_generic_ships_heavy_cruiser
+		prerequisite = { focus = GRE_procure_foreign_ships }
+		x = 0
+		y = 1
+		relative_position_id = GRE_procure_foreign_ships
+		cost = 3
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_ideas = GRE_rule_the_agean_idea
+		}
+	}
+
+}

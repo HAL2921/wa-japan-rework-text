@@ -1,0 +1,61 @@
+﻿capital = 617
+
+oob = "SIK_1936"
+
+recruit_character = SIK_sheng_shicai
+recruit_character = SIK_chiang_yufen
+recruit_character = SIK_kwong_jin
+recruit_character = SIK_luo_wei
+recruit_character = SIK_liang_jiang
+recruit_character = SIK_piotr_orlov
+recruit_character = SIK_kwong_tian
+recruit_character = SIK_yu_wei
+recruit_character = SIK_deng_tian
+recruit_character = SIK_xie_peng
+recruit_character = SIK_yang_tian
+recruit_character = SIK_cheng_fang
+recruit_character = SIK_ma_wei
+recruit_character = SIK_yol_bars
+recruit_character = SIK_gao_jiang
+recruit_character = SIK_mao_wu
+recruit_character = SIK_sa_zhenbing
+recruit_character = SIK_tan_ma
+recruit_character = SIK_zhang_xiliang
+recruit_character = SIK_habibullah_huseinov
+recruit_character = SIK_isa_yusuf_alptekin
+recruit_character = SIK_sheng_shiqi
+recruit_character = SIK_ishaq_musonov
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_limited_conscription_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	limited_conscription
+	warlord
+	PRC_government_corruption
+	CHI_ineffective_bureaucracy_1
+	CHI_illiteracy_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = communism
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 35
+	neutrality = 65
+}

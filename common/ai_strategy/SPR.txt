@@ -1,0 +1,753 @@
+# befriend
+# conquer
+# antagonize
+# build_ship
+# build_army
+# unit_ratio
+# build_building
+# research_tech
+# garrison
+# protect
+# influence
+
+spanish_civil_war_GER_expatriate = {
+	allowed = {
+		NOT = { has_dlc = "La Resistance" }
+	}
+	enable = {
+		GER = { has_completed_focus = GER_expatriate_the_communists }
+		NOT = { has_government = fascism }
+		SPR = { has_civil_war = yes }
+		NOT = { has_global_flag = scw_over }
+	}
+
+	abort = {
+		OR = {
+			SPR = { has_civil_war = no }
+			has_global_flag = scw_over
+		}
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = "SPR"
+		value = 100
+	}
+}
+
+spanish_civil_war_GER_expatriate_resistance = {
+	allowed = {
+		has_dlc = "La Resistance"
+	}
+	enable = {
+		GER = { has_completed_focus = GER_expatriate_the_communists }
+		NOT = { has_government = fascism }
+		SPD = { has_civil_war = yes }
+		NOT = { has_global_flag = scw_over }
+	}
+
+	abort = {
+		OR = {
+			SPD = { has_civil_war = no }
+			has_global_flag = scw_over
+		}
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = "SPD"
+		value = 100
+	}
+}
+
+# Make nobody want to ally Spain during the civil war.
+spanish_civil_war_ally_nobody = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		NOT = {
+			original_tag = SPR
+		}
+		SPR_scw_in_progress = yes
+	}
+	abort = {
+		has_global_flag = scw_over
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = SPD
+		value = -200
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPA
+		value = -200
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPB
+		value = -200
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPC
+		value = -200
+	}
+}
+
+# Make countries less likely to support Carlist Spain
+spanish_civil_war_isolate_carlists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		NOT = {
+			original_tag = SPR
+		}
+		country_exists = SPB
+		SPR_scw_in_progress = yes
+		NOT = { has_government = neutrality }
+	}
+	abort = {
+		has_global_flag = scw_over
+	}
+
+	ai_strategy = {
+		type = ignore
+		id = SPB
+		value = 100
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPB
+		value = -50
+	}
+	ai_strategy = {
+		type = befriend
+		id = SPB
+		value = -50
+	}
+	ai_strategy = {
+		type = support
+		id = SPB
+		value = -50
+	}
+	ai_strategy = {
+		type = protect
+		id = SPB
+		value = -50
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = SPB
+		value = -50
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = SPB
+		value = -50
+	}
+}
+
+# Make nobody want to ally Anarchist Spain
+spanish_civil_war_isolate_anarchists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		NOT = {
+			original_tag = SPC
+		}
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_regional_defense_council_of_aragon }
+	}
+
+	abort = {
+		has_global_flag = scw_over
+	}
+
+	ai_strategy = {
+		type = ignore
+		id = SPC
+		value = 999
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = befriend
+		id = SPC
+		value = -100
+	}
+	ai_strategy = {
+		type = support
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = protect
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = SPC
+		value = -999
+	}
+}
+
+# Make MEX/SOV not want to ally POUM Spain
+spanish_civil_war_isolate_POUM = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = SOV
+			original_tag = MEX
+		}
+	}
+	enable = {
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_the_anti_fascist_workers_revolution }
+		OR = {
+			tag = SOV
+			is_in_faction_with = SOV
+			AND = {
+				tag = MEX
+				has_country_leader = {
+ 					character = MEX_leon_trotsky
+ 				}
+			}
+			AND = {
+				is_in_faction_with = MEX
+				MEX = {
+					has_country_leader = {
+ 						character = MEX_leon_trotsky
+ 					}
+ 				}
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ignore
+		id = SPC
+		value = 999
+	}
+	ai_strategy = {
+		type = alliance
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = befriend
+		id = SPC
+		value = -100
+	}
+	ai_strategy = {
+		type = support
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = protect
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = SPC
+		value = -999
+	}
+}
+
+# Make nobody want to ally Anarchist Spain
+#spanish_civil_war_anarchists_dont_like_other_states = {
+#	enable = {
+#		NOT = { tag = SPC }
+#		country_exists = SPC
+#		has_dlc = "La Resistance"
+#	}
+#
+#	abort = {
+#	}
+#
+#	reversed = yes
+#
+#	ai_strategy = {
+#		type = alliance
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = befriend
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = support
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = protect
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = send_volunteers_desire
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = send_lend_lease_desire
+#		id = SPC
+#		value = -9999
+#	}
+#	ai_strategy = {
+#		type = dont_join_wars_with
+#		id = SPC
+#		value = 9999
+#	}
+#}
+
+# Make other countries be unwilling to ally Anarchist Spain
+spanish_civil_war_defriend_anarchists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_regional_defense_council_of_aragon }
+		NOT = {
+			original_tag = SPR
+		}
+		has_global_flag = scw_over
+	}
+	abort = {
+		is_subject_of = SPC
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = befriend
+		id = SPC
+		value = -200
+	}
+	ai_strategy = {
+		type = support
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = protect
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = SPC
+		value = -999
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = SPC
+		value = -999
+	}
+}
+
+# Make other countries be concerned about Anarchist Spain
+spanish_civil_war_contain_anarchists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_regional_defense_council_of_aragon }
+		NOT = {
+			original_tag = SPR
+		}
+		has_global_flag = scw_over
+		capital_scope = {
+			any_state = {
+				is_controlled_by = SPC
+				distance_to = {
+					target = PREV
+					value < 2000
+				}
+			}
+		}
+	}
+	abort = {
+		is_subject_of = SPC
+	}
+
+	ai_strategy = {
+		type = contain
+		id = SPC
+		value = 100
+	}
+}
+
+# Make other countries be hostile to Anarchist Spain
+spanish_civil_war_exterminate_anarchists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = RAJ
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AUS
+			original_tag = NZL
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+			original_tag = CHI
+		}
+	}
+	enable = {
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_regional_defense_council_of_aragon }
+		NOT = {
+			original_tag = SPR
+		}
+		has_global_flag = scw_over
+		capital_scope = {
+			any_state = {
+				is_controlled_by = SPC
+				distance_to = {
+					target = PREV
+					value < 2000
+				}
+			}
+		}
+		NOT = { has_global_flag = SPR_anarchist_victory_timer_flag }
+	}
+	abort = {
+		OR = {
+			is_subject_of = SPC
+			has_war_with = SPC
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = SPC
+		value = 100
+	}
+	ai_strategy = {
+		type = contain
+		id = SPC
+		value = 100
+	}
+	ai_strategy = {
+		type = consider_weak
+		id = SPC
+		value = 50
+	}
+}
+
+# Make other Major countries be very hostile to Anarchist Spain
+spanish_civil_war_really_exterminate_anarchists = {
+	allowed = {
+		has_dlc = "La Resistance"
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = USA
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = GER
+			original_tag = ITA
+		}
+	}
+	enable = {
+		is_major = yes
+		NOT = {
+			any_other_country = {
+				is_major = yes
+				has_war_with = ROOT
+			}
+		}
+		country_exists = SPC
+		SPC = { has_completed_focus = SPR_regional_defense_council_of_aragon }
+		NOT = {
+			original_tag = SPR
+		}
+		has_global_flag = scw_over
+		capital_scope = {
+			any_state = {
+				is_controlled_by = SPC
+				distance_to = {
+					target = PREV
+					value < 2000
+				}
+			}
+		}
+		NOT = { has_global_flag = SPR_anarchist_victory_timer_flag }
+	}
+	abort = {
+		OR = {
+			is_subject_of = SPC
+			has_war_with = SPC
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = SPC
+		value = 150
+	}
+	ai_strategy = {
+		type = consider_weak
+		id = SPC
+		value = 150
+	}
+	ai_strategy = {
+		type = prepare_for_war
+		id = SPC
+		value = 100
+	}
+}
+
+SPR_dont_attack_at_startup_of_civil_war = {
+	allowed = {
+		original_tag = SPR
+	}
+
+	enable = {
+		has_global_flag = SPR_civil_war_startup
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+
+		country_trigger = {
+			original_tag = SPR
+		}
+
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+republicans_no_suicide_attacks = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_completed_focus = SPR_maintain_the_second_republic
+		has_war_with = SPA
+		NOT = {
+			has_completed_focus = SPR_crush_the_revolution
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 289
+		ordertype = front
+		execution_type = careful
+		manual_attack = yes
+	}
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 41
+		ordertype = front
+		execution_type = careful
+		manual_attack = yes
+	}
+}
+
+republicans_kill_the_anarchists = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_completed_focus = SPR_maintain_the_second_republic
+		has_completed_focus = SPR_crush_the_revolution
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 165
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+republicans_defend_bilbao = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_country_flag = SPR_republican_spain_flag
+		NOT = {
+			has_global_flag = scw_over
+		}
+		controls_state = 864
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		strategic_region = 289
+		value = 35
+	}
+}
+
+SPR_defense_of_madrid = {
+	allowed = {
+		original_tag = SPR
+	}
+	enable = {
+		has_country_flag = SPR_republican_spain_flag
+		NOT = {
+			has_global_flag = scw_over
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+
+		order_id = 2
+
+		states = {
+			41
+		}
+
+		ratio = 0.08
+
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+
+	#ai_strategy = {
+	#	type = put_unit_buffers
+	#
+	#	order_id = 3
+	#
+	#	states = {
+	#		868
+	#	}
+	#
+	#	ratio = 0.015
+	#
+	#	subtract_invasions_from_need = no
+	#	subtract_fronts_from_need = yes
+	#}
+
+	ai_strategy = {
+		type = garrison
+		value = -5000
+	}
+}

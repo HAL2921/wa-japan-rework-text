@@ -1,0 +1,1200 @@
+﻿add_namespace = man_armor
+
+country_event = {
+	id = man_armor.001
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1936.1.1
+		date < 1937.1.1
+	}
+
+	immediate = {
+		set_technology = {
+			tech_engineers = 1
+			tech_recon = 1
+			tech_field_hospital = 1
+			tech_logistics_company = 1
+		}
+		division_template = {
+			name = "Manchurian Infantry Division"
+			division_names_group = MAN_INF_01
+			priority = 1
+
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+				heavy_infantry = { x = 0 y = 3 }
+
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+				heavy_infantry = { x = 1 y = 3 }
+
+				artillery_brigade = { x = 2 y = 0 }
+				artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+
+				regimental_artillery = { x = 1 y = 0 }
+			}
+			support = {
+				normal_engineer = { x = 0 y = 0 }
+				horse_logistics_company = { x = 0 y = 1 }
+				horse_field_hospital = { x = 0 y = 2 }
+
+				recon = { x = 1 y = 0 }
+				artillery = { x = 1 y = 1 }
+				military_police = { x = 1 y = 2 }
+			}
+		}
+		set_country_flag = infantry_template_man
+	}
+}
+
+country_event = {
+	id = man_armor.601
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1937.1.1
+		date < 1937.6.1
+		has_country_flag = infantry_template_man
+	}
+
+	immediate = {
+		if = {
+			limit = { has_template = "Bubing Shi" }
+			delete_unit_template_and_units = {
+				division_template = "Bubing Shi"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Qu Jun" }
+			delete_unit_template_and_units = {
+				division_template = "Qu Jun"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Qibing Shi" }
+			delete_units = {
+				division_template = "Qibing Shi"
+				disband = yes
+			}
+		}
+		load_oob = "MAN_Infantry"
+	}
+}
+
+country_event = {
+	id = man_armor.602
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1938.1.1
+		date < 1938.6.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = man_armor.603
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1938.6.1
+		date < 1939.1.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = man_armor.604
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1939.1.1
+		date < 1939.6.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = man_armor.605
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1939.6.1
+		date < 1940.1.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = man_armor.606
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1940.1.1
+		date < 1940.6.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		add_political_power = 1000
+		if = {
+			limit = { has_template = "Qibing Shi" }
+			delete_units = {
+				division_template = "Qibing Shi"
+				disband = yes
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = man_armor.607
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_ai = yes
+		date > 1940.6.1
+		date < 1941.1.1
+		has_country_flag = infantry_template_man
+		has_capitulated = no
+	}
+
+	immediate = {
+		activate_advisor = MAN_li_shaogeng
+		activate_advisor = MAN_xi_qia
+		activate_advisor = MAN_sun_qichang
+		activate_advisor = MAN_ruan_zhenduo
+		activate_advisor = MAN_kenji_doihara
+		activate_advisor = SOV_grigory_semyonov
+		activate_advisor = MAN_kyoiji_tomonaga
+		activate_advisor = MAN_yonimitsu_kasahara
+		activate_advisor = MAN_hesehn_tiemei
+		add_ideas = women_in_the_workforce
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = MAN
+				count = 3
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+### Soviet notification of raids
+
+country_event = {
+	id = man_armor.801
+	title = man_armor.801.t
+	desc = man_armor.801.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.801.a
+		custom_effect_tooltip = MAN_raids_tt
+	}
+}
+
+### Chita
+
+country_event = {
+	id = man_armor.802
+	title = man_armor.802.t
+	desc = man_armor.802.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.802.a
+		trigger = { tag = MAN }
+		MAN = { army_experience = 25 }
+		MAN = { economy_fatigue_level_down_1 = yes }
+		if = {
+			limit = { has_global_flag = siberia_secured }
+			563 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+		else = {
+			SOV = { add_stability = -0.01 }
+			563 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = man_armor.802.b
+		trigger = { tag = SOV }
+		effect_tooltip = {
+			MAN = { army_experience = 25 }
+			MAN = { economy_fatigue_level_down_1 = yes }
+			if = {
+				limit = { has_global_flag = siberia_secured }
+				563 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+				}
+			}
+			else = {
+				SOV = { add_stability = -0.01 }
+				563 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.803
+	title = man_armor.803.t
+	desc = man_armor.803.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.803.a
+	}
+}
+
+country_event = {
+	id = man_armor.804
+	title = man_armor.804.t
+	desc = man_armor.804.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.804.a
+	}
+}
+
+### Amur
+
+country_event = {
+	id = man_armor.805
+	title = man_armor.805.t
+	desc = man_armor.805.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.805.a
+		trigger = { tag = MAN }
+		MAN = { army_experience = 25 }
+		MAN = { economy_fatigue_level_down_1 = yes }
+		if = {
+			limit = { has_global_flag = siberia_secured }
+			561 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+		else = {
+			SOV = { add_stability = -0.01 }
+			561 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = man_armor.805.b
+		trigger = { tag = SOV }
+		effect_tooltip = {
+			MAN = { army_experience = 25 }
+			MAN = { economy_fatigue_level_down_1 = yes }
+			if = {
+				limit = { has_global_flag = siberia_secured }
+				561 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+				}
+			}
+			else = {
+				SOV = { add_stability = -0.01 }
+				561 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.806
+	title = man_armor.806.t
+	desc = man_armor.806.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.806.a
+	}
+}
+
+country_event = {
+	id = man_armor.807
+	title = man_armor.807.t
+	desc = man_armor.807.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.807.a
+	}
+}
+
+### Birobidzhan
+
+country_event = {
+	id = man_armor.808
+	title = man_armor.808.t
+	desc = man_armor.808.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.808.a
+		trigger = { tag = MAN }
+		MAN = { army_experience = 25 }
+		MAN = { economy_fatigue_level_down_1 = yes }
+		if = {
+			limit = { has_global_flag = siberia_secured }
+			657 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+		else = {
+			SOV = { add_stability = -0.01 }
+			657 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = man_armor.808.b
+		trigger = { tag = SOV }
+		effect_tooltip = {
+			MAN = { army_experience = 25 }
+			MAN = { economy_fatigue_level_down_1 = yes }
+			if = {
+				limit = { has_global_flag = siberia_secured }
+				657 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+				}
+			}
+			else = {
+				SOV = { add_stability = -0.01 }
+				657 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.809
+	title = man_armor.809.t
+	desc = man_armor.809.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.809.a
+	}
+}
+
+### Khabarovsk
+
+country_event = {
+	id = man_armor.811
+	title = man_armor.811.t
+	desc = man_armor.811.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.811.a
+		trigger = { tag = MAN }
+		MAN = { army_experience = 25 }
+		MAN = { economy_fatigue_level_down_1 = yes }
+		if = {
+			limit = { has_global_flag = siberia_secured }
+			409 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+		else = {
+			SOV = { add_stability = -0.01 }
+			409 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = man_armor.811.b
+		trigger = { tag = SOV }
+		effect_tooltip = {
+			MAN = { army_experience = 25 }
+			MAN = { economy_fatigue_level_down_1 = yes }
+			if = {
+				limit = { has_global_flag = siberia_secured }
+				409 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+				}
+			}
+			else = {
+				SOV = { add_stability = -0.01 }
+				409 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.812
+	title = man_armor.812.t
+	desc = man_armor.812.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.812.a
+	}
+}
+
+country_event = {
+	id = man_armor.813
+	title = man_armor.813.t
+	desc = man_armor.813.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.813.a
+	}
+}
+
+### Vladivostok
+
+country_event = {
+	id = man_armor.814
+	title = man_armor.814.t
+	desc = man_armor.814.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.814.a
+		trigger = { tag = MAN }
+		MAN = { army_experience = 25 }
+		MAN = { economy_fatigue_level_down_1 = yes }
+		if = {
+			limit = { has_global_flag = siberia_secured }
+			408 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+		else = {
+			SOV = { add_stability = -0.01 }
+			408 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = man_armor.814.b
+		trigger = { tag = SOV }
+		effect_tooltip = {
+			MAN = { army_experience = 25 }
+			MAN = { economy_fatigue_level_down_1 = yes }
+			if = {
+				limit = { has_global_flag = siberia_secured }
+				408 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+				}
+			}
+			else = {
+				SOV = { add_stability = -0.01 }
+				408 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 1
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.815
+	title = man_armor.815.t
+	desc = man_armor.815.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.815.a
+	}
+}
+
+country_event = {
+	id = man_armor.816
+	title = man_armor.816.t
+	desc = man_armor.816.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.816.a
+	}
+}
+
+country_event = {
+	id = man_armor.817         #Appeal to the legislative Yuan
+	title = man_armor.817.t
+	desc = man_armor.817.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.817.a
+		ai_chance = {
+			factor = 1
+		}
+			MAN = {
+				 country_event = { id = man_armor.819 hours = 6 }
+		    }
+	}
+
+	option = {
+		name = man_armor.817.b
+		ai_chance = {
+			factor = 0
+		}
+			MAN = {
+				country_event = { id = man_armor.820 hours = 6 }
+			}
+	}
+}
+
+country_event = {
+	id = man_armor.818             #Reach out to Zheng Xiaoxu
+	title = man_armor.818.t
+	desc = man_armor.818.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.818.a
+		if = {
+			limit = {
+				has_idea = MAN_kenkichi_ueda
+			}
+			activate_advisor = MAN_chu_kudo
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.819             #Appeal to the legislative Yuan yes
+	title = man_armor.819.t
+	desc = man_armor.819.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.819.a
+		effect_tooltip = {
+			MAN = {
+				 add_manpower = 35000
+				 add_equipment_to_stockpile = {
+				 	type = infantry_equipment
+				 	amount = 1000
+				 }
+				 add_equipment_to_stockpile = {
+				 	type = support_equipment
+				 	amount = 850
+				 }
+		    }
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.820             #Appeal to the legislative Yuan no
+	title = man_armor.820.t
+	desc = man_armor.820.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.820.a
+		effect_tooltip = {
+			MAN = {
+				 add_stability = -0.05
+				 add_war_support = -0.1
+		    }
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.1000
+	title = man_armor.1000.t
+	desc = man_armor.1000.d
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		CHI = { exists = yes }
+		PRC = { exists = yes }
+		NOT = { PRC = { has_war_with = JAP } }
+		NOT = { MAN = { has_war_with = JAP } }
+		NOT = { CHI = { has_war_with = JAP } }
+		NOT = { 609 = { is_controlled_by = JAP } }
+		NOT = { is_subject_of = JAP }
+	}
+
+	option = {
+		name = man_armor.1000.a
+
+		set_rule = { can_create_factions = yes }
+		create_faction = MAN_imperialist_faction
+
+		MAN = {
+			add_ideas = {
+				internal_conflict
+			}
+			add_stability = 0.2
+		}
+	}
+}
+
+
+country_event = {
+	id = man_armor.821             #Appeal to Warlord MAN
+	title = man_armor.821.t
+	desc = man_armor.821.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.821.a
+		add_political_power = -50
+		effect_tooltip = {
+			set_country_flag = MAN_extensive_effort
+		}
+	}
+	option = {
+		name = man_armor.821.b
+		effect_tooltip = {
+
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.822             #appeal response
+	title = man_armor.822.t
+	desc = man_armor.822.d
+
+	is_triggered_only = yes
+
+	#yes
+	option = {
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				FROM = { has_country_flag = MAN_extensive_effort }
+			}
+		}
+		name = man_armor.821.a
+		set_country_flag = MAN_convinced
+			MAN = {
+				country_event = { id= man_armor.824  hours = 6}
+				clr_country_flag = MAN_extensive_effort
+		}
+	}
+	#no
+	option = {
+		ai_chance = {
+			factor = 50
+			modifier = {
+			factor = 0.8
+			has_opinion = { target = MAN value > 0 }
+		}
+		}
+
+
+
+		name = man_armor.821.b
+		MAN = {
+				country_event = {id = man_armor.823  hours = 6}
+				clr_country_flag = MAN_extensive_effort
+		}
+	}
+}
+
+
+country_event = {
+	id = man_armor.823             # rejected
+	title = man_armor.823.t
+	desc = man_armor.823.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.823.a
+		clr_country_flag = MAN_appealing_to_warlord
+
+	}
+
+}
+
+country_event = {
+	id = man_armor.824            # accepted
+	title = man_armor.824.t
+	desc = man_armor.824.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.824.a
+		clr_country_flag = MAN_appealing_to_warlord
+
+	}
+}
+
+country_event = {
+	id = man_armor.825
+	title = man_armor.825.t
+	desc = man_armor.825.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	mean_time_to_happen = {
+		days = 2
+	}
+
+	trigger = {
+		AND = {
+			has_war_with = MAN
+			OR = {
+			original_tag = XSM
+			original_tag = XIK
+			original_tag = YUN
+			original_tag = GXC
+			original_tag = SHX
+			}
+			has_country_flag = MAN_convinced
+		}
+	}
+
+	option = {
+		name = man_armor.825
+		MAN = {
+			puppet = FROM
+			country_event = {id = man_armor.826  hours = 6}
+		}
+
+		declare_war_on = {
+			target = CHI
+			type = annex_everything
+		}
+		declare_war_on = {
+			target = PRC
+			type = annex_everything
+		}
+	}
+}
+
+country_event = {
+	id = man_armor.826            # notify Qing of joining war
+	title = man_armor.826.t
+	desc = man_armor.826.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.826.a
+	}
+}
+
+country_event = {
+	id = man_armor.827           # integrate warlords
+	title = man_armor.827.t
+	desc = man_armor.827.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MAN
+		is_subject = no
+		AND = {
+			CHI = { exists = no }
+			PRC = { exists = no }
+		}
+	}
+
+	option = {
+		name = man_armor.826.a
+		every_country = {
+			limit = {
+				OR = {
+					tag = XSM
+					tag = XIK
+					tag = YUN
+					tag = GXC
+					tag = SHX
+				}
+				is_subject = no
+			}
+			country_event = { id = man_armor.828 }
+		}
+	}
+}
+
+
+country_event = {
+	id = man_armor.828           # integrate warlords
+	title = man_armor.828.t
+	desc = man_armor.828.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = man_armor.826.a
+		MAN = { annex_country = { target = ROOT } }
+	}
+}

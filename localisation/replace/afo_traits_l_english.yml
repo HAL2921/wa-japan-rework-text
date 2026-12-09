@@ -1,0 +1,318 @@
+﻿l_english:
+
+  ##Military
+
+  army_chief_amateur_1:0 "Brilliant Amateur\n(Incompetent)"
+  army_chief_amateur_1_desc:0 ""
+  rebellious_general:0 "Rebellious General\n(Incompetent)"
+  rebellious_general_desc:0 ""
+  SS_officer_trait:0 "Waffen SS Officer"
+  SS_officer_trait_desc:0 "Waffen SS Officers favour brutal and fanatic methods."
+  SS_officer_trait_ai:0 "Waffen SS Officer"
+  SS_officer_trait_ai_desc:0 "Waffen SS Officers favour brutal and fanatic methods."
+
+  trait_ROM_legionare:0 "Legionare"
+  trait_ROM_legionare_desc:0 ""
+
+  trait_GER_wehrmacht:0 "Wehrmacht Loyalist"
+  trait_GER_wehrmacht_desc:0 "The old Prussian military virtues of sincerity, duty and a sense of justice will keep this general away from the sway of the Nazi's."
+
+  trait_GER_fascist:0 "Hitler Loyalist"
+  trait_GER_fascist_desc:0 "Ideological and political ties mean that this general will stand by Hitler come what may!"
+
+  trait_HUN_horthyist:0 "Horthyist"
+  trait_HUN_horthyist_desc:0 "loyal to Horthy"
+
+  ##Civilian
+
+  centralized_king:0 "Centralized King"
+
+  great_general_staff:0 "Great General Staff"
+
+  intellectual:0 "Intellectual"
+
+  nationalist:0 "Nationalist"
+
+  information_controller:0 "Information Controller"
+
+  priest_of_death:0 "Priest of Death"
+
+  FRA_emperor_of_the_french:0 "Emperor of the French"
+  FRA_emperor_of_the_french_desc:0 "Commanded directly on the battlefield by their Emperor, the troops are more willing to fight harder."
+  FRA_workers_militia_leader:0 "Workers Militia Leader"
+
+  sinister_secretary:0 "Sinister Secretary"
+
+  corrupt_kleptocrat:0 "Corrupt Kleptocrat"
+
+  poglavnik:0 "Poglavnik"
+
+  deputy_fuhrer:0 "Deputy Führer"
+
+  quartermaster:0 "Quartermaster"
+
+  armaments_genius:0 "Armaments Genius"
+
+  humble:0 "Humble"
+
+  liberal_democrat:0 "Liberal Democrat"
+
+  incompetent_unit_leader:0 "Incompetent"
+  incompetent_unit_leader_desc:0 "Struggles to cope on the modern battlefield. §YTrait will go away after reaching level 6§!"
+
+  inadequate_army_trait:0 "Inadequate Army"
+  inadequate_army_trait_desc:0 ""
+
+  traditional_figurehead:0 "Traditional Figurehead"
+
+  neutralaist:0 "Neutralist"
+
+  reichsmarschall:0 "Reichsmarschall"
+
+  national_commander:0 "National Commander"
+
+  unpopular_statesman:0 "Unpopular Statesman"
+
+  media_mogul:0 "Media Mogul"
+
+  kwantung_chief:0 "Kwantung Chief"
+
+  warlord:0 "Warlord"
+
+  appointed_government:0 "Appointed Government"
+
+  temporary_leader:0 "Temporary Leader"
+
+  generallissimo:0 "Generalissimo"
+
+  the_director_general:0 "The Director General"
+
+  supreme_leader_of_china:0 "Supreme Leader of China"
+
+  regent:0 "Regent"
+
+  national_leader:0 "National Leader"
+
+  consolidator:0 "Consolidator"
+
+  man_of_steel:0 "Man of Steel"
+
+  carols_puppet:0 "Carol's Puppet"
+
+  patriot:0 "Patriot"
+
+  state_organizer:0 "State Organizer"
+
+  recruiter:0 "Recruiter"
+
+  welfare_architect:0 "Welfare Architect"
+
+  economist:0 "Economist"
+
+  vicious_tongue:0 "Vicious Tongue"
+
+  vicious_negotiator:0 "Vicious Negotiator"
+
+  silver_tongue:0 "Silver Tongue"
+
+  expert_foreign_minister:0 "Expert Foreign Minister"
+
+  iron_grip:0 "Iron Grip"
+
+  bismarck_of_the_arabs:0 "Bismarck of the Arabs"
+
+  germanophile:0 "Germanophile"
+
+  anglophile:0 "Anglophile"
+
+  apartheidist:0 "Apartheidist"
+
+  businessman:0 "Businessman"
+
+  communist_militia_leader:1 "Communist Militia Leader"
+
+  chinese_unionist:0 "Chinese Unionist"
+
+  public_servant:0 "Public Servant"
+
+  red_economist:0 "Red Economist"
+
+  reconciler:0 "Reconciler"
+
+  peaceful_nationalist:0 "Peaceful Nationalist"
+
+  civil_engineer:0 "Engineer"
+
+  private_of_industry:0 "Private of Industry"
+
+  private_of_manufacturing:0 "Private of Manufacturing"
+
+  lieutenant_of_manufacturing:0 "Lieutenant of Manufacturing"
+
+  captain_of_manufacturing:0 "Captain of Manufacturing"
+
+  tenacious_industrialist:0 "Tenacious Industrialist"
+
+  resistance_broker:0 "Resistance Broker"
+
+  industry_vampire:0 "Industry Vampire"
+  industry_vampire_tt:0 "Will remove §R1§! §YCivilian Factory§! every 6 months"
+
+  reichswirtschaftsminister:0 "Reichswirtschaftsminister"
+
+  industrialist:0 "Industrialist"
+
+  merchant_of_death:0 "Merchant of Death"
+
+  shadow_figure:0 "Shadowy Figure"
+
+  first_peaseant:0 "First Peaseant"
+
+  first_worker:0 "First Worker"
+
+  anti_appeaser:0 "Anti Appeaser"
+
+  corrupt:0 "Corrupt"
+
+  anti_corruption:0 "Anti Corruption"
+
+  financial_governer:0 "Financial Governer"
+
+  labor_organizer:0 "Labor Organizer"
+
+  loyal:0 "Loyal"
+
+  loyal_communist:0 "Loyal Communist"
+
+  honest:0 "Honest"
+
+  press_censor:0 "Press Censor"
+
+  negotiator:0 " Negotiator"
+
+  orderly:0 "Orderly"
+
+  legionary_commander:0 "Legionary Commander"
+
+  transport_expert:0 "Transport Expert"
+
+  radicalist:0 "Radicalist"
+
+  radical_economist:0 "Radical Economist"
+
+  welfare_proponent:0 "Welfare Proponent"
+
+  economic_negotiator:0 "Economic Negotiator"
+
+  economic_liberalist:0 "Economic Liberalist"
+
+  economic_organizer:0 "Economic Organizer"
+
+  peace_advocate:0 "Peace Advocate"
+
+  head_of_zaibatsu:0 "Head of Zaibatsu"
+
+  communications_wizard:0 "Communications Wizard"
+
+  self_determinist:0 "Self Determinist"
+
+  military_governor:0 "Military Governor"
+
+  conducator_of_romania:0 "Conducător of Romania"
+
+  field_marshal_leader:0 "Field Marshal"
+  field_marshal_leader_desc:0 ""
+
+  economic_healer:0 "Economic Healer"
+  economic_healer_tt:0 "Will Reduce §YEconomic Fatigue§! by §G1%§! every 4 months"
+
+  economic_vampire:0 "Economic Vampire"
+
+  new_blood:0 "New Blood"
+  new_blood_desc:0 "A brilliant commander, proving his mettle and quickly rising through the ranks. §YTrait will go away after reaching level 5§!"
+
+  intensive_trainer:0 "Intensive Trainer"
+  intensive_trainer_desc:0 "A commander who prepares his men to the highest of standards."
+
+  corps_commander_trait:0 "Corps Commander"
+  corps_commander_trait_desc:0 "Lacking experience in commanding formations larger than a Corps." #§YTrait will go away after reaching level 4§!
+
+  full_general:0 "Full General"
+  full_general_desc:0 "Promoted to a Full General who can command a whole Army."
+
+  field_marshal:0 "Field Marshal"
+  field_marshal_desc:0 "The most prestigious rank of any army. A Field Marshal can hold commands like no other!"
+
+  flexible_tactician:0 "Flexible Tactician"
+  flexible_tactician_desc:0 "Quickly adapting to the elements, this commander will conquer even nature itself."
+
+  irregulars_officer:0 "Irregulars Officer"
+  irregulars_officer_desc:0 "§LSkilled at leading irregular militia units in combat.§!"
+
+  ascari_officer:0 "Ascari Officer"
+  ascari_officer_desc:0 "§LTrained to lead colonial units in combat.§!"
+
+  son_of_china:0 "Son of China"
+
+  chairman_of_china:0 "Chairman of China"
+
+  director_of_the_state:0 "Director of the State"
+
+  premier_of_examination:0 "Premier of Examination"
+
+  president_of_legislation:0 "President of Legislation"
+
+  war_hawk:0 "War Hawk"
+
+  steel_corporatist:0 "Steel Corporatist"
+
+  oil_corporatist:0 "Oil Corporatist"
+
+  viceroy:0 "Viceroy"
+
+  colonial_administrator:0 "Colonial Administrator"
+
+  tireless_statesman:0 "Tireless Statesman"
+
+  kwantung_governor:0 "Kwantung Governor"
+
+  princley_states:0 "Princely States"
+
+  internally_focused:0 "Internally Focused"
+
+  weak_politician:0 "Weak Politician"
+
+  militaristic_austerity:0 "Militaristic Austerity"
+
+  opportunist:0 "Opportunist"
+
+  ambitious:0 "Ambitious"
+
+  il_duce_supremo:0 "$il_duce$"
+
+  sun_yat_sen_devotee:0 "Sun Yat Sen Devotee"
+
+  wartime_statesmen:0 "Wartime Statesmen"
+
+  just_statesmen:0 "Just Statesmen"
+
+  political_opportunist:0 "Political Opportunist"
+
+  progressionist:0 "Progressionist"
+
+  idealist:0 "Idealist"
+
+  republican_nationalist:0 "Constitutional Nationalist"
+
+  staunch_loyalist:0 "Staunch Loyalist"
+
+  the_sovereign:0 "The Sovereign"
+
+  steel_concern:0 "Steel Concern"
+
+  PRC_survivor_of_the_long_march: "Survivor of the Long March"
+  PRC_survivor_of_the_long_march_desc: "§LParticipated in the Long March.§!"
+
+  ################ IMPRISON
+
+  gandhi_imprisoned_flag:0 "Is Imprisoned"

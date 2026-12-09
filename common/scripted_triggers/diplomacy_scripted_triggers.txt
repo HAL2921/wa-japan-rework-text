@@ -1,0 +1,2230 @@
+#	Triggers to control if diplomatic actions are enabled:
+#		Format:
+#
+#		<diplomatic action tag>_enabled_trigger = {
+#			<trigger contents>
+#		}
+#
+#		ROOT is the country initiating the diplomatic action.
+#		FROM is the recipient or target of the diplomatic action.
+#
+#		Note:  For cleaner tooltips, it is recommended that you use
+#			if triggers within the enable triggers, and a single
+#			custom_trigger_tooltip trigger within each if trigger.
+#
+#		Example: (Germany is prevented from declaring war on the Soviet Union.)
+#
+#		DIPLOMACY_WAR_ENABLE_TRIGGER = {
+#			if = {
+#				limit = {
+#					tag = GER
+#				}
+#				custom_trigger_tooltip = {
+#					tooltip = PREVENT_GER_WAR_ON_SOV
+#					FROM = {
+#						NOT = {
+#							tag = SOV
+#						}
+#					}
+#				}
+#			}
+#		}
+
+# This specifically overrides the rule check as to whether or not you can guarantee other ideologies
+DIPLOMACY_GUARANTEE_ENABLE_TRIGGER_OVERRIDES_GAME = {
+	NOT = {
+		has_game_rule = {
+			rule = allow_guarantees
+			option = LIMITED
+		}
+	}
+}
+
+DIPLOMACY_GUARANTEE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_guarantees
+				option = ALWAYS_FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_guarantees
+				option = LIMITED
+			}
+		}
+		threat > 0.2
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_guarantees
+				option = SAME_IDEOLOGY
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_GUARANTEES_SAME_IDEOLOGY_TOOLTIP
+			has_government = FROM
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_guarantees
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_GUARANTEES_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			check_variable = {
+				var = modifier@cant_faction_call
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = cant_faction_call_tt
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_JOIN_ALLY_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			FROM = {
+				check_variable = {
+					var = modifier@cant_faction_call
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = ally_cant_faction_call_tt
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_REVOKE_GUARANTEE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_revoke_guarantees
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_REVOKE_GUARANTEES_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_RELEASE_NATION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			OR = {
+				NOT = { original_tag = ENG }
+			}
+			OR = {
+				NOT = { has_dlc = "La Resistance" }
+				NOT = { original_tag = SPR }
+			}
+			AND = {
+				NOT = { original_tag = ROM }
+				NOT = { original_tag = YUG }
+			}
+			NOT = { original_tag = SOV }
+		}
+		always = yes
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			original_tag = ENG
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_NOT_BRITAIN_TOOLTIP
+			NOT = { FROM = { tag = MLT } }
+			NOT = { FROM = { tag = CYP } }
+			NOT = { FROM = { tag = PAL } }
+			NOT = { FROM = { tag = ISR } }
+			NOT = { FROM = { tag = JOR } }
+			NOT = {
+				AND = {
+					FROM = { tag = EGY }
+					is_ironman = no
+				}
+			}
+			NOT = { FROM = { tag = KUW } }
+			NOT = { FROM = { tag = QAT } }
+			NOT = { FROM = { tag = UAE } }
+			NOT = { FROM = { tag = BLZ } }
+			NOT = { FROM = { tag = BAH } }
+			NOT = { FROM = { tag = JAM } }
+			NOT = { FROM = { tag = TRI } }
+			NOT = { FROM = { tag = BAS } }
+			NOT = { FROM = { tag = GYA } }
+			NOT = { FROM = { tag = SRL } }
+			NOT = { FROM = { tag = MLD } }
+			NOT = { FROM = { tag = FIJ } }
+			NOT = { FROM = { tag = BRM } }
+			NOT = { FROM = { tag = SUD } }
+			NOT = { FROM = { tag = SOM } }
+			NOT = { FROM = { tag = UGA } }
+			NOT = { FROM = { tag = KEN } }
+			NOT = { FROM = { tag = TZN } }
+			NOT = { FROM = { tag = ZAM } }
+			NOT = { FROM = { tag = MLW } }
+			NOT = { FROM = { tag = ZIM } }
+			NOT = { FROM = { tag = BOT } }
+			NOT = { FROM = { tag = NGA } }
+			NOT = { FROM = { tag = GHA } }
+			NOT = { FROM = { tag = SIE } }
+			NOT = { FROM = { tag = GAM } }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			original_tag = YUG
+			NOT = { has_completed_focus = YUG_reunite_the_kingdom }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_NOT_YUGOSLAVIA_TOOLTIP
+			NOT = { FROM = { tag = SER } }
+			NOT = { FROM = { tag = SLV } }
+			NOT = { FROM = { tag = CRO } }
+			NOT = { FROM = { tag = MNT } }
+			NOT = { FROM = { tag = KOS } }
+			NOT = { FROM = { tag = BOS } }
+			NOT = { FROM = { tag = HRZ } }
+			NOT = { FROM = { tag = MAC } }
+			NOT = { FROM = { tag = TRA } }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			OR = {
+				original_tag = ROM
+				original_tag = HUN
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_NOT_TRANSYLVANIA_TOOLTIP
+			NOT = { FROM = { tag = TRA } }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			FROM = { tag = DNZ }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_POLAND_DANZIG_TOOLTIP
+			NOT = { FROM = { tag = DNZ } }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			OR = {
+				FROM = { original_tag = DON }
+				FROM = { original_tag = KUB }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_COSSACK_TOOLTIP
+			NOT = {
+				FROM = { tag = DON }
+				FROM = { tag = KUB }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			OR = {
+				original_tag = POL
+				original_tag = GER
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_POLAND_KASHUBIA_TOOLTIP
+			NOT = { FROM = { tag = KSH } }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			OR = {
+				original_tag = POL
+				original_tag = GER
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_POLAND_SILESIA_TOOLTIP
+			NOT = { FROM = { tag = SIL } }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = {
+					rule = allow_release_nations
+					option = FREE
+				}
+				has_game_rule = {
+					rule = allow_release_nations
+					option = PEACE_ONLY
+				}
+			}
+			original_tag = ITA
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_NOT_ITALY_TOOLTIP
+			NOT = { FROM = { tag = YUG } }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			has_dlc = "La Resistance"
+			original_tag = SPR
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_SPAIN_TOOLTIP
+			has_global_flag = scw_over
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			has_dlc = "La Resistance"
+			original_tag = SPR
+			has_completed_focus = SPR_masters_of_our_own_fate
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_ANARCHIST_SPAIN_TOOLTIP
+			NOT = { original_tag = SPR }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			original_tag = SOV
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP
+			has_completed_focus = SOV_autonomous_soviet_republics
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = PEACE_ONLY
+			}
+			NOT = { original_tag = ENG }
+			OR = {
+				NOT = { has_dlc = "La Resistance" }
+				NOT = { original_tag = SPR }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_PEACE_ONLY_TOOLTIP
+			has_war = no
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = PEACE_ONLY
+			}
+			original_tag = ENG
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_PEACE_ONLY_TOOLTIP
+			has_war = no
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_NOT_BRITAIN_TOOLTIP
+			NOT = { FROM = { tag = MLT } }
+			NOT = { FROM = { tag = CYP } }
+			NOT = { FROM = { tag = PAL } }
+			NOT = { FROM = { tag = ISR } }
+			NOT = { FROM = { tag = JOR } }
+			NOT = { FROM = { tag = EGY } }
+			NOT = { FROM = { tag = KUW } }
+			NOT = { FROM = { tag = QAT } }
+			NOT = { FROM = { tag = UAE } }
+			NOT = { FROM = { tag = BLZ } }
+			NOT = { FROM = { tag = BAH } }
+			NOT = { FROM = { tag = JAM } }
+			NOT = { FROM = { tag = TRI } }
+			NOT = { FROM = { tag = BAS } }
+			NOT = { FROM = { tag = GYA } }
+			NOT = { FROM = { tag = SRL } }
+			NOT = { FROM = { tag = MLD } }
+			NOT = { FROM = { tag = FIJ } }
+			NOT = { FROM = { tag = BRM } }
+			NOT = { FROM = { tag = SUD } }
+			NOT = { FROM = { tag = SOM } }
+			NOT = { FROM = { tag = UGA } }
+			NOT = { FROM = { tag = KEN } }
+			NOT = { FROM = { tag = TZN } }
+			NOT = { FROM = { tag = ZAM } }
+			NOT = { FROM = { tag = MLW } }
+			NOT = { FROM = { tag = ZIM } }
+			NOT = { FROM = { tag = BOT } }
+			NOT = { FROM = { tag = NGA } }
+			NOT = { FROM = { tag = GHA } }
+			NOT = { FROM = { tag = SIE } }
+			NOT = { FROM = { tag = GAM } }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = PEACE_ONLY
+			}
+			has_dlc = "La Resistance"
+			original_tag = SPR
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_PEACE_ONLY_TOOLTIP
+			has_war = no
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_SPAIN_TOOLTIP
+			has_global_flag = scw_over
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = PEACE_ONLY
+			}
+			original_tag = SOV
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_PEACE_ONLY_TOOLTIP
+			has_war = no
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP
+			has_completed_focus = SOV_autonomous_soviet_republics
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = FREE
+			}
+			has_dlc = "Battle for the Bosporus"
+			OR = {
+				original_tag = TUR
+				original_tag = SYR
+				original_tag = PER
+				original_tag = IRQ
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_KURDISTAN_TOOLTIP
+			NOT = { FROM = { tag = KUR } }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_release_nations
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_RELEASE_NATIONS_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+DIPLOMACY_MILACC_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = FREE
+			}
+		}
+		hidden_trigger = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				FROM = {
+					has_idea = VIC_depowered_government
+				}
+				AND = {
+					FROM = {
+						is_subject_of = VIC
+						VIC = { has_idea = VIC_depowered_government }
+					}
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = FREE
+			}
+		}
+		hidden_trigger = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = from }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = VIC_depowered_government
+				AND = {
+					is_subject_of = VIC
+					VIC = { has_idea = VIC_depowered_government }
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_OFFER_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_REVOKE_OFFER_MILACC_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			tag = IRQ
+			has_idea = IRQ_anglo_iraq_treaty
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ANGLO_IRAQ_TREATY_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_AIR_BASE_ACCESS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = FREE
+			}
+		}
+		hidden_trigger = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			FROM = {
+				capital_scope = {
+					set_temp_variable = { tmp_from_capital_id = THIS }
+				}
+			}
+			capital_scope = { # Berlin -> Tokyo = 14300
+				meta_trigger = {
+					text = {
+						distance_to = {
+							value > 6000
+							target = [FROM_CAPITAL_ID]
+						}
+					}
+					FROM_CAPITAL_ID = "[?tmp_from_capital_id.GetID]"
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_AIR_BASE_ACCESS_TOO_FAR_AWAY_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_OFFER_AIR_BASE_ACCESS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = FREE
+			}
+		}
+		hidden_trigger = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_air_base_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			FROM = {
+				capital_scope = {
+					set_temp_variable = { tmp_from_capital_id = THIS }
+				}
+			}
+			capital_scope = { # Berlin -> Tokyo = 14300
+				meta_trigger = {
+					text = {
+						distance_to = {
+							value > 10000
+							target = [FROM_CAPITAL_ID]
+						}
+					}
+					FROM_CAPITAL_ID = "[?tmp_from_capital_id.GetID]"
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_OFFER_AIR_BASE_ACCESS_TOO_FAR_AWAY_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_DOCKING_RIGHTS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				FROM = {
+					has_idea = VIC_depowered_government
+				}
+				AND = {
+					FROM = {
+						is_subject_of = VIC
+						VIC = { has_idea = VIC_depowered_government }
+					}
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_DOCKING_RIGHTS_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_access
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_MILITARY_ACCESS_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_idea = neutrality_idea
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_REQUEST_MILITARY_ACCESS_NEUTRALITY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = VIC_depowered_government
+				AND = {
+					is_subject_of = VIC
+					VIC = { has_idea = VIC_depowered_government }
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_OFFER_DOCKING_RIGHTS_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = LIMITED
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					tag = ENG
+				}
+				FROM = {
+					original_tag = FRA
+					has_focus_tree = free_french_focus
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_FREE_FRANCE_RECIEVE_LENDLEASE
+				FROM = {
+					has_completed_focus = FRA_french_national_committee
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				original_tag = FRA
+				has_focus_tree = free_french_focus
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_FREE_FRANCE_SEND_LENDLEASE
+				always = no
+			}
+		}
+		else_if = {
+			limit = {
+				original_tag = FRA
+				OR = {
+					has_idea = FRA_disjointed_government
+					has_idea = FRA_disjointed_government_2
+					has_idea = FRA_disjointed_government_3
+					has_idea = FRA_disjointed_government_bloc_path
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_FRANCE_SEND_LENDLEASE
+				always = no
+			}
+		}
+		else = {
+			always = yes #handled by game logic, see above
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = SAME_FACTION
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_SAME_FACTION_TT
+			is_in_faction_with = FROM
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			has_idea = SPA_equipment_and_export_bans
+		}
+		always = no
+	}
+}
+DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = LIMITED
+			}
+		}
+		if = {
+			limit = {
+				is_in_faction = yes
+			}
+			OR = {
+				FROM = {
+					is_subject_of = ROOT
+				}
+				FROM = {
+					is_in_faction_with = ROOT
+				}
+				FROM = {
+					is_major = yes
+				}
+				FROM = {
+					any_enemy_country = { has_war_with = ROOT }
+				}
+			}
+		}
+		else = {
+			always = yes #handled by game logic, see above
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = SAME_FACTION
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_SAME_FACTION_TT
+			is_in_faction_with = FROM
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_lend_lease
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEND_LEASE_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				tag = FRA
+				OR = {
+					has_idea = FRA_disjointed_government
+					has_idea = FRA_disjointed_government_2
+					has_idea = FRA_disjointed_government_3
+					has_idea = FRA_disjointed_government_bloc_path
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_FRANCE_REQUEST_LENDLEASE
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_focus_tree = free_french_focus
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_FREE_FRANCE_REQUEST_LENDLEASE
+			always = no
+		}
+	}
+}
+DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_licensing
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_licensing
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LICENSING_SAME_IDEOLOGY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_licensing
+				option = SAME_FACTION
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LICENSING_SAME_FACTION_TT
+			is_in_faction_with = FROM
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_licensing
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LICENSING_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
+	#if = {
+	#	limit = {
+	#		has_idea = IRQ_anglo_iraq_treaty
+	#	}
+	#	custom_trigger_tooltip = {
+	#		tooltip = RULE_ANGLO_IRAQ_TREATY_TT
+	#		always = no
+	#	}
+	#}
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = ALWAYS_FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = LIMITED
+			}
+		}
+		if = {
+			limit = {
+				is_major = yes
+			}
+			OR = {
+				threat > 0.2
+				AND = {
+					has_civil_war = no
+					any_enemy_country = {
+						is_major = yes
+					}
+				}
+			}
+		}
+		else = {
+			OR = {
+				threat > 0.2
+				AND = {
+					has_civil_war = no
+					has_war = yes
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FREE_25
+			}
+		}
+		threat>0.24
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FREE_50
+			}
+		}
+		threat>0.49
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FREE_75
+			}
+		}
+		threat>0.74
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FREE_100
+			}
+		}
+		threat>0.99
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FOCUSES_ONLY
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_WARGOALS_BLOCKED_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FOCUSES_ONLY_UNTIL_38
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_38_DESC
+			date > 1938.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FOCUSES_ONLY_UNTIL_39
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_39_DESC
+			date > 1939.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_wargoals
+				option = FOCUSES_ONLY_UNTIL_40
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_40_DESC
+			date > 1940.1.1
+		}
+	}
+}
+DIPLOMACY_BOOST_PARTY_POPULARITY_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_party_boosting
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_party_boosting
+				option = AI_ONLY
+			}
+			FROM = { is_ai = no }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_BOOST_PARTY_AI_ONLY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_party_boosting
+				option = PLAYER_ONLY
+			}
+			FROM = { is_ai = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_BOOST_PARTY_PLAYER_ONLY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_party_boosting
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_BOOST_PARTY_BLOCKED_TT
+			always = no
+		}
+	}
+}
+DIPLOMACY_STAGE_COUP_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_coups
+				option = FREE
+			}
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_coups
+				option = AI_ONLY
+			}
+			FROM = { is_ai = no }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_COUP_AI_ONLY_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_coups
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_COUP_BLOCKED_TT
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_JOIN_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_idea = internal_conflict
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_JOIN_FACTION_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_leave_faction
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEAVE_FACTION_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+ DIPLOMACY_ASSUME_FACTION_LEADERSHIP_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_take_over_faction
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ASSUME_LEADERSHIP_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+DIPLOMACY_KICK_FROM_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_kick_faction
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_KICK_FROM_FACTION_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+}
+DIPLOMACY_IMPROVERELATION_ENABLE_TRIGGER = {
+	# Japan cannot buy the West's goodwill with diplomats: what the United States, Britain, the Netherlands and France
+	# think of Japan moves only with what the army does and with the focuses of the political tree (the embargo hangs on it).
+	if = {
+		limit = {
+			original_tag = JAP
+			FROM = {
+				OR = {
+					original_tag = USA
+					original_tag = ENG
+					original_tag = HOL
+					original_tag = FRA
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_JAP_IMPROVE_RELATIONS_USA_BLOCKED_TT
+			always = no
+		}
+	}
+	# Nor China's: it is the armies on the continent, not the Foreign Ministry, that make Japan's China policy.
+	if = {
+		limit = {
+			original_tag = JAP
+			FROM = { original_tag = CHI }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_JAP_IMPROVE_RELATIONS_CHI_BLOCKED_TT
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_opinion	= {
+					target = ROOT
+					value < -75
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_IS_EMBARGOED
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_NAVAL_BLOCKADE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			is_major = no
+		}
+		OR = {
+			FROM = {
+				naval_strength_ratio = {
+					tag = ROOT
+					ratio < 0.6
+				}
+			}
+			is_in_faction = yes
+		}
+	}
+	NOT = { is_subject_of = FROM }
+	NOT = { FROM = { is_in_faction_with = ROOT } }
+}
+
+DIPLOMACY_EMBARGO_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			is_in_faction = no
+			#any_owned_state = {
+			#	is_core_of = ROOT
+			#	OR = {
+			#		any_neighbor_state = {
+			#			controller = { is_in_faction_with = FROM }
+			#		}
+			#		any_neighbor_state = {
+			#			controller = { is_subject_of = FROM }
+			#		}
+			#		any_neighbor_state = {
+			#			controller = { tag = FROM }
+			#		}
+			#	}
+			#}
+		}
+		#custom_trigger_tooltip = {
+		#	tooltip = RULE_IS_AT_RISK_OF_INVASION
+		#	always = no
+		#}
+		FROM = {
+			strength_ratio = {
+				tag = ROOT
+				ratio < 0.6
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_war_with = FROM
+			}
+		}
+		NOT = {
+			FROM = {
+				any_enemy_country = {
+					has_war_with = ROOT
+				}
+			}
+		}
+	}
+}
+
+DIPLOMACY_ACCEPT_VOLUNTEERS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			FROM = {
+				check_variable = {
+					var = modifier@cant_accept_volunteers
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = cant_accept_volunteers_tt
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_volunteers
+				option = ALWAYS_FREE
+			}
+		}
+		if = {
+			limit = {
+				NOT = { tag = SPC }
+				FROM = {
+					tag = SPC
+					has_completed_focus = SPR_regional_defense_council_of_aragon
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_NOT_ANARCHISTS_TT
+				NOT = { FROM = { tag = SPC } }
+			}
+		}
+		else = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_volunteers
+				option = LIMITED
+			}
+		}
+		if = { #No Japanese volunteers
+			limit = {
+				FROM = { tag = JAP }
+			}
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = RULE_VOLUNTEERS_JAP_MILITARISM_TT
+					FROM = {
+						OR = {
+							has_idea = JAP_militarism
+							has_idea = JAP_militarism_shogunate
+							has_idea = JAP_militarism_showa
+							is_subject_of = JAP
+						}
+					}
+				}
+			}
+		}
+		if = { #No Chinese volunteers
+			limit = {
+				NOT = { original_tag = SOV }
+				FROM = { is_literally_china = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_ONE_CHINA_POLICY_TT
+				FROM = {
+					OR = {
+						has_completed_focus = PRC_one_china_policy
+						has_completed_focus = CHI_one_china_policy
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { tag = SPC }
+				FROM = {
+					tag = SPC
+					has_completed_focus = SPR_regional_defense_council_of_aragon
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_NOT_ANARCHISTS_TT
+				NOT = { FROM = { tag = SPC } }
+			}
+		}
+		if = {
+			limit = {
+				has_dlc = "La Resistance"
+				tag = POR
+				FROM = { original_tag = SPR }
+				NOT = { has_global_flag = scw_over }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_PORTUGAL_SCW_TT
+				NOT = {
+					AND = {
+						has_completed_focus = POR_support_the_spanish_republic
+						FROM = { NOT = { tag = SPD } }
+					}
+				}
+				NOT = {
+					AND = {
+						has_completed_focus = POR_support_the_spanish_nationalists
+						FROM = { NOT = { tag = SPA } }
+					}
+				}
+				NOT = {
+					AND = {
+						has_completed_focus = POR_support_a_spanish_monarchy_in_the_war
+						FROM = { NOT = { tag = SPB } }
+					}
+				}
+			}
+		}
+		#if = { #Soviet no volunteers if stalin
+		#	limit = {
+		#		original_tag = SOV
+		#		has_government = communism
+		#		OR = {
+		#			has_idea = trotskyite_plot
+		#			has_idea = trotskyite_plot_nsb
+		#			has_idea = trotskyite_plot_purged
+		#			has_idea = trotskyite_plot_purged_2
+		#			has_completed_focus = SOV_socialism_in_one_country
+		#		}
+		#	}
+		#	custom_trigger_tooltip = {
+		#		tooltip = RULE_VOLUNTEERS_SOV_SOCIALISM_IN_ONE_COUNTRY_TT
+		#		NOT = {
+		#			has_idea = trotskyite_plot
+		#			has_idea = trotskyite_plot_nsb
+		#			has_idea = trotskyite_plot_purged
+		#			has_idea = trotskyite_plot_purged_2
+		#			has_completed_focus = SOV_socialism_in_one_country
+		#		}
+		#	}
+		#}
+		if = { #Soviet volunteers to China (Communist Soviet -> Only to the supported China)
+			limit = {
+				original_tag = SOV
+				has_government = communism
+				FROM = { is_literally_china = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_CHINA_SUPPORT_CHOSEN_ONE_TT
+				OR = {
+					has_completed_focus = SOV_the_gobi_gambit
+					has_completed_focus = SOV_two_red_flags
+					has_completed_focus = SOV_operation_zet
+				}
+				OR = {
+					AND = {
+						has_completed_focus = SOV_the_gobi_gambit
+						JAP = { has_war_with = CHI }
+						FROM = { tag = SIK }
+					}
+					AND = {
+						has_completed_focus = SOV_two_red_flags
+						JAP = { has_war_with = CHI }
+						FROM = { tag = PRC }
+					}
+					AND = {
+						has_completed_focus = SOV_operation_zet
+						JAP = { has_war_with = CHI }
+						FROM = { tag = CHI }
+					}
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to China (other ideologies -> Only to one China)
+			limit = {
+				original_tag = SOV
+				NOT = { has_government = communism }
+				FROM = { is_literally_china = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_CHINA_ONLY_ONE_TT
+				NOT = {
+					any_other_country = {
+						is_literally_china = yes
+						NOT = { tag = FROM }
+						has_country_flag = SOV_russian_volunteers_in_china_flag
+					}
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to Spain (Commie & Democr) (no POUM) (with No Step Back)
+			limit = {
+				has_dlc = "No Step Back"
+				original_tag = SOV
+				OR = {
+					has_government = communism
+					has_government = democratic
+				}
+				FROM = { original_tag = SPR }
+				OR = {
+					NOT = { has_completed_focus = SOV_covert_support_for_spanish_poum }
+					AND = {
+						has_completed_focus = SOV_covert_support_for_spanish_poum
+						NOT = { has_global_flag = SPR_anarchist_uprising_flag }
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_SCW_TT
+				NOT = {
+					OR = {
+						AND = {
+							has_dlc = "La Resistance"
+							FROM = { NOT = { tag = SPD } }
+						}
+						AND = {
+							NOT = { has_dlc = "La Resistance" }
+							FROM = {
+								NOT = { has_government = communism }
+								NOT = { has_government = democratic }
+							}
+						}
+					}
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to Spain (Commie) (supporting POUM -> POUM split happened -> Stalin in charge) (with No Step Back)
+			limit = {
+				has_dlc = "No Step Back"
+				has_dlc = "La Resistance"
+				original_tag = SOV
+				has_government = communism
+				FROM = { original_tag = SPR }
+				has_completed_focus = SOV_covert_support_for_spanish_poum
+				NOT = { has_completed_focus = SOV_coup_detat }
+				has_global_flag = SPR_anarchist_uprising_flag
+				SPC = { has_completed_focus = SPR_the_anti_fascist_workers_revolution }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_SCW_COVERT_POUM_TT
+				NOT = {
+					FROM = { NOT = { tag = SPD } }
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to Spain (Commie) (supporting POUM -> POUM split happened -> Right Oppo in charge) (with No Step Back)
+			limit = {
+				has_dlc = "No Step Back"
+				has_dlc = "La Resistance"
+				original_tag = SOV
+				has_government = communism
+				FROM = { original_tag = SPR }
+				has_completed_focus = SOV_covert_support_for_spanish_poum
+				has_completed_focus = SOV_coup_detat
+				has_global_flag = SPR_anarchist_uprising_flag
+				SPC = { has_completed_focus = SPR_the_anti_fascist_workers_revolution }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_SCW_POUM_TT
+				NOT = {
+					AND = {
+						country_exists = SPC
+						FROM = { NOT = { tag = SPC } }
+					}
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to Spain (Commie & Democr) (without No Step Back)
+			limit = {
+				NOT = { has_dlc = "No Step Back" }
+				original_tag = SOV
+				OR = {
+					has_government = communism
+					has_government = democratic
+				}
+				FROM = { original_tag = SPR }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_SCW_TT
+				NOT = {
+					OR = {
+						AND = {
+							has_dlc = "La Resistance"
+							FROM = { NOT = { tag = SPD } }
+						}
+						AND = {
+							NOT = { has_dlc = "La Resistance" }
+							FROM = {
+								NOT = { has_government = communism }
+								NOT = { has_government = democratic }
+							}
+						}
+					}
+
+				}
+			}
+		}
+		else_if = { #Soviet volunteers to Spain (Exiles)
+			limit = {
+				original_tag = SOV
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+				FROM = { original_tag = SPR }
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_SOVIET_EXILES_SCW_TT
+				NOT = {
+					OR = {
+						AND = {
+							has_dlc = "La Resistance"
+							FROM = { NOT = { tag = SPA } }
+							FROM = { NOT = { tag = SPB } }
+						}
+						AND = {
+							NOT = { has_dlc = "La Resistance" }
+							FROM = {
+								NOT = { has_government = fascism }
+								NOT = { has_government = neutrality }
+							}
+						}
+					}
+
+				}
+			}
+		}
+		else = {
+			always = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_volunteers
+				option = SAME_IDEOLOGY
+			}
+			NOT = { has_government = FROM }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_VOLUNTEERS_SAME_IDEOLOGY_TT
+			always = no
+		}
+		if = {
+			limit = {
+				NOT = { tag = SPC }
+				FROM = {
+					tag = SPC
+					has_completed_focus = SPR_regional_defense_council_of_aragon
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = RULE_VOLUNTEERS_NOT_ANARCHISTS_TT
+				NOT = { FROM = { tag = SPC } }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_volunteers
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_VOLUNTEERS_BLOCKED_TT
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_SEND_EXP_FORCE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			original_tag = FRA
+			OR = {
+				has_idea = FRA_disjointed_government
+				has_idea = FRA_disjointed_government_2
+				has_idea = FRA_disjointed_government_3
+				has_idea = FRA_disjointed_government_bloc_path
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_FRANCE_SEND_EXPED
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_GIVESTATECONTROL_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			original_tag = GER
+			FROM = {
+				OR = {
+					tag = RPO
+					tag = RBE
+					tag = RHO
+					tag = RFR
+					tag = RDE
+					tag = RSW
+					tag = RNO
+					tag = RFI
+					tag = RBL
+					tag = RUK
+					tag = RSO
+					tag = RTU
+					tag = RSI
+					tag = REN
+					tag = RIT
+					tag = RCZ
+					tag = RIR
+					tag = RKA
+					tag = RBU
+					tag = RAT
+					tag = RSE
+					tag = RUA
+					tag = RTK
+					tag = RSP
+					tag = RPT
+					tag = RPE
+					tag = RMO
+					tag = RSE
+					tag = RCA
+					tag = RPZ
+					tag = RAM
+					tag = RMI
+					tag = ROS
+					tag = RGR
+					tag = RBA
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_CANNOT_GIVE_STATES
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				tag = RPO
+				tag = RBE
+				tag = RHO
+				tag = RFR
+				tag = RDE
+				tag = RSW
+				tag = RNO
+				tag = RFI
+				tag = RBL
+				tag = RUK
+				tag = RSO
+				tag = RTU
+				tag = RSI
+				tag = REN
+				tag = RIT
+				tag = RCZ
+				tag = RIR
+				tag = RKA
+				tag = RBU
+				tag = RAT
+				tag = RSE
+				tag = RUA
+				tag = RTK
+				tag = RSP
+				tag = RPT
+				tag = RPE
+				tag = RMO
+				tag = RSE
+				tag = RCA
+				tag = RPZ
+				tag = RAM
+				tag = RMI
+				tag = ROS
+				tag = RGR
+				tag = RBA
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_CANNOT_GIVE_STATES
+			always = no
+		}
+	}
+}
+
+DIPLOMACY_ASKSTATECONTROL_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			OR = {
+				tag = RPO
+				tag = RBE
+				tag = RHO
+				tag = RFR
+				tag = RDE
+				tag = RSW
+				tag = RNO
+				tag = RFI
+				tag = RBL
+				tag = RUK
+				tag = RSO
+				tag = RTU
+				tag = RSI
+				tag = REN
+				tag = RIT
+				tag = RCZ
+				tag = RIR
+				tag = RKA
+				tag = RBU
+				tag = RAT
+				tag = RSE
+				tag = RUA
+				tag = RTK
+				tag = RSP
+				tag = RPT
+				tag = RPE
+				tag = RMO
+				tag = RSE
+				tag = RCA
+				tag = RPZ
+				tag = RAM
+				tag = RMI
+				tag = ROS
+				tag = RGR
+				tag = RBA
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_CANNOT_GIVE_STATES
+			always = no
+		}
+	}
+}
+
+
+game_weight_can_add_fascist = {
+	GER = {
+		AND = {
+			OR = {
+				check_variable = { fascist_game_weight < democratic_game_weight }
+				check_variable = { fascist_game_weight = democratic_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { fascist_game_weight < unaligned_game_weight }
+				check_variable = { fascist_game_weight = unaligned_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { fascist_game_weight < communist_game_weight }
+				check_variable = { fascist_game_weight = communist_game_weight }
+			}
+		}
+	}
+}
+
+game_weight_can_add_democratic = {
+	GER = {
+		AND = {
+			OR = {
+				check_variable = { democratic_game_weight < fascist_game_weight }
+				check_variable = { democratic_game_weight = fascist_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { democratic_game_weight < unaligned_game_weight }
+				check_variable = { democratic_game_weight = unaligned_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { democratic_game_weight < communist_game_weight }
+				check_variable = { democratic_game_weight = communist_game_weight }
+			}
+		}
+	}
+}
+
+game_weight_can_add_unaligned = {
+	GER = {
+		AND = {
+			OR = {
+				check_variable = { unaligned_game_weight < fascist_game_weight }
+				check_variable = { unaligned_game_weight = fascist_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { unaligned_game_weight < democratic_game_weight }
+				check_variable = { unaligned_game_weight = democratic_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { unaligned_game_weight < communist_game_weight }
+				check_variable = { unaligned_game_weight = communist_game_weight }
+			}
+		}
+	}
+}
+
+game_weight_can_add_communist = {
+	GER = {
+		AND = {
+			OR = {
+				check_variable = { communist_game_weight < fascist_game_weight }
+				check_variable = { communist_game_weight = fascist_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { communist_game_weight < democratic_game_weight }
+				check_variable = { communist_game_weight = democratic_game_weight }
+			}
+		}
+		AND = {
+			OR = {
+				check_variable = { communist_game_weight < unaligned_game_weight }
+				check_variable = { communist_game_weight = unaligned_game_weight }
+			}
+		}
+	}
+}

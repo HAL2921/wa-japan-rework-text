@@ -1,0 +1,88 @@
+﻿capital = 459
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+recruit_character = ALG_ahmend_bella
+recruit_character = ALG_ar
+recruit_character = ALG_acr
+recruit_character = ALG_mt
+recruit_character = ALG_stc
+recruit_character = ALG_aa2
+recruit_character = ALG_acgs
+recruit_character = ALG_ncm
+recruit_character = ALG_nccr
+recruit_character = ALG_coi
+recruit_character = ALG_democratic_guy
+recruit_character = ALG_acd2
+recruit_character = ALG_acas
+recruit_character = ALG_communist_guy
+recruit_character = ALG_ncs
+recruit_character = ALG_awt
+recruit_character = ALG_pot
+recruit_character = ALG_fascist_guy
+recruit_character = ALG_ai2
+recruit_character = ALG_nt
+recruit_character = ALG_aco2
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_society_1
+	free_trade
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_opinion_modifier = { target = ITA modifier = lon_embargo }
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 55
+	fascism = 0
+	communism = 5
+	neutrality = 40
+}
+
+641 = {
+	start_resistance = no
+	set_compliance = 90
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+635 = {
+	start_resistance = no
+	set_compliance = 90
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+734 = {
+	start_resistance = no
+	set_compliance = 90
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}
