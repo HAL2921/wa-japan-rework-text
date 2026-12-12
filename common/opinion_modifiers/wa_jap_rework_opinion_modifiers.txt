@@ -1,0 +1,9 @@
+opinion_modifiers = {
+	JAP_geac_amity_opinion = {
+		value = 20
+	}
+	JAP_ai_avoid_european_trade = {
+		trade = yes
+		value = -500
+	}
+}

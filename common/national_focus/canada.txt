@@ -1,0 +1,6335 @@
+#!gfx:interface\afo_focuses.gfx
+focus_tree = {
+	id = canadian_focus
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 10
+			tag = CAN
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1500 }
+
+	############################
+	##### INDUSTRY SECTION #####
+	############################
+
+	focus = {
+		id = CAN_monetarist_recovery
+		mutually_exclusive = { focus = CAN_keynesian_recovery }
+		icon = GFX_goal_generic_monetarist_recovery
+		x = 1
+		y = 0
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_2 = yes
+			276 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_government_relief_works
+		icon = GFX_goal_generic_loans
+		prerequisite = { focus = CAN_monetarist_recovery }
+		x = 0
+		y = 1
+		relative_position_id = CAN_monetarist_recovery
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_2 = yes
+			add_timed_idea = {
+				idea = government_relief_works
+				days = 1095
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_keynesian_recovery
+		mutually_exclusive = { focus =  CAN_monetarist_recovery }
+		icon = GFX_goal_generic_keynesian_economics
+		x = 5
+		y = 0
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			add_ideas = USA_keynesian_economics
+		}
+	}
+
+	focus = {
+		id = CAN_national_housing_act
+		icon = GFX_goal_generic_housing
+		prerequisite = { focus = CAN_keynesian_recovery }
+		x = 0
+		y = 1
+		relative_position_id = CAN_keynesian_recovery
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			276 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			1005 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			1006 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_reciprocal_trade_agreement
+		icon = GFX_goal_CAN_reciprocal_trade_agreement
+		x = 3
+		y = 1
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			OR = {
+				NOT = { has_government = democratic }
+				NOT = { country_exists = USA }
+				has_war_with = USA
+			}
+		}
+
+		completion_reward = {
+			USA = { country_event = { id = can_armor.805 } }
+			effect_tooltip = {
+				add_ideas = CAN_reciprocal_trade_agreement_treaty
+				economy_fatigue_level_down_2 = yes
+				USA = {
+					add_ideas = USA_reciprocal_trade_agreement_treaty
+					economy_fatigue_level_down_1 = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_lower_tariffs
+		icon = GFX_goal_generic_lower_interest_rates
+		prerequisite = { focus = CAN_reciprocal_trade_agreement }
+		x = 0
+		y = 1
+		relative_position_id = CAN_reciprocal_trade_agreement
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = free_trade }
+					NOT = {
+						ENG = {
+							has_completed_focus = ENG_new_imperial_parliament
+						}
+					}
+				}
+				add_ideas = free_trade
+			}
+			else = {
+				add_political_power = 150
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_expand_the_rtc
+		icon = GFX_goal_CAN_expand_the_rtc
+		prerequisite = { focus = CAN_government_relief_works focus = CAN_national_housing_act }
+		x = 0
+		y = 1
+		relative_position_id = CAN_government_relief_works
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			NOT = { has_idea = royal_twenty_centres }
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = royal_twenty_centres
+				add_idea = royal_twenty_centres2
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_abolish_the_rtc
+		icon = GFX_goal_CAN_abolish_the_rtc
+		prerequisite = { focus = CAN_government_relief_works focus = CAN_national_housing_act }
+		x = 0
+		y = 1
+		relative_position_id = CAN_national_housing_act
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 276
+		}
+
+		bypass = {
+			NOT = { has_idea = royal_twenty_centres }
+			NOT = { has_idea = royal_twenty_centres2 }
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = royal_twenty_centres
+				}
+				remove_ideas = royal_twenty_centres
+				economy_fatigue_level_up_2 = yes
+			}
+			if = {
+				limit = {
+					has_idea = royal_twenty_centres2
+				}
+				remove_ideas = royal_twenty_centres2
+				economy_fatigue_level_up_5 = yes
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_rowell_sirois_commission
+		icon = GFX_goal_CAN_rowell_sirois_commission
+		prerequisite = { focus = CAN_lower_tariffs }
+		prerequisite = { focus = CAN_expand_the_rtc focus = CAN_abolish_the_rtc }
+		x = 0
+		y = 1
+		relative_position_id = CAN_lower_tariffs
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 120
+			hidden_effect = {
+				country_event = { id = can_armor.808 days = 1095 }
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_canada_pacific_railway
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = CAN_rowell_sirois_commission }
+		x = -3
+		y = 1
+		relative_position_id = CAN_rowell_sirois_commission
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+			controls_state = 473
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			build_railway = {
+				path = { 3010 6754 1347 7761 1737 7853 1858 1408 }
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_eastern_electrification
+		icon = GFX_goal_generic_roads
+		prerequisite = { focus = CAN_canada_pacific_railway }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canada_pacific_railway
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 473
+		}
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				473 = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				740 = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1}
+				}
+			}
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_2 = yes
+			464 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					province = 7361
+					level = 2
+					instant_build = yes
+				}
+			}
+			465 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			466 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			971 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			682 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_turner_valley_oilfield
+		icon = GFX_goal_generic_synthetic_oil
+		prerequisite = { focus = CAN_eastern_electrification }
+		x = 0
+		y = 1
+		relative_position_id = CAN_eastern_electrification
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			470 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_fortiy_the_western_coast
+		icon = GFX_goal_CAN_fortiy_the_western_coast
+		prerequisite = { focus = CAN_canada_pacific_railway }
+		x = -2
+		y = 1
+		relative_position_id = CAN_canada_pacific_railway
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 473
+			controls_state = 740
+			controls_state = 922
+		}
+
+		completion_reward = {
+			473 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 4
+					province = 1408
+					instant_build = yes
+				}
+			}
+			740 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 7259
+					instant_build = yes
+				}
+			}
+			922 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 10548
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_canadian_austerity
+		icon = GFX_goal_ENG_british_austerity
+		prerequisite = { focus = CAN_rowell_sirois_commission }
+		x = 0
+		y = 1
+		relative_position_id = CAN_rowell_sirois_commission
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            swap_ideas = {
+				remove_idea = CAN_great_depression_1
+				add_idea = CAN_great_depression_2
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_nationalize_the_national_railway
+		icon = GFX_goal_CAN_nationalize_the_national_railway
+		prerequisite = { focus = CAN_canadian_austerity }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canadian_austerity
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment
+				amount = 100
+				producer = CAN
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_diversify_our_farmland
+		icon = GFX_goal_generic_agrarian_reform
+		prerequisite = { focus = CAN_nationalize_the_national_railway }
+		x = 0
+		y = 1
+		relative_position_id = CAN_nationalize_the_national_railway
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = diversified_farmland
+			1005 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_maritime_colonial_railway
+		icon = GFX_goal_generic_railroads
+		prerequisite = { focus = CAN_rowell_sirois_commission }
+		x = 3
+		y = 1
+		relative_position_id = CAN_rowell_sirois_commission
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 465
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			build_railway = {
+				path = { 7433 1284 12291 4362 7379 4432 1424 7304 7644 7361 }
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_western_electrification
+		icon = GFX_goal_generic_roads
+		prerequisite = { focus = CAN_maritime_colonial_railway }
+		x = 0
+		y = 1
+		relative_position_id = CAN_maritime_colonial_railway
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 465
+		}
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				465 = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1}
+				}
+			}
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_2 = yes
+			740 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			473 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					province = 1408
+					level = 2
+					instant_build = yes
+				}
+			}
+			470 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			469 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_new_gold_fields
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		prerequisite = { focus = CAN_western_electrification }
+		x = 0
+		y = 1
+		relative_position_id = CAN_western_electrification
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = CAN_empty_gold_reserves
+		}
+	}
+
+	focus = {
+		id = CAN_fortiy_the_gulf_of_lawrence
+		icon = GFX_goal_CAN_fortiy_the_gulf_of_lawrence
+		prerequisite = { focus = CAN_maritime_colonial_railway }
+		x = 2
+		y = 1
+		relative_position_id = CAN_maritime_colonial_railway
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 466
+			controls_state = 464
+		}
+
+		completion_reward = {
+			466 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 7810
+					instant_build = yes
+				}
+			}
+			464 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 4430
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 4
+					province = 7361
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_end_of_the_great_depression
+		icon = GFX_goal_generic_assembly
+		prerequisite = { focus = CAN_turner_valley_oilfield }
+		prerequisite = { focus = CAN_diversify_our_farmland }
+		prerequisite = { focus = CAN_new_gold_fields }
+		x = 0
+		y = 1
+		relative_position_id = CAN_diversify_our_farmland
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = less_than_10_economy_fatigue
+					check_variable = { economic_fatigue < 10 }
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = CAN_great_depression_1
+				}
+				remove_ideas = CAN_great_depression_1
+			}
+			else = {
+				remove_ideas = CAN_great_depression_2
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_joint_resources_and_production_board
+		icon = GFX_goal_CAN_joint_resources_and_production_board
+		prerequisite = { focus = CAN_end_of_the_great_depression }
+		x = 0
+		y = 1
+		relative_position_id = CAN_end_of_the_great_depression
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				has_idea = war_economy
+				has_idea = tot_economic_mobilisation
+				has_idea = over_mobilisation
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_joint_resources_and_production_board
+				bonus = 1.5
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				name = CAN_joint_resources_and_production_board
+				bonus = 1.5
+				uses = 2
+				category = excavation_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_imperial_oil
+		icon = GFX_goal_CAN_imperial_oil
+		prerequisite = { focus = CAN_joint_resources_and_production_board }
+		x = -2
+		y = 1
+		relative_position_id = CAN_joint_resources_and_production_board
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+			controls_state = 471
+			controls_state = 472
+			controls_state = 683
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			470 = {
+				add_resource = {
+					type = oil
+					amount = 4
+				}
+			}
+			471 = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+			472 = {
+				add_resource = {
+					type = oil
+					amount = 12
+				}
+			}
+			683 = {
+				add_resource = {
+					type = oil
+					amount = 9
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_russel_steelworks
+		icon = GFX_goal_CAN_russel_steelworks
+		prerequisite = { focus = CAN_imperial_oil }
+		x = 0
+		y = 1
+		relative_position_id = CAN_imperial_oil
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			470 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = steel_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_supply_the_empire
+		icon = GFX_goal_CAN_supply_the_empire
+		prerequisite = { focus = CAN_joint_resources_and_production_board }
+		x = 0
+		y = 1
+		relative_position_id = CAN_joint_resources_and_production_board
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_supply_the_empire
+				bonus = 0.5
+				uses = 3
+				technology = excavation1
+				technology = excavation2
+				technology = excavation3
+				technology = excavation4
+				technology = excavation5
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_mine_the_shield
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = CAN_supply_the_empire }
+		x = 0
+		y = 1
+		relative_position_id = CAN_supply_the_empire
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			471 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = iron
+						amount = 25
+					}
+				}
+			}
+			472 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = iron
+						amount = 20
+					}
+					add_resource = {
+						type = tungsten
+						amount = 37
+					}
+				}
+			}
+			683 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = chromium
+						amount = 7
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_inco
+		icon = GFX_goal_CAN_inco
+		prerequisite = { focus = CAN_joint_resources_and_production_board }
+		x = 2
+		y = 1
+		relative_position_id = CAN_joint_resources_and_production_board
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 682
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			682 = {
+				add_resource = {
+					type = chromium
+					amount = 45
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_aluminium_company_of_canada
+		icon = GFX_goal_CAN_aluminium_company_of_canada
+		prerequisite = { focus = CAN_inco }
+		x = 0
+		y = 1
+		relative_position_id = CAN_inco
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 971
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			country_event = { id = can_armor.809 }
+		}
+	}
+
+	############################
+	#### CROWN CORPORATIONS ####
+	############################
+
+	focus = {
+		id = CAN_crown_corporations
+		icon = GFX_goal_CAN_crown_corporations
+		x = 9
+		y = 0
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_c_d_howe
+			add_tech_bonus = {
+				name = CAN_crown_corporations
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_trans_canadian_airlines
+		icon = GFX_goal_CAN_trans_canadian_airlines
+		prerequisite = { focus = CAN_crown_corporations }
+		x = -2
+		y = 1
+		relative_position_id = CAN_crown_corporations
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_tech = eng_transport_plane_1 }
+				}
+				set_technology = { eng_transport_plane_1 = 1 }
+			}
+			682 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = { type = eng_transport_plane_equipment_1 amount = 50 producer = CAN }
+		}
+	}
+
+	focus = {
+		id = CAN_canadian_commercial_corporation
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = CAN_trans_canadian_airlines }
+		x = 0
+		y = 1
+		relative_position_id = CAN_trans_canadian_airlines
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_3 = yes
+			1005 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_expand_the_bc_ferries
+		icon = GFX_focus_generic_merchant_fleet
+		prerequisite = { focus = CAN_canadian_commercial_corporation }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canadian_commercial_corporation
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+            add_equipment_to_stockpile = {
+                type = convoy_1
+                amount = 30
+                producer = ROOT
+            }
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_nationalize_the_bank_of_canada
+		icon = GFX_goal_CAN_bank_of_canada
+		prerequisite = { focus = CAN_crown_corporations }
+		x = 0
+		y = 1
+		relative_position_id = CAN_crown_corporations
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = crown_corporations
+		}
+	}
+
+	focus = {
+		id = CAN_polymer_corporation
+		icon = GFX_goal_generic_rubber_contracts
+		prerequisite = { focus = CAN_nationalize_the_bank_of_canada }
+		x = 0
+		y = 1
+		relative_position_id = CAN_nationalize_the_bank_of_canada
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 276
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = {
+						has_tech = synth_oil_experiments
+					}
+				}
+				set_technology = { synth_oil_experiments = 1 }
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_polymer_corporation
+					bonus = 0.5
+					uses = 1
+					category = synth_resources
+				}
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = unlock_resource_concern
+			show_ideas_tooltip = polymer_corporation
+		}
+	}
+
+	focus = {
+		id = CAN_establish_the_bdc
+		icon = GFX_goal_CAN_establish_the_bdc
+		prerequisite = { focus = CAN_polymer_corporation }
+		x = 0
+		y = 1
+		relative_position_id = CAN_polymer_corporation
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = no
+			date > 1943.1.1
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = crown_corporations_2 }
+				}
+				swap_ideas = {
+					remove_idea = crown_corporations
+					add_idea = crown_corporations_3
+				}
+			}
+			if = {
+				limit = {
+					has_idea = crown_corporations_2
+				}
+				swap_ideas = {
+					remove_idea = crown_corporations_2
+					add_idea = crown_corporations_4
+				}
+			}
+			economy_fatigue_level_down_2 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_canadian_broadcasting_corporation
+		icon = GFX_goal_CAN_canadian_broadcasting_corporation
+		prerequisite = { focus = CAN_crown_corporations }
+		x = 2
+		y = 1
+		relative_position_id = CAN_crown_corporations
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = CAN_cbc
+			economy_fatigue_level_down_5 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_expand_provincial_corporations
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = CAN_nationalize_the_bank_of_canada }
+		prerequisite = { focus = CAN_canadian_broadcasting_corporation }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canadian_broadcasting_corporation
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CAN_canada_lands_company
+		icon = GFX_goal_CAN_canada_lands_company
+		prerequisite = { focus = CAN_expand_provincial_corporations }
+		x = 0
+		y = 1
+		relative_position_id = CAN_expand_provincial_corporations
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = crown_corporations_3 }
+				}
+				swap_ideas = {
+					remove_idea = crown_corporations
+					add_idea = crown_corporations_2
+				}
+			}
+			if = {
+				limit = {
+					has_idea = crown_corporations_3
+				}
+				swap_ideas = {
+					remove_idea = crown_corporations_3
+					add_idea = crown_corporations_4
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_form_the_cmhc
+		icon = GFX_goal_generic_urbanization
+		prerequisite = { focus = CAN_expand_the_bc_ferries }
+		prerequisite = { focus = CAN_establish_the_bdc }
+		prerequisite = { focus = CAN_canada_lands_company }
+		x = 0
+		y = 1
+		relative_position_id = CAN_establish_the_bdc
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = crown_corporations_4
+				add_idea = crown_corporations_5
+			}
+		}
+	}
+
+	############################
+	#### GO WITH UK SECTION ####
+	############################
+
+	focus = {
+		id = CAN_king_in_council
+		icon = GFX_goal_CAN_king_in_council
+		mutually_exclusive = { focus = CAN_patriation }
+		x = 17
+		y = 0
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = CAN_king_in_council_tt
+		}
+	}
+
+	############################
+	#### LEAVE COMMONWEALTH ####
+	############################
+
+	focus = {
+		id = CAN_patriation
+		icon = GFX_goal_tfv_sever_ties_with_uk
+		mutually_exclusive = { focus = CAN_king_in_council }
+		x = 22
+		y = 0
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				OR = {
+					communism > 0.15
+					fascism > 0.15
+					}
+				factor = 2.5
+			}
+		}
+
+		available = {
+			always = no #Remove later
+			#NOT = { has_country_flag = britain_enforced_our_loyalty }
+		}
+
+		bypass = {
+
+		}
+
+
+		search_filters = { FOCUS_FILTER_TFV_AUTONOMY }
+
+		completion_reward = {
+			custom_effect_tooltip = focus_tree_coming_in_99 #Remove later
+			#add_ideas = CAN_patriation
+			#ENG = {
+			#	add_opinion_modifier = { target = CAN modifier = CAN_patriation_mod }
+			#}
+			#hidden_effect = {
+			#	news_event = { id = news.251 hours = 3 }
+			#}
+		}
+	}
+
+	focus = {
+		id = CAN_the_padlock_law
+		icon = GFX_focus_focus_fra_fascist_threat
+		prerequisite = { focus = CAN_king_in_council }
+		x = 0
+		y = 1
+		relative_position_id = CAN_king_in_council
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				popularity = -0.2
+				ideology = fascism
+			}
+			add_popularity = {
+				popularity = -0.2
+				ideology = communism
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_support_appeasment
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = CAN_the_padlock_law }
+		x = -2
+		y = 1
+		relative_position_id = CAN_the_padlock_law
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			ENG = { has_completed_focus = ENG_maintaining_the_balance_of_power }
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CAN_strengthen_the_commonwealth_ties
+		icon = GFX_goal_tfv_strengthen_commonwealth_ties
+		prerequisite = { focus = CAN_support_appeasment }
+		x = -2
+		y = 1
+		relative_position_id = CAN_support_appeasment
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			ENG = { has_government = ROOT }
+			is_in_tech_sharing_group = commonwealth_research
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			modify_tech_sharing_bonus = {
+				id = commonwealth_research
+				bonus = 0.10
+			}
+			RAJ = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CAN_strengthen_the_commonwealth_ties
+				}
+			}
+			AST = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CAN_strengthen_the_commonwealth_ties
+				}
+			}
+			NZL = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CAN_strengthen_the_commonwealth_ties
+				}
+			}
+			SAF = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CAN_strengthen_the_commonwealth_ties
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_union_with_newfoundland_and_labrador
+		icon = GFX_goal_CAN_union_with_newfoundland_and_labrador
+		prerequisite = { focus = CAN_strengthen_the_commonwealth_ties }
+		x = 0
+		y = 1
+		relative_position_id = CAN_strengthen_the_commonwealth_ties
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject = no
+			331 = {
+				CONTROLLER = {
+					NOT = { tag = ROOT }
+					is_in_faction_with = ROOT
+				}
+			}
+			332 = {
+				CONTROLLER = {
+					NOT = { tag = ROOT }
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			331 = { add_core_of = CAN }
+			332 = { add_core_of = CAN }
+			if = {
+				limit = {
+					332 = {
+						CONTROLLER = {
+							tag = UKO
+						}
+					}
+				}
+				ENG = { country_event = { id = can_armor.802 } }
+			}
+			else = {
+				332 = {
+					CONTROLLER = {
+						country_event = { id = can_armor.802 }
+					}
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_pledges_to_the_empire
+		icon = GFX_goal_CAN_pledges_to_the_empire
+		prerequisite = { focus = CAN_the_padlock_law }
+		x = 2
+		y = 1
+		relative_position_id = CAN_the_padlock_law
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			ENG = { has_completed_focus = ENG_maintaining_the_balance_of_power }
+		}
+
+		bypass = {
+			NOT = { is_subject_of = ENG }
+		}
+
+		completion_reward = {
+			add_war_support = 0.15
+		}
+	}
+
+	focus = {
+		id = CAN_the_plan
+		icon = GFX_goal_CAN_the_plan
+		prerequisite = { focus = CAN_pledges_to_the_empire }
+		x = 2
+		y = 1
+		relative_position_id = CAN_pledges_to_the_empire
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject_of = ENG
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				has_tech = eng_fighter_ad_tech_2
+			}
+			else = {
+				has_tech = eng_fighter_2
+			}
+			ENG = { controls_State = 128 }
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_fighter_100 = yes
+			ENG = {
+				WA_add_mastery_fighter_100 = yes
+			}
+			custom_effect_tooltip = CAN_the_plan_tt
+			hidden_effect = {
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					ENG = {
+						load_oob = "ENG_the_plan_bba"
+					}
+				}
+				else = {
+					ENG = {
+						load_oob = "ENG_the_plan"
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_britains_factory
+		icon = GFX_goal_generic_building_slots
+		prerequisite = { focus = CAN_the_plan }
+		x = 0
+		y = 1
+		relative_position_id = CAN_the_plan
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject_of = ENG
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			1006 = {
+				add_extra_state_shared_building_slots = 5
+			}
+			1005 = {
+				add_extra_state_shared_building_slots = 5
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 5
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_limited_rearmament
+		icon = GFX_goal_generic_rearmament
+		prerequisite = { focus = CAN_the_padlock_law }
+		x = 0
+		y = 2
+		relative_position_id = CAN_the_padlock_law
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			threat > 0.15
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			remove_ideas = ten_year_rule
+			if = {
+				limit = {
+					has_idea = civilian_economy
+					NOT = {
+						ENG = {
+							has_completed_focus = ENG_new_imperial_parliament
+						}
+					}
+				}
+				add_ideas = low_economic_mobilisation
+				add_ideas = light_propaganda_effort
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_shadow_factories
+		icon = GFX_goal_ENG_shadow_factories
+		prerequisite = { focus = CAN_limited_rearmament }
+		x = -2
+		y = 2
+		relative_position_id = CAN_limited_rearmament
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CAN_shadow_scheme_focus_tt
+			add_ideas = shadow_scheme_focus
+		}
+	}
+
+	focus = {
+		id = CAN_wartime_prices_and_trade_board
+		icon = GFX_goal_CAN_wartime_prices_and_trade_board
+		prerequisite = { focus = CAN_limited_rearmament }
+		x = 0
+		y = 2
+		relative_position_id = CAN_limited_rearmament
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = CAN_wartime_prices_and_trade_board
+			custom_effect_tooltip = available_economic_policy
+			show_ideas_tooltip = partial_economic_mobilisation
+		}
+	}
+
+	focus = {
+		id = CAN_war_measures_act
+		icon = GFX_goal_CAN_war_measures_act
+		prerequisite = { focus = CAN_limited_rearmament }
+		x = 2
+		y = 2
+		relative_position_id = CAN_limited_rearmament
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = available_economic_policy
+			show_ideas_tooltip = partial_economic_mobilisation
+			if = {
+				limit = { has_template = "District Militia" }
+				set_division_template_lock = {
+					division_template = "District Militia"
+					is_locked = no
+				}
+				delete_units = {
+					division_template = "District Militia"
+					disband = yes
+				}
+			}
+			if = {
+				limit = { has_template = "Cavalry Militia" }
+				set_division_template_lock = {
+					division_template = "Cavalry Militia"
+					is_locked = no
+				}
+				delete_units = {
+					division_template = "Cavalry Militia"
+					disband = yes
+				}
+			}
+		}
+	}
+
+	############################
+	#### WAR PREP SECTION ######
+	############################
+
+	focus = {
+		id = CAN_alberta_coal_towns
+		icon = GFX_goal_generic_quarry
+		prerequisite = { focus = CAN_western_electrification }
+		prerequisite = { focus = CAN_shadow_factories }
+		x = -6
+		y = 1
+		relative_position_id = CAN_shadow_factories
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 470
+		}
+
+		completion_reward = {
+			470 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			470 = {
+				add_resource = {
+					type = coal
+					amount = 34
+				}
+			}
+			469 = {
+				add_resource = {
+					type = coal
+					amount = 22
+				}
+			}
+			473 = {
+				add_resource = {
+					type = iron
+					amount = 13
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_national_steel_car
+		icon = GFX_goal_generic_civilian_economy_large
+		prerequisite = { focus = CAN_alberta_coal_towns }
+		x = 0
+		y = 1
+		relative_position_id = CAN_alberta_coal_towns
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 276
+			controls_state = 1006
+			controls_state = 464
+		}
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				276 = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = yes
+					}
+				}
+				464 = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = yes
+					}
+				}
+				1006 = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = yes
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			economy_fatigue_level_down_2 = yes
+			276 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			1006 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			464 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_unemployment_insurance
+		icon = GFX_goal_generic_contract_ratify
+		prerequisite = { focus = CAN_national_steel_car }
+		x = 0
+		y = 1
+		relative_position_id = CAN_national_steel_car
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CAN_family_allowance_act
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CAN_unemployment_insurance }
+		x = 0
+		y = 1
+		relative_position_id = CAN_unemployment_insurance
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			economy_fatigue_level_down_5 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_defense_research_grants
+		icon = GFX_goal_generic_research_2
+		prerequisite = { focus = CAN_shadow_factories }
+		x = -3
+		y = 1
+		relative_position_id = CAN_shadow_factories
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_research_slot = 2
+		}
+	}
+
+	focus = {
+		id = CAN_department_of_munitions_and_supply
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = CAN_shadow_factories }
+		prerequisite = { focus = CAN_wartime_prices_and_trade_board }
+		x = -3
+		y = 1
+		relative_position_id = CAN_wartime_prices_and_trade_board
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_department_of_munitions_and_supply
+				bonus = 1.0
+				uses = 3
+				category = industry
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_gm_of_canada_organization
+				show_mio_tooltip = CAN_small_arms_limited_organization
+				show_mio_tooltip = CAN_sorel_industries_organization
+				mio:CAN_gm_of_canada_organization = {
+					add_mio_funds = 2700
+				}
+				mio:CAN_small_arms_limited_organization = {
+					add_mio_funds = 2700
+				}
+				mio:CAN_sorel_industries_organization = {
+					add_mio_funds = 2700
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = small_arms_limited
+				show_ideas_tooltip = sorel_industries
+			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_ian_a_mackenzie
+		}
+	}
+
+	focus = {
+		id = CAN_revive_the_research_council_of_alberta
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = CAN_shadow_factories }
+		prerequisite = { focus = CAN_wartime_prices_and_trade_board }
+		x = -1
+		y = 1
+		relative_position_id = CAN_wartime_prices_and_trade_board
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CAN_national_resources_mobilization_act
+		icon = GFX_goal_generic_build_army_commonwealth
+		prerequisite = { focus = CAN_war_measures_act }
+		x = 1
+		y = 1
+		relative_position_id = CAN_wartime_prices_and_trade_board
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				threat > 0.75
+				has_war_with = USA
+				FRA = { has_capitulated = yes }
+				ITA = { has_capitulated = yes }
+				JAP = { has_capitulated = yes }
+				GER = { has_capitulated = yes }
+				SOV = { has_capitulated = yes }
+				ENG = { has_capitulated = yes }
+				has_global_flag = ENG_fall_of_the_uk
+				surrender_progress > 0
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			remove_ideas = CAN_peace_keeping_force
+			add_ideas = limited_conscription
+		}
+	}
+
+	focus = {
+		id = CAN_defence_of_canada_regulations
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = CAN_wartime_prices_and_trade_board }
+		prerequisite = { focus = CAN_war_measures_act }
+		x = 3
+		y = 1
+		relative_position_id = CAN_wartime_prices_and_trade_board
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_government = democratic }
+				add_ideas = CAN_defence_of_canada_regulations_democratic
+			}
+			if = {
+				limit = { has_government = communism }
+				add_ideas = CAN_defence_of_canada_regulations_communism
+			}
+			if = {
+				limit = { has_government = fascism }
+				add_ideas = CAN_defence_of_canada_regulations_fascism
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_CWAC
+		icon = GFX_goal_ENG_womens_land_army
+		prerequisite = { focus = CAN_wartime_prices_and_trade_board }
+		prerequisite = { focus = CAN_war_measures_act }
+		x = 5
+		y = 1
+		relative_position_id = CAN_wartime_prices_and_trade_board
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+			OR = {
+				has_idea = women_in_the_workforce
+				has_idea = women_in_the_army
+				has_idea = women_in_the_frontlines
+			}
+		}
+
+		completion_reward = {
+            if = {
+                limit = {
+                    OR = {
+						has_idea = women_at_home
+						has_idea = women_in_the_workplace
+					}
+                }
+                add_ideas = women_in_the_workforce
+            }
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_retool_angus_shops
+		icon = GFX_goal_generic_build_tanks
+		prerequisite = { focus = CAN_defense_research_grants }
+		prerequisite = { focus = CAN_department_of_munitions_and_supply }
+		x = 1
+		y = 1
+		relative_position_id = CAN_defense_research_grants
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            custom_effect_tooltip = CAN_retool_angus_shops_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        has_idea = dominion_foundries
+                    }
+                    swap_ideas = {
+                        remove_idea = dominion_foundries
+                        add_idea = dominion_foundries_2
+                    }
+                }
+                if = {
+                    limit = {
+                        has_idea = montreal_locomotive_works
+                    }
+                    swap_ideas = {
+                        remove_idea = montreal_locomotive_works
+                        add_idea = montreal_locomotive_works_2
+                    }
+                }
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_john_inglis_and_company
+		icon = GFX_goal_CAN_john_inglis_and_company
+		prerequisite = { focus = CAN_retool_angus_shops }
+		x = 0
+		y = 1
+		relative_position_id = CAN_retool_angus_shops
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 276
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_inglis_company_organization
+				mio:CAN_inglis_company_organization = {
+					add_mio_funds = 2700
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = john_inglis_company
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_ottawa_assembly
+		icon = GFX_goal_generic_civilian_economy_massive
+		prerequisite = { focus = CAN_dominion_arsenals }
+		prerequisite = { focus = CAN_john_inglis_and_company }
+		x = 0
+		y = 1
+		relative_position_id = CAN_john_inglis_and_company
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = industrial_complex
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_issue_new_weapon_contracts
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = CAN_defense_research_grants }
+		prerequisite = { focus = CAN_department_of_munitions_and_supply }
+		x = 1
+		y = 1
+		relative_position_id = CAN_department_of_munitions_and_supply
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            add_tech_bonus = {
+                name = CAN_issue_new_weapon_contracts
+                bonus = 0.5
+                uses = 3
+                category = infantry_weapons
+                category = heavy_infantry_weapons
+            }
+		}
+	}
+
+	focus = {
+		id = CAN_dominion_arsenals
+		icon = GFX_goal_generic_military_economy_medium
+		prerequisite = { focus = CAN_issue_new_weapon_contracts }
+		x = 0
+		y = 1
+		relative_position_id = CAN_issue_new_weapon_contracts
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 1006 }
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = arms_factory
+					level = 6
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_lindsay_arsenal
+		icon = GFX_goal_generic_military_economy_large
+		prerequisite = { focus = CAN_expand_the_canadian_wheat_board }
+		prerequisite = { focus = CAN_dominion_arsenals }
+		x = 0
+		y = 1
+		relative_position_id = CAN_dominion_arsenals
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 276 }
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = {
+					type = arms_factory
+					level = 8
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_bits_and_pieces_program
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = CAN_department_of_munitions_and_supply }
+		prerequisite = { focus = CAN_national_resources_mobilization_act }
+		x = 3
+		y = 1
+		relative_position_id = CAN_department_of_munitions_and_supply
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_ideas = CAN_bits_and_pieces_program
+		}
+	}
+
+	focus = {
+		id = CAN_expand_the_canadian_wheat_board
+		icon = GFX_goal_generic_agriculture
+		prerequisite = { focus = CAN_bits_and_pieces_program }
+		x = 0
+		y = 1
+		relative_position_id = CAN_bits_and_pieces_program
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_completed_focus = CAN_diversify_our_farmland
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            swap_ideas = {
+				remove_idea = diversified_farmland
+				add_idea = diversified_farmland_2
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_fortify_cape_spear
+		icon = GFX_goal_CAN_fortify_cape_spear
+		prerequisite = { focus = CAN_expand_the_canadian_wheat_board }
+		x = 0
+		y = 1
+		relative_position_id = CAN_expand_the_canadian_wheat_board
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				331 = {
+					CONTROLLER = {
+						is_in_faction_with = ROOT
+					}
+				}
+				331 = {
+					CONTROLLER = {
+						tag = ROOT
+					}
+				}
+			}
+			has_tech = improved_decimetric_radar
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			331 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 5
+					province = 12505
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 7788
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 12698
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 12505
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = radar_station
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_permanent_joint_defense_board
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = CAN_defence_of_canada_regulations }
+		x = -1
+		y = 1
+		relative_position_id = CAN_defence_of_canada_regulations
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = yes
+			OR = {
+				threat > 0.5
+				FRA = { has_capitulated = yes }
+				ITA = { has_capitulated = yes }
+				JAP = { has_capitulated = yes }
+				GER = { has_capitulated = yes }
+				SOV = { has_capitulated = yes }
+				ENG = { has_capitulated = yes }
+				has_global_flag = ENG_fall_of_the_uk
+			}
+			NOT = {
+				has_war_with = USA
+				is_justifying_wargoal_against = USA
+				has_wargoal_against = USA
+				has_war_together_with = USA
+			}
+			USA = { has_government = ROOT }
+			NOT = { has_country_flag = britain_enforced_our_loyalty }
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = yes
+
+		completion_reward = {
+			USA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CAN_permanent_joint_defense_board
+				}
+			}
+			add_opinion_modifier = {
+				target = USA
+				modifier = CAN_permanent_joint_defense_board
+			}
+			custom_effect_tooltip = CAN_permanent_joint_defense_board_tt
+		}
+	}
+
+	focus = {
+		id = CAN_commit_to_the_war
+		icon = GFX_goal_CAN_commit_to_the_war
+		prerequisite = { focus = CAN_bits_and_pieces_program }
+		prerequisite = { focus = CAN_permanent_joint_defense_board }
+		x = 0
+		y = 1
+		relative_position_id = CAN_permanent_joint_defense_board
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_timed_idea = { idea = military_contracts days = 730 }
+			military_contracts_effect = yes
+			add_ideas = CAN_commit_to_the_war
+			custom_effect_tooltip = available_interior_minister
+			show_ideas_tooltip = CAN_norman_alexander_mcLarty
+		}
+	}
+
+	focus = {
+		id = CAN_if_day
+		icon = GFX_goal_CAN_if_day
+		prerequisite = { focus = CAN_commit_to_the_war }
+		prerequisite = { focus = CAN_hydra }
+		x = 0
+		y = 1
+		relative_position_id = CAN_commit_to_the_war
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.2
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_leo_richer_lafleche
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_camp_x
+		icon = GFX_focus_generic_secret_service_agency
+		prerequisite = { focus = CAN_defence_of_canada_regulations }
+		x = 1
+		y = 1
+		relative_position_id = CAN_defence_of_canada_regulations
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = yes
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_intelligence_agency = no
+				}
+				create_intelligence_agency = yes
+			}
+			upgrade_intelligence_agency = upgrade_passive_defense
+			upgrade_intelligence_agency = upgrade_passive_defense
+		}
+	}
+
+	focus = {
+		id = CAN_hydra
+		icon = GFX_goal_GER_integration_of_enigma
+		prerequisite = { focus = CAN_camp_x }
+		x = 0
+		y = 1
+		relative_position_id = CAN_camp_x
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_dlc = "La Resistance" }
+				}
+				add_tech_bonus = {
+					name = CAN_camp_x
+					bonus = 0.5
+					uses = 1
+					category = encryption_tech
+					category = decryption_tech
+				}
+			}
+			else = {
+				hidden_effect = {
+					set_technology = { lar_decryption_bonus_tech = 1 }
+				}
+				custom_effect_tooltip = lar_decryption_bonus_tt
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_montreal_labratory_collaboration
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = CAN_hydra }
+		x = 0
+		y = 1
+		relative_position_id = CAN_hydra
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_in_faction_with = USA
+			USA = {
+				OR = {
+					is_special_project_being_researched = sp:sp_nuclear_reactor
+					is_special_project_completed = sp:sp_nuclear_reactor
+				}
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = montreal_lab
+			if = {
+				limit = {
+					OR = {
+						is_in_faction_with = ENG
+						is_subject_of = ENG
+						AND = {
+							ENG = { has_government = ROOT }
+							NOT = { has_war_with = ENG }
+						}
+					}
+				}
+				ENG = {
+					country_event = { id = can_armor.813 }
+					sp:sp_nuclear_reactor = {
+						add_project_progress_ratio = constant:sp_progress.gain.low
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						is_in_faction_with = USA
+						is_subject_of = USA
+						AND = {
+							USA = { has_government = ROOT }
+							NOT = { has_war_with = USA }
+						}
+					}
+				}
+				USA = {
+					country_event = { id = can_armor.813 }
+					sp:sp_nuclear_reactor = {
+						add_project_progress_ratio = constant:sp_progress.gain.low
+					}
+				}
+			}
+			economy_fatigue_level_up_2 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_long_branch_arsenal
+		icon = GFX_goal_generic_military_economy_massive
+		prerequisite = { focus = CAN_ottawa_assembly }
+		prerequisite = { focus = CAN_lindsay_arsenal focus = CAN_fortify_cape_spear }
+		x = -2
+		y = 1
+		relative_position_id = CAN_fortify_cape_spear
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 1006 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 276 }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 473 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_compromise_with_quebec
+		icon = GFX_goal_tfv_can_compromise_with_quebec
+		prerequisite = { focus = CAN_if_day focus = CAN_fortify_cape_spear }
+		x = 0
+		y = 1
+		relative_position_id = CAN_fortify_cape_spear
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CAN_conscription_crisis
+				add_idea = CAN_conscription_crisis_mended
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_send_in_the_zombies
+		icon = GFX_focus_SOV_mobilization_plan
+		prerequisite = { focus = CAN_if_day }
+		x = 2
+		y = 1
+		relative_position_id = CAN_fortify_cape_spear
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_ideas = CAN_send_in_the_zombies
+		}
+	}
+
+	focus = {
+		id = CAN_war_fueled_economy
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = CAN_long_branch_arsenal }
+		prerequisite = { focus = CAN_compromise_with_quebec }
+		prerequisite = { focus = CAN_send_in_the_zombies }
+		x = 0
+		y = 1
+		relative_position_id = CAN_compromise_with_quebec
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = {
+						ENG = {
+							has_completed_focus = ENG_new_imperial_parliament
+						}
+					}
+				}
+				add_ideas = war_economy
+			}
+			economy_fatigue_level_down_10 = yes
+		}
+	}
+
+	############################
+	####### ARMY SECTION #######
+	############################
+
+	focus = {
+		id = CAN_army_modernization
+		icon = GFX_goal_CAN_canadian_armed_forces
+		x = 27
+		y = 0
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_75 = yes
+			WA_add_mastery_artillery_75 = yes
+			WA_add_mastery_armour_75 = yes
+			WA_add_land_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_prepare_an_expiditionary_force
+		icon = GFX_goal_generic_build_army_commonwealth
+		prerequisite = { focus = CAN_army_modernization }
+		x = -1
+		y = 1
+		relative_position_id = CAN_army_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				has_manpower > 11800
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CAN_prepare_an_expiditionary_force_tt
+			if = {
+				limit = {
+					is_ai = no
+				}
+				add_manpower = -11800
+			}
+			hidden_effect = {
+				division_template = {
+					name = "Infantry Division"  	# Standard formation for frontline divisions
+					division_names_group = CAN_INF_01
+
+					regiments = {
+						heavy_infantry = { x = 0 y = 0 }
+						heavy_infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+
+						heavy_infantry = { x = 1 y = 0 }
+						heavy_infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+
+						heavy_infantry = { x = 2 y = 0 }
+						heavy_infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+
+						artillery_brigade = { x = 3 y = 0 }
+						artillery_brigade = { x = 3 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						horse_logistics_company = { x = 0 y = 1 }
+
+						recon = { x = 1 y = 0 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						ROOT = { has_full_control_of_state = PREV }
+					}
+					prioritize = { 1005 }
+					create_unit = {
+						division = "name = \"1st Canadian Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.5 start_equipment_factor = 0.05"
+						owner = CAN
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_motorization_of_our_forces
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = CAN_prepare_an_expiditionary_force }
+		x = -1
+		y = 1
+		relative_position_id = CAN_prepare_an_expiditionary_force
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CAN_motorization_of_our_forces_tt
+			add_equipment_to_stockpile = { type = eng_motorized_equipment_1 amount = 100 producer = CAN }
+			hidden_effect = {
+				division_template = {
+					name = "Motorized Infantry Division" 			# Standard mot. infantry
+					division_names_group = CAN_MOT_01
+					priority = 2
+
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+
+						motorized = { x = 2 y = 0 }
+						motorized = { x = 2 y = 1 }
+						motorized = { x = 2 y = 2 }
+
+						motorized_artillery_brigade = { x = 3 y = 0 }
+						motorized_artillery_brigade = { x = 3 y = 1 }
+						motorized_artillery_brigade = { x = 3 y = 2 }
+						motorized_anti_tank_brigade = { x = 3 y = 3 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						field_hospital = { x = 0 y = 1 }
+						motorized_logistics_company = { x = 0 y = 2 }
+
+						mobile_recon = { x = 1 y = 0 }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_establish_the_permanent_active_militia
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = CAN_army_modernization }
+		x = 1
+		y = 1
+		relative_position_id = CAN_army_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			has_war = yes
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = recruiting_reserves
+			add_to_variable = { ROOT.reserves = 10 }
+		}
+	}
+
+	focus = {
+		id = CAN_the_british_standard
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = CAN_establish_the_permanent_active_militia }
+		x = 1
+		y = 1
+		relative_position_id = CAN_establish_the_permanent_active_militia
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			NOT = {
+				is_subject_of = ENG
+			}
+		}
+
+		completion_reward = {
+			army_experience = 50
+			WA_add_mastery_infantry_100 = yes
+			WA_add_mastery_artillery_50 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_the_canadian_army
+		icon = GFX_goal_CAN_the_canadian_army
+		prerequisite = { focus = CAN_the_british_standard }
+		prerequisite = { focus = CAN_motorization_of_our_forces }
+		x = 0
+		y = 3
+		relative_position_id = CAN_army_modernization
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = firepower_induction_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = firepower_induction_spirit
+				set_technology = { firepower_induction_tech = 1 }
+			}
+			custom_effect_tooltip = infantry_modernization_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = infantry_modernization_spirit
+				set_technology = { infantry_modernization_tech = 1 }
+			}
+			WA_add_mastery_infantry_50 = yes
+			WA_add_mastery_artillery_50 = yes
+			random_owned_controlled_state = {
+				prioritize = { 276 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			WA_add_land_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_canadian_infantry_corps
+		icon = GFX_goal_CAN_canadian_infantry_corps
+		prerequisite = { focus = CAN_the_canadian_army }
+		x = -2
+		y = 1
+		relative_position_id = CAN_the_canadian_army
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = available_chief_of_army
+			show_ideas_tooltip = CAN_andrew_mcnaughton
+		}
+	}
+
+	focus = {
+		id = CAN_form_the_veterans_guard
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = CAN_the_canadian_army }
+		x = 0
+		y = 1
+		relative_position_id = CAN_the_canadian_army
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+            custom_effect_tooltip = home_guard_focus_tt
+		}
+	}
+
+	focus = {
+		id = CAN_cmp_truck
+		icon = GFX_focus_generic_truck
+		prerequisite = { focus = CAN_the_canadian_army }
+		x = 2
+		y = 1
+		relative_position_id = CAN_the_canadian_army
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = cmp_truck
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_royal_military_college
+		icon = GFX_goal_generic_general
+		prerequisite = { focus = CAN_form_the_veterans_guard }
+		x = 0
+		y = 1
+		relative_position_id = CAN_form_the_veterans_guard
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			threat > 0.6
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			show_unit_leaders_tooltip = CAN_charles_foulkes
+			show_unit_leaders_tooltip = CAN_guy_simonds
+		}
+	}
+
+	focus = {
+		id = CAN_royal_canadian_artillery_corps
+		icon = GFX_goal_generic_artillery
+		prerequisite = { focus = CAN_royal_military_college }
+		x = -2
+		y = 1
+		relative_position_id = CAN_royal_military_college
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_artillery_100 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_red_deer_training_camp
+		icon = GFX_focus_ETH_peacekeeping_forces
+		prerequisite = { focus = CAN_royal_military_college }
+		x = 0
+		y = 1
+		relative_position_id = CAN_royal_military_college
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_75 = yes
+			WA_add_mastery_artillery_75 = yes
+			WA_add_mastery_armour_75 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_mechanization_effort
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = CAN_royal_military_college }
+		x = 2
+		y = 1
+		relative_position_id = CAN_royal_military_college
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_mechanization_effort
+				bonus = 1.0
+				uses = 1
+				category = cat_mechanized_equipment
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_dominion_foundries_organization
+				mio:CAN_dominion_foundries_organization = {
+					add_mio_funds = 1200
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = dominion_foundries
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_the_walkie_talkie
+		icon = GFX_goal_generic_electronics
+		prerequisite = { focus = CAN_royal_canadian_artillery_corps }
+		prerequisite = { focus = CAN_red_deer_training_camp }
+		x = -3
+		y = 1
+		relative_position_id = CAN_red_deer_training_camp
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_the_walkie_talkie
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = CAN_the_walkie_talkie
+				bonus = 1.0
+				uses = 1
+				category = signal_company_tech
+			}
+			add_tech_bonus = {
+				name = CAN_the_walkie_talkie
+				bonus = 1.0
+				uses = 1
+				technology = tech_headquarters3
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_modernization_of_our_infantry_regiments
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = CAN_the_walkie_talkie }
+		x = 0
+		y = 1
+		relative_position_id = CAN_the_walkie_talkie
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = CAN_revamp_our_support_units
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = CAN_modernization_of_our_infantry_regiments }
+		x = -1
+		y = 1
+		relative_position_id = CAN_modernization_of_our_infantry_regiments
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_100 = yes
+			add_tech_bonus = {
+				name = CAN_revamp_our_support_units
+				bonus = 0.5
+				uses = 3
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_renovate_our_artillery_equipment
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = CAN_modernization_of_our_infantry_regiments }
+		x = 1
+		y = 1
+		relative_position_id = CAN_modernization_of_our_infantry_regiments
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_artillery_100 = yes
+			add_tech_bonus = {
+				name = CAN_renovate_our_artillery_equipment
+				bonus = 0.5
+				uses = 3
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_dig_in_doctrine
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = CAN_revamp_our_support_units }
+		prerequisite = { focus = CAN_renovate_our_artillery_equipment }
+		x = 1
+		y = 1
+		relative_position_id = CAN_revamp_our_support_units
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_infantry_100 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_cold_weather_experts
+		icon = GFX_goal_generic_winter_experts
+		prerequisite = { focus = CAN_red_deer_training_camp }
+		x = 0
+		y = 1
+		relative_position_id = CAN_red_deer_training_camp
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = winter_experts
+		}
+	}
+
+	focus = {
+		id = CAN_independent_command
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = CAN_cold_weather_experts }
+		x = 0
+		y = 1
+		relative_position_id = CAN_cold_weather_experts
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 75
+		}
+	}
+
+	focus = {
+		id = CAN_canadian_chiefs_of_staff
+		icon = GFX_goal_generic_military_academy
+		prerequisite = { focus = CAN_independent_command }
+		x = 0
+		y = 1
+		relative_position_id = CAN_independent_command
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = CAN_general_Staff
+		}
+	}
+
+	focus = {
+		id = CAN_the_black_devils
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CAN_canadian_chiefs_of_staff }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canadian_chiefs_of_staff
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+            custom_effect_tooltip = CAN_the_black_devils_tt
+			hidden_effect = {
+				division_template = {
+					name = "Canadian Marine Division"
+					division_names_group = CAN_MAR_01
+
+					priority = 2
+
+                    regiments = {
+                        marine = { x = 0 y = 0 }
+                        marine = { x = 0 y = 1 }
+                        marine = { x = 0 y = 2 }
+
+                        marine = { x = 1 y = 0 }
+                        marine = { x = 1 y = 1 }
+                        marine = { x = 1 y = 2 }
+                    }
+
+                    support = {
+                        engineer = { x = 0 y = 0 }
+                        recon = { x = 0 y = 1 }
+                        motorized_logistics_company = { x = 0 y = 2 }
+                    }
+				}
+				capital_scope = {
+					create_unit = {
+						division = "name = \"Black Devils\" division_template = \"Canadian Marine Division\" start_experience_factor = 0.8 start_equipment_factor = 0.05"
+						owner = ROOT
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = CAN_the_black_devils
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_1st_canadian_parachute_battalion
+		icon = GFX_focus_generic_paratrooper
+		prerequisite = { focus = CAN_the_black_devils }
+		x = -1
+		y = 1
+		relative_position_id = CAN_the_black_devils
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					has_country_flag = french_technologies_tree_flag
+				}
+				has_tech = fra_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = italian_technologies_tree_flag
+				}
+				has_tech = ita_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = japanese_technologies_tree_flag
+				}
+				has_tech = jap_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = german_technologies_tree_flag
+				}
+				has_tech = ger_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = soviet_technologies_tree_flag
+				}
+				has_tech = sov_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = british_technologies_tree_flag
+				}
+				has_tech = eng_tech_special_forces
+			}
+			else_if = {
+				limit = {
+					has_country_flag = unitedstates_technologies_tree_flag
+				}
+				has_tech = usa_tech_special_forces
+			}
+			else = {
+				has_tech = tech_special_forces
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+            custom_effect_tooltip = CAN_1st_canadian_parachute_battalion_tt
+			hidden_effect = {
+				division_template = {
+					name = "Airborne Division"
+					division_names_group = CAN_PAR_01
+
+					priority = 2
+
+					regiments = {
+						paratrooper = { x = 0 y = 0 }
+						paratrooper = { x = 0 y = 1 }
+						paratrooper = { x = 0 y = 2 }
+
+						paratrooper = { x = 1 y = 0 }
+						paratrooper = { x = 1 y = 1 }
+						paratrooper = { x = 1 y = 2 }
+					}
+
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_the_rocky_mountain_rangers
+		icon = GFX_goal_generic_mountaineers
+		prerequisite = { focus = CAN_the_black_devils }
+		x = 1
+		y = 1
+		relative_position_id = CAN_the_black_devils
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+            custom_effect_tooltip = CAN_the_rocky_mountain_rangers_tt
+			hidden_effect = {
+				division_template = {
+					name = "Canadian Mountaineer Division"
+					priority = 2
+
+					regiments = {
+						mountaineers = { x = 0 y = 0 }
+                        mountaineers = { x = 0 y = 1 }
+                        mountaineers = { x = 0 y = 2 }
+
+                        mountaineers = { x = 1 y = 0 }
+                        mountaineers = { x = 1 y = 1 }
+                        mountaineers = { x = 1 y = 2 }
+
+                        pack_artillery_brigade = { x = 2 y = 0 }
+                        pack_artillery_brigade = { x = 2 y = 1 }
+					}
+					regimental_support = {
+						regimental_anti_tank = { x = 0 y = 0 }
+						regimental_anti_tank = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+                        field_hospital = { x = 0 y = 1 }
+                        motorized_logistics_company = { x = 0 y = 2 }
+                        signal_company = { x = 0 y = 3 }
+
+						recon = { x = 1 y = 0 }
+                        anti_air = { x = 1 y = 1 }
+					}
+
+				}
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Canadian Mountaineer Division\" start_experience_factor = 0.8 start_equipment_factor = 0.05"
+						owner = CAN
+						count = 3
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = CAN_the_rocky_mountain_rangers
+				bonus = 1.0
+				uses = 2
+				category = mountaineers_tech
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_procure_the_valentine_tank
+		icon = GFX_goal_ENG_advancments_in_cruiser_designs
+		prerequisite = { focus = CAN_mechanization_effort }
+		prerequisite = { focus = CAN_red_deer_training_camp }
+		x = 3
+		y = 1
+		relative_position_id = CAN_red_deer_training_camp
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				OR = {
+					has_tech = eng_support_tank_chassis_3
+					ENG = { has_tech = eng_support_tank_chassis_3 }
+				}
+			}
+			else = {
+				OR = {
+					has_tech = eng_support_3
+					ENG = { has_tech = eng_support_3 }
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+					NOT = { has_tech = eng_support_tank_chassis_3 }
+				}
+				set_technology = {
+					eng_support_tank_chassis_3 = 1
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				add_equipment_production = {
+					equipment = {
+						type = tank_eng_medium_chassis_support_11
+						creator = "CAN"
+						version_name = "Valentine Mk III"
+					}
+					requested_factories = 1
+					progress = 0
+					efficiency = 100
+					industrial_manufacturer = mio:CAN_montreal_locomotive_works_organization
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dlc = "No Step Back" }
+					NOT = { has_tech = eng_support_3 }
+				}
+				set_technology = {
+					eng_support_tank_chassis_3 = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dlc = "No Step Back" }
+				}
+				add_equipment_production = {
+					equipment = {
+						type = eng_support_equipment_3
+						creator = "CAN"
+						version_name = "Valentine Mk III"
+					}
+					requested_factories = 1
+					progress = 0
+					efficiency = 100
+					industrial_manufacturer = mio:CAN_montreal_locomotive_works_organization
+				}
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = montreal_locomotive_works
+		}
+	}
+
+	focus = {
+		id = CAN_first_armoured_division
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = CAN_procure_the_valentine_tank }
+		x = 0
+		y = 1
+		relative_position_id = CAN_procure_the_valentine_tank
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			show_unit_leaders_tooltip = CAN_bert_hoffmeister
+			custom_effect_tooltip = CAN_the_valentine_tank_division_tt
+			custom_effect_tooltip = mobile_warfare_drive_spirit_permanent_tt
+			hidden_effect = {
+				add_ideas = mobile_warfare_drive_spirit
+				set_technology = { mobile_warfare_drive_tech = 1 }
+			}
+			#			if = {
+			#				limit = {
+			#					is_ai = no
+			#				}
+			#				hidden_effect = {
+			#					division_template = {
+			#						name = "Armoured Division"
+			#						division_names_group = CAN_ARM_01
+			#						priority = 1
+			#
+			#						regiments = {
+			#							support_armor = { x = 0 y = 0}
+			#							support_armor = { x = 0 y = 1}
+			#							support_armor = { x = 0 y = 2}
+			#
+			#							support_armor = { x = 1 y = 0}
+			#							support_armor = { x = 1 y = 1}
+			#							support_armor = { x = 1 y = 2}
+			#
+			#							motorized_artillery_brigade = { x = 2 y = 0 }
+			#							motorized_artillery_brigade = { x = 2 y = 1 }
+			#							motorized_artillery_brigade = { x = 2 y = 2 }
+			#
+			#							motorized = { x = 3 y = 0 }
+			#							motorized = { x = 3 y = 1 }
+			#							motorized = { x = 3 y = 2 }
+			#						}
+			#
+			#						support = {
+			#							engineer = { x = 0 y = 0 }
+			#							motorized_logistics_company = { x = 0 y = 1 }
+			#							mot_maintenance_company = { x = 0 y = 2 }
+			#							signal_company = { x = 0 y = 3 }
+			#
+			#							mot_recon = { x = 1 y = 0 }
+			#			        		field_hospital = { x = 1 y = 1 }
+			#			        		heavy_artillery = { x = 1 y = 2 }
+			#						}
+			#					}
+			#				}
+			#			}
+		}
+	}
+
+	focus = {
+		id = CAN_the_ram_project
+		icon = GFX_goal_CAN_the_ram_project
+		prerequisite = { focus = CAN_first_armoured_division }
+		x = -1
+		y = 1
+		relative_position_id = CAN_first_armoured_division
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_army_size = {
+				size > 0
+				type = armor
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				add_tech_bonus = {
+					name = CAN_the_ram_project
+					bonus = 0.5
+					uses = 1
+					technology = can_medium_tank_chassis_1
+					technology = can_medium_tank_chassis_2
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_the_ram_project
+					bonus = 0.5
+					uses = 1
+					technology = can_medium_1
+					technology = can_medium_2
+				}
+			}
+			WA_add_mastery_armour_100 = yes
+			WA_add_mastery_armour_100 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_we_have_the_grizzly
+		icon = GFX_focus_chi_mission_to_the_us
+		prerequisite = { focus = CAN_first_armoured_division }
+		x = 1
+		y = 1
+		relative_position_id = CAN_first_armoured_division
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				is_in_faction_with = USA
+				is_subject_of = USA
+			}
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				USA = { has_tech = usa_medium_tank_chassis_3 }
+			}
+			else = {
+				USA = { has_tech = usa_medium_3 }
+			}
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				set_technology = { usa_medium_tank_chassis_3 = 1 }
+			}
+			else = {
+				set_technology = { usa_medium_3 = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_combined_warfare_tactics
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = CAN_the_ram_project focus = CAN_we_have_the_grizzly }
+		x = 1
+		y = 1
+		relative_position_id = CAN_the_ram_project
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			WA_add_mastery_armour_100 = yes
+			WA_add_mastery_armour_100 = yes
+		}
+	}
+
+	############################
+	####### AIR SECTION ########
+	############################
+
+	focus = {
+		id = CAN_reorganize_the_rcaf
+		icon = GFX_goal_generic_build_airforce
+		x = 36
+		y = 0
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			air_experience = 25
+			# set_technology = { dogfighting = 1 }
+            set_sub_doctrine = dogfighting
+			if = {
+				limit = {
+					276 = {
+						free_building_slots = {
+							building = air_base
+							size > 0
+						}
+					}
+				}
+				276 = {
+					add_building_construction = {
+						type = air_base
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_begin_building_the_airforce
+		icon = GFX_goal_CAN_begin_building_the_airforce
+		prerequisite = { focus = CAN_reorganize_the_rcaf }
+		x = 0
+		y = 1
+		relative_position_id = CAN_reorganize_the_rcaf
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = CAN_begin_building_the_airforce
+					bonus = 1.0
+					uses = 1
+					technology = eng_fighter_ad_tech_2
+				}
+				add_tech_bonus = {
+					name = CAN_begin_building_the_airforce
+					bonus = 1.0
+					uses = 1
+					technology = eng_tactical_bomber_ad_tech_2
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_begin_building_the_airforce
+					bonus = 1.0
+					uses = 1
+					technology = eng_fighter_2
+				}
+				add_tech_bonus = {
+					name = CAN_begin_building_the_airforce
+					bonus = 1.0
+					uses = 1
+					technology = eng_tactical_bomber_2
+				}
+			}
+			WA_add_mastery_fighter_50 = yes
+		}
+	}
+
+	###
+
+	#focus = {
+	#	id = CAN_acquire_planes
+	#	icon = GFX_goal_generic_license_planes
+	#	prerequisite = { focus = CAN_begin_building_the_airforce }
+	#	x = 4
+	#	y = 1
+	#	relative_position_id = CAN_begin_building_the_airforce
+#
+	#	cost = 3
+#
+	#	ai_will_do = {
+	#		factor = 1
+	#	}
+#
+	#	available = {
+	#	}
+#
+	#	bypass = {
+	#	}
+#
+	#	cancel_if_invalid = yes
+	#	continue_if_invalid = no
+	#	available_if_capitulated = no
+#
+	#	completion_reward = {
+	#		custom_effect_tooltip = CAN_acquire_planes_tt
+	#	}
+	#}
+
+	focus = {
+		id = CAN_canadian_associated_aircraft
+		icon = GFX_focus_generic_copy_plane_designs
+		prerequisite = { focus = CAN_begin_building_the_airforce }
+		x = -2
+		y = 1
+		relative_position_id = CAN_begin_building_the_airforce
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_canadian_car_foundry_organization
+				show_mio_tooltip = CAN_de_havilland_organization
+				show_mio_tooltip = CAN_bristol_organization
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = canadian_car_foundry
+				show_ideas_tooltip = havilland_canada
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_home_defence
+		icon = GFX_goal_CAN_home_defence
+		prerequisite = { focus = CAN_canadian_associated_aircraft }
+		x = 0
+		y = 1
+		relative_position_id = CAN_canadian_associated_aircraft
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_home_defence
+				bonus = 1.0
+				uses = 1
+				category = cat_heavy_fighter
+			}
+			add_tech_bonus = {
+				name = CAN_home_defence
+				bonus = 1.0
+				uses = 1
+				category = patrol_bomber
+			}
+			add_tech_bonus = {
+				name = CAN_home_defence
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_western_air_command
+		icon = GFX_focus_generic_multi_role_aircraft
+		prerequisite = { focus = CAN_canadian_associated_aircraft }
+		x = -2
+		y = 1
+		relative_position_id = CAN_canadian_associated_aircraft
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_fighter_50 = yes
+			WA_add_mastery_naval_aviation_50 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_west_coast_air_defence
+		icon = GFX_goal_generic_air_defense
+		prerequisite = { focus = CAN_home_defence }
+		prerequisite = { focus = CAN_western_air_command }
+		x = 0
+		y = 1
+		relative_position_id = CAN_western_air_command
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					473 = {
+						anti_air_building < 10
+					}
+				}
+				473 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 4
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					740 = {
+						anti_air_building < 10
+					}
+				}
+				740 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 4
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					473 = {
+						radar_station < 5
+					}
+				}
+				473 = {
+					add_building_construction = {
+						type = radar_station
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					740 = {
+						radar_station < 5
+					}
+				}
+				740 = {
+					add_building_construction = {
+						type = radar_station
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_eastern_air_command
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = CAN_canadian_associated_aircraft }
+		x = 2
+		y = 1
+		relative_position_id = CAN_canadian_associated_aircraft
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_fighter_50 = yes
+			WA_add_mastery_naval_aviation_50 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_east_coast_air_defence
+		icon = GFX_goal_generic_air_defense
+		prerequisite = { focus = CAN_home_defence }
+		prerequisite = { focus = CAN_eastern_air_command }
+		x = 0
+		y = 1
+		relative_position_id = CAN_eastern_air_command
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            if = {
+                limit = {
+                    468 = {
+                        anti_air_building < 10
+                    }
+                }
+                468 = {
+                    add_building_construction = {
+                        type = anti_air_building
+                        level = 4
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    1006 = {
+                        anti_air_building < 10
+                    }
+                }
+                1006 = {
+                    add_building_construction = {
+                        type = anti_air_building
+                        level = 4
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    464 = {
+                        anti_air_building < 10
+                    }
+                }
+                464 = {
+                    add_building_construction = {
+                        type = anti_air_building
+                        level = 4
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    1005 = {
+                        anti_air_building < 10
+                    }
+                }
+                1005 = {
+                    add_building_construction = {
+                        type = anti_air_building
+                        level = 4
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    468 = {
+                        radar_station < 5
+                    }
+                }
+                468 = {
+                    add_building_construction = {
+                        type = radar_station
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    464 = {
+                        radar_station < 5
+                    }
+                }
+                464 = {
+                    add_building_construction = {
+                        type = radar_station
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    331 = {
+                        radar_station < 5
+                    }
+                }
+                331 = {
+                    add_building_construction = {
+                        type = radar_station
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+	}
+
+	###
+
+	focus = {
+		id = CAN_airbase_expansion
+		icon = GFX_goal_generic_airbases
+		prerequisite = { focus = CAN_home_defence }
+		x = 0
+		y = 2
+		relative_position_id = CAN_home_defence
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = fuel_silo
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 276 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1005 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 468 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1006 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 682 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 464 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 466 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 473 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 470 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 740 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 467 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 4
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_training_commonwealth_pilots
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = CAN_airbase_expansion }
+		x = -1
+		y = 1
+		relative_position_id = CAN_airbase_expansion
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = AST
+						tag = NZL
+						tag = RAJ
+						tag = SAF
+					}
+					has_government = democratic
+				}
+				WA_add_mastery_fighter_50 = yes
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_victory_aircraft_limited
+		icon = GFX_goal_generic_air_production
+		prerequisite = { focus = CAN_airbase_expansion }
+		x = 1
+		y = 1
+		relative_position_id = CAN_airbase_expansion
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = { has_aat = yes }
+				mio:CAN_canadian_car_foundry_organization = {
+					has_mio_size > 1
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_victory_aircraft_limited_tt
+					has_deployed_air_force_size = {
+						size > 299
+						type = fighter
+					}
+				}
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 276 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_victory_aircraft_limited_organization
+
+				mio:CAN_de_havilland_organization = {
+					add_mio_funds = 1800
+				}
+				mio:CAN_canadian_car_foundry_organization = {
+					add_mio_funds = 1800
+				}
+				mio:CAN_canadian_car_foundry_organization = {
+					add_mio_funds = 1800
+				}
+				mio:CAN_bristol_organization = {
+					add_mio_funds = 1800
+				}
+				mio:CAN_handley_page_organization = {
+					add_mio_funds = 1800
+				}
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_fund_fairchild_development
+		icon = GFX_goal_CAN_fund_fairchild_development
+		prerequisite = { focus = CAN_begin_building_the_airforce }
+		x = 2
+		y = 1
+		relative_position_id = CAN_begin_building_the_airforce
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_aat = yes
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_fairchild_aircraft_ltd_organization
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = CAN_fairchild_aircraft_ltd
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_we_have_the_hurricane
+		icon = GFX_goal_ENG_continue_the_hurricane
+		prerequisite = { focus = CAN_fund_fairchild_development }
+		x = 0
+		y = 1
+		relative_position_id = CAN_fund_fairchild_development
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+			AND = {
+				NOT = { is_in_faction_with = ENG }
+				NOT = { is_subject_of = ENG }
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = CAN_we_have_the_hurricane
+					bonus = 1.0
+					uses = 1
+					technology = eng_fighter_multirole_ad_tech_1
+				}
+				add_tech_bonus = {
+					name = CAN_we_have_the_hurricane
+					bonus = 0.5
+					uses = 1
+					technology = eng_fighter_multirole_ad_tech_2
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_we_have_the_hurricane
+					bonus = 1.0
+					uses = 1
+					technology = eng_fighter_multirole_1
+				}
+				add_tech_bonus = {
+					name = CAN_we_have_the_hurricane
+					bonus = 0.5
+					uses = 1
+					technology = eng_fighter_multirole_2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_procure_the_spitfire
+		icon = GFX_goal_ENG_continue_the_spitfire
+		prerequisite = { focus = CAN_we_have_the_hurricane }
+		x = 0
+		y = 1
+		relative_position_id = CAN_we_have_the_hurricane
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		bypass = {
+			AND = {
+				NOT = { is_in_faction_with = ENG }
+				NOT = { is_subject_of = ENG }
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = CAN_procure_the_spitfire
+					bonus = 1.0
+					uses = 2
+					technology = eng_fighter_ad_tech_3
+					technology = eng_fighter_ad_tech_4
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_procure_the_spitfire
+					bonus = 1.0
+					uses = 1
+					technology = eng_fighter_3
+				}
+				add_tech_bonus = {
+					name = CAN_procure_the_spitfire
+					bonus = 0.5
+					uses = 1
+					technology = eng_fighter_4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_fighter_command
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = CAN_procure_the_spitfire }
+		x = 0
+		y = 1
+		relative_position_id = CAN_procure_the_spitfire
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            WA_add_mastery_fighter_75 = yes
+			WA_add_air_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_cookie_carriers
+		icon = GFX_goal_generic_heavy_bomber
+		prerequisite = { focus = CAN_fund_fairchild_development }
+		x = 2
+		y = 1
+		relative_position_id = CAN_fund_fairchild_development
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_cookie_carriers
+				bonus = 0.5
+				uses = 1
+				category = cat_strategic_bomber
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_handley_page_organization
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = CAN_handley_page
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_bomber_command
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = CAN_cookie_carriers }
+		x = 0
+		y = 2
+		relative_position_id = CAN_cookie_carriers
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_bomber_75 = yes
+			WA_add_air_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_rocketry
+		icon = GFX_goal_generic_rocketry
+		prerequisite = { focus = CAN_fighter_command }
+		prerequisite = { focus = CAN_bomber_command }
+		x = -1
+		y = 1
+		relative_position_id = CAN_bomber_command
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            add_tech_bonus = {
+                name = CAN_rocketry
+                bonus = 0.5
+                uses = 3
+                category = jet_technology
+            }
+		}
+	}
+
+	focus = {
+		id = CAN_the_meteor_project
+		icon = GFX_goal_ENG_meteor_project
+		prerequisite = { focus = CAN_rocketry }
+		x = -1
+		y = 1
+		relative_position_id = CAN_rocketry
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				ENG = { has_tech = eng_jet_fighter_ad_tech_1 }
+			}
+			else = {
+				ENG = { has_tech = eng_jet_fighter_1 }
+			}
+			OR = {
+				is_in_faction_with = ENG
+				is_subject_of = ENG
+			}
+		}
+
+		bypass = {
+			OR = {
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					has_tech = eng_jet_fighter_ad_tech_2
+				}
+				else = {
+					has_tech = eng_jet_fighter_1
+				}
+				AND = {
+					NOT = { is_in_faction_with = ENG }
+					NOT = { is_subject_of = ENG }
+				}
+			}
+		}
+
+
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = CAN_the_meteor_project
+					bonus = 1.0
+					uses = 1
+					technology = eng_jet_fighter_ad_tech_1
+					technology = eng_jet_fighter_ad_tech_2
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_the_meteor_project
+					bonus = 1.0
+					uses = 1
+					technology = eng_jet_fighter_1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_the_sabre_project
+		icon = GFX_goal_USA_the_sabre_project
+		prerequisite = { focus = CAN_rocketry }
+		x = 1
+		y = 1
+		relative_position_id = CAN_rocketry
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				USA = { has_tech = usa_jet_fighter_ad_tech_3 }
+			}
+			else = {
+				USA = { has_tech = usa_jet_fighter_multirole_3 }
+			}
+			OR = {
+				is_in_faction_with = USA
+				is_subject_of = USA
+			}
+		}
+
+		bypass = {
+		}
+
+
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				set_technology = { usa_jet_fighter_ad_tech_3 = 1 }
+			}
+			else = {
+				set_technology = { usa_jet_fighter_multirole_3 = 1 }
+			}
+		}
+	}
+
+	############################
+	###### NAVY SECTION ########
+	############################
+
+	focus = {
+		id = CAN_halifax_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 45
+		y = 0
+
+		cost = 8
+
+		ai_will_do = {
+			factor = 9
+		}
+
+		available = {
+			controls_state = 464
+		}
+
+		completion_reward = {
+			464 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_modernize_the_navy
+		icon = GFX_goal_CAN_modernize_the_navy
+		prerequisite = { focus = CAN_halifax_shipyards }
+		x = 0
+		y = 1
+		relative_position_id = CAN_halifax_shipyards
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_modernize_the_navy
+				bonus = 0.5
+				uses = 4
+				technology = eng_frigate_1
+				technology = eng_frigate_2
+				technology = eng_frigate_3
+				technology = eng_frigate_4
+			}
+			add_tech_bonus = {
+				name = CAN_modernize_the_navy
+				bonus = 0.5
+				uses = 2
+				technology = eng_destroyer_3
+				technology = eng_destroyer_4
+			}
+			add_tech_bonus = {
+				name = CAN_modernize_the_navy
+				bonus = 0.5
+				uses = 3
+				technology = eng_light_cruiser_3
+				technology = eng_light_cruiser_4
+				technology = eng_light_cruiser_5
+			}
+			add_tech_bonus = {
+				name = CAN_modernize_the_navy
+				bonus = 0.5
+				uses = 2
+				category = naval_equipment
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_adopt_frigate_designs
+		icon = GFX_goal_generic_ships_frigate
+		prerequisite = { focus = CAN_modernize_the_navy }
+		x = -2
+		y = 1
+		relative_position_id = CAN_modernize_the_navy
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_in_faction_with = ENG
+					}
+				}
+				has_tech = eng_frigate_4
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_adopt_frigate_designs
+				bonus = 1.0
+				uses = 2
+				category = ff_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_hmcs_venture
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = CAN_modernize_the_navy }
+		x = 0
+		y = 1
+		relative_position_id = CAN_modernize_the_navy
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			navy_experience = 50
+		}
+	}
+
+	focus = {
+		id = CAN_adopt_cruiser_designs
+		icon = GFX_goal_generic_ships_light_cruiser
+		prerequisite = { focus = CAN_modernize_the_navy }
+		x = 2
+		y = 1
+		relative_position_id = CAN_modernize_the_navy
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_in_faction_with = ENG
+					}
+				}
+				has_tech = eng_light_cruiser_3
+			}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_adopt_cruiser_designs
+				bonus = 0.5
+				uses = 5
+				category = cl_tech
+			}
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_a_undersea_hunting_fleet
+		icon = GFX_goal_generic_fleet_escorts
+		mutually_exclusive = { focus =  CAN_a_surface_hunting_fleet }
+		prerequisite = { focus = CAN_adopt_frigate_designs }
+		x = 1
+		y = 1
+		relative_position_id = CAN_adopt_frigate_designs
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_a_undersea_hunting_fleet
+				bonus = 0.5
+				uses = 3
+				category = dd_tech
+			}
+			WA_add_mastery_screen_100 = yes
+			WA_add_mastery_screen_100 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_a_surface_hunting_fleet
+		icon = GFX_goal_generic_surface_raiders
+		mutually_exclusive = { focus =  CAN_a_undersea_hunting_fleet }
+		prerequisite = { focus = CAN_adopt_cruiser_designs }
+		x = -1
+		y = 1
+		relative_position_id = CAN_adopt_cruiser_designs
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_a_surface_hunting_fleet
+				bonus = 0.5
+				uses = 3
+				category = ca_tech
+			}
+			WA_add_mastery_capital_ship_100 = yes
+			WA_add_mastery_capital_ship_100 = yes
+		}
+	}
+
+	###
+
+	focus = {
+		id = CAN_ship_degaussing
+		icon = GFX_goal_generic_degaussing
+		prerequisite = { focus = CAN_a_undersea_hunting_fleet }
+		x = -1
+		y = 1
+		relative_position_id = CAN_a_undersea_hunting_fleet
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			ENG = { has_tech = degaussing }
+			USA = { has_tech = degaussing }
+			has_tech = degaussing
+			AST = { has_tech = degaussing }
+			NZL = { has_tech = degaussing }
+			RAJ = { has_tech = degaussing }
+			SAF = { has_tech = degaussing }
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = USA
+						tag = ROOT
+						tag = AST
+						tag = NZL
+						tag = RAJ
+						tag = SAF
+					}
+					has_government = democratic
+					NOT = { has_tech = degaussing }
+				}
+				set_technology = {
+					degaussing = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_escort_doctrine
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = CAN_ship_degaussing }
+		x = 0
+		y = 1
+		relative_position_id = CAN_ship_degaussing
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_screen_75 = yes
+		}
+	}
+
+	focus = {
+		id = CAN_a_s_warfare
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = CAN_escort_doctrine }
+		x = 0
+		y = 1
+		relative_position_id = CAN_escort_doctrine
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_screen_75 = yes
+			add_tech_bonus = {
+				name = CAN_a_s_warfare
+				ahead_reduction = 1
+				uses = 1
+				technology = advanced_sonar
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_sydney_naval_yard
+		icon = GFX_goal_generic_construct_naval_shipyard
+		prerequisite = { focus = CAN_a_undersea_hunting_fleet focus = CAN_a_surface_hunting_fleet }
+		x = 1
+		y = 1
+		relative_position_id = CAN_a_undersea_hunting_fleet
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			464 = {
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+					province = 4430
+				}
+			}
+            add_ideas = expanded_refit_and_repair_yards
+		}
+	}
+
+	focus = {
+		id = CAN_united_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard_large
+		prerequisite = { focus = CAN_sydney_naval_yard }
+		x = 0
+		y = 1
+		relative_position_id = CAN_sydney_naval_yard
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			controls_state = 740
+			controls_state = 468
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			740 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			464 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			468 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_empire_ships
+		icon = GFX_focus_POL_develop_polish_shipbuilding
+		prerequisite = { focus = CAN_united_shipyards }
+		x = 0
+		y = 1
+		relative_position_id = CAN_united_shipyards
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_empire_ships
+				bonus = 0.5
+				uses = 5
+				technology = eng_frigate_9
+				technology = eng_destroyer_9
+				technology = eng_destroyer_10
+				technology = eng_light_cruiser_9
+				technology = eng_heavy_cruiser_6
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_mine_warfare
+		icon = GFX_focus_generic_mine_warfare
+		prerequisite = { focus = CAN_a_surface_hunting_fleet }
+		x = 1
+		y = 1
+		relative_position_id = CAN_a_surface_hunting_fleet
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+            add_tech_bonus = {
+                name = CAN_mine_warfare
+                bonus = 0.5
+                uses = 1
+                category = naval_minelaying
+            }
+            add_tech_bonus = {
+                name = CAN_mine_warfare
+                bonus = 0.5
+                uses = 2
+                category = naval_minesweeping
+            }
+		}
+	}
+
+	focus = {
+		id = CAN_fleet_in_being_doctrine
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = CAN_mine_warfare }
+		x = 0
+		y = 1
+		relative_position_id = CAN_mine_warfare
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_capital_ship_75 = yes
+			WA_add_mastery_carrier_75 = yes
+			WA_add_navy_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_fire_and_damage_control
+		icon = GFX_goal_fire_and_damage_control
+		prerequisite = { focus = CAN_fleet_in_being_doctrine }
+		x = 0
+		y = 1
+		relative_position_id = CAN_fleet_in_being_doctrine
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_fire_and_damage_control
+				bonus = 1.0
+				uses = 2
+				category = naval_fire_control
+				category = naval_damage_control
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_carrier_development
+		icon = GFX_goal_generic_navy_carrier
+		prerequisite = { focus = CAN_empire_ships }
+		prerequisite = { focus = CAN_a_s_warfare focus = CAN_fire_and_damage_control }
+		x = 0
+		y = 1
+		relative_position_id = CAN_empire_ships
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_carrier_development
+				bonus = 0.5
+				uses = 2
+				category = cv_tech
+				category = cvl_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CAN_carrier_escort_doctrine
+		icon = GFX_goal_generic_ships_light_carrier
+		prerequisite = { focus = CAN_carrier_development }
+		x = -1
+		y = 1
+		relative_position_id = CAN_carrier_development
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_screen_100 = yes
+			WA_add_navy_mastery_gain_bonus = yes
+		}
+	}
+
+	focus = {
+		id = CAN_fleet_carrier_doctrine
+		icon = GFX_goal_generic_ships_carrier
+		prerequisite = { focus = CAN_carrier_development }
+		x = 1
+		y = 1
+		relative_position_id = CAN_carrier_development
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+		}
+
+		completion_reward = {
+			WA_add_mastery_carrier_100 = yes
+		}
+	}
+}

@@ -1,0 +1,227 @@
+﻿capital = 9
+
+oob = "RCZ_Military_Police"
+
+set_research_slots = 3
+set_stability = 0.5
+set_war_support = 0.5
+
+set_country_flag = german_technologies_tree_flag
+
+set_technology = {
+	ger_infantry_weapons_0 = 1
+	ger_heavy_infantry_weapons_1 = 1
+	ger_motorised_infantry = 1
+
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_logistics_company = 1
+	tech_field_hospital = 1
+	tech_maintenance_company = 1
+	tech_military_police = 1
+	tech_special_forces = 1
+
+	motorised_infantry = 1
+	ger_scout_car_1 = 1
+	ger_artillery_1 = 1
+	ger_heavy_artillery_1 = 1
+	ger_anti_air_1 = 1
+	ger_anti_tank_1 = 1
+	ger_heavy_anti_air_1 = 1
+
+	dispersed_industry = 1
+	synth_oil_experiments = 1
+	fuel_silos = 1
+	fuel_refining = 1
+
+	excavation1 = 1
+	excavation2 = 1
+	excavation3 = 1
+
+	electronic_mechanical_engineering = 1
+	mechanical_computing = 1
+	radio = 1
+
+	basic_train = 1
+
+	cze_light_tank_chassis_2 = 1
+	cze_light_tank_chassis_3 = 1
+	cze_light_tank_chassis_4 = 1
+}
+
+set_grand_doctrine = auftragstaktik
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = zeroing_artillery
+add_mastery = {
+	amount = 100
+	sub_doctrine = zeroing_artillery
+}
+set_sub_doctrine = advanced_squad_tactics
+add_mastery = {
+	amount = 100
+	sub_doctrine = advanced_squad_tactics
+}
+
+set_sub_doctrine = dogfighting
+set_sub_doctrine = target_acquisition
+set_sub_doctrine = search_patterns
+set_sub_doctrine = bomber_formations
+
+set_sub_doctrine = battlegroup_primacy
+set_sub_doctrine = trade_interdiction
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+		expanded_industry1_comp = 1
+		expanded_industry2_comp = 1
+		expanded_industry3_comp = 1
+		expanded_industry4_comp = 1
+		expanded_industry5_comp = 1
+		expanded_industry6_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+		expanded_industry1 = 1
+		expanded_industry2 = 1
+		expanded_industry3 = 1
+		expanded_industry4 = 1
+		expanded_industry5 = 1
+		expanded_industry6 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		ger_fighter_ad_tech_1 = 1
+		ger_cas_ad_tech_1 = 1
+		ger_fast_bomber_ad_tech_1 = 1
+		ger_strike_bomber_ad_tech_1 = 1
+		ger_scout_plane_ad_tech_1 = 1
+		ger_transport_plane_1 = 1
+		AD_bombs_metric = 1
+	}
+}
+if = {
+	limit = {
+		NOT = {has_dlc = "By Blood Alone"}
+	}
+	set_technology = {
+		ger_fighter_1 = 1
+		ger_cas_1 = 1
+		ger_tactical_bomber_1 = 1
+		ger_strike_bomber_1 = 1
+		ger_scout_plane_1 = 1
+	}
+}
+
+starting_train_buffer = 1
+
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	ger_frigate_1 = 1
+	ger_destroyer_1 = 1
+	mtg_transport = 1
+	depth_charges = 1
+	k_guns = 1
+	sonar = 1
+}
+
+activate_mission = economy_fatigue_partial_economic_mobilisation_mission
+activate_mission = economy_fatigue_limited_exports_mission
+activate_mission = economy_fatigue_limited_conscription_mission
+
+add_ideas = {
+	economy_fatigue_0
+	women_in_the_workplace
+	limited_exports
+	limited_conscription
+	partial_economic_mobilisation
+	national_socialism
+}
+set_variable = { economic_fatigue = 0 }
+
+recruit_character = RCZ_gerd_von_rundstedt
+recruit_character = RCZ_gunther_von_kluge
+recruit_character = RCZ_walter_von_reichenau
+recruit_character = RCZ_friedrich_paulus
+recruit_character = RCZ_erwin_rommel
+recruit_character = RCZ_wilhelm_list
+recruit_character = RCZ_fedor_von_bock
+recruit_character = RCZ_walter_model
+recruit_character = RCZ_maximilian_von_weichs
+recruit_character = RCZ_wilhelm_ritter_von_leeb
+recruit_character = RCZ_ernst_busch
+recruit_character = RCZ_adolf_strauss
+recruit_character = RCZ_kurt_student
+recruit_character = RCZ_erwin_von_witzleben
+recruit_character = RCZ_johannes_blaskowitz
+recruit_character = RCZ_friedrich_eberhard_von_mackensen
+recruit_character = RCZ_friedrich_schulz
+recruit_character = RCZ_georg_von_kuchler
+recruit_character = RCZ_albert_kesselring
+recruit_character = RCZ_gotthard_heinrici
+recruit_character = RCZ_ernsteberhard_hell
+recruit_character = RCZ_eduard_dietl
+recruit_character = RCZ_hermann_balck
+recruit_character = RCZ_walter_weiss
+recruit_character = RCZ_nikolaus_von_falkenhorst
+recruit_character = RCZ_ferdinand_schorner
+recruit_character = RCZ_wolfram_von_richthofen
+recruit_character = RCZ_hans_jeschonnek
+recruit_character = RCZ_ernst_udet
+recruit_character = RCZ_werner_von_fritsch
+recruit_character = RCZ_ludwig_beck
+recruit_character = RCZ_walther_von_brauchitsch
+recruit_character = RCZ_hermann_goring
+recruit_character = RCZ_ritter_von_greim
+recruit_character = RCZ_alfred_jodl
+recruit_character = RCZ_wilhelm_keitel
+recruit_character = RCZ_franz_halder
+recruit_character = RCZ_kurt_zeitzler
+recruit_character = RCZ_hugo_sperrle
+recruit_character = RCZ_erhard_milch
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 15
+	neutrality = 5
+	fascism = 80
+}

@@ -1,0 +1,7636 @@
+﻿add_namespace = jap_armor
+
+############## Light Armor
+
+country_event = {
+	id = jap_armor.001
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date < 1938.6.1
+	}
+
+	immediate = {
+		add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+		set_country_flag = light_armor_template_1_jap
+
+		division_template = {
+			name = "Light Tank Division"
+			priority = 1
+
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
+
+				light_armor = { x = 1 y = 0 }
+				light_armor = { x = 1 y = 1 }
+				light_armor = { x = 1 y = 2 }
+
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+
+				motorized = { x = 3 y = 0 }
+				motorized = { x = 3 y = 1 }
+				motorized = { x = 3 y = 2 }
+
+				motorized_artillery_brigade = { x = 4 y = 0 }
+			}
+			regimental_support = {
+				regimental_motorized_artillery = { x = 2 y = 0 }
+
+				regimental_motorized_artillery = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				motorized_logistics_company = { x = 0 y = 1 }
+
+				mot_recon = { x = 1 y = 0 }
+			}
+		}
+	}
+
+	option = {}
+}
+
+######## Medium Armor
+
+country_event = {
+	id = jap_armor.002
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			has_tech = jap_medium_3
+			has_tech = jap_medium_tank_chassis_3
+		}
+	}
+
+	immediate = {
+		set_country_flag = medium_armor_template_1_jap
+
+		add_political_power = 2000
+
+		division_template = {
+			name = "Mixed Tank Division"
+			priority = 1
+
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				medium_armor = { x = 0 y = 3 }
+
+				light_armor = { x = 1 y = 0 }
+				light_armor = { x = 1 y = 1 }
+				light_armor = { x = 1 y = 2 }
+				light_armor = { x = 1 y = 3 }
+
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+
+				motorized = { x = 3 y = 0 }
+				motorized = { x = 3 y = 1 }
+				motorized = { x = 3 y = 2 }
+
+				motorized_artillery_brigade = { x = 4 y = 0 }
+			}
+			regimental_support = {
+				regimental_motorized_artillery = { x = 2 y = 0 }
+
+				regimental_motorized_artillery = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				field_hospital = { x = 0 y = 1 }
+				motorized_logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+
+				armoured_recon = { x = 1 y = 0 }
+				heavy_artillery = { x = 1 y = 1 }
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = jap_armor.003
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_tech = jap_heavy_artillery_1
+	}
+
+	immediate = {
+		set_country_flag = marine_template_jap
+		air_experience = 200
+		# navy_experience = 200
+
+		division_template = {
+			name = "Japanese Marine Division"
+			priority = 2
+
+			regiments = {
+				marine = { x = 0 y = 0 }
+				marine = { x = 0 y = 1 }
+				marine = { x = 0 y = 2 }
+
+				marine = { x = 1 y = 0 }
+				marine = { x = 1 y = 1 }
+				marine = { x = 1 y = 2 }
+				marine = { x = 1 y = 3 }
+
+				marine = { x = 2 y = 0 }
+				marine = { x = 2 y = 1 }
+				marine = { x = 2 y = 2 }
+
+				pack_artillery_brigade = { x = 3 y = 0 }
+				pack_artillery_brigade = { x = 3 y = 1 }
+				pack_artillery_brigade = { x = 3 y = 2 }
+				pack_artillery_brigade = { x = 3 y = 3 }
+				pack_artillery_brigade = { x = 3 y = 4 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+				regimental_anti_tank = { x = 0 y = 1 }
+
+				regimental_artillery = { x = 1 y = 0 }
+				regimental_anti_tank = { x = 1 y = 1 }
+
+				regimental_artillery = { x = 2 y = 0 }
+				regimental_anti_tank = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				heavy_artillery = { x = 0 y = 1 }
+				motorized_logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+				military_police = { x = 0 y = 4 }
+
+				recon = { x = 1 y = 0 }
+				field_hospital = { x = 1 y = 1 }
+				heavy_anti_air = { x = 1 y = 2 }
+				maintenance_company = { x = 1 y = 3 }
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.004
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				has_tech = jap_medium_td_4
+				has_tech = jap_medium_spg_4
+			}
+			date > 1941.6.1
+		}
+	}
+
+	immediate = {
+		set_country_flag = medium_armor_template_2_jap
+
+		division_template = {
+			name = "Medium Tank Division"
+			priority = 2
+
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				medium_armor = { x = 1 y = 2 }
+
+				medium_sp_artillery_brigade = { x = 2 y = 0 }
+				medium_sp_artillery_brigade = { x = 2 y = 1 }
+
+				mechanized = { x = 3 y = 0 }
+				mechanized = { x = 3 y = 1 }
+				mechanized = { x = 3 y = 2 }
+
+				motorized = { x = 4 y = 0 }
+				motorized = { x = 4 y = 1 }
+				motorized = { x = 4 y = 2 }
+			}
+			regimental_support = {
+				regimental_motorized_artillery = { x = 3 y = 0 }
+
+				regimental_motorized_artillery = { x = 4 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				motorized_logistics_company = { x = 0 y = 1 }
+				mot_maintenance_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+
+				armoured_recon = { x = 1 y = 0 }
+				heavy_artillery = { x = 1 y = 1 }
+				medium_tank_destroyer = { x = 1 y = 2 }
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = jap_armor.005
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				has_tech = jap_medium_aa_8
+			}
+			date > 1944.6.1
+		}
+	}
+
+	immediate = {
+		set_country_flag = medium_armor_template_3_jap
+
+		division_template = {
+			name = "Advanced Medium Tank Division"
+			priority = 2
+
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				medium_armor = { x = 1 y = 2 }
+
+				medium_sp_artillery_brigade = { x = 2 y = 1 }
+				medium_sp_artillery_brigade = { x = 2 y = 2 }
+				medium_tank_destroyer_brigade = { x = 2 y = 3 }
+
+				mechanized = { x = 3 y = 0 }
+				mechanized = { x = 3 y = 1 }
+				mechanized = { x = 3 y = 2 }
+
+				mechanized = { x = 4 y = 0 }
+				mechanized = { x = 4 y = 1 }
+				mechanized = { x = 4 y = 2 }
+			}
+			regimental_support = {
+				regimental_motorized_artillery = { x = 3 y = 0 }
+
+				regimental_motorized_artillery = { x = 4 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				motorized_logistics_company = { x = 0 y = 1 }
+				maintenance_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+
+				armoured_recon = { x = 1 y = 0 }
+				field_hospital = { x = 1 y = 1 }
+				heavy_artillery = { x = 1 y = 2 }
+				medium_sp_anti_air = { x = 1 y = 3 }
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = jap_armor.006
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+	}
+
+	immediate = {
+		# add_fuel = 1000000
+		division_template = {
+			name = "Japanese Infantry Division"
+			division_names_group = JAP_INF_01
+			priority = 2
+
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+
+				heavy_infantry = { x = 2 y = 0 }
+				heavy_infantry = { x = 2 y = 1 }
+				heavy_infantry = { x = 2 y = 2 }
+
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				artillery_brigade = { x = 3 y = 4 }
+
+				anti_tank_brigade = { x = 4 y = 0 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+				regimental_anti_tank = { x = 0 y = 1 }
+
+				regimental_artillery = { x = 1 y = 0 }
+				regimental_anti_tank = { x = 1 y = 1 }
+
+				regimental_artillery = { x = 2 y = 0 }
+				regimental_anti_tank = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				horse_field_hospital = { x = 0 y = 1 }
+				horse_logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+
+				recon = { x = 1 y = 0 }
+				artillery = { x = 1 y = 1 }
+				military_police = { x = 1 y = 2 }
+				maintenance_company = { x = 1 y = 3 }
+			}
+		}
+		set_country_flag = infantry_template_jap
+
+		JAP_tomoyuki_yamashita = {
+			promote_leader = yes
+		}
+		JAP_toshizo_nishio = {
+			promote_leader = yes
+		}
+		JAP_hatazo_adachi = {
+			promote_leader = yes
+		}
+		JAP_seishiro_itagaki = {
+			promote_leader = yes
+		}
+		JAP_masaharu_homma = {
+			promote_leader = yes
+		}
+		JAP_shizuichi_tanaka = {
+			promote_leader = yes
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.007
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_doctrine = concentrated_spacing
+		has_tech = jap_anti_air_1
+		date > 1941.1.1
+	}
+
+	immediate = {
+		# add_fuel = 1000000
+		division_template = {
+			name = "Imperial Infantry Division"
+			priority = 2
+
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+
+				heavy_infantry = { x = 2 y = 0 }
+				heavy_infantry = { x = 2 y = 1 }
+				heavy_infantry = { x = 2 y = 2 }
+
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+
+				anti_tank_brigade = { x = 4 y = 0 }
+				anti_tank_brigade = { x = 4 y = 1 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+				regimental_anti_tank = { x = 0 y = 1 }
+
+				regimental_artillery = { x = 1 y = 0 }
+				regimental_anti_tank = { x = 1 y = 1 }
+
+				regimental_artillery = { x = 2 y = 0 }
+				regimental_anti_tank = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				field_hospital = { x = 0 y = 1 }
+				horse_logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+				anti_air = { x = 0 y = 4 }
+
+				recon = { x = 1 y = 0 }
+				artillery = { x = 1 y = 1 }
+				military_police = { x = 1 y = 2 }
+				maintenance_company = { x = 1 y = 3 }
+			}
+		}
+		set_country_flag = infantry_template_jap_2
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.008
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				has_tech = jap_modern_spg_1
+			}
+			date > 1947.6.1
+		}
+	}
+
+	immediate = {
+		set_country_flag =modern_armor_template_1_jap
+
+		division_template = {
+			name = "Modern Tank Division"
+			priority = 2
+
+			regiments = {
+				modern_armor = { x = 0 y = 0 }
+				modern_armor = { x = 0 y = 1 }
+				modern_armor = { x = 0 y = 2 }
+
+				modern_armor = { x = 1 y = 0 }
+				modern_armor = { x = 1 y = 1 }
+				modern_armor = { x = 1 y = 2 }
+
+				modern_sp_artillery_brigade = { x = 2 y = 1 }
+				modern_sp_artillery_brigade = { x = 2 y = 2 }
+				modern_armor = { x = 2 y = 3 }
+
+				mechanized = { x = 3 y = 0 }
+				mechanized = { x = 3 y = 1 }
+				mechanized = { x = 3 y = 2 }
+
+				mechanized = { x = 4 y = 0 }
+				mechanized = { x = 4 y = 1 }
+				mechanized = { x = 4 y = 2 }
+			}
+			regimental_support = {
+				regimental_motorized_artillery = { x = 3 y = 0 }
+
+				regimental_motorized_artillery = { x = 4 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				motorized_logistics_company = { x = 0 y = 1 }
+				maintenance_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+
+				armoured_recon = { x = 1 y = 0 }
+				field_hospital = { x = 1 y = 1 }
+				heavy_artillery = { x = 1 y = 2 }
+				modern_sp_anti_air = { x = 1 y = 3 }
+			}
+		}
+	}
+
+	option = {}
+}
+
+
+
+################################################################################### Japan is the one conquering
+
+
+
+
+
+
+
+
+################################################# Japan is the one conquering
+
+
+
+
+
+country_event = {
+	id = jap_armor.401
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			288 = { is_fully_controlled_by = SIA }
+			288 = { is_fully_controlled_by = IPM }
+		}
+		288 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { transfer_State = 288 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.402
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			640 = { is_fully_controlled_by = SIA }
+			640 = { is_fully_controlled_by = IPM }
+		}
+		640 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { transfer_State = 640 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.403
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			432 = { is_fully_controlled_by = SIA }
+			432 = { is_fully_controlled_by = IPM }
+		}
+		432 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 432 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.404
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			430 = { is_fully_controlled_by = SIA }
+			430 = { is_fully_controlled_by = IPM }
+		}
+		430 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 430 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.405
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			431 = { is_fully_controlled_by = SIA }
+			431 = { is_fully_controlled_by = IPM }
+		}
+		431 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 431 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.406
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			434 = { is_fully_controlled_by = SIA }
+			434 = { is_fully_controlled_by = IPM }
+		}
+		434 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 434 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.407
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			435 = { is_fully_controlled_by = SIA }
+			435 = { is_fully_controlled_by = IPM }
+		}
+		435 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 435 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.408
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			438 = { is_fully_controlled_by = SIA }
+			438 = { is_fully_controlled_by = IPM }
+		}
+		438 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 438 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.409
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			436 = { is_fully_controlled_by = SIA }
+			436 = { is_fully_controlled_by = IPM }
+		}
+		436 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { set_state_controller = 436 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.410
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = RAJ }
+		OR = {
+			426 = { is_fully_controlled_by = SIA }
+			426 = { is_fully_controlled_by = IPM }
+		}
+		426 = { is_owned_by = RAJ }
+	}
+
+	immediate = {
+		JAP = { transfer_State = 426 }
+	}
+
+	option = {}
+
+}
+
+####################################### RNC
+
+country_event = {
+	id = jap_armor.421
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = CHI }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		CHI = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = CHI
+				CHI = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = CHI } }
+		}
+		if = {
+			limit = {
+				JAP = { is_ai = yes }
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_fully_controlled_by = JAP
+					}
+					is_core_of = CHI
+					NOT = { state = 745 }
+					NOT = { state = 524 }
+				}
+				RNC = { transfer_state = PREV }
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.422
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = GXC }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		GXC = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = GXC
+				GXC = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = GXC } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.423
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = YUN }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		YUN = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = YUN
+				YUN = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = YUN } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.424
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = XSM }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		XSM = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = XSM
+				XSM = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = XSM } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.425
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = SIK }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		SIK = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = SIK
+				SIK = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = SIK } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.426
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = PRC }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		PRC = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = PRC
+				PRC = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = PRC } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.427
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = SIC }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		SIC = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = SIC
+				SIC = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = SIC } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.428
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = XIK }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		XIK = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = XIK
+				XIK = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = XIK } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.429
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = GUC }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		GUC = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = GUC
+				GUC = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = GUC } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.430
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = HPC }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		HPC = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = HPC
+				HPC = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = HPC } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.431
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = SHA }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		SHA = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = SHA
+				SHA = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = SHA } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.432
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = NEA }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		NEA = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = NEA
+				NEA = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = NEA } }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.433
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = RNC
+		NOT = { has_war_with = TUG }
+		JAP = { has_completed_focus = JAP_the_china_project }
+		TUG = { is_subject_of = JAP }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = TUG
+				TUG = { is_subject_of = JAP }
+			}
+			RNC = { annex_country = { target = TUG } }
+		}
+	}
+
+	option = {}
+
+}
+
+################################################################################### Not Cheats
+
+country_event = {
+	id = jap_armor.601
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date < 1937.1.1
+		has_country_flag = infantry_template_jap
+		has_country_flag = marine_template_jap
+	}
+
+	immediate = {
+		if = {
+			limit = { has_template = "Dokuritsu Konsei Ryodan" }
+			delete_unit_template_and_units = { division_template = "Dokuritsu Konsei Ryodan" }
+		}
+		if = {
+			limit = { has_template = "Dokuritsu Konsei Ryodan (Sensha)" }
+			delete_unit_template_and_units = { division_template = "Dokuritsu Konsei Ryodan (Sensha)" }
+		}
+		if = {
+			limit = { has_template = "Keibitai" }
+			delete_unit_template_and_units = { division_template = "Keibitai" }
+		}
+		if = {
+			limit = { has_template = "Kihei Ryodan" }
+			delete_unit_template_and_units = { division_template = "Kihei Ryodan" }
+		}
+		if = {
+			limit = { has_template = "Hohei Shidan" }
+			delete_unit_template_and_units = { division_template = "Hohei Shidan" }
+		}
+		if = {
+			limit = { has_template = "Jidousha Shidan" }
+			delete_unit_template_and_units = { division_template = "Jidousha Shidan" disband = yes }
+		}
+		if = {
+			limit = { has_template = "Rikusentai" }
+			delete_unit_template_and_units = { division_template = "Rikusentai" }
+		}
+		if = {
+			limit = { has_template = "Light Tank Division" }
+			delete_unit_template_and_units = { division_template = "Light Tank Division" }
+		}
+		if = {
+			limit = { has_template = "Dokuritsu Konsei Ryodan (Houhei)" }
+			delete_unit_template_and_units = { division_template = "Dokuritsu Konsei Ryodan (Houhei)" }
+		}
+		load_oob = "JAP_Infantry"
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.605
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_war_with = CHI }
+		608 = { is_controlled_by = MEN }
+		608 = { is_owned_by = CHI }
+	}
+
+	immediate = {
+		JAP = { transfer_state = 608 }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.607
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		SIA = { is_in_faction_with = JAP }
+		SIA = { has_full_control_of_state = 336 }
+	}
+
+	immediate = {
+		JAP = { transfer_state = 336 }
+	}
+
+	option = {}
+
+}
+
+################################################################################### Events
+
+#### Marco Polo Incident Trigger
+country_event = {
+	id = jap_armor.800
+	title = jap_armor.800.t
+	desc = jap_armor.800.d
+	picture = GFX_report_event_japanese_soldiers_03
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.800.a
+		set_global_flag = japanese_china_showdown
+		if = {
+			limit = {
+				HPC = { #if HPC owns one of these states, CHI gets the event
+					OR = {
+						controls_state = 608
+						controls_state = 597
+						controls_state = 614
+						controls_state = 1011
+					}
+				}
+			}
+			CHI = {
+				country_event = china.1
+			}
+		}
+		if = {
+			limit = {
+				CHI = { #if CHI owns one of these states, they get the event
+					OR = {
+						controls_state = 608
+						controls_state = 597
+						controls_state = 614
+						controls_state = 1011
+					}
+				}
+			}
+			CHI = {
+				country_event = china.1
+			}
+		}
+		if = {
+			limit = {
+				PRC = { #only fires the event for PRC if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
+					AND = {
+						controls_state = 608
+						controls_state = 597
+						controls_state = 614
+						controls_state = 1011
+					}
+				}
+			}
+			PRC = {
+				country_event = china.1
+			}
+		}
+		if = {
+			limit = {
+				SHX = { #only fires the event for SHX if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
+					AND = {
+						controls_state = 608
+						controls_state = 597
+						controls_state = 614
+						controls_state = 1011
+					}
+				}
+			}
+			SHX = {
+				country_event = china.1
+			}
+		}
+		add_named_threat = { threat = 1 name = JAP_intervene_in_china }
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = jap_armor.800.b
+		add_political_power = -300
+		trigger = {
+		}
+		custom_effect_tooltip = JAP_interservice_rivalry_towards_kantaiha_tt_ij
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+				add_to_variable = { JAP_kantaiha_influence = 1 }
+			}
+			add_to_variable = { JAP_kantaiha_production_speed_dockyard_factor = 0.04 }
+			add_to_variable = { JAP_kantaiha_industrial_capacity_dockyard = 0.05 }
+			add_to_variable = { JAP_kantaiha_stability_factor = 0.05 }
+		}
+		if = {
+			limit = {
+				NOT = { JAP_kodoha_faction_alive_trigger = no }
+			}
+			custom_effect_tooltip = JAP_interservice_rivalry_against_kodoha_tt
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { JAP_kodoha_influence > 0 } }
+					add_to_variable = { JAP_kodoha_influence = -1 }
+				}
+				add_to_variable = { JAP_kodoha_production_speed_arms_factory_factor = -0.04 }
+				add_to_variable = { JAP_kodoha_industrial_capacity_factory = -0.05 }
+				add_to_variable = { JAP_kodoha_stability_factor = -0.05 }
+			}
+		}
+		if = {
+			limit = {
+			}
+			custom_effect_tooltip = JAP_interservice_rivalry_against_toseiha_tt_ij
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { JAP_toseiha_influence > 0 } }
+					add_to_variable = { JAP_toseiha_influence = -1 }
+				}
+				add_to_variable = { JAP_toseiha_production_speed_arms_factory_factor = -0.04 }
+				add_to_variable = { JAP_toseiha_industrial_capacity_factory = -0.05 }
+				add_to_variable = { JAP_toseiha_stability_factor = -0.05 }
+			}
+		}
+		add_timed_idea = {
+			idea = JAP_army_slighted
+			days = 720
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.800.b
+		trigger = {
+			always = no
+		}
+		custom_effect_tooltip = JAP_interservice_rivalry_towards_kantaiha_tt_ij
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+				add_to_variable = { JAP_kantaiha_influence = 1 }
+			}
+			add_to_variable = { JAP_kantaiha_production_speed_dockyard_factor = 0.04 }
+			add_to_variable = { JAP_kantaiha_industrial_capacity_dockyard = 0.05 }
+			add_to_variable = { JAP_kantaiha_stability_factor = 0.05 }
+		}
+		if = {
+			limit = {
+				NOT = { JAP_kodoha_faction_alive_trigger = no }
+			}
+			custom_effect_tooltip = JAP_interservice_rivalry_against_kodoha_tt
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { JAP_kodoha_influence > 0 } }
+					add_to_variable = { JAP_kodoha_influence = -1 }
+				}
+				add_to_variable = { JAP_kodoha_production_speed_arms_factory_factor = -0.04 }
+				add_to_variable = { JAP_kodoha_industrial_capacity_factory = -0.05 }
+				add_to_variable = { JAP_kodoha_stability_factor = -0.05 }
+			}
+		}
+		if = {
+			limit = {
+			}
+			custom_effect_tooltip = JAP_interservice_rivalry_against_toseiha_tt_ij
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { JAP_toseiha_influence > 0 } }
+					add_to_variable = { JAP_toseiha_influence = -1 }
+				}
+				add_to_variable = { JAP_toseiha_production_speed_arms_factory_factor = -0.04 }
+				add_to_variable = { JAP_toseiha_industrial_capacity_factory = -0.05 }
+				add_to_variable = { JAP_toseiha_stability_factor = -0.05 }
+			}
+		}
+		add_timed_idea = {
+			idea = JAP_army_slighted
+			days = 720
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.801
+	title = jap_armor.801.t
+	desc = jap_armor.801.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.801.a
+		every_country = {
+			limit = {
+				OR = {
+					tag = PHI
+					tag = MAL
+					tag = INS
+					tag = AST
+					tag = NZL
+					tag = RAJ
+					tag = BRM
+				}
+				OR = {
+					has_capitulated = yes
+					exists = no
+				}
+				has_war_With = JAP
+			}
+			if = {
+				limit = {
+					tag = PHI
+					IPP = { is_subject_of = JAP }
+				}
+				IPP = {
+					annex_country = { target = PREV }
+				}
+			}
+			else_if = {
+				limit = {
+					tag = AST
+					IPA = { is_subject_of = JAP }
+				}
+				IPA = {
+					annex_country = { target = PREV }
+				}
+			}
+			else_if = {
+				limit = {
+					tag = NZL
+					IPN = { is_subject_of = JAP }
+				}
+				IPN = {
+					annex_country = { target = PREV }
+				}
+			}
+			else_if = {
+				limit = {
+					tag = RAJ
+					IPR = { is_subject_of = JAP }
+				}
+				IPR = {
+					annex_country = { target = PREV }
+				}
+			}
+			else_if = {
+				limit = {
+					tag = BRM
+					IPB = { is_subject_of = JAP }
+				}
+				IPB = {
+					annex_country = { target = PREV }
+				}
+			}
+			else = {
+				JAP = {
+					annex_country = { target = PREV }
+				}
+			}
+		}
+		JAP = {
+			transfer_state = 638
+			transfer_state = 632
+			transfer_state = 631
+			transfer_state = 630
+			transfer_state = 629
+			transfer_state = 727
+			transfer_state = 642
+			transfer_state = 633
+			transfer_state = 684
+			transfer_state = 647
+			transfer_state = 288
+			transfer_state = 640
+			transfer_state = 975
+			transfer_state = 977
+			set_country_flag = final_victory_achieved
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 638
+					state = 632
+					state = 631
+					state = 630
+					state = 629
+					state = 727
+					state = 642
+					state = 633
+					state = 684
+					state = 647
+					state = 288
+					state = 640
+					state = 975
+					state = 977
+					state = 326
+					state = 729
+					state = 728
+					state = 636
+					state = 635
+					state = 643
+					state = 725
+					state = 639
+					# French Indochina
+					state = 671
+					state = 670
+					state = 976
+					state = 286
+					state = 741
+					state = 1031
+					state = 1033
+					state = 1064
+					# Pacific
+					state = 734
+					state = 721
+					state = 641
+					state = 650
+					# Indian Ocean
+					state = 733
+					state = 422
+					state = 281
+					state = 710
+					state = 711
+					state = 712
+					state = 709
+					state = 707
+				}
+				CONTROLLER = {
+					OR = {
+						is_in_faction_with = JAP
+						is_subject_of = JAP
+						tag = JAP
+					}
+				}
+			}
+			JAP = {
+				transfer_state = PREV
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = {
+					tag = CHI
+					is_in_faction_with = CHI
+				}
+				has_war_with = JAP
+				OR = {
+					is_in_faction_with = THIS
+					is_puppet_of = THIS
+					tag = THIS
+				}
+			}
+			white_peace = JAP
+		}
+		hidden_effect = {
+			play_song = "wa_tension_13"
+			news_event = {
+				id = afo_news.11
+				hours = 6
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.802
+	title = jap_armor.802.t
+	desc = jap_armor.802.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.802.a
+	}
+}
+
+country_event = {
+	id = jap_armor.803
+	title = jap_armor.803.t
+	desc = jap_armor.803.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.803.a
+		hidden_effect = {
+			clr_global_flag = JAP_nuke_1
+			clr_global_flag = JAP_nuke_2
+			# Portuguese Timor goes back to Portugal (power returned to the governor on 5 September 1945)
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = {
+						721 = {
+							is_owned_by = POR
+							is_controlled_by = POR
+						}
+					}
+				}
+				POR = {
+					transfer_state = 721
+					set_state_controller = 721
+				}
+			}
+			############################################################################ Soviets
+			if = {
+				limit = {
+					SOV = {
+						exists = yes
+						has_government = communism
+						is_puppet = no
+						has_country_flag = agreed_to_tehran_conference
+					}
+					OR = {
+						MAN = {
+							is_in_Faction_with = JAP
+						}
+						MAN = {
+							has_war_with = SOV
+						}
+						MAN = {
+							has_war_with = USA
+						}
+					}
+				}
+				SOV = {
+					transfer_state = 527
+				}
+				SOV = {
+					transfer_state = 845
+				}
+				SOV = {
+					transfer_state = 846
+				}
+				SOV = {
+					transfer_state = 537
+				}
+				SOV = {
+					transfer_state = 555
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						USA = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+						ENG = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+						SOV = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+					}
+					OR = {
+						MAN = {
+							is_in_Faction_with = JAP
+						}
+						MAN = {
+							has_war_with = SOV
+						}
+						MAN = {
+							has_war_with = USA
+						}
+					}
+				}
+				USA = {
+					transfer_state = 527
+					transfer_state = 845
+					transfer_state = 846
+					transfer_state = 537
+					transfer_state = 555
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						MAN = {
+							is_in_Faction_with = USA
+						}
+						MAN = {
+							is_in_Faction_with = SOV
+						}
+					}
+				}
+				MAN = {
+					transfer_state = 527
+					transfer_state = 845
+					transfer_state = 846
+					transfer_state = 537
+					transfer_state = 555
+				}
+			}
+			############################################################################ USA
+			USA = {
+				transfer_state = 526
+				transfer_state = 645
+				transfer_state = 648
+				transfer_state = 646
+				transfer_state = 863
+				transfer_state = 647
+				transfer_state = 684
+				transfer_state = 848
+				transfer_state = 847
+				transfer_state = 525
+				transfer_state = 633
+			}
+			############################################################################ Phillippines
+			if = {
+				limit = {
+					PHI = {
+						exists = yes
+					}
+				}
+				PHI = {
+					transfer_state = 623
+					transfer_state = 327
+					transfer_state = 624
+					transfer_state = 625
+					transfer_state = 628
+					transfer_state = 626
+					transfer_state = 627
+				}
+				USA = {
+					transfer_state = 1060
+				}
+			}
+			if = {
+				limit = {
+					PHI = {
+						exists = no
+					}
+				}
+				USA = {
+					transfer_state = 623
+					transfer_state = 1060
+					transfer_state = 327
+					transfer_state = 624
+					transfer_state = 625
+					transfer_state = 628
+					transfer_state = 626
+					transfer_state = 627
+				}
+			}
+			############################################################################ Malaysia
+			if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+					country_exists = MAL
+				}
+				MAL = {
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = MAL
+					}
+				}
+				release = MAL
+				ENG = {
+					set_autonomy = {
+						target = MAL
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				MAL = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					MAL_shenton_thomas = {
+						promote_character = yes
+					}
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			############################################################################ Indonesia
+			if = {
+				limit = {
+					HOL = {
+						is_in_Faction_with = USA
+					}
+					country_exists = INS
+				}
+				INS = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					set_state_controller = 1002
+					transfer_state = 1002
+					set_state_controller = 1002
+					transfer_state = 1001
+					transfer_state = 1052
+					annex_country = { target = IPI }
+					annex_country = { target = JVA }
+					annex_country = { target = SMT }
+					annex_country = { target = NCG }
+				}
+			}
+			else_if = {
+				limit = {
+					HOL = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = INS
+					}
+				}
+				release = INS
+				HOL = {
+					set_autonomy = {
+						target = INS
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				INS = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					INS_a_t_van_starkenborgh_stachouwer = {
+						promote_character = yes
+					}
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+					transfer_state = 1052
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+				}
+				ENG = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+					transfer_state = 1052
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+					transfer_state = 1052
+				}
+			}
+			############################################################################ Australia
+			if = {
+				limit = {
+					country_exists = AST
+				}
+				AST = {
+					annex_country = { target = IPA }
+					transfer_state = 1004
+					transfer_state = 523
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPA }
+				}
+			}
+			############################################################################ New Zealand
+			if = {
+				limit = {
+					country_exists = NZL
+				}
+				NZL = {
+					annex_country = { target = IPN }
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPN }
+				}
+			}
+			############################################################################ Burma
+			if = {
+				limit = {
+					country_exists = BRM
+				}
+				BRM = {
+					annex_country = { target = IPB }
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPB }
+				}
+			}
+			############################################################################ Indo-China
+			if = {
+				limit = {
+					FRA = {
+						is_in_Faction_with = USA
+					}
+					country_exists = FRV
+				}
+				FRV = {
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else_if = {
+				limit = {
+					FRA = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = FRV
+					}
+				}
+				release = FRV
+				FRA = {
+					set_autonomy = {
+						target = FRV
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				FRV = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					add_country_leader_role = {
+						character = FRV_eugene_robin
+						country_leader = {
+							expire = "1965.1.1"
+							ideology = despotism
+							traits = {
+								#
+							}
+						}
+					}
+				}
+				FRV = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+				}
+				ENG = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			############################################################################ Manchuria
+			if = {
+				limit = {
+					MAN = {
+						exists = yes
+					}
+					NOT = {
+						CHI = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						PRC = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						JAP = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+					}
+				}
+				PRC = {
+					annex_country = {
+						target = MAN
+					}
+				}
+			}
+			if = {
+				limit = {
+					SOV = {
+						exists = yes
+						has_government = communism
+						is_puppet = no
+						has_country_flag = agreed_to_tehran_conference
+					}
+					PRC = {
+						exists = yes
+					}
+					CHI = {
+						exists = yes
+					}
+					NOT = {
+						CHI = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						PRC = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						JAP = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							MAN = {
+								is_in_Faction_with = JAP
+							}
+							MAN = {
+								has_war_with = SOV
+							}
+							MAN = {
+								has_war_with = USA
+							}
+						}
+					}
+					SOV = {
+						annex_country = {
+							target = MAN
+						}
+					}
+					SOV = {
+						transfer_state = 761
+					}
+					SOV = {
+						transfer_state = 951
+					}
+					SOV = {
+						transfer_state = 714
+					}
+					SOV = {
+						transfer_state = 942
+					}
+					SOV = {
+						transfer_state = 717
+					}
+					SOV = {
+						transfer_state = 328
+					}
+					SOV = {
+						transfer_state = 943
+					}
+					SOV = {
+						transfer_state = 944
+					}
+					SOV = {
+						transfer_state = 716
+					}
+					SOV = {
+						transfer_state = 946
+					}
+					SOV = {
+						transfer_state = 715
+					}
+					SOV = {
+						transfer_state = 610
+					}
+					SOV = {
+						transfer_state = 945
+					}
+					SOV = {
+						transfer_state = 745
+					}
+					SOV = {
+						transfer_state = 612
+					}
+					SOV = {
+						transfer_state = 611
+					}
+				}
+			}
+			############################################################################ China
+			PRC = {
+				transfer_state = 937
+				transfer_state = 1083
+				transfer_state = 743
+				transfer_state = 621
+				transfer_state = 941
+				transfer_state = 926
+				transfer_state = 746
+				transfer_state = 927
+			}
+			CHI = {
+				transfer_state = 950
+				annex_country = { target = RNC }
+				transfer_state = 609
+				transfer_state = 608
+				transfer_state = 949
+				transfer_state = 614
+				transfer_state = 597
+				transfer_state = 937
+				transfer_state = 743
+				transfer_state = 924
+				transfer_state = 728
+			}
+			RNC = {
+				delete_unit = {}
+			}
+			IPI = {
+				delete_unit = {}
+			}
+			JVA = {
+				delete_unit = {}
+			}
+			SMT = {
+				delete_unit = {}
+			}
+			NCG = {
+				delete_unit = {}
+			}
+			############################################################################ Taiwan
+			if = {
+				limit = {
+					CHI = {
+						exists = yes
+					}
+				}
+				CHI = {
+					transfer_state = 524
+				}
+			}
+			else_if = {
+				limit = {
+					PRC = {
+						exists = yes
+					}
+				}
+				PRC = {
+					transfer_state = 524
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 524
+				}
+			}
+			############################################################################ India
+			if = {
+				limit = {
+					RAJ = {
+						is_in_Faction_with = USA
+					}
+				}
+				RAJ = {
+					transfer_state = 640
+				}
+				RAJ = {
+					transfer_state = 288
+				}
+				RAJ = {
+					transfer_state = 1007
+				}
+				RAJ = {
+					transfer_state = 977
+				}
+				RAJ = {
+					transfer_state = 975
+				}
+				RAJ = {
+					transfer_state = 724
+				}
+				RAJ = {
+					transfer_state = 289
+				}
+				RAJ = {
+					transfer_state = 974
+				}
+				RAJ = {
+					transfer_state = 973
+				}
+				RAJ = {
+					transfer_state = 1033
+				}
+				RAJ = {
+					annex_country = { target = IPR }
+				}
+			}
+			else = {
+				ENG = {
+					transfer_state = 640
+					transfer_state = 288
+					transfer_state = 1007
+					transfer_state = 977
+					transfer_state = 975
+					transfer_state = 724
+					transfer_state = 289
+					transfer_state = 974
+					transfer_state = 973
+					transfer_state = 1033
+					annex_country = { target = IPR }
+				}
+			}
+			############################################################################ Siam
+			if = {
+				limit = {
+					SIA = {
+						has_war_with = USA
+					}
+				}
+				every_country = {
+					limit = {
+						has_war_with = SIA
+						OR = {
+							is_in_faction_with = ENG
+							is_in_faction_with = USA
+							is_in_faction_with = SOV
+							tag = SOV
+						}
+					}
+					white_peace = SIA
+				}
+			}
+			############################################################################ Japan
+			JAP = {
+				if = {
+					limit = { has_template = "Kokumin Giyū Sentōtai" }
+					delete_unit_template_and_units = { division_template = "Kokumin Giyū Sentōtai" }
+				}
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" }
+				}
+			}
+			JAP = {
+				remove_wargoal = {
+					type = all
+					target = ENG
+				}
+			}
+			JAP = {
+				remove_wargoal = {
+					type = all
+					target = USA
+				}
+			}
+			JAP = {
+				remove_wargoal = {
+					type = all
+					target = RAJ
+				}
+			}
+			JAP = {
+				remove_wargoal = {
+					type = all
+					target = SOV
+				}
+			}
+			############################################################################
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = IPP
+						original_tag = IPM
+						original_tag = IPI
+						original_tag = IPA
+						original_tag = IPN
+						original_tag = IPB
+						original_tag = IPV
+						original_tag = IPC
+						original_tag = IPL
+						original_tag = IPR
+					}
+					check_variable = { num_owned_states < 1 }
+				}
+				JAP = {
+					annex_country = { target = PREV }
+				}
+			}
+			set_global_flag = EASTERN_PEACE_DEAL_DONE
+			set_global_flag = JAP_conditional_surrender_achieved
+		}
+		every_country = {
+			limit = {
+				has_war_with = JAP
+				OR = {
+					is_in_faction_with = THIS
+					is_puppet_of = THIS
+					tag = THIS
+				}
+			}
+			white_peace = JAP
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {
+		name = jap_armor.803.b
+		add_war_support = -0.25
+		add_stability = -0.25
+		add_political_power = -300
+		set_global_flag = JAP_conditional_surrender_declined
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+##################################### MEN
+
+country_event = {
+	id = jap_armor.804
+	title = wtt_border_conflict_won_attacker.1.t
+	desc = wtt_border_conflict_won_attacker.1.desc
+
+	picture = GFX_report_event_chinese_soldiers_city_ruin
+
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = our_country
+		FROM = { save_event_target_as = our_state }
+		FROM.FROM = { save_event_target_as = their_country }
+		FROM.FROM.FROM = { save_event_target_as = their_state }
+		remove_targeted_decision = { target = event_target:their_country decision = WTT_border_conflict_time_until_cancelled }
+	}
+
+	option = {
+		name = wtt_border_conflict_won_attacker.1.a
+		#add_political_power = 100
+		if = {
+			limit = {
+				check_variable = {
+					FROM.FROM.num_owned_states > 1
+				}
+			}
+			transfer_state = FROM.FROM.FROM
+		}
+		else = {
+			FROM.FROM = { ROOT = { annex_country = { target = PREV } } }
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.805
+	title = wtt_border_conflict_won_defender.1.t
+	desc = wtt_border_conflict_won_defender.1.desc
+
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			save_event_target_as = our_country
+			FROM = {
+				save_event_target_as = our_state
+				clr_state_flag = border_incident_active
+			}
+			FROM.FROM = { save_event_target_as = their_country }
+			FROM.FROM.FROM = {
+				save_event_target_as = their_state
+				clr_state_flag = border_incident_active
+			}
+			set_country_flag = show_effect_tooltips
+			clear_variable = attacker_state_vs_@FROM.FROM
+			clear_variable = defender_state_vs_@FROM.FROM
+			remove_targeted_decision = { target = event_target:their_country decision = WTT_border_conflict_time_until_cancelled }
+		}
+	}
+
+	#Same effect as attacker. Tooltip for their effects
+	option = {
+		name = wtt_border_conflict_won_defender.1.a
+		#add_political_power = 150
+		army_experience = 30
+		WA_add_mastery_infantry_50 = yes
+		if = {
+			limit = { has_country_flag = show_effect_tooltips }
+			event_target:their_country = {
+				effect_tooltip = {
+					#add_political_power = -150
+					army_experience = 10
+				}
+			}
+			clr_country_flag = show_effect_tooltips
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.806
+	title = wtt_border_conflict_lost_attacker.1.t
+	desc = wtt_border_conflict_lost_attacker.1.desc
+
+	picture = GFX_report_event_dead_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = our_country
+		FROM = { save_event_target_as = our_state }
+		FROM.FROM = { save_event_target_as = their_country }
+		FROM.FROM.FROM = { save_event_target_as = their_state }
+		set_country_flag = show_effect_tooltips
+		remove_targeted_decision = { target = event_target:their_country decision = WTT_border_conflict_time_until_cancelled }
+	}
+
+	#Same effect as defender. Tooltip for their effects
+	option = {
+		name = wtt_border_conflict_lost_attacker.1.a
+		#add_political_power = -150
+		army_experience = 10
+		if = {
+			limit = { has_country_flag = show_effect_tooltips }
+			event_target:their_country = {
+				effect_tooltip = {
+					#add_political_power = 150
+					army_experience = 30
+					WA_add_mastery_infantry_50 = yes
+				}
+			}
+			clr_country_flag = show_effect_tooltips
+		}
+	}
+}
+
+add_namespace = wtt_border_conflict_lost_defender
+
+country_event = {
+	id = jap_armor.807
+	title = wtt_border_conflict_lost_defender.1.t
+	desc = wtt_border_conflict_lost_defender.1.desc
+
+	picture = GFX_report_event_dead_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			save_event_target_as = our_country
+			FROM = {
+				save_event_target_as = our_state
+				clr_state_flag = border_incident_active
+			}
+			FROM.FROM = { save_event_target_as = their_country }
+			FROM.FROM.FROM = {
+				save_event_target_as = their_state
+				clr_state_flag = border_incident_active
+			}
+			set_country_flag = show_effect_tooltips
+			clear_variable = attacker_state_vs_@FROM.FROM
+			clear_variable = defender_state_vs_@FROM.FROM
+			remove_targeted_decision = { target = event_target:their_country decision = WTT_border_conflict_time_until_cancelled }
+		}
+	}
+
+	#Same effect as attacker. Tooltip for their effects
+	option = {
+		name = wtt_border_conflict_lost_defender.1.a
+		if = {
+			limit = { has_country_flag = show_effect_tooltips }
+			effect_tooltip = {
+				#add_political_power = 100
+				if = {
+					limit = {
+						check_variable = {
+							num_owned_states > 1
+						}
+					}
+					FROM.FROM = { transfer_state = FROM }
+				}
+				else = {
+					FROM.FROM = { annex_country = { target = ROOT } }
+				}
+			}
+			clr_country_flag = show_effect_tooltips
+		}
+	}
+}
+
+add_namespace = wtt_border_conflict_canceled_attacker
+
+country_event = {
+	id = jap_armor.808
+	title = wtt_border_conflict_canceled_attacker.1.t
+	desc = wtt_border_conflict_canceled_attacker.1.desc
+
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = our_country
+		FROM = { save_event_target_as = our_state }
+		FROM.FROM = { save_event_target_as = their_country }
+		FROM.FROM.FROM = { save_event_target_as = their_state }
+		set_country_flag = show_effect_tooltips
+	}
+
+	option = {
+		name = wtt_border_conflict_canceled_attacker.1.a
+		army_experience = 15
+		if = {
+			limit = { has_country_flag = show_effect_tooltips }
+			event_target:their_country = {
+				effect_tooltip = {
+					army_experience = 30
+					#add_political_power = 50
+				}
+			}
+			clr_country_flag = show_effect_tooltips
+		}
+	}
+}
+
+add_namespace = wtt_border_conflict_canceled_defender
+
+country_event = {
+	id = jap_armor.809
+	title = wtt_border_conflict_canceled_defender.1.t
+	desc = wtt_border_conflict_canceled_defender.1.desc
+
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			save_event_target_as = our_country
+			FROM = {
+				save_event_target_as = our_state
+				clr_state_flag = border_incident_active
+			}
+			FROM.FROM = { save_event_target_as = their_country }
+			FROM.FROM.FROM = {
+				save_event_target_as = their_state
+				clr_state_flag = border_incident_active
+			}
+			set_country_flag = show_effect_tooltips
+			clear_variable = attacker_state_vs_@FROM.FROM
+			clear_variable = defender_state_vs_@FROM.FROM
+		}
+	}
+
+	option = {
+		name = wtt_border_conflict_canceled_defender.1.a
+		army_experience = 30
+		#add_political_power = 50
+		if = {
+			limit = { has_country_flag = show_effect_tooltips }
+			event_target:their_country = {
+				effect_tooltip = {
+					army_experience = 15
+				}
+			}
+			clr_country_flag = show_effect_tooltips
+		}
+	}
+}
+
+##################################### Shanghai Incident
+
+country_event = {
+	id = jap_armor.810
+	title = jap_armor.810.t
+	desc = jap_armor.810.d
+	picture = GFX_report_event_battle_of_shanghai
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.810.a
+		add_war_support = 0.05
+		start_border_war = {
+			change_state_after_war = no
+			attacker = {
+				state = 924
+				num_provinces = 1
+				on_win = jap_armor.804
+				on_lose = jap_armor.806
+				on_cancel = jap_armor.808
+			}
+
+			defender = {
+				state = 613
+				num_provinces = 1
+				on_win = jap_armor.805
+				on_lose = jap_armor.807
+				on_cancel = jap_armor.809
+			}
+		}
+		hidden_effect = {
+			set_border_war_data = {
+				attacker = 924
+				defender = 613
+				combat_width = 90
+			}
+			JAP = { country_event = { id = jap_armor.811 days = 7 } }
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.811
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					JAP = { is_ai = yes }
+				}
+				JAP = { add_timed_idea = { idea = JAP_navy_slighted days = 90 } }
+			}
+			else = {
+				JAP = { add_timed_idea = { idea = JAP_navy_slighted days = 120 } }
+			}
+			if = {
+				limit = {
+					country_exists = HPC
+				}
+				HPC = {
+					remove_ideas = he_umezu_treaty
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SHA
+				}
+				SHA = {
+					remove_ideas = he_umezu_treaty
+				}
+			}
+			declare_war_on = {
+				target = CHI
+				type = annex_everything
+			}
+			if = {
+				limit = {
+					CHI = {
+						is_in_faction = yes
+						is_faction_leader = yes
+					}
+				}
+				CHI = { add_to_faction = HPC }
+				CHI = { add_to_faction = SHA }
+				HPC = {
+					add_to_war = {
+						targeted_alliance = CHI
+						enemy = JAP
+						hostility_reason = asked_to_join
+					}
+				}
+				SHA = {
+					add_to_war = {
+						targeted_alliance = CHI
+						enemy = JAP
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+			else = {
+				declare_war_on = {
+					target = HPC
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = SHA
+					type = annex_everything
+				}
+				add_threat = -6.6
+			}
+			MAN = {
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = SHA
+					hostility_reason = asked_to_join
+				}
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = HPC
+					hostility_reason = asked_to_join
+				}
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = CHI
+					hostility_reason = asked_to_join
+				}
+			}
+			MEN = {
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = SHA
+					hostility_reason = asked_to_join
+				}
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = HPC
+					hostility_reason = asked_to_join
+				}
+				add_to_war = {
+					targeted_alliance = JAP
+					enemy = CHI
+					hostility_reason = asked_to_join
+				}
+			}
+
+			613 = {
+				add_dynamic_modifier = {
+					modifier = amphibious_landings
+					days = 90
+					scope = JAP
+				}
+			}
+			924 = {
+				add_dynamic_modifier = {
+					modifier = amphibious_landings
+					days = 90
+					scope = JAP
+				}
+			}
+			#add_ideas = JAP_intervene_in_china_5
+			USA = { set_country_flag = { flag = USA_china_window days = 60 value = 1 } }
+			if = {
+				limit = {
+					has_country_leader = { id = 700 ruling_only = yes }
+				}
+				remove_country_leader_trait = imperial_sanction
+				add_country_leader_trait = imperial_sanction_regular
+			}
+			608 = {
+				clr_state_flag = SPR_unplanned_offensive_flag
+				remove_province_modifier = {
+					static_modifiers = { unplanned_defense }
+					province = {
+						all_provinces = yes
+					}
+				}
+			}
+			949 = {
+				clr_state_flag = SPR_unplanned_offensive_flag
+				remove_province_modifier = {
+					static_modifiers = { unplanned_defense }
+					province = {
+						all_provinces = yes
+					}
+				}
+			}
+			news_event = { id = afo_news.27 }
+		}
+	}
+}
+
+##################################### He Umezu Agreement
+
+country_event = {
+	id = jap_armor.812
+	title = jap_armor.812.t
+	desc = jap_armor.812.d
+	picture = GFX_report_event_battle_of_shanghai
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.812.a
+		ai_chance = {
+			factor = 90
+		}
+		add_war_support = 0.05
+		declare_war_on = {
+			target = CHI
+			type = annex_everything
+		}
+	}
+
+	option = {
+		name = jap_armor.812.b
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					JAP_imperial_government_trigger = yes
+					has_government = neutrality
+				}
+			}
+		}
+		add_war_support = -0.3
+		add_political_power = -100
+		if = {
+			limit = {
+				JAP_imperial_government_trigger = yes
+			}
+			random_list = {
+				50 = {
+					declare_war_on = {
+						target = CHI
+						type = annex_everything
+					}
+				}
+				50 = {
+					CHI = {
+						transfer_state = 609
+						transfer_state = 950
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+
+################################################# Victory in Russia
+
+
+
+
+
+country_event = {
+	id = jap_armor.813
+	title = jap_armor.813.t
+	desc = jap_armor.813.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.813.a
+		if = {
+			limit = {
+				NOT = { country_exists = IPS }
+			}
+			JAP = {
+				transfer_State = 564
+				transfer_State = 565
+				transfer_State = 563
+				transfer_State = 574
+				transfer_State = 644
+				transfer_State = 562
+				transfer_State = 953
+				transfer_State = 854
+				transfer_State = 637
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = greater_manchukuo_flag }
+			}
+			JAP = {
+				transfer_State = 561
+				transfer_State = 560
+				transfer_State = 657
+				transfer_State = 409
+				transfer_State = 408
+			}
+		}
+		JAP = {
+			transfer_state = 655
+		}
+		if = {
+			limit = {
+				OR = {
+					MEN = { is_in_faction_with = JAP }
+					MEN = { is_subject_of = JAP }
+				}
+				OR = {
+					MON = { is_in_faction_with = SOV }
+					MON = { is_subject_of = SOV }
+				}
+			}
+			MEN = {
+				annex_country = { target = MON }
+				transfer_state = 952
+				transfer_state = 954
+				transfer_state = 330
+				transfer_state = 788
+				transfer_state = 789
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					MON = { is_in_faction_with = SOV }
+					MON = { is_subject_of = SOV }
+				}
+			}
+			JAP = {
+				set_autonomy = {
+					target = MON
+					autonomous_state = autonomy_wtt_imperial_protectorate
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					MEN = { is_in_faction_with = JAP }
+					MEN = { is_subject_of = JAP }
+				}
+			}
+			MEN = {
+				transfer_state = 952
+				transfer_state = 954
+				transfer_state = 330
+				transfer_state = 788
+				transfer_state = 789
+			}
+		}
+		else = {
+			JAP = {
+				transfer_state = 952
+				transfer_state = 954
+				transfer_state = 330
+				transfer_state = 788
+				transfer_state = 789
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					MEN = { is_in_faction_with = JAP }
+					MEN = { is_subject_of = JAP }
+				}
+				OR = {
+					TAN = { is_in_faction_with = SOV }
+					TAN = { is_subject_of = SOV }
+				}
+			}
+			MEN = {
+				annex_country = { target = TAN }
+				transfer_state = 329
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					TAN = { is_in_faction_with = SOV }
+					TAN = { is_subject_of = SOV }
+				}
+			}
+			JAP = {
+				set_autonomy = {
+					target = TAN
+					autonomous_state = autonomy_wtt_imperial_protectorate
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					MEN = { is_in_faction_with = JAP }
+					MEN = { is_subject_of = JAP }
+				}
+			}
+			MEN = {
+				transfer_state = 329
+			}
+		}
+		else = {
+			JAP = {
+				transfer_state = 329
+			}
+		}
+		SOV = {
+			white_peace = {
+				tag = JAP
+			}
+		}
+		hidden_effect = { news_event = { id = afo_news.31 hours = 6 } }
+
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+#####################################
+
+country_event = {
+	id = jap_armor.814
+	title = jap_armor.814.t
+	desc = jap_armor.814.desc
+	picture = GFX_report_event_febuary_incident
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.814.a
+		set_country_flag = takahashi_korekiyo_killed
+		282 = {
+			damage_building = {
+				type = infrastructure
+				damage = 5
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 5
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 5
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.815
+	title = jap_armor.815.t
+	desc = jap_armor.815.desc
+	picture = GFX_report_event_febuary_incident
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.815.a
+		set_country_flag = takahashi_korekiyo_killed
+	}
+}
+
+##################################### MEN Claims
+
+country_event = {
+	id = jap_armor.816
+	title = jap_armor.816.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		927 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 927 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.817
+	title = jap_armor.817.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		621 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 621 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.818
+	title = jap_armor.818.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		941 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 941 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.819
+	title = jap_armor.819.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		926 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 926 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.820
+	title = jap_armor.820.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		746 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 746 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.821
+	title = jap_armor.821.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		948 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 948 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.822
+	title = jap_armor.822.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		756 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 756 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.823
+	title = jap_armor.823.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		788 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 788 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.824
+	title = jap_armor.824.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		330 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 330 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.825
+	title = jap_armor.825.t
+	desc = jap_armor.816.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			is_in_faction_with = MEN
+			MEN = { is_subject_of = JAP }
+		}
+		789 = { is_controlled_by = JAP }
+		NOT = { has_country_flag = menjiang_claims_on_hold }
+	}
+
+	option = {
+		name = jap_armor.816.a
+		MEN = { transfer_State = 789 }
+		hidden_effect = {
+			MEN = { add_manpower = 5000 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = jap_armor.816.b
+		ai_chance = {
+			factor = 10
+		}
+		hidden_effect = {
+			set_country_flag = menjiang_claims_on_hold
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.826
+	title = jap_armor.826.t
+	desc = jap_armor.826.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.826.a
+		ai_chance = {
+			factor = 10
+		}
+		every_state = {
+			limit = {
+				is_controlled_by = SIA
+				NOT = { is_owned_by = SIA }
+				NOT = { is_core_of = SIA }
+			}
+			transfer_state_to = JAP
+		}
+		every_state = {
+			limit = {
+				is_owned_by = SIA
+				NOT = { is_core_of = SIA }
+			}
+			set_state_controller_to = JAP
+		}
+		set_autonomy = {
+			target = SIA
+			autonomous_state = autonomy_wtt_imperial_protectorate
+		}
+	}
+
+	option = {
+		name = jap_armor.826.b
+		ai_chance = {
+			factor = 0
+		}
+		annex_country = { target = SIA transfer_troops = yes }
+	}
+}
+
+#################################### MAN National Cooperational Government
+
+country_event = {
+	id = jap_armor.827
+	title = jap_armor.827.t
+	desc = jap_armor.827.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.827.a
+		ai_chance = {
+			factor = 0
+		}
+		MAN = { country_event = { id = jap_armor.828 } }
+
+	}
+
+	option = {
+		name = jap_armor.827.b
+		ai_chance = {
+			factor = 10
+		}
+
+		MAN = { country_event = { id = jap_armor.829 } }
+		effect_tooltip = {
+			MAN = { MAN_low_legitimacy_level_down = yes }
+			JAP = {
+				set_autonomy = { target = MAN autonomy_state = autonomy_free }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.828
+	title = jap_armor.828.t
+	desc = jap_armor.828.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.828.a
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.829
+	title = jap_armor.829.t
+	desc = jap_armor.829.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.829.a
+		ai_chance = {
+			factor = 10
+		}
+		MAN_low_legitimacy_level_down = yes
+		JAP = {
+			set_autonomy = { target = MAN autonomy_state = autonomy_free }
+		}
+	}
+}
+
+##################################### MEN Claims
+
+country_event = {
+	id = jap_armor.830
+	title = jap_armor.830.t
+	desc = jap_armor.830.d
+	picture = GFX_report_event_japanese_appointment_of_koki_hirota
+
+	mean_time_to_happen = { days = 1 }
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.830.a
+		# While Japan is still democratic (the new political tree, until the Ugaki cabinet miscarries) Hirota comes in as a
+		# conservative, like Okada before him; otherwise as before.
+		if = {
+			limit = { has_government = democratic }
+			add_country_leader_role = {
+				character = JAP_koki_hirota
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = conservatism
+					traits = {
+						internally_focused
+						the_academic
+						imperial_sanction
+					}
+					desc = "POLITICS_KOKI_HIROTA_DESC"
+				}
+				promote_leader = yes
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_leader = {
+						character = JAP_koki_hirota
+						ruling_only = no
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = JAP_koki_hirota
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = fascism_ideology
+					traits = {
+						internally_focused
+						the_academic
+						imperial_sanction
+					}
+					desc = "POLITICS_KOKI_HIROTA_DESC"
+				}
+				promote_leader = yes
+			}
+		}
+		else = {
+			promote_character = JAP_koki_hirota
+		}
+		# How the February 26 Incident was met decides which way out of it can be taken in the political tree
+		# (JAP_pol_active_duty_officer_rule). Only the historical one is written: the mutiny put down, the purge left to the army.
+		custom_effect_tooltip = JAP_pol_226_left_to_army_effect_tt
+		hidden_effect = { set_country_flag = JAP_226_purge_left_to_army_flag }
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	# Keeping Okada is switched off (2026-11-26): the political tree goes by way of the Hirota cabinet.
+	#option = {
+	#	name = jap_armor.830.b
+	#	# How the February 26 Incident was met decides which way out of it can be taken in the political tree
+	#	# (JAP_pol_active_duty_officer_rule). Only the historical one is written: the mutiny put down, the purge left to the army.
+	#	custom_effect_tooltip = JAP_pol_226_left_to_army_effect_tt
+	#	hidden_effect = { set_country_flag = JAP_226_purge_left_to_army_flag }
+	#	ai_chance = {
+	#		factor = 0
+	#	}
+	#}
+}
+
+#################################### Nuke Surrender
+
+country_event = {
+	id = jap_armor.831
+	title = jap_armor.831.t
+	desc = jap_armor.831.d
+	picture = GFX_report_event_atomic_bomb_nagasaki
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = {
+			has_global_flag = EASTERN_PEACE_DEAL_DONE
+		}
+		OR = {
+			AND = {
+				has_global_flag = JAP_nuke_1
+				has_global_flag = JAP_nuke_2
+				NOT = {
+					controls_state = 526
+				}
+				NOT = {
+					controls_state = 645
+				}
+			}
+			surrender_progress > 0.4
+		}
+		OR = {
+			AND = {
+				has_global_flag = JAP_nuke_1
+				has_global_flag = JAP_nuke_2
+				has_global_flag = JAP_nuke_3
+				has_global_flag = JAP_nuke_4
+			}
+			any_state_in = {
+				strategic_region = 279
+				CONTROLLER = {
+					has_war_with = ROOT
+				}
+			}
+			any_state_in = {
+				strategic_region = 347
+				CONTROLLER = {
+					has_war_with = ROOT
+				}
+			}
+			any_state_in = {
+				strategic_region = 155
+				CONTROLLER = {
+					has_war_with = ROOT
+				}
+			}
+			any_state_in = {
+				strategic_region = 186
+				CONTROLLER = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		is_subject = no
+		# The Kyujo Incident comes first (events/JAP_kyujo_incident.txt): the broadcast goes out once the rising is put down,
+		# and never once the army has taken over (focus JAP_pol_army_government).
+		has_country_flag = JAP_kyujo_incident_suppressed
+		NOT = { has_completed_focus = JAP_pol_army_government }
+	}
+
+	immediate = {
+		hidden_effect = {
+			# Portuguese Timor goes back to Portugal (power returned to the governor on 5 September 1945), as in jap_armor.803
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = {
+						721 = {
+							is_owned_by = POR
+							is_controlled_by = POR
+						}
+					}
+				}
+				POR = {
+					transfer_state = 721
+					set_state_controller = 721
+				}
+			}
+			annex_country = { target = IPP }
+			annex_country = { target = IPM }
+			annex_country = { target = IPI }
+			annex_country = { target = JVA }
+			annex_country = { target = SMT }
+			annex_country = { target = NCG }
+		}
+	}
+
+	option = {
+		name = jap_armor.831.a
+
+		custom_effect_tooltip = JAP_surrender_tt
+		hidden_effect = {
+			clr_global_flag = JAP_nuke_1
+			clr_global_flag = JAP_nuke_2
+			set_global_flag = JAP_surrender_nuke
+			############################################################################ Malaysia
+			if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+					country_exists = MAL
+				}
+				MAL = {
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = MAL
+					}
+				}
+				release = MAL
+				ENG = {
+					set_autonomy = {
+						target = MAL
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				MAL = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					MAL_shenton_thomas = {
+						promote_character = yes
+					}
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 862
+					transfer_state = 336
+					transfer_state = 333
+				}
+			}
+			############################################################################ Indonesia
+			if = {
+				limit = {
+					HOL = {
+						is_in_Faction_with = USA
+					}
+					country_exists = INS
+				}
+				INS = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+				}
+			}
+			else_if = {
+				limit = {
+					HOL = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = INS
+					}
+				}
+				release = INS
+				HOL = {
+					set_autonomy = {
+						target = INS
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				INS = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					INS_a_t_van_starkenborgh_stachouwer = {
+						promote_character = yes
+					}
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+				}
+				ENG = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 672
+					transfer_state = 335
+					transfer_state = 334
+					transfer_state = 673
+					transfer_state = 668
+					transfer_state = 669
+					transfer_state = 667
+					transfer_state = 738
+					transfer_state = 1002
+					transfer_state = 1001
+				}
+			}
+			############################################################################ Australia
+			if = {
+				limit = {
+					country_exists = AST
+				}
+				AST = {
+					annex_country = { target = IPA }
+					transfer_state = 1004
+					transfer_state = 523
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPA }
+				}
+			}
+			############################################################################ New Zealand
+			if = {
+				limit = {
+					country_exists = NZL
+				}
+				NZL = {
+					annex_country = { target = IPN }
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPN }
+				}
+			}
+			############################################################################ Burma
+			if = {
+				limit = {
+					country_exists = BRM
+				}
+				BRM = {
+					annex_country = { target = IPB }
+				}
+			}
+			else = {
+				ENG = {
+					annex_country = { target = IPB }
+				}
+			}
+			############################################################################ Manchuria
+			if = {
+				limit = {
+					SOV = {
+						exists = yes
+						has_government = communism
+						is_puppet = no
+						has_country_flag = agreed_to_tehran_conference
+					}
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = MAN
+							is_core_of = MEN
+							is_core_of = KOR
+							state = 950
+							state = 609
+						}
+						is_controlled_by = SOV
+					}
+					SOV = {
+						transfer_state = prev
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						USA = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+						ENG = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+						SOV = {
+							has_country_flag = disagreed_to_tehran_conference
+						}
+					}
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = MAN
+							is_core_of = MEN
+							is_core_of = KOR
+							state = 950
+							state = 609
+						}
+						is_controlled_by = USA
+					}
+					USA = {
+						transfer_state = prev
+					}
+				}
+			}
+			############################################################################ PRC
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = MAN
+						is_core_of = MEN
+						is_core_of = KOR
+						is_core_of = CHI
+						state = 950
+						state = 609
+					}
+					is_controlled_by = PRC
+				}
+				PRC = {
+					transfer_state = prev
+				}
+			}
+			############################################################################ China
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = MAN
+						is_core_of = MEN
+						is_core_of = KOR
+						is_core_of = CHI
+						state = 950
+						state = 609
+					}
+					is_controlled_by = CHI
+				}
+				CHI = {
+					transfer_state = prev
+				}
+			}
+			############################################################################ Japan
+			SOV = {
+				transfer_state = 537
+			}
+			if = {
+				limit = {
+					any_state = {
+						OR = {
+							state = 536
+							state = 1088
+							state = 533
+							state = 534
+							state = 282
+							state = 535
+							state = 532
+							state = 531
+							state = 529
+							state = 530
+							state = 528
+							state = 1089
+							state = 1089
+							state = 526
+						}
+						controller = {
+							OR = {
+								is_in_faction_with = USA
+								original_tag = USA
+							}
+						}
+					}
+				}
+				set_country_flag = allies_landed_on_japan_flag
+			}
+			if = {
+				limit = {
+					any_state = {
+						OR = {
+							state = 536
+							state = 1088
+							state = 533
+							state = 534
+							state = 282
+							state = 535
+							state = 532
+							state = 531
+							state = 529
+							state = 530
+							state = 528
+							state = 1089
+							state = 1089
+							state = 526
+						}
+						controller = {
+							OR = {
+								is_in_faction_with = SOV
+								original_tag = SOV
+							}
+						}
+					}
+				}
+				set_country_flag = soviets_landed_on_japan_flag
+			}
+			if = {
+				limit = {
+					any_state = {
+						OR = {
+							state = 536
+							state = 1088
+							state = 533
+							state = 534
+							state = 282
+							state = 535
+							state = 532
+							state = 531
+							state = 529
+							state = 530
+							state = 528
+							state = 1089
+							state = 1089
+							state = 526
+						}
+						controller = {
+							OR = {
+								is_in_faction_with = CHI
+								original_tag = CHI
+							}
+						}
+					}
+				}
+				set_country_flag = china_landed_on_japan_flag
+			}
+			if = {
+				limit = {
+					has_country_flag = allies_landed_on_japan_flag
+					NOT = { has_country_flag = soviets_landed_on_japan_flag }
+					NOT = { has_country_flag = china_landed_on_japan_flag }
+				}
+				USA = {
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+					transfer_state = 528
+					transfer_state = 1089
+				}
+				USA = { #Korea
+					transfer_state = 525
+					transfer_state = 848
+					transfer_state = 847
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = allies_landed_on_japan_flag }
+					has_country_flag = soviets_landed_on_japan_flag
+					NOT = { has_country_flag = china_landed_on_japan_flag }
+				}
+				SOV = {
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+					transfer_state = 528
+					transfer_state = 1089
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = allies_landed_on_japan_flag }
+					NOT = { has_country_flag = soviets_landed_on_japan_flag }
+					has_country_flag = china_landed_on_japan_flag
+				}
+				CHI = {
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+					transfer_state = 528
+					transfer_state = 1089
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = allies_landed_on_japan_flag
+					has_country_flag = soviets_landed_on_japan_flag
+					NOT = { has_country_flag = china_landed_on_japan_flag }
+				}
+				USA = {
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+					transfer_state = 528
+					transfer_state = 1089
+				}
+				USA = { #Korea
+					transfer_state = 525
+					transfer_state = 848
+					transfer_state = 847
+				}
+				SOV = {
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = allies_landed_on_japan_flag
+					NOT = { has_country_flag = soviets_landed_on_japan_flag }
+					has_country_flag = china_landed_on_japan_flag
+				}
+				USA = {
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+				}
+				USA = { #Korea
+					transfer_state = 525
+					transfer_state = 848
+					transfer_state = 847
+				}
+				CHI = {
+					transfer_state = 528
+					transfer_state = 1089
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = allies_landed_on_japan_flag }
+					has_country_flag = soviets_landed_on_japan_flag
+					has_country_flag = china_landed_on_japan_flag
+				}
+				SOV = {
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+				}
+				CHI = {
+					transfer_state = 528
+					transfer_state = 1089
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 535
+					transfer_state = 532
+					transfer_state = 531
+					transfer_state = 529
+					transfer_state = 530
+				}
+				USA = { #Korea
+					transfer_state = 525
+					transfer_state = 848
+					transfer_state = 847
+				}
+				SOV = {
+					transfer_state = 536
+					transfer_state = 1088
+					transfer_state = 533
+					transfer_state = 534
+					transfer_state = 282
+				}
+				CHI = {
+					transfer_state = 528
+					transfer_state = 1089
+				}
+			}
+			USA = {
+				transfer_state = 525
+				transfer_state = 847
+				transfer_state = 848
+				transfer_state = 645
+				transfer_state = 648
+				transfer_state = 646
+				transfer_state = 863
+				transfer_state = 647
+				transfer_state = 684
+				transfer_state = 633
+			}
+			############################################################################ UK
+			ENG = {
+				transfer_state = 326
+			}
+			############################################################################ USA
+			USA = {
+				transfer_state = 526
+				annex_country = {
+					target = JAP
+				}
+			}
+			############################################################################ Phillippines
+			if = {
+				limit = {
+					PHI = {
+						exists = yes
+					}
+				}
+				PHI = {
+					transfer_state = 623
+					transfer_state = 327
+					transfer_state = 624
+					transfer_state = 625
+					transfer_state = 628
+					transfer_state = 626
+					transfer_state = 627
+				}
+				USA = {
+					transfer_state = 1060
+				}
+			}
+			if = {
+				limit = {
+					PHI = {
+						exists = no
+					}
+				}
+				USA = {
+					transfer_state = 623
+					transfer_state = 1060
+					transfer_state = 327
+					transfer_state = 624
+					transfer_state = 625
+					transfer_state = 628
+					transfer_state = 626
+					transfer_state = 627
+				}
+				USA = {
+					release = PHI
+					set_autonomy = {
+						target = PHI
+						autonomous_state = autonomy_dominion
+					}
+				}
+			}
+			############################################################################ Indo-China
+			if = {
+				limit = {
+					FRA = {
+						is_in_Faction_with = USA
+					}
+					country_exists = FRV
+				}
+				FRV = {
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else_if = {
+				limit = {
+					FRA = {
+						is_in_Faction_with = USA
+					}
+					NOT = {
+						country_exists = FRV
+					}
+				}
+				release = FRV
+				FRA = {
+					set_autonomy = {
+						target = FRV
+						autonomous_state = autonomy_colony
+						freedom_level = 0.5
+					}
+				}
+				FRV = {
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					add_country_leader_role = {
+						character = FRV_eugene_robin
+						country_leader = {
+							expire = "1965.1.1"
+							ideology = despotism
+							traits = {
+								#
+							}
+						}
+					}
+				}
+				FRV = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						is_in_Faction_with = USA
+					}
+				}
+				ENG = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 741
+					transfer_state = 1031
+					transfer_state = 976
+					transfer_state = 286
+					transfer_state = 1064
+					transfer_state = 670
+					transfer_state = 671
+				}
+			}
+			############################################################################ Manchuria
+			if = {
+				limit = {
+					MAN = {
+						exists = yes
+					}
+					NOT = {
+						CHI = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						PRC = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+						JAP = {
+							has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						}
+					}
+				}
+				if = {
+					limit = {
+						country_exists = PRC
+					}
+					PRC = {
+						annex_country = {
+							target = MAN
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						country_exists = CHI
+					}
+					CHI = {
+						annex_country = {
+							target = MAN
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						country_exists = SOV
+					}
+					SOV = {
+						annex_country = {
+							target = MAN
+						}
+					}
+				}
+			}
+			############################################################################ rnc
+			if = {
+				limit = {
+					RNC = {
+						exists = yes
+					}
+				}
+				if = {
+					limit = {
+						country_exists = CHI
+					}
+					CHI = {
+						annex_country = {
+							target = RNC
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						country_exists = PRC
+					}
+					PRC = {
+						annex_country = {
+							target = RNC
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						country_exists = SOV
+					}
+					SOV = {
+						annex_country = {
+							target = RNC
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = CHI
+				}
+				every_state = {
+					limit = {
+						OR = {
+							region = 254
+							region = 278
+							region = 277
+							region = 164
+							region = 253
+							region = 214
+						}
+						is_controlled_by = SOV
+					}
+					CHI = {
+						transfer_state = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = PRC
+				}
+				every_state = {
+					limit = {
+						OR = {
+							region = 254
+							region = 278
+							region = 277
+							region = 164
+							region = 253
+							region = 214
+						}
+						is_controlled_by = SOV
+					}
+					PRC = {
+						transfer_state = prev
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = PRC
+				}
+				every_state = {
+					limit = {
+						OR = {
+							region = 220
+							region = 276
+							region = 143
+							region = 346
+						}
+						is_controlled_by = SOV
+					}
+					PRC = {
+						transfer_state = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = CHI
+				}
+				every_state = {
+					limit = {
+						OR = {
+							region = 220
+							region = 276
+							region = 143
+							region = 346
+						}
+						is_controlled_by = SOV
+					}
+					CHI = {
+						transfer_state = prev
+					}
+				}
+			}
+			############################################################################ Taiwan
+			if = {
+				limit = {
+					country_exists = CHI
+				}
+				CHI = {
+					transfer_state = 524
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = PRC
+				}
+				PRC = {
+					transfer_state = 524
+				}
+			}
+			else = {
+				USA = {
+					transfer_state = 524
+				}
+			}
+			############################################################################ India
+			if = {
+				limit = {
+					RAJ = {
+						is_in_Faction_with = USA
+					}
+				}
+				RAJ = {
+					transfer_state = 640
+				}
+				RAJ = {
+					transfer_state = 288
+				}
+				RAJ = {
+					transfer_state = 1007
+				}
+				RAJ = {
+					transfer_state = 977
+				}
+				RAJ = {
+					transfer_state = 975
+				}
+				RAJ = {
+					annex_country = { target = IPR }
+				}
+			}
+			else = {
+				ENG = {
+					transfer_state = 640
+					transfer_state = 288
+					transfer_state = 1007
+					transfer_state = 977
+					transfer_state = 975
+					annex_country = { target = IPR }
+				}
+			}
+			############################################################################ Siam
+			if = {
+				limit = {
+					SIA = {
+						has_war_with = USA
+					}
+				}
+				every_country = {
+					limit = {
+						has_war_with = SIA
+						OR = {
+							is_in_faction_with = ENG
+							is_in_faction_with = USA
+							is_in_faction_with = SOV
+							tag = SOV
+						}
+					}
+					white_peace = SIA
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = IPP
+						original_tag = IPM
+						original_tag = IPI
+						original_tag = IPA
+						original_tag = IPN
+						original_tag = IPB
+						original_tag = IPV
+						original_tag = IPC
+						original_tag = IPL
+						original_tag = IPR
+					}
+					check_variable = { num_owned_states < 1 }
+				}
+				JAP = {
+					annex_country = { target = PREV }
+				}
+			}
+			set_global_flag = EASTERN_PEACE_DEAL_DONE
+			hidden_effect = {
+				news_event = {
+					id = afo_news.12
+					hours = 6
+				}
+			}
+		}
+	}
+}
+
+##################################### 1939 Elections
+
+country_event = {
+	id = jap_armor.832
+	title = jap_armor.832.t
+	desc = jap_armor.832.d
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		date > 1939.1.1
+		# the new political tree takes the Hiranuma cabinet focus for the player on 5 January 1939
+		has_completed_focus = JAP_pol_hiranuma_cabinet
+		has_country_leader = {
+			character = JAP_fumimaro_konoe
+			ruling_only = yes
+		}
+	}
+
+	option = {
+		name = jap_armor.832.a
+		ai_chance = {
+			factor = 1
+		}
+		add_ideas = JAP_political_turmoil
+		add_timed_idea = { idea = JAP_strategic_indecision days = 720 }
+		retire_country_leader = yes
+		add_country_leader_role = {
+			character = JAP_hiranuma_kiichiro
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = oligarchism
+				traits = {
+					warrior_code
+					rearmer
+				}
+				desc = "POLITICS_HIRANUMA_KIICHIRO_DESC"
+			}
+			promote_leader = yes
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.833
+	title = jap_armor.833.t
+	desc = jap_armor.833.d
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		date > 1939.1.1
+		has_country_leader = {
+			character = JAP_kingoro_hashimoto
+			ruling_only = yes
+		}
+	}
+
+	option = {
+		name = jap_armor.833.a
+		ai_chance = {
+			factor = 1
+		}
+		add_ideas = JAP_political_turmoil
+		add_timed_idea = { idea = JAP_strategic_indecision days = 720 }
+		retire_country_leader = yes
+		add_country_leader_role = {
+			character = JAP_hiranuma_kiichiro
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = fascism_ideology
+				traits = {
+					warrior_code
+					rearmer
+				}
+				desc = "POLITICS_HIRANUMA_KIICHIRO_DESC"
+			}
+			promote_leader = yes
+		}
+	}
+}
+
+###
+
+country_event = {
+	id = jap_armor.835
+	title = jap_armor.835.t
+	desc = jap_armor.835.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.835.a
+		if = {
+			limit = {
+				JAP = { is_faction_leader = yes }
+			}
+			JAP = { add_to_faction = SIA }
+		}
+		if = {
+			limit = {
+				JAP = { has_idea = JAP_co_prosperity_sphere_leader }
+				NOT = { has_idea = JAP_co_prosperity_sphere_member }
+			}
+			if = {
+				limit = { has_idea = league_of_nations }
+				hidden_effect = { remove_ideas = league_of_nations }
+			}
+			add_ideas = JAP_co_prosperity_sphere_member
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = jap_armor.835.b
+		JAP = {
+			create_wargoal = {
+				type = annex_everything
+				target = SIA
+			}
+			country_event = { id = jap_armor.836 days = 1 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.836
+	title = jap_armor.836.t
+	desc = jap_armor.836.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.836.a
+		ai_chance = {
+			factor = 10
+		}
+		effect_tooltip = {
+			create_wargoal = {
+				type = annex_everything
+				target = SIA
+			}
+		}
+	}
+}
+
+################################################################################### Placate the Allies
+
+country_event = {
+	id = jap_armor.837
+	title = jap_armor.837.t
+	desc = jap_armor.837.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.837.a
+		custom_effect_tooltip = JAP_placate_the_allies_a
+		FROM = { country_event = { id = jap_armor.838 hours = 4 } }
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = jap_armor.837.b
+		custom_effect_tooltip = JAP_placate_the_allies_b
+		add_political_power = -150
+		add_war_support = -0.3
+		FROM = { country_event = { id = jap_armor.839 hours = 4 } }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.838
+	title = jap_armor.838.t
+	desc = jap_armor.838.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.838.a
+		USA = { country_event = { id = jap_armor.840 hours = 4 } }
+		white_peace = CHI
+		hidden_effect = {
+			news_event = { id = afo_news.56 }
+		}
+		JAP = {
+			transfer_state = 613
+		}
+		if = {
+			limit = {
+				NOT = { country_exists = RNC }
+				NOT = { country_exists = PGC }
+			}
+			JAP = {
+				transfer_state = 608
+				transfer_state = 949
+				transfer_state = 1011
+				transfer_state = 614
+				transfer_state = 597
+				transfer_state = 1083
+				transfer_state = 743
+				transfer_state = 937
+			}
+		}
+		if = {
+			limit = {
+				NOT = { country_exists = RNC }
+				NOT = { country_exists = REF }
+			}
+			JAP = {
+				transfer_state = 598
+				transfer_state = 925
+			}
+		}
+		CHI = {
+			transfer_state = 606
+		}
+		if = {
+			limit = {
+				controls_state = 286
+				country_exists = FRV
+			}
+			FRV = {
+				transfer_state = 286
+				transfer_state = 1064
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 973
+				owns_state = 974
+				owns_state = 289
+				owns_state = 724
+				NOT = { country_exists = SIA }
+			}
+			release = SIA
+		}
+		else_if = {
+			limit = {
+				SIA = { is_subject_of = ROOT }
+			}
+			set_autonomy = {
+				target = SIA
+				autonomy_state = autonomy_free
+			}
+		}
+		hidden_effect = {
+			set_global_flag = JAP_peace_with_china_flag
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.839
+	title = jap_armor.839.t
+	desc = jap_armor.839.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.839.a
+		USA = { country_event = { id = jap_armor.841 hours = 4 } }
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = jap_armor.838.a
+		USA = { country_event = { id = jap_armor.840 hours = 4 } }
+		white_peace = CHI
+		hidden_effect = {
+			news_event = { id = afo_news.56 }
+		}
+		JAP = {
+			transfer_state = 608
+			transfer_state = 949
+			transfer_state = 613
+		}
+		if = {
+			limit = {
+				country_exists = PGC
+			}
+			CHI = { annex_country = { target = PGC } }
+		}
+		if = {
+			limit = {
+				country_exists = REF
+			}
+			CHI = { annex_country = { target = REF } }
+		}
+		if = {
+			limit = {
+				country_exists = RNC
+			}
+			CHI = { annex_country = { target = RNC } }
+		}
+		if = {
+			limit = {
+				controls_state = 286
+				country_exists = FRV
+			}
+			FRV = {
+				transfer_state = 286
+				transfer_state = 1064
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 973
+				owns_state = 974
+				owns_state = 289
+				owns_state = 724
+				NOT = { country_exists = SIA }
+			}
+			release = SIA
+		}
+		else_if = {
+			limit = {
+				SIA = { is_subject_of = ROOT }
+			}
+			set_autonomy = {
+				target = SIA
+				autonomy_state = autonomy_free
+			}
+		}
+		hidden_effect = {
+			set_global_flag = JAP_peace_with_china_flag
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.840
+	title = jap_armor.840.t
+	desc = jap_armor.840.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.840.a
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = jap_armor.841
+	title = jap_armor.841.t
+	desc = jap_armor.841.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.841.a
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+################################################################################### Japanese military offensive pop ups
+
+country_event = {
+	id = jap_armor.842
+	title = jap_armor.842.t
+	desc = jap_armor.842.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_armor.842.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+################################################################################### Cheats
+
+country_event = {
+	id = jap_armor.902
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1936.4.1
+	}
+
+	immediate = {
+		#set_fuel_ratio = 1.0
+		add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 6000 producer = JAP }
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.903
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP_imperial_government_trigger = yes
+		610 = { is_controlled_by = MAN }
+		610 = { is_owned_by = MAN }
+		date > 1937.3.1
+		date < 1941.1.1
+	}
+
+	immediate = {
+		#set_fuel_ratio = 1.0
+		#add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 6000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_fighter_equipment_1 amount = 100 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_cas_equipment_1 amount = 300 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_inf_1 amount = 5000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_hv_inf_1 amount = 5000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_art_1 amount = 1000 producer = JAP }
+		#add_equipment_to_stockpile = { type = support_equipment_1 amount = 8000 producer = JAP }
+		#add_equipment_to_stockpile = { type = train_equipment_1 amount = 100 producer = JAP }
+		716 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 4
+				instant_build = yes
+			}
+		}
+		328 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 4
+				instant_build = yes
+			}
+		}
+		944 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 4
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = {
+				#not = {has_global_flag = disable_cheats}
+			}
+			load_oob = "JAP_china"
+		}
+		745 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				province = 1150
+				instant_build = yes
+			}
+		}
+		set_technology = {
+			jap_cv_naval_bomber_ad_tech_2 = 1
+			improved_airplane_launcher = 1
+		}
+		524 = {
+			add_building_construction = {
+				type = anti_air_building
+				level = 4
+				instant_build = yes
+			}
+		}
+		526 = {
+			if = {
+				limit = {
+					OR = {
+						is_controlled_by = JAP
+					}
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 4
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 11932
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		524 = {
+			if = {
+				limit = {
+					OR = {
+						is_controlled_by = JAP
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				#not = {has_global_flag = disable_cheats}
+			}
+
+			529 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			528 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			530 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			531 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			532 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			282 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			533 = {
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+			# add_fuel = 2000000
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.904
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1938.1.1
+	}
+
+	immediate = {
+		add_political_power = 600
+		#set_fuel_ratio = 1.0
+		#add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 5000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_inf_1 amount = 5000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_hv_inf_1 amount = 5000 producer = JAP }
+		#add_equipment_to_stockpile = { type = jap_art_1 amount = 1000 producer = JAP }
+		#add_equipment_to_stockpile = { type = support_equipment_1 amount = 8000 producer = JAP }
+		#add_equipment_to_stockpile = { type = train_equipment_1 amount = 100 producer = JAP }
+		529 = {
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		531 = {
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		282 = {
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		528 = {
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
+		530 = {
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.905
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1939.1.1
+	}
+
+	immediate = {
+		set_technology = {
+			simplified_train = 1
+			tech_field_hospital2 = 1
+			tech_battlefield_medicine_1 = 1
+		}
+		#set_fuel_ratio = 1.0
+		set_technology = {
+			jap_cv_fighter_ad_tech_1 = 1
+		}
+		533 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = aluminium_refinery
+				level = 3
+				instant_build = yes
+			}
+		}
+		532 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = aluminium_refinery
+				level = 3
+				instant_build = yes
+			}
+		}
+		282 = {
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 2
+				instant_build = yes
+			}
+		}
+		524 = {
+			if = {
+				limit = {
+					OR = {
+						is_controlled_by = JAP
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.906
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_country_flag = medium_armor_template_1_jap
+		has_country_flag = marine_template_jap
+		OR = {
+			286 = { is_controlled_by = JAP }
+			date > 1939.1.1
+		}
+	}
+
+	immediate = {
+		set_technology = {
+			jap_cv_naval_bomber_ad_tech_2 = 1
+		}
+		if = {
+			limit = {
+				#not = {has_global_flag = disable_cheats}
+			}
+			load_oob = "JAP_china_reinforcments"
+		}
+		591 = {
+			if = {
+				limit = {
+					OR = {
+						is_controlled_by = JAP
+					}
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 1070
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.907
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1940.1.1
+		NOT = { date > 1941.1.1 }
+	}
+
+	immediate = {
+		# add_fuel = 2000000
+		530 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = aluminium_refinery
+				level = 3
+				instant_build = yes
+			}
+		}
+		set_technology = {
+			jap_patrol_ad_tech_3 = 1
+			jap_cv_fighter_ad_tech_2 = 1
+			jap_interceptor_ad_tech_1 = 1
+		}
+		529 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 2
+				instant_build = yes
+			}
+		}
+		282 = {
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		533 = {
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.908
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1941.1.1
+		controls_state = 533
+	}
+
+	immediate = {
+		set_technology = {
+			fire_control_methods_3 = 1
+		}
+		set_technology = { jap_anti_air_1 = 1 }
+		load_oob = "JAP_ships_3"
+		#set_fuel_ratio = 1.0
+		if = {
+			limit = {
+				#not = {has_global_flag = disable_cheats}
+			}
+			set_technology = {
+				jap_cv_fighter_ad_tech_3 = 1
+				jap_anti_air_upgrade_1 = 1
+				jap_anti_air_upgrade_2 = 1
+				jap_heavy_anti_air_2 = 1
+				jap_aa_tower_2 = 1
+			}
+			282 = {
+				add_building_construction = {
+					type = air_base
+					level = 6
+					instant_build = yes
+				}
+			}
+			531 = {
+				add_building_construction = {
+					type = air_base
+					level = 6
+					instant_build = yes
+				}
+			}
+			529 = {
+				add_building_construction = {
+					type = air_base
+					level = 6
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			528 = {
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			530 = {
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			load_oob = "JAP_air_1"
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.909
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1941.9.1
+	}
+
+	immediate = {
+		navy_experience = 300
+		air_experience = 300
+		set_technology = {
+			mtg_amphibious_assault_ships = 1
+			mtg_tank_water_sealants = 1
+			mtg_tank_snorkals = 1
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.910
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1941.11.1
+	}
+
+	immediate = {
+		#set_fuel_ratio = 1.0
+		if = {
+			limit = {
+				#not = {has_global_flag = disable_cheats}
+			}
+			load_oob = "JAP_invasion_time"
+			add_political_power = 3000
+			#add_equipment_to_stockpile = { type = jap_inf_1 amount = 10000 producer = JAP }
+			#add_equipment_to_stockpile = { type = jap_hv_inf_1 amount = 5000 producer = JAP }
+			#add_equipment_to_stockpile = { type = jap_at_1 amount = 2500 producer = JAP }
+			#add_equipment_to_stockpile = { type = jap_art_2 amount = 8000 producer = JAP }
+			#add_equipment_to_stockpile = { type = support_equipment_1 amount = 10000 producer = JAP }
+			#add_equipment_to_stockpile = { type = jap_motorized_equipment_1 amount = 10000 producer = JAP }
+			#add_equipment_to_stockpile = { type = train_equipment_2 amount = 8000 producer = JAP }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 100 producer = JAP }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.911
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				has_war_with = MAL
+				has_war_with = USA
+			}
+			date > 1941.11.1
+		}
+		SIA = {
+			is_ai = yes
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { has_template = "Thai Infantry Division" }
+			delete_unit_template_and_units = {
+				division_template = "Thai Infantry Division"
+			}
+		}
+		annex_country = {
+			target = SIA
+			transfer_troops = no
+		}
+		#annex_country = {
+		#	target = FRV
+		#	transfer_troops = no
+		#}
+		set_province_controller = 13931
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.912
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1942.1.1
+	}
+
+	immediate = {
+		add_political_power = 1000
+		set_technology = {
+			wartime_train = 1
+			tech_battlefield_medicine_2 = 1
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.913
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_completed_focus = JAP_strike_south
+		OR = {
+			AND = {
+				has_tech = jap_medium_3
+			}
+			date > 1938.6.1
+		}
+		has_war_with = RAJ
+		OR = {
+			672 = { is_controlled_by = JAP }
+			672 = { is_controlled_by = IPI }
+		}
+		#not = {has_global_flag = disable_cheats}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = infantry_template_jap_2
+				}
+			}
+			division_template = {
+				name = "Imperial Infantry Division"
+				priority = 2
+
+				regiments = {
+					heavy_infantry = { x = 0 y = 0 }
+					heavy_infantry = { x = 0 y = 1 }
+					heavy_infantry = { x = 0 y = 2 }
+
+					heavy_infantry = { x = 1 y = 0 }
+					heavy_infantry = { x = 1 y = 1 }
+					heavy_infantry = { x = 1 y = 2 }
+
+					heavy_infantry = { x = 2 y = 0 }
+					heavy_infantry = { x = 2 y = 1 }
+					heavy_infantry = { x = 2 y = 2 }
+
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+					artillery_brigade = { x = 3 y = 2 }
+					artillery_brigade = { x = 3 y = 3 }
+
+					anti_tank_brigade = { x = 4 y = 0 }
+					anti_tank_brigade = { x = 4 y = 1 }
+				}
+				regimental_support = {
+					regimental_artillery = { x = 0 y = 0 }
+					regimental_anti_tank = { x = 0 y = 1 }
+
+					regimental_artillery = { x = 1 y = 0 }
+					regimental_anti_tank = { x = 1 y = 1 }
+
+					regimental_artillery = { x = 2 y = 0 }
+					regimental_anti_tank = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					field_hospital = { x = 0 y = 1 }
+					horse_logistics_company = { x = 0 y = 2 }
+					signal_company = { x = 0 y = 3 }
+					anti_air = { x = 0 y = 4 }
+
+					recon = { x = 1 y = 0 }
+					artillery = { x = 1 y = 1 }
+					military_police = { x = 1 y = 2 }
+					maintenance_company = { x = 1 y = 3 }
+				}
+			}
+			set_country_flag = infantry_template_jap_2
+		}
+		random_list = {
+			30 = {
+				load_oob = "JAP_raj_1"
+			}
+			30 = {
+				load_oob = "JAP_raj_2"
+			}
+			40 = {
+				load_oob = "JAP_raj_3"
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+#country_event = {
+#	id = jap_armor.914
+#	hidden = yes
+#
+#	mean_time_to_happen = { days = 1 }
+#
+#	fire_only_once = yes
+#
+#	trigger = {
+#		tag = JAP
+#		is_ai = yes
+#		date > 1942.3.1
+#	}
+#
+#	immediate = {
+#		set_fuel_ratio = 1.0
+#	}
+#
+#	option = {}
+#
+#}
+#
+#country_event = {
+#	id = jap_armor.915
+#	hidden = yes
+#
+#	mean_time_to_happen = { days = 1 }
+#
+#	fire_only_once = yes
+#
+#	trigger = {
+#		tag = JAP
+#		is_ai = yes
+#		date > 1942.6.1
+#	}
+#
+#	immediate = {
+#		set_fuel_ratio = 1.0
+#	}
+#
+#	option = {}
+#
+#}
+#
+#country_event = {
+#	id = jap_armor.916
+#	hidden = yes
+#
+#	mean_time_to_happen = { days = 1 }
+#
+#	fire_only_once = yes
+#
+#	trigger = {
+#		tag = JAP
+#		is_ai = yes
+#		date > 1942.9.1
+#	}
+#
+#	immediate = {
+#		set_fuel_ratio = 1.0
+#	}
+#
+#	option = {}
+#
+#}
+
+country_event = {
+	id = jap_armor.917
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1943.1.1
+	}
+
+	immediate = {
+		#set_fuel_ratio = 1.0
+		set_technology = {
+			tech_field_hospital4 = 1
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.918
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1944.1.1
+	}
+
+	immediate = {
+		add_political_power = 1200
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.919
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		date > 1945.1.1
+	}
+
+	immediate = {
+		set_technology = {
+			tech_field_hospital5 = 1
+			tech_battlefield_medicine_3 = 1
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.920
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_full_control_of_state = 591 }
+	}
+
+	immediate = {
+		591 = {
+			add_building_construction = {
+				type = air_base
+				level = 5
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.921
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_full_control_of_state = 286 }
+	}
+
+	immediate = {
+		286 = {
+			add_building_construction = {
+				type = air_base
+				level = 5
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+#country_event = {
+#	id = jap_armor.922
+#	hidden = yes
+#
+#	mean_time_to_happen = { days = 1 }
+#
+#	fire_only_once = yes
+#
+#	trigger = {
+#		tag = JAP
+#		is_ai = yes
+#		OR = {
+#			has_war_with = SOV
+#			has_war_with = ENG
+#			has_war_with = USA
+#		}
+#	}
+#
+#	immediate = {
+#		set_fuel_ratio = 1.0
+#	}
+#
+#	option = {}
+#
+#}
+
+country_event = {
+	id = jap_armor.923
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_war_with = ENG
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				FRA = {
+					is_in_faction_with = ENG
+				}
+			}
+			FRA = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+		if = {
+			limit = {
+				MAL = {
+					is_in_faction_with = ENG
+				}
+			}
+			MAL = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+		if = {
+			limit = {
+				INS = {
+					is_in_faction_with = ENG
+				}
+			}
+			INS = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+		if = {
+			limit = {
+				RAJ = {
+					is_in_faction_with = ENG
+				}
+			}
+			RAJ = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+		if = {
+			limit = {
+				AST = {
+					is_in_faction_with = ENG
+				}
+			}
+			AST = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+		if = {
+			limit = {
+				NZL = {
+					is_in_faction_with = ENG
+				}
+			}
+			NZL = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.924
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		925 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		925 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 11973
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.925
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		607 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		607 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 9958
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.926
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1937.1.1
+		597 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		597 = {
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.927
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1939.1.1
+		602 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		602 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 7097
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.928
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1939.1.1
+		594 = {
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		594 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 7137
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.929
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		controls_province = 9974
+	}
+
+	immediate = {
+		596 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 9974
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 3
+				province = 9974
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.930
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		controls_province = 1055
+	}
+
+	immediate = {
+		596 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 1055
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 4
+				province = 1055
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.931
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1939.1.1
+		622 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		615 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		build_railway = {
+			path = { 4174 13762 1531 13643 7208 8049 }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.932
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1939.1.1
+		616 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		616 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 10724
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.934
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.6.1
+		606 = {
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		606 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 12061
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.935
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		controls_province = 4196
+	}
+
+	immediate = {
+		595 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 4196
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 4
+				province = 4196
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.936
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		controls_province = 7071
+	}
+
+	immediate = {
+		595 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 7071
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 4
+				province = 7071
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.937
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		is_subject = no
+		date > 1938.1.1
+		controls_province = 9938
+	}
+
+	immediate = {
+		593 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 9938
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 4
+				province = 9938
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.940
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		621 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = JAP
+					is_subject_of = JAP
+					is_in_faction_with = JAP
+				}
+			}
+		}
+	}
+
+	immediate = {
+		621 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 13769
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 13768
+				instant_build = yes
+			}
+		}
+		build_railway = {
+			path = { 11752 4612 7048 13769 13768 }
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.941
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		672 = {
+			is_fully_controlled_by = controller
+			CONTROLLER = {
+				OR = {
+					tag = JAP
+					is_subject_of = JAP
+					is_in_faction_with = JAP
+				}
+			}
+		}
+	}
+
+	immediate = {
+		672 = {
+			add_building_construction = {
+				type = supply_node
+				level = 1
+				province = 1342
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+# country_event = {
+# 	id = jap_armor.901
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_fighter_ad_tech_2
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_3 amount = 400 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.902
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_fighter_4
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_3 amount = 1100 producer = JAP }
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_4 amount = 400 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.903
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_fighter_5
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_4 amount = 1100 producer = JAP }
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_5 amount = 400 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.904
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_fighter_6
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_5 amount = 1100 producer = JAP }
+# 		add_equipment_to_stockpile = { type = jap_cv_fighter_equipment_6 amount = 400 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.905
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_patrol_ad_tech_3
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_patrol_equipment_1 amount = 400 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.906
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_naval_bomber_4
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_nav_bomber_equipment_3 amount = 400 producer = JAP }
+# 		add_equipment_to_stockpile = { type = jap_cv_nav_bomber_equipment_4 amount = 1100 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.907
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		has_tech = jap_cv_naval_bomber_5
+# 	}
+
+# 	immediate = {
+# 		add_equipment_to_stockpile = { type = jap_cv_nav_bomber_equipment_4 amount = 400 producer = JAP }
+# 		add_equipment_to_stockpile = { type = jap_cv_nav_bomber_equipment_5 amount = 1100 producer = JAP }
+# 	}
+
+# 	option = {}
+
+# }
+
+# country_event = {
+# 	id = jap_armor.911
+# 	hidden = yes
+
+# 	mean_time_to_happen = { days = 1 }
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		tag = JAP
+# 		is_ai = yes
+# 		date > 1936.2.1
+# 	}
+
+# 	immediate = {
+# 		set_technology = {
+# 			jap_cv_naval_bomber_ad_tech_2 = 1
+# 		}
+# 	}
+
+# 	option = {}
+
+# }
+
+country_event = {
+	id = jap_armor.942
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		threat > 0.1
+		NOT = { has_war_with = USA }
+	}
+
+	immediate = {
+		USA = {
+			add_opinion_modifier = {
+				target = JAP
+				modifier = improved_relations_ai
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+ 	id = jap_armor.943
+ 	hidden = yes
+
+ 	mean_time_to_happen = { days = 1 }
+
+ 	fire_only_once = yes
+
+ 	trigger = {
+ 		tag = JAP
+ 		is_ai = yes
+ 		has_war_with = USA
+ 	}
+
+ 	immediate = {
+		USA = {
+			remove_opinion_modifier = { target = JAP modifier = improved_relations_ai }
+		}
+ 	}
+
+ 	option = {}
+
+}
+
+################################################################################################################
+
+#Wake Island
+country_event = {
+	id = jap_armor.950
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				date > 1941.12.7
+				has_idea = JAP_tora_tora_tora_idea
+				USA = {
+					ships_in_area = {
+						area = 351
+						size < 50
+					}
+				}
+			}
+			USA = {
+				divisions_in_state = {
+					size < 1
+					state = 632
+				}
+			}
+		}
+		has_war_with = USA
+		648 = { is_controlled_by = JAP }
+		632 = { is_controlled_by = USA }
+	}
+
+	immediate = {
+		load_oob = "JAP_island_1"
+	}
+
+	option = {}
+}
+
+#Midway Island
+country_event = {
+	id = jap_armor.951
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		USA = {
+			is_ai = no
+		}
+		OR = {
+			AND = {
+				date > 1942.6.1
+				has_idea = JAP_tora_tora_tora_idea
+				USA = {
+					ships_in_area = {
+						area = 224
+						size < 50
+					}
+				}
+			}
+			USA = {
+				divisions_in_state = {
+					size < 1
+					state = 631
+				}
+			}
+		}
+		has_war_with = USA
+		648 = { is_controlled_by = JAP }
+		631 = { is_controlled_by = USA }
+	}
+
+	immediate = {
+		load_oob = "JAP_island_2"
+	}
+
+	option = {}
+}
+
+#Guam
+country_event = {
+	id = jap_armor.952
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				date > 1941.12.7
+				has_idea = JAP_tora_tora_tora_idea
+				USA = {
+					ships_in_area = {
+						area = 350
+						size < 50
+					}
+				}
+			}
+			USA = {
+				divisions_in_state = {
+					size < 1
+					state = 638
+				}
+			}
+		}
+		has_war_with = USA
+		648 = { is_controlled_by = JAP }
+		646 = { is_controlled_by = JAP }
+		638 = { is_controlled_by = USA }
+	}
+
+	immediate = {
+		load_oob = "JAP_island_3"
+	}
+
+	option = {}
+}
+
+#Hawaii
+country_event = {
+	id = jap_armor.953
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		USA = {
+			is_ai = no
+		}
+		OR = {
+			AND = {
+				date > 1942.7.1
+				USA = {
+					ships_in_area = {
+						area = 349
+						size < 50
+					}
+				}
+			}
+			USA = {
+				divisions_in_state = {
+					size < 1
+					state = 629
+				}
+			}
+		}
+		has_war_with = USA
+		631 = { is_controlled_by = JAP }
+		632 = { is_controlled_by = JAP }
+		629 = { is_controlled_by = USA }
+	}
+
+	immediate = {
+		load_oob = "JAP_island_4"
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = jap_armor.999
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		OR = {
+			AND = {
+				has_tech = jap_medium_td_4
+				has_tech = jap_medium_spg_4
+			}
+			date > 1941.6.1
+		}
+		OR = {
+			surrender_progress > 0.2
+			528 = { is_controlled_by = USA }
+			529 = { is_controlled_by = USA }
+			530 = { is_controlled_by = USA }
+			531 = { is_controlled_by = USA }
+			532 = { is_controlled_by = USA }
+			282 = { is_controlled_by = USA }
+			534 = { is_controlled_by = USA }
+			535 = { is_controlled_by = USA }
+			533 = { is_controlled_by = USA }
+			536 = { is_controlled_by = USA }
+			528 = { is_controlled_by = SOV }
+			529 = { is_controlled_by = SOV }
+			530 = { is_controlled_by = SOV }
+			531 = { is_controlled_by = SOV }
+			532 = { is_controlled_by = SOV }
+			282 = { is_controlled_by = SOV }
+			534 = { is_controlled_by = SOV }
+			535 = { is_controlled_by = SOV }
+			533 = { is_controlled_by = SOV }
+			536 = { is_controlled_by = SOV }
+			528 = { is_controlled_by = ENG }
+			529 = { is_controlled_by = ENG }
+			530 = { is_controlled_by = ENG }
+			531 = { is_controlled_by = ENG }
+			532 = { is_controlled_by = ENG }
+			282 = { is_controlled_by = ENG }
+			534 = { is_controlled_by = ENG }
+			535 = { is_controlled_by = ENG }
+			533 = { is_controlled_by = ENG }
+			536 = { is_controlled_by = ENG }
+			NOT = {	JAP = { has_full_control_of_state = 528 }}
+			NOT = {	JAP = { has_full_control_of_state = 529 }}
+			NOT = {	JAP = { has_full_control_of_state = 530 }}
+			NOT = {	JAP = { has_full_control_of_state = 531 }}
+			NOT = {	JAP = { has_full_control_of_state = 532 }}
+			NOT = {	JAP = { has_full_control_of_state = 282 }}
+			NOT = {	JAP = { has_full_control_of_state = 533 }}
+			NOT = {	JAP = { has_full_control_of_state = 534 }}
+			NOT = {	JAP = { has_full_control_of_state = 535 }}
+			NOT = {	JAP = { has_full_control_of_state = 536 }}
+			date > 1946.5.1
+
+		}
+		has_country_flag = medium_armor_template_2_jap
+		#not = {has_global_flag = disable_cheats}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Medium Tank Division"
+				}
+			}
+			division_template = {
+				name = "Medium Tank Division"
+				priority = 2
+
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+
+					medium_armor = { x = 1 y = 0 }
+					medium_armor = { x = 1 y = 1 }
+					medium_armor = { x = 1 y = 2 }
+
+					medium_sp_artillery_brigade = { x = 2 y = 0 }
+					medium_sp_artillery_brigade = { x = 2 y = 1 }
+
+					mechanized = { x = 3 y = 0 }
+					mechanized = { x = 3 y = 1 }
+					mechanized = { x = 3 y = 2 }
+
+					motorized = { x = 4 y = 0 }
+					motorized = { x = 4 y = 1 }
+					motorized = { x = 4 y = 2 }
+				}
+				regimental_support = {
+					regimental_motorized_artillery = { x = 3 y = 0 }
+
+					regimental_motorized_artillery = { x = 4 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					motorized_logistics_company = { x = 0 y = 1 }
+					maintenance_company = { x = 0 y = 2 }
+					signal_company = { x = 0 y = 3 }
+
+					armoured_recon = { x = 1 y = 0 }
+					heavy_artillery = { x = 1 y = 1 }
+					medium_tank_destroyer = { x = 1 y = 2 }
+
+				}
+			}
+		}
+		load_oob = "JAP_koshinetsu"
+	}
+
+	option = {}
+
+}
+
+
+####################################################################Hard ai
+
+country_event = {
+	id = jap_armor.1000
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_completed_focus = JAP_strike_south
+		date > 1941.12.7
+		has_war_with = PHI
+		PHI = { has_capitulated = no }
+		NOT = { has_global_flag = disable_cheats }
+		#difficulty > 2 #Hard and above Difficulty
+	}
+
+	immediate = {
+		load_oob = "JAP_phillipines"
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = jap_armor.1001
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		has_completed_focus = JAP_strike_south
+		date > 1942.3.1
+		has_war_with = INS
+		country_exists = IPP
+		NOT = { has_global_flag = disable_cheats }
+		#difficulty > 2 #Hard and above Difficulty
+	}
+
+	immediate = {
+		load_oob = "JAP_indonesia"
+		load_oob = "JAP_indonesia_2"
+	}
+
+	option = {}
+}

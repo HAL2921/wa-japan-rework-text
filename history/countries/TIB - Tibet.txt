@@ -1,0 +1,53 @@
+﻿capital = 757
+
+oob = "TIB_1936"
+
+recruit_character = TIB_jamphel_yeshe_gyaltsen
+recruit_character = TIB_namgang_rinpoche
+recruit_character = TIB_penor_tashi
+recruit_character = TIB_tsepon_shatra
+recruit_character = TIB_gyato_wangdu
+recruit_character = TIB_lobsang_tenzin
+recruit_character = TIB_sampo_tsewang_rigzin
+recruit_character = TIB_chama_samphe
+recruit_character = TIB_lhalu_tsewang_dorje
+recruit_character = TIB_chodak_karma
+recruit_character = TIB_tenpa_jamyang
+recruit_character = TIB_sogyal_rinpoche
+recruit_character = TIB_bapa_yeshe
+recruit_character = TIB_jampal_rabgye_rinpoche
+recruit_character = TIB_chaghoe_namgyal_dorje
+recruit_character = TIB_jamyang_rabten
+recruit_character = TIB_khemey_sonam_wangdi
+recruit_character = TIB_jigme_taring
+recruit_character = TIB_reting_rimpoche
+recruit_character = TIB_taktra_rinpoche
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	primative_economy
+	agrarian_society_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}

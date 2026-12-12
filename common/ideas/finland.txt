@@ -1,0 +1,1652 @@
+ideas = {
+
+	national_character = {
+		sisu = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				attrition = -0.1
+				war_support_factor = 0.5
+				equipment_capture_factor = 0.1
+			}
+		}
+	}
+
+	joint_chief_of_staff = {
+		FIN_finnish_defence_forces = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_completed_focus = FIN_expand_the_finnish_defence_forces
+			}
+
+			visible = {
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain = 0.25
+				army_org_Factor = 0.02
+				planning_speed = 0.1
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+
+	country = {
+
+		FIN_between_a_tiger_and_a_bear = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					is_subject = yes
+					NOT = { country_exists = SOV }
+					NOT = { country_exists = SWE }
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.5
+				political_power_gain = 0.1
+			}
+		}
+
+		FIN_vaara_kaupunki = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industry_air_damage_factor = -0.5
+				industry_free_repair_factor = 0.2
+			}
+
+		}
+
+		white_guards = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.2
+				communism_drift = -0.02
+				conscription = 0.03
+				training_time_factor = -0.1
+				war_support_weekly = 0.001
+			}
+		}
+
+		white_guards_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.2
+				communism_drift = -0.02
+				conscription = 0.05
+				training_time_factor = -0.1
+				stability_factor = -0.01
+				war_support_weekly = 0.001
+			}
+		}
+
+		FIN_shackled_industry = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.03
+				local_resources_factor = 0.1
+				production_speed_buildings_factor = -0.1
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.1
+			}
+		}
+
+		FIN_motti_tactics_national_spirit = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = -0.15
+				custom_modifier_tooltip = ambush_tactic_chance_tt
+				training_time_factor = 0.2
+				army_org_factor = -0.3
+				experience_loss_factor = -0.25
+			}
+		}
+
+		FIN_cadre_army = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_factor = 1.0
+			}
+		}
+
+		FIN_king_charles = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		moscow_armistice = {
+
+			available = {
+				NOT = { has_war_with = JAP }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			rule = {
+				can_join_factions = no
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.1
+			}
+		}
+
+		sissi_tactics = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+
+		FIN_public_opposition_to_the_winter_war = { #For SOVIET UNION if they reject Finnish peace demands (when FIN pushes back)
+			picture = FIN_opposition_to_winter_war
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			available = {
+				has_war_with = FIN
+			}
+
+			modifier = {
+				army_speed_factor = -0.05
+				army_morale_factor = -0.1
+				army_org_regain = -0.05
+				pocket_penalty = 0.2
+				political_power_gain = -0.15
+			}
+		}
+
+		permanent_defence_budget = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				production_speed_arms_factory_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+				production_speed_bunker_factor = 0.1
+				production_speed_air_base_factor = 0.1
+				production_speed_anti_air_building_factor = 0.1
+				production_speed_naval_base_factor = 0.1
+				production_speed_radar_station_factor = 0.1
+			}
+		}
+
+		political_interventionism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.25
+			}
+		}
+
+		FIN_monarchy_restoration = {
+
+			picture = HUN_hungarian_monarchy_habsburg
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				neutrality_drift = 0.02
+			}
+		}
+
+		red_guards = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.25
+				communism_drift = 0.03
+				conscription = 0.05
+				stability_factor = -0.1
+				war_support_weekly = 0.001
+			}
+		}
+
+		red_guards_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.25
+				communism_drift = 0.03
+				conscription = 0.08
+				land_reinforce_rate = 0.05
+				stability_factor = -0.1
+				war_support_weekly = 0.002
+			}
+		}
+
+		factory_workers_dissent = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.25
+			}
+		}
+
+		dockyard_workers_dissent = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = -0.25
+			}
+		}
+
+		construction_workers_dissent = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = -0.2
+			}
+		}
+
+		proliferation_of_dissension = {
+
+			available = {
+				has_war = no
+			}
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.005
+			}
+		}
+
+		european_settlers = {
+
+			available = {
+				has_war = no
+			}
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				MONTHLY_POPULATION = 3.0
+				stability_weekly = -0.002
+				communism_drift = 0.03
+				fascism_drift = 0.02
+				democratic_drift = 0.02
+			}
+		}
+
+		FIN_light_tank_payment = {
+
+			picture = generic_goods_red_bonus
+
+			available = {
+				NOT = { has_war_with = FIN }
+				exists = yes
+				has_capitulated = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+
+		FIN_light_tank_production_diverted = {
+
+			picture = generic_fighter_production_diverted
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+			}
+
+			equipment_bonus = {
+				light_tank_chassis = {
+					build_cost_ic = 0.1
+					instant = yes
+				}
+			}
+		}
+
+		FIN_air_payment = {
+
+			picture = generic_goods_red_bonus
+
+			available = {
+				NOT = { has_war_with = FIN }
+				exists = yes
+				has_capitulated = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+
+		FIN_fighter_production_diverted = {
+
+			picture = generic_fighter_production_diverted
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			modifier = {
+			}
+
+			equipment_bonus = {
+				small_fighter_airframe = {
+					build_cost_ic = 0.1
+					instant = yes
+				}
+			}
+		}
+
+		FIN_open_borders = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.05
+				research_speed_factor = 0.02
+			}
+		}
+
+		arms_industry_reorganization = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+
+		diversify_the_economy = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.4
+			}
+		}
+
+		FIN_lotta_svard = {
+			picture = FIN_lotta_svard
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+			}
+		}
+
+		commander_in_chief = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain = 0.5
+				planning_speed = 0.1
+				max_dig_in = 5
+			}
+		}
+
+		FIN_fennoman = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				MONTHLY_POPULATION = 0.2
+				political_power_gain = 0.1
+				stability_factor = 0.1
+				mobilization_speed = 0.1
+			}
+		}
+
+		FIN_talvisodan_henki = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				MONTHLY_POPULATION = 0.2
+				political_power_gain = 0.1
+				stability_factor = 0.1
+				war_support_weekly = 0.002
+				mobilization_speed = 0.2
+				army_core_defence_factor = 0.20
+				army_core_attack_factor = 0.20
+			}
+		}
+
+		### AAT
+
+		FIN_we_are_the_white_death_idea = {
+			picture = ger_bulwark_against_bolshevism
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.05
+				army_attack_against_major_factor = 0.1
+				winter_attrition_factor = -0.2
+			}
+		}
+
+		FIN_embraced_by_the_white_death = {
+			picture = ENG_the_war_to_end_all_wars
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				NOT = { has_war_with = FIN }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				truck_attrition_factor = 0.1
+				attrition = 0.2
+				winter_attrition_factor = 0.25
+				army_attack_factor = -0.1
+				war_support_factor = -0.15
+			}
+		}
+
+		FIN_the_lapland_war = {
+			picture = chi_war_of_resistance2
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				weekly_manpower = -180
+				attrition = 0.03
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+			}
+		}
+
+		FIN_compensation_for_side_switch_bad = {
+			picture = EST_exploit_the_banks
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		FIN_compensation_for_side_switch_good = {
+			picture = tur_balkan_central_bank_wealthy_greece
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		FIN_funds_from_kalevala_koru_oy = {
+			picture = FIN_funs_from_kalevala_koru_oy
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		FIN_finnish_goods = {
+
+			picture = generic_supply_depot
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+
+		FIN_union_of_finnish_brothers_in_arms = {
+			picture = FIN_union_of_finnish_borthers_in_arms
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				army_morale_factor = 0.1
+				weekly_casualties_war_support = 0.001
+			}
+		}
+
+		FIN_militarized_society = {
+			picture =  generic_reserve_divisions
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			available = {
+				OR = {
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+
+			modifier = {
+				training_time_factor = -0.15
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+				production_speed_buildings_factor = 0.15
+				custom_modifier_tooltip = FIN_militarized_society_requirement_tt
+			}
+		}
+
+		FIN_socialist_welfare = {
+			picture = FIN_socialist_welfare
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+				stability_factor = 0.1
+				resistance_target = -0.15
+				research_speed_factor = 0.1
+			}
+		}
+
+		FIN_maan_turva = {
+
+			picture = FIN_maan_turva
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.5
+				war_support_factor = 0.05
+				operative_slot = 1
+				agency_upgrade_time = -0.2
+				intelligence_agency_defense = 0.15
+			}
+		}
+
+		FIN_maan_turva_no_lar = {
+			name = FIN_maan_turva
+
+			picture = FIN_maan_turva
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.5
+				war_support_factor = 0.05
+				subversive_activites_upkeep = -0.25
+				foreign_subversive_activites = -0.25
+			}
+		}
+
+		FIN_patriotic_peoples_movement_ns_1 = {
+
+			picture = FIN_patriotic_peoples_movement
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.1
+				political_advisor_cost_factor = -0.2
+			}
+		}
+
+		FIN_patriotic_peoples_movement_ns_2 = {
+			name = FIN_patriotic_peoples_movement_ns_1
+
+			picture = FIN_patriotic_peoples_movement
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.1
+				political_advisor_cost_factor = -0.2
+				war_support_factor = 0.05
+				conscription = 0.005
+				training_time_army_factor = -0.1
+			}
+		}
+
+		FIN_patriotic_peoples_movement_ns_3 = {
+			name = FIN_patriotic_peoples_movement_ns_1
+
+			picture = FIN_patriotic_peoples_movement
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.1
+				political_advisor_cost_factor = -0.2
+				war_support_factor = 0.05
+				conscription = 0.005
+				training_time_army_factor = -0.1
+				army_morale_factor = 0.1
+				army_org_regain = 0.1
+			}
+		}
+
+		FIN_patriotic_peoples_movement_ns_4 = {
+			name = FIN_patriotic_peoples_movement_ns_1
+
+			picture = FIN_patriotic_peoples_movement
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.1
+				political_advisor_cost_factor = -0.2
+				war_support_factor = 0.05
+				conscription = 0.02
+				training_time_army_factor = -0.1
+				army_morale_factor = 0.1
+				army_org_regain = 0.1
+				army_core_attack_factor = 0.03
+				army_core_defence_factor = 0.03
+				modifier_army_sub_unit_militia_speed_factor = 0.05
+				modifier_army_sub_unit_militia_max_org_factor = 0.1
+			}
+		}
+
+		FIN_academic_karelian_society_ns_1 = {
+
+			picture = FIN_academic_karelian_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				research_speed_factor = 0.03
+			}
+		}
+
+		FIN_academic_karelian_society_ns_2 = {
+			name = FIN_academic_karelian_society_ns_1
+
+			picture = FIN_academic_karelian_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				research_speed_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.15
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		FIN_academic_karelian_society_ns_3 = {
+			name = FIN_academic_karelian_society_ns_1
+
+			picture = FIN_academic_karelian_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.3
+				research_speed_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.15
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+
+			}
+		}
+
+		FIN_suojeluskunta_ns_1 = {
+
+			picture = FIN_suojeluskunta
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.02
+				conscription_factor = 0.15
+				mobilization_speed = 0.25
+			}
+		}
+
+		FIN_suojeluskunta_ns_2 = {
+			name = FIN_suojeluskunta_ns_1
+
+			picture = FIN_suojeluskunta
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.02
+				conscription_factor = 0.15
+				mobilization_speed = 0.25
+				max_command_power_mult = 0.2
+				air_advisor_cost_factor = -0.15
+				army_advisor_cost_factor = -0.15
+				navy_advisor_cost_factor = -0.15
+
+				grant_medal_cost_factor = -0.5
+			}
+		}
+
+		FIN_suojeluskunta_ns_2_no_bba = {
+			name = FIN_suojeluskunta_ns_1
+
+			picture = FIN_suojeluskunta
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.02
+				conscription_factor = 0.15
+				mobilization_speed = 0.25
+				max_command_power_mult = 0.2
+				air_advisor_cost_factor = -0.15
+				army_advisor_cost_factor = -0.15
+				navy_advisor_cost_factor = -0.15
+
+				military_leader_cost_factor = -0.25
+			}
+		}
+
+		FIN_tactical_wargaming_department = {
+
+			picture = chi_wargaming_division
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_leader_start_planning_level = 1
+				max_command_power = 25
+				land_doctrine_cost_factor = -0.25
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p12.5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.125
+					tier_1_artillery_track_mastery_gain_factor = 0.125
+					tier_2_artillery_track_mastery_gain_factor = 0.125
+					tier_3_artillery_track_mastery_gain_factor = 0.125
+					tier_0_armour_track_mastery_gain_factor = 0.125
+					tier_1_armour_track_mastery_gain_factor = 0.125
+					tier_2_armour_track_mastery_gain_factor = 0.125
+					tier_3_armour_track_mastery_gain_factor = 0.125
+					tier_0_infantry_track_mastery_gain_factor = 0.125
+					tier_1_infantry_track_mastery_gain_factor = 0.125
+					tier_2_infantry_track_mastery_gain_factor = 0.125
+					tier_3_infantry_track_mastery_gain_factor = 0.125
+					#tier_0_operations_track_mastery_gain_factor = 0.125
+					tier_1_operations_track_mastery_gain_factor = 0.125
+					tier_2_operations_track_mastery_gain_factor = 0.125
+					tier_3_operations_track_mastery_gain_factor = 0.125
+				}
+				command_abilities_cost_factor = -0.25
+			}
+		}
+
+		FIN_the_workers_state = {
+			picture = FIN_the_workers_state
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.05
+				conscription_factor = 0.1
+			}
+		}
+
+		FIN_the_red_watch = {
+			picture = SPR_torchbearers_of_tomorrow
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				operative_slot = 2
+				root_out_resistance_effectiveness_factor = 0.25
+				drift_defence_factor = 0.25
+				intelligence_agency_defense = 0.5
+				agency_upgrade_time = -0.3
+			}
+		}
+
+		FIN_the_red_watch_no_lar = {
+			name = FIN_the_red_watch
+			picture = SPR_torchbearers_of_tomorrow
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				subversive_activites_upkeep = -0.25
+				foreign_subversive_activites = -0.25
+				drift_defence_factor = 0.25
+			}
+		}
+
+
+		FIN_social_democratic_womens_union = {
+			picture = FIN_social_democratic_womens_union
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+	}
+
+	# TECHNOLOGY
+
+	tank_manufacturer = {
+		valtion_tykkitehdas = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = FIN_salvaged_and_retooled
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { all_tank_manufacturer }
+
+			modifier = {
+			}
+		}
+
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		crichton = {
+
+			picture = generic_naval_manufacturer_1
+
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			# submarine and defence ship production
+
+			traits = { naval_manufacturer }
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		valtion_lentokonetehdas = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = FIN_domestic_plane_designs
+			}
+
+			research_bonus = {
+				air_equipment = 0.1
+			}
+
+			traits = { multirole_manufacturer }
+
+			# assembled Junkers, fast bombers
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		vkt_armory = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.05
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer }
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+
+		tikkakoski_armory = {
+
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = FIN_expand_the_tikkakoski_arsenal
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.10
+				artillery = 0.05
+			}
+
+			traits = { infantry_equipment_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		FIN_sisu_auto = {
+			name = FIN_sisu_auto_organization
+			picture = FIN_sisu_auto
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			visible = {
+				NOT = { has_completed_focus = FIN_contract_with_yhteissisu }
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.10
+				infantry_weapons = 0.05
+				artillery = 0.05
+			}
+
+			traits = { motorized_equipment_manufacturer }
+		}
+
+		FIN_sisu_auto_improved = {
+			name = FIN_sisu_auto_organization
+			picture = FIN_sisu_auto
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			visible = {
+				has_completed_focus = FIN_contract_with_yhteissisu
+			}
+
+			cost = 75
+
+			research_bonus = {
+				motorized_equipment = 0.10
+				infantry_weapons = 0.05
+				artillery = 0.05
+			}
+
+			traits = { motorized_equipment_manufacturer }
+
+			equipment_bonus = {
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+		}
+	}
+
+	industrial_concern = {
+
+		tampella = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				industry_not_resource = 0.1
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.02
+			}
+
+			traits = { industrial_concern }
+
+			ai_will_do = {
+				factor = 800
+			}
+		}
+
+		nokia = {
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			available = {
+			}
+
+			research_bonus = {
+				electronics = 0.1
+			}
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_infrastructure_factor = 0.05
+			}
+
+			traits = { electronics_concern }
+
+			ai_will_do = {
+				factor = 800
+			}
+		}
+
+		FIN_pohjolan_voima = {
+
+			picture = GFX_idea_FIN_pohjolan_voima
+
+			allowed = {
+				original_tag = FIN
+			}
+
+			available = {
+				has_completed_focus = FIN_found_pohjolan_voima
+			}
+
+			cost = 150
+
+			traits = { construction_company }
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	}
+
+	resource_concern = {
+		vuoksenniska_oy = {
+			allowed = {
+				original_tag = FIN
+			}
+
+			cost = 75
+
+			traits = { small_steel_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+	}
+}

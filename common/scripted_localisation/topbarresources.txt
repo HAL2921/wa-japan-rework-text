@@ -1,0 +1,142 @@
+
+
+defined_text = { # global
+	name = steel_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@steel>0}
+			check_variable = {resource@steel>resource_imported@steel}
+		}
+		localization_key = resource_steel_0_y
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = resource_steel_0_plus
+	}
+
+
+}
+defined_text = { # global
+	name = rubber_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@rubber>0}
+			check_variable = {resource@rubber>resource_imported@rubber}
+		}
+		localization_key = resource_rubber_0_y
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = resource_rubber_0_plus
+	}
+
+
+}
+defined_text = { # global
+	name = aluminium_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@aluminium>0}
+			check_variable = {resource@aluminium>resource_imported@aluminium}
+		}
+		localization_key = resource_aluminium_0_y
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = resource_aluminium_0_plus
+	}
+
+
+}
+defined_text = { # global
+	name = tungsten_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@tungsten>0}
+			check_variable = {resource@tungsten>resource_imported@tungsten}
+		}
+		localization_key = resource_tungsten_0_y
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = resource_tungsten_0_plus
+	}
+
+
+}
+defined_text = { # global
+	name = chromium_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@chromium>0}
+			check_variable = {resource@chromium>resource_imported@chromium}
+		}
+		localization_key = resource_chromium_0_y
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = resource_chromium_0_plus
+	}
+
+
+}
+defined_text = { # global
+ 	name = coal_text
+ 	text = {
+ 		trigger = {
+ 			check_variable = {resource_imported@coal>0}
+ 			check_variable = {resource@coal>resource_imported@coal}
+ 		}
+ 		localization_key = resource_coal_0_y
+ 	}
+ 	text = {
+ 		trigger = {
+ 			always=yes
+ 		}
+ 		localization_key = resource_coal_0_plus
+	}
+}
+
+defined_text = { # global
+ 	name = bauxite_text
+ 	text = {
+ 		trigger = {
+ 			check_variable = {resource_imported@bauxite>0}
+ 			check_variable = {resource@bauxite>resource_imported@bauxite}
+ 		}
+ 		localization_key = resource_bauxite_0_y
+ 	}
+ 	text = {
+ 		trigger = {
+ 			always=yes
+ 		}
+ 		localization_key = resource_bauxite_0_plus
+	}
+}
+
+ defined_text = { # global
+ 	name = iron_text
+ 	text = {
+ 		trigger = {
+ 			check_variable = {resource_imported@iron>0}
+ 			check_variable = {resource@iron>resource_imported@iron}
+ 		}
+ 		localization_key = resource_iron_0_y
+ 	}
+ 	text = {
+ 		trigger = {
+ 			always=yes
+ 		}
+ 		localization_key = resource_iron_0_plus
+	}
+ }

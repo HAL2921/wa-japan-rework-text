@@ -1,0 +1,1200 @@
+﻿add_namespace = jap_rework
+
+# Rice requisition lapses after Vichy's collapse (grace period expired)
+country_event = {
+	id = jap_rework.1
+	title = jap_rework.1.t
+	desc = jap_rework.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.1.a
+		clr_country_flag = JAP_rice_requisition_grace
+		if = {
+			limit = {
+				NOT = {
+					IPV = {
+						is_subject_of = ROOT
+					}
+				}
+			}
+			remove_ideas = JAP_indochinese_rice_requisition
+		}
+	}
+}
+
+# The Great Philippine Uprising - fires once US-led forces return to the archipelago from 1944
+country_event = {
+	id = jap_rework.2
+	hidden = yes
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = PHI_uprising
+		division_template = {
+			name = "Hukbalahap Guerrillas"
+			is_locked = yes
+			regiments = {
+				militia = { x = 0 y = 0 }
+				militia = { x = 0 y = 1 }
+				militia = { x = 0 y = 2 }
+			}
+		}
+		division_template = {
+			name = "Philippine Commonwealth Division"
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				heavy_infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				heavy_infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+			}
+		}
+		623 = {
+			create_unit = {
+				division = "name = \"Philippine Commonwealth Division\" division_template = \"Philippine Commonwealth Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 1415
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 1415
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 12213
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 4368
+			}
+		}
+		624 = {
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 4228
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 4288
+			}
+		}
+		625 = {
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 1224
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 1311
+			}
+		}
+		626 = {
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 4429
+			}
+		}
+		627 = {
+			create_unit = {
+				division = "name = \"Philippine Commonwealth Division\" division_template = \"Philippine Commonwealth Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 4241
+			}
+			create_unit = {
+				division = "name = \"Philippine Commonwealth Division\" division_template = \"Philippine Commonwealth Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 4427
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 4241
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 4427
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 10243
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 1421
+			}
+		}
+		628 = {
+			create_unit = {
+				division = "name = \"Philippine Commonwealth Division\" division_template = \"Philippine Commonwealth Division\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 12118
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+				prioritize_location = 12118
+			}
+			create_unit = {
+				division = "name = \"Hukbalahap Guerrillas\" division_template = \"Hukbalahap Guerrillas\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+				owner = ROOT
+				allow_spawning_on_enemy_provs = yes
+				prioritize_location = 1368
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = PHI
+				has_dynamic_modifier = { modifier = PHI_organized_guerrilla_activity }
+			}
+			add_resistance = 25
+		}
+	}
+
+	option = {}
+}
+
+# Watches for the US-led return to the archipelago and sets off the Great Philippine Uprising
+country_event = {
+	id = jap_rework.38
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = PHI
+		PHI = { has_capitulated = yes }
+		has_war_with = JAP
+		NOT = { has_country_flag = PHI_uprising }
+		any_state = {
+			is_core_of = PHI
+			CONTROLLER = {
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+				has_war_with = JAP
+			}
+		}
+	}
+
+	immediate = {
+		country_event = { id = jap_rework.2 }
+	}
+
+	option = {}
+}
+
+# Shonan, Heart of the Southern Administration - pure flavor notice. The focus
+# discount it used to carry was retired 2026-07-17 (replaced by the
+# JAP_pacific_control focus-speed tiers); the focus effect itself is a red
+# "to be added" placeholder for now.
+country_event = {
+	id = jap_rework.3
+	title = jap_rework.3.t
+	desc = jap_rework.3.d
+	picture = GFX_report_event_wa_shonan
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.3.a
+	}
+}
+
+# Greater East Asia Conference - announcement to Japan and all member governments
+country_event = {
+	id = jap_rework.10
+	title = jap_rework.10.t
+	desc = jap_rework.10.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.10.a
+		trigger = {
+			tag = JAP
+		}
+		activate_mission = JAP_geac_window
+		set_country_flag = { flag = JAP_geac_window_flag value = 1 days = 40 }
+	}
+
+	option = {
+		name = jap_rework.10.b
+		trigger = {
+			NOT = { tag = JAP }
+		}
+	}
+}
+
+# Greater East Asia Conference - defense agenda
+country_event = {
+	id = jap_rework.11
+	title = jap_rework.11.t
+	desc = jap_rework.11.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = JAP_geac_defense_flag
+			set_variable = { var = JAP_geac_defense_answers value = 0 }
+		}
+	}
+
+	# Put the resolution before the conference - it will pass
+	option = {
+		name = jap_rework.11.a
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			country_event = { id = jap_rework.12 hours = 48 random_hours = 24 }
+		}
+		JAP_geac_set_subject_counter = yes
+		hidden_effect = {
+			country_event = { id = jap_rework.31 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.12
+	title = jap_rework.11.t
+	desc = jap_rework.12.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# The delegation bows to the resolution
+	option = {
+		name = jap_rework.12.a
+		custom_effect_tooltip = JAP_geac_defense_muster_tt
+		hidden_effect = {
+			country_event = { id = jap_rework.32 days = 60 }
+		}
+		FROM = {
+			country_event = { id = jap_rework.13 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.13
+	title = jap_rework.13.t
+	desc = jap_rework.13.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.13.a
+		JAP_geac_defense_level_up = yes
+		add_to_variable = { var = JAP_geac_defense_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+country_event = {
+	id = jap_rework.14
+	title = jap_rework.14.t
+	desc = jap_rework.14.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.14.a
+		add_to_variable = { var = JAP_geac_defense_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+# Greater East Asia Conference - economy agenda
+country_event = {
+	id = jap_rework.15
+	title = jap_rework.15.t
+	desc = jap_rework.15.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = JAP_geac_economy_flag
+			set_variable = { var = JAP_geac_economy_answers value = 0 }
+		}
+	}
+
+	# Put the resolution before the conference - it will pass
+	option = {
+		name = jap_rework.15.a
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			country_event = { id = jap_rework.16 hours = 48 random_hours = 24 }
+		}
+		JAP_geac_set_subject_counter = yes
+		hidden_effect = {
+			country_event = { id = jap_rework.33 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.16
+	title = jap_rework.15.t
+	desc = jap_rework.16.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# The delegation bows to the resolution
+	option = {
+		name = jap_rework.16.a
+		FROM = {
+			country_event = { id = jap_rework.17 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.17
+	title = jap_rework.17.t
+	desc = jap_rework.17.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.17.a
+		add_to_variable = { var = JAP_geac_economy_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+country_event = {
+	id = jap_rework.18
+	title = jap_rework.18.t
+	desc = jap_rework.18.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.18.a
+		add_to_variable = { var = JAP_geac_economy_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+# Greater East Asia Conference - resources agenda
+country_event = {
+	id = jap_rework.19
+	title = jap_rework.19.t
+	desc = jap_rework.19.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = JAP_geac_resources_flag
+			set_variable = { var = JAP_geac_resources_answers value = 0 }
+		}
+	}
+
+	# Put the resolution before the conference - it will pass
+	option = {
+		name = jap_rework.19.a
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			country_event = { id = jap_rework.20 hours = 48 random_hours = 24 }
+		}
+		JAP_geac_set_subject_counter = yes
+		hidden_effect = {
+			country_event = { id = jap_rework.35 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.20
+	title = jap_rework.19.t
+	desc = jap_rework.20.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# The delegation bows to the resolution
+	option = {
+		name = jap_rework.20.a
+		FROM = {
+			country_event = { id = jap_rework.21 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.21
+	title = jap_rework.21.t
+	desc = jap_rework.21.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.21.a
+		add_to_variable = { var = JAP_geac_resources_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+country_event = {
+	id = jap_rework.22
+	title = jap_rework.22.t
+	desc = jap_rework.22.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.22.a
+		add_to_variable = { var = JAP_geac_resources_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+# Greater East Asia Conference - amity agenda
+country_event = {
+	id = jap_rework.23
+	title = jap_rework.23.t
+	desc = jap_rework.23.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = JAP_geac_amity_flag
+			set_variable = { var = JAP_geac_amity_answers value = 0 }
+		}
+	}
+
+	# Put the resolution before the conference - it will pass
+	option = {
+		name = jap_rework.23.a
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			country_event = { id = jap_rework.24 hours = 48 random_hours = 24 }
+		}
+		JAP_geac_set_subject_counter = yes
+		hidden_effect = {
+			country_event = { id = jap_rework.36 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.24
+	title = jap_rework.23.t
+	desc = jap_rework.24.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# The delegation bows to the resolution
+	option = {
+		name = jap_rework.24.a
+		FROM = {
+			country_event = { id = jap_rework.25 }
+		}
+	}
+}
+
+country_event = {
+	id = jap_rework.25
+	title = jap_rework.25.t
+	desc = jap_rework.25.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.25.a
+		add_to_variable = { var = JAP_geac_amity_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+country_event = {
+	id = jap_rework.26
+	title = jap_rework.26.t
+	desc = jap_rework.26.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.26.a
+		add_to_variable = { var = JAP_geac_amity_answers value = 1 }
+		JAP_geac_clear_in_progress_flags = yes
+	}
+}
+
+# Greater East Asia Conference - arming the East Asia Defense Force
+country_event = {
+	id = jap_rework.31
+	title = jap_rework.31.t
+	desc = jap_rework.31.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# Token shipments
+	option = {
+		name = jap_rework.31.a
+		ai_chance = { factor = 40 }
+		clr_country_flag = JAP_geac_supply_large
+		set_country_flag = JAP_geac_supply_small
+		add_timed_idea = { idea = JAP_geac_arms_production_small days = 30 }
+	}
+
+	# Full production run
+	option = {
+		name = jap_rework.31.b
+		ai_chance = { factor = 60 }
+		hidden_effect = {
+			add_to_variable = { JAP_geac_goodwill = 1 }
+		}
+		clr_country_flag = JAP_geac_supply_small
+		set_country_flag = JAP_geac_supply_large
+		add_timed_idea = { idea = JAP_geac_arms_production_large days = 90 }
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_autonomy_score = {
+				value = 100
+				localization = JAP_geac_defense_autonomy_gain
+			}
+		}
+	}
+}
+
+# Greater East Asia Conference - the defense force musters 60 days after acceptance
+country_event = {
+	id = jap_rework.32
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				JAP = { has_country_flag = JAP_geac_supply_large }
+			}
+			JAP_geac_defense_spawn_full = yes
+		}
+		else = {
+			JAP_geac_defense_spawn_token = yes
+		}
+	}
+
+	option = {}
+}
+
+# Greater East Asia Conference - funding the development of the sphere
+country_event = {
+	id = jap_rework.33
+	title = jap_rework.33.t
+	desc = jap_rework.33.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# Empty promises
+	option = {
+		name = jap_rework.33.a
+		ai_chance = { factor = 40 }
+		clr_country_flag = JAP_geac_dev_large
+		set_country_flag = JAP_geac_dev_small
+		add_timed_idea = { idea = JAP_geac_development_small days = 30 }
+		custom_effect_tooltip = JAP_geac_dev_completes_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_subject_of = ROOT
+				}
+				country_event = { id = jap_rework.34 days = 180 }
+			}
+		}
+	}
+
+	# A real development programme
+	option = {
+		name = jap_rework.33.b
+		ai_chance = { factor = 60 }
+		hidden_effect = {
+			add_to_variable = { JAP_geac_goodwill = 1 }
+		}
+		clr_country_flag = JAP_geac_dev_small
+		set_country_flag = JAP_geac_dev_large
+		add_timed_idea = { idea = JAP_geac_development_large days = 180 }
+		custom_effect_tooltip = JAP_geac_dev_completes_tt
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_autonomy_score = {
+				value = 200
+				localization = JAP_geac_economy_autonomy_gain
+			}
+			hidden_effect = {
+				country_event = { id = jap_rework.34 days = 180 }
+			}
+		}
+	}
+}
+
+# Greater East Asia Conference - the promised development completes 180 days later
+country_event = {
+	id = jap_rework.34
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				JAP = { has_country_flag = JAP_geac_dev_large }
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {}
+}
+
+# Greater East Asia Conference - the course of the resource policy
+country_event = {
+	id = jap_rework.35
+	title = jap_rework.35.t
+	desc = jap_rework.35.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# Total mobilization of the sphere - the colonial course
+	option = {
+		name = jap_rework.35.a
+		ai_chance = { factor = 60 }
+		custom_effect_tooltip = JAP_geac_resources_colonial_tt
+	}
+
+	# A development compact between sovereign nations - the independence course
+	option = {
+		name = jap_rework.35.b
+		ai_chance = { factor = 40 }
+		hidden_effect = {
+			add_to_variable = { JAP_geac_goodwill = 1 }
+		}
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_stability = 0.05
+			every_owned_state = {
+				add_compliance = 5
+			}
+			add_autonomy_score = {
+				value = 200
+				localization = JAP_geac_resources_autonomy_gain
+			}
+		}
+		if = {
+			limit = { check_variable = { JAP_kantaiha_influence > 0 } }
+			add_to_variable = { JAP_kantaiha_influence = -1 }
+		}
+		custom_effect_tooltip = JAP_geac_resources_navy_tt
+	}
+}
+
+# Greater East Asia Conference - culture and racial equality
+country_event = {
+	id = jap_rework.36
+	title = jap_rework.36.t
+	desc = jap_rework.36.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# Ceremonial goodwill
+	option = {
+		name = jap_rework.36.a
+		ai_chance = { factor = 40 }
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_opinion_modifier = { target = ROOT modifier = JAP_geac_amity_opinion }
+			reverse_add_opinion_modifier = { target = ROOT modifier = JAP_geac_amity_opinion }
+		}
+	}
+
+	# Cultural exchange and racial equality
+	option = {
+		name = jap_rework.36.b
+		ai_chance = { factor = 60 }
+		hidden_effect = {
+			add_to_variable = { JAP_geac_goodwill = 1 }
+		}
+		add_political_power = -50
+		add_timed_idea = { idea = JAP_geac_racial_equality days = 140 }
+		every_country = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_political_power = 100
+			add_autonomy_score = {
+				value = 100
+				localization = JAP_geac_amity_autonomy_gain
+			}
+		}
+		custom_effect_tooltip = JAP_geac_statehood_tt
+		custom_effect_tooltip = JAP_geac_phi_guerrilla_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_subject_of = ROOT
+					has_autonomy_state = autonomy_wtt_imperial_protectorate
+					NOT = { JAP_is_indonesian_military_administration = yes }
+				}
+				JAP_grant_statehood_effect = yes
+			}
+			every_state = {
+				limit = {
+					has_dynamic_modifier = { modifier = PHI_dispersed_guerrilla_activity }
+				}
+				remove_dynamic_modifier = { modifier = PHI_dispersed_guerrilla_activity }
+			}
+			every_state = {
+				limit = {
+					has_dynamic_modifier = { modifier = PHI_organized_guerrilla_activity }
+				}
+				remove_dynamic_modifier = { modifier = PHI_organized_guerrilla_activity }
+				add_dynamic_modifier = { modifier = PHI_dispersed_guerrilla_activity }
+			}
+		}
+	}
+}
+
+# The Greater East Asia Joint Declaration - proclaimed to the world as the conference closes
+news_event = {
+	id = jap_rework.37
+	title = jap_rework.37.t
+	desc = jap_rework.37.d
+	picture = GFX_news_event_wa_geac_declaration
+
+	major = yes
+
+	is_triggered_only = yes
+
+	# Japan
+	option = {
+		name = jap_rework.37.a
+		trigger = { tag = JAP }
+	}
+
+	# Member states of the Sphere
+	option = {
+		name = jap_rework.37.b
+		trigger = { is_subject_of = JAP }
+	}
+
+	# The Allies at war with Japan
+	option = {
+		name = jap_rework.37.c
+		trigger = {
+			NOT = { tag = JAP }
+			NOT = { is_subject_of = JAP }
+			has_war_with = JAP
+		}
+	}
+
+	# Third parties
+	option = {
+		name = jap_rework.37.e
+		trigger = {
+			NOT = { tag = JAP }
+			NOT = { is_subject_of = JAP }
+			NOT = { has_war_with = JAP }
+		}
+	}
+}
+
+# Watches for the collapse of Japan's Pacific perimeter and starts the Burmese defection countdown
+country_event = {
+	id = jap_rework.39
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = IPB
+		is_subject_of = JAP
+		has_capitulated = no
+		JAP = {
+			OR = {
+				has_war_with = USA
+				has_war_with = ENG
+			}
+		}
+		NOT = {
+			any_state = {
+				is_core_of = RAJ
+				CONTROLLER = {
+					OR = {
+						tag = JAP
+						is_subject_of = JAP
+					}
+				}
+			}
+		}
+		count_triggers = {
+			amount = 2
+			645 = {
+				CONTROLLER = {
+					has_war_with = JAP
+					OR = {
+						is_in_faction_with = USA
+						is_in_faction_with = ENG
+					}
+				}
+			}
+			526 = {
+				CONTROLLER = {
+					has_war_with = JAP
+					OR = {
+						is_in_faction_with = USA
+						is_in_faction_with = ENG
+					}
+				}
+			}
+			524 = {
+				CONTROLLER = {
+					has_war_with = JAP
+					OR = {
+						is_in_faction_with = USA
+						is_in_faction_with = ENG
+					}
+				}
+			}
+			any_state = {
+				is_core_of = PHI
+				CONTROLLER = {
+					has_war_with = JAP
+					OR = {
+						is_in_faction_with = USA
+						is_in_faction_with = ENG
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		country_event = { id = jap_rework.40 days = 60 }
+		# Italy-style early warning: Japan learns something is brewing in Burma
+		# the moment the 60-day countdown starts.
+		JAP = { country_event = { id = jap_rework.44 } }
+	}
+
+	option = {}
+}
+
+# The Burma National Army turns on the garrison and Burma declares for the Allies
+country_event = {
+	id = jap_rework.40
+	title = jap_rework.40.t
+	desc = jap_rework.40.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_subject_of = JAP
+		has_capitulated = no
+		JAP = {
+			OR = {
+				has_war_with = USA
+				has_war_with = ENG
+			}
+		}
+	}
+
+	option = {
+		name = jap_rework.40.a
+		set_country_flag = IPB_defected
+		drop_cosmetic_tag = yes
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		create_country_leader = {
+			name = "IPB_aung_san"
+			desc = ""
+			picture = "gfx//leaders//Asia//Portrait_Asia_Generic_2.dds"
+			expire = "1965.1.1"
+			ideology = despotism
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_idea = JAP_co_prosperity_sphere_member }
+				remove_ideas = JAP_co_prosperity_sphere_member
+			}
+			JAP = {
+				# end_wars = yes is the load-bearing part (Romania-style flip): Burma
+				# leaves Japan's war against the Allies on independence, so it joins the
+				# Allied faction with a clean slate. With end_wars = no it entered the
+				# faction while still at war with its members and the engine kicked it
+				# out immediately (observed in-game 2026-07-30). The war against Japan
+				# is then re-entered via add_to_war below.
+				set_autonomy = {
+					target = ROOT
+					autonomous_state = autonomy_free
+					end_wars = yes
+					end_civil_wars = no
+				}
+				country_event = { id = jap_rework.41 }
+			}
+			if = {
+				limit = {
+					ENG = {
+						is_faction_leader = yes
+						has_war_with = JAP
+					}
+				}
+				ENG = { add_to_faction = ROOT }
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+			else_if = {
+				limit = {
+					USA = {
+						is_faction_leader = yes
+						has_war_with = JAP
+					}
+				}
+				USA = { add_to_faction = ROOT }
+				add_to_war = {
+					targeted_alliance = USA
+					enemy = JAP
+					hostility_reason = asked_to_join
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = JAP
+						has_government = democratic
+					}
+					add_to_faction = ROOT
+					ROOT = {
+						add_to_war = {
+							targeted_alliance = PREV
+							enemy = JAP
+							hostility_reason = asked_to_join
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Japan learns of the Burmese defection
+country_event = {
+	id = jap_rework.41
+	title = jap_rework.41.t
+	desc = jap_rework.41.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.41.a
+	}
+}
+
+# Early warning to Japan when the defection watcher (.39) starts its 60-day
+# countdown - the Italy-style heads-up before the actual flip (.40).
+country_event = {
+	id = jap_rework.44
+	title = jap_rework.44.t
+	desc = jap_rework.44.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.44.a
+	}
+}
+
+# Policy on the disposal of enemy property seized in China
+country_event = {
+	id = jap_rework.42
+	title = jap_rework.42.t
+	desc = jap_rework.42.d
+	picture = GFX_report_event_wa_geac_conference
+
+	is_triggered_only = yes
+
+	# Retain under direct military control
+	option = {
+		name = jap_rework.42.a
+		ai_chance = { factor = 70 }
+		economy_fatigue_level_down_3 = yes
+		custom_effect_tooltip = JAP_enemy_property_toseiha_up_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_toseiha_influence < 7 } }
+				add_to_variable = { JAP_toseiha_influence = 1 }
+			}
+		}
+	}
+
+	# Transfer assets to the Nanjing Government
+	option = {
+		name = jap_rework.42.b
+		ai_chance = { factor = 30 }
+		RNC = {
+			capital_scope = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+		}
+		custom_effect_tooltip = JAP_enemy_property_toseiha_down_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_toseiha_influence > 0 } }
+				add_to_variable = { JAP_toseiha_influence = -1 }
+			}
+		}
+	}
+}
+
+# Fired at the USA/ENG when Japan unlocks the Tokyo Express focus, mirroring
+# the chi_armor.896 guerrilla-warfare notification China sends to Japan.
+country_event = {
+	id = jap_rework.43
+	title = jap_rework.43.t
+	desc = jap_rework.43.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = jap_rework.43.a
+	}
+}

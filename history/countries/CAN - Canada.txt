@@ -1,0 +1,257 @@
+﻿capital = 1005
+
+oob = "CAN_1936"
+set_naval_oob = "CAN_1936_naval_mtg"
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "By Blood Alone"
+		}
+	}
+	set_air_oob = "CAN_1936_air_legacy"
+}
+if = {
+    limit = {
+		has_dlc = "By Blood Alone"
+	}
+    set_air_oob = "CAN_1936_air_bba"
+}
+
+set_research_slots = 4
+set_country_flag = monroe_doctrine
+set_stability = 0.15
+set_war_support = 0.1
+
+recruit_character = CAN_mackenzie_king
+recruit_character = CAN_adrien_arcand
+recruit_character = CAN_tim_buck
+recruit_character = CAN_j_s_woodsworth
+recruit_character = CAN_thomas_victor_anderson
+recruit_character = CAN_charles_foulkes
+recruit_character = CAN_percival_john_montague
+recruit_character = CAN_bert_hoffmeister
+recruit_character = CAN_leonard_w_murray
+recruit_character = CAN_ht_bailliegrohman
+recruit_character = CAN_james_d_prentice
+recruit_character = CAN_harry_dewolf
+recruit_character = CAN_lloyd_samuel_breadner
+recruit_character = CAN_george_pearkes
+recruit_character = CAN_john_murchie
+recruit_character = CAN_harold_edwards
+recruit_character = CAN_frederick_m_w_harvey
+recruit_character = CAN_harry_crerar
+recruit_character = CAN_robert_leckie
+recruit_character = CAN_kenneth_stuart
+recruit_character = CAN_andrew_mcnaughton
+recruit_character = CAN_george_jones
+recruit_character = CAN_raymond_collishaw
+recruit_character = CAN_guy_simonds
+recruit_character = CAN_alasdair_murray
+recruit_character = CAN_george_volkoff
+recruit_character = CAN_george_croil
+recruit_character = CAN_percy_nelles
+recruit_character = CAN_robert_manion
+recruit_character = CAN_ian_a_mackenzie
+recruit_character = CAN_c_d_howe
+recruit_character = CAN_newton_wesley_rowell
+recruit_character = CAN_chuck_crate
+recruit_character = CAN_james_ilsley
+recruit_character = CAN_william_kashtan
+recruit_character = CAN_leo_richer_lafleche
+recruit_character = CAN_r_b_bennett
+recruit_character = CAN_louis_st_laurent
+
+#WA
+recruit_character = CAN_fernand_rinfret
+recruit_character = CAN_frank_robert_miller
+recruit_character = CAN_norman_alexander_mcLarty
+recruit_character = CAN_william_daum_euler
+recruit_character = CAN_james_angus_macKinnon
+recruit_character = CAN_arthur_cardin
+recruit_character = CAN_alphonse_fournier
+recruit_character = CAN_ernest_james_renaud
+recruit_character = CAN_howard_reid
+
+set_country_flag = british_technologies_tree_flag
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	concentrated_industry = 1
+	basic_train = 1
+	eng_infantry_weapons_1 = 1
+	eng_infantry_weapons_upgrade_1 = 1
+	eng_heavy_infantry_weapons_1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_military_police = 1
+	tech_logistics_company = 1
+	tech_field_hospital = 1
+	eng_motorised_infantry = 1
+	eng_heavy_anti_air_1 = 1
+	eng_pack_artillery_1 = 1
+	eng_artillery_1 = 1
+	eng_heavy_artillery_1 = 1
+
+	tech_field_hospital = 1
+	tech_logistics_company = 1
+
+	electronic_mechanical_engineering = 1
+
+	basic_train = 1
+
+	damage_control_1 = 1
+	depth_charges = 1
+	k_guns = 1
+	sonar = 1
+}
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+
+set_grand_doctrine = british_professionalism
+set_grand_doctrine = air_operations
+set_grand_doctrine = naval_combat
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 50
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+set_sub_doctrine = battlegroup_primacy
+set_sub_doctrine = battlefleet_support
+
+#starting_train_buffer = 1
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 150 producer = CAN }
+
+#########################
+## STARTING PRODUCTION ##
+#########################
+### Land Production ###
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		eng_light_1 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		eng_light_tank_chassis_1 = 1
+	}
+}
+### Air Production ###
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		eng_fighter_ad_tech_1 = 1
+		eng_cv_fighter_ad_tech_1 = 1
+		eng_cv_naval_bomber_ad_tech_0 = 1
+		eng_strategic_bomber_ad_tech_0 = 1
+		eng_scout_plane_ad_tech_1 = 1
+		AD_bombs_imperial = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		eng_fighter_1 = 1
+		eng_cv_fighter_1 = 1
+		eng_naval_bomber_1 = 1
+		eng_tactical_bomber_1 = 1
+	}
+}
+### Ship Variants and Production ###
+set_technology = {
+	basic_naval_mines = 1
+	eng_destroyer_1 = 1
+	eng_destroyer_2 = 1
+	eng_light_cruiser_1 = 1
+	eng_light_cruiser_2 = 1
+	depth_charges = 1
+	mtg_transport = 1
+	eng_submarine_1 = 1
+	eng_submarine_2 = 1
+}
+add_ideas = MTG_naval_treaty_adherent
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_70
+	league_of_nations
+	foreign_technologies
+	women_in_the_workplace
+	state_sponsored_economy
+	CAN_mackenzie_king
+}
+set_variable = { economic_fatigue = 70 }
+
+set_country_flag = League_of_nations_member_flag
+
+add_opinion_modifier = { target = ITA modifier = lon_embargo }
+
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+
+add_ideas = {
+	CAN_conscription_crisis
+	CAN_great_depression_1
+	royal_twenty_centres
+	CAN_peace_keeping_force
+}
+add_timed_idea = { idea = ten_year_rule days = 2190 }
+set_cosmetic_tag = CAN_UK
+
+add_to_tech_sharing_group = commonwealth_research
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.10.14"
+	election_frequency = 60
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 98
+	fascism = 1
+	communism = 1
+}
+
+### VARIANTS ###
+# 1936 Start #
+
+set_convoys = 220
+
+472 = {
+	add_dynamic_modifier = {
+		modifier = uranium_deposits
+	}
+}

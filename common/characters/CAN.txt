@@ -1,0 +1,1422 @@
+characters= {
+	CAN_mackenzie_king = {
+		name = CAN_mackenzie_king
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_mackenzie_king.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/CAN/Portrait_Canada_Mackenzie_King.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = CAN_mackenzie_king
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			traits = {
+				tenacious_negotiator
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { liberal_reformer }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	CAN_adrien_arcand = {
+		name = CAN_adrien_arcand
+		portraits = {
+			civilian = {
+				large = "GFX_CAN_adrien_arcand"
+			}
+		}
+		country_leader = {
+			ideology = nazism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	CAN_tim_buck = {
+		name = CAN_tim_buck
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CAN/Portrait_Canada_Tim_Buck.dds"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	CAN_j_s_woodsworth= {
+		name = CAN_j_s_woodsworth
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	CAN_thomas_victor_anderson = {
+		name = CAN_thomas_victor_anderson
+		portraits = {
+			army = {
+				large = "gfx/leaders/CAN/Portrait_Canada_Thomas_Victor_Anderson.dds"
+				small = "gfx/interface/ideas/idea_CAN_thomas_victor_anderson.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = CAN_thomas_victor_anderson
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+		corps_commander = {
+			traits = { trait_engineer old_guard }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	CAN_charles_foulkes = {	#1st Infantry Division
+		name = CAN_charles_foulkes
+		portraits = {
+			army = {
+				large = "GFX_CAN_charles_foulkes"
+				small = "gfx/interface/ideas/idea_CAN_charles_foulkes.dds"
+			}
+		}
+		corps_commander = {
+			visible = {
+				has_completed_focus = CAN_royal_military_college
+			}
+			traits = { corps_commander_trait new_blood }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	CAN_percival_john_montague = {
+		name = CAN_percival_john_montague
+		portraits = {
+			army = {
+				large = "gfx/leaders/CAN/Portrait_Canada_percival_john_montague.dds"
+				small = "gfx/interface/ideas/idea_europe_generic_land_2.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait cavalry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	CAN_bert_hoffmeister = {
+		name = CAN_bert_hoffmeister
+		portraits = {
+			army = {
+				large = "GFX_CAN_bert_hoffmeister"
+				small = "gfx/interface/ideas/idea_CAN_bert_hoffmeister.dds"
+			}
+		}
+		corps_commander = {
+			visible = {
+				has_completed_focus = CAN_first_armoured_division
+			}
+			traits = { corps_commander_trait new_blood armor_officer panzer_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	CAN_ht_bailliegrohman = {
+		name = CAN_ht_bailliegrohman
+		portraits = {
+			army = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_navy_2.dds"
+				small = "gfx/interface/ideas/idea_europe_generic_navy_2.dds"
+			}
+		}
+		navy_leader = {
+			traits = { spotter mine_sweeper }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	CAN_james_d_prentice = {
+		name = CAN_james_d_prentice
+		portraits = {
+			army = {
+				large = "GFX_CAN_james_prentice"
+				small = "gfx/interface/ideas/idea_CAN_james_prentice.dds"
+			}
+		}
+		navy_leader = {
+			traits = { spotter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	CAN_harry_dewolf = {
+		name = CAN_harry_dewolf
+		portraits = {
+			army = {
+				large = "GFX_CAN_harry_dewolf"
+				small = "gfx/interface/ideas/idea_CAN_harry_dewolf.dds"
+			}
+		}
+		navy_leader = {
+			traits = { bold superior_tactician }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 5
+			legacy_id = -1
+		}
+	}
+
+
+	### THEORISTS ###
+
+	CAN_kenneth_stuart= {
+		name = CAN_kenneth_stuart
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_kenneth_stuart"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = army_theorist
+			idea_token = CAN_kenneth_stuart
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				military_theorist
+			}
+		}
+	}
+
+	CAN_george_volkoff = {
+		name = CAN_george_volkoff
+		portraits = {
+			army = {
+				large = GFX_portrait_CAN_george_volkoff
+				small = "GFX_idea_CAN_george_volkoff"
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist }
+			skills = {
+				specialization_nuclear = 1
+			}
+		}
+
+		# advisor = {
+		# 	cost = 100
+		# 	slot = theorist
+		# 	idea_token = CAN_george_volkoff
+		# 	ledger = army
+		# 	allowed = {
+		# 		OR = {
+		# 			original_tag = CAN
+		# 			original_tag = ENG
+		# 		}
+		# 	}
+		# 	research_bonus = {
+		# 		nuclear = 0.05
+		# 	}
+		# 	traits = {
+		# 		nuclear_scientist
+		# 	}
+		# }
+	}
+
+	CAN_robert_leckie = {
+		name = CAN_robert_leckie
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_robert_leckie"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = CAN_robert_leckie
+			ledger = air
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_warfare_theorist
+			}
+		}
+	}
+
+	CAN_leonard_w_murray = {
+		name = CAN_leonard_w_murray
+		portraits = {
+			army = {
+				large = "GFX_CAN_leonard_warren_murray"
+				small = "gfx/interface/ideas/idea_CAN_leonard_warren_murray.dds"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = CAN_leonard_w_murray
+			ledger = navy
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+		navy_leader = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 3
+			legacy_id = -1
+		}
+	}
+
+
+	### ARMY CHIEFS ###
+
+	CAN_harry_crerar = {	#2nd Infantry Division
+		name = CAN_harry_crerar
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_harry_crerar" #small = "GFX_idea_generic_army_europe_4"
+				large = "gfx/leaders/CAN/Portrait_Canada_Harry_Crerar.dds"
+			}
+		}
+		#advisor = {
+		#	slot = army_chief
+		#	idea_token = CAN_harry_crerar
+		#	allowed = {
+		#		OR = {
+		#			original_tag = CAN
+		#			original_tag = ENG
+		#		}
+		#	}
+		#	traits = {
+		#		army_chief_drill_1
+		#	}
+		#	ai_will_do = {
+		#		factor = 1
+		#	}
+		#}
+		corps_commander = {
+			traits = { old_guard politically_connected career_officer skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	CAN_andrew_mcnaughton = {	#1st Infantry Division
+		name = CAN_andrew_mcnaughton
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_andrew_mcnaughton"
+				large = "gfx/leaders/CAN/Portrait_Canada_Andrew_McNaughton.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = CAN_andrew_mcnaughton
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_canadian_infantry_corps
+				}
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait politically_connected media_personality trait_cautious artillery_officer bearer_of_artillery trait_engineer }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	CAN_george_pearkes= {
+		name = CAN_george_pearkes
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_george_pearkes"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_george_pearkes
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_entrenchment_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### NAVY CHIEFS ###
+
+	CAN_percy_nelles= {
+		name = CAN_percy_nelles
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_percy_nelles"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = CAN_percy_nelles
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_alasdair_murray = {
+		name = CAN_alasdair_murray
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = CAN_alasdair_murray
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_george_jones= {
+		name = CAN_george_jones
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_george_jones"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = CAN_george_jones
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				navy_anti_submarine_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### AIR CHIEFS ###
+
+	CAN_lloyd_samuel_breadner = {
+		name = CAN_lloyd_samuel_breadner
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_lloyd_samuel_breadner"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = CAN_lloyd_samuel_breadner
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_george_croil = {
+		name = CAN_george_croil
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_george_croil"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = CAN_george_croil
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_chief_safety_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_harold_edwards= {
+		name = CAN_harold_edwards
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_harold_edwards"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = CAN_harold_edwards
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_raymond_collishaw= {
+		name = CAN_raymond_collishaw
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_raymond_collishaw"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = CAN_raymond_collishaw
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_air_combat_training_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### MILITARY HIGH COMMAND ###
+
+	CAN_guy_simonds = {	#2nd Infantry Division
+		name = CAN_guy_simonds
+		portraits = {
+			army = {
+				large = "gfx/leaders/CAN/Portrait_Canada_Guy_Simonds.dds"
+				small = "GFX_idea_CAN_guy_simonds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_guy_simonds
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_artillery_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		corps_commander = {
+			visible = {
+				has_completed_focus = CAN_royal_military_college
+			}
+			traits = { corps_commander_trait new_blood brilliant_strategist harsh_leader armor_officer artillery_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	CAN_frank_robert_miller = {
+		name = CAN_frank_robert_miller
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_frank_robert_miller.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_frank_robert_miller
+			ledger = air
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_john_murchie = {
+		name = CAN_john_murchie
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_john_murchie"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = CAN_john_murchie
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_chief_organizational_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_frederick_m_w_harvey = {
+		name = CAN_frederick_m_w_harvey
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_frederick_m_w_harvey"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_frederick_m_w_harvey
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_commando_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_ernest_james_renaud= {
+		name = CAN_ernest_james_renaud
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_ernest_james_renaud.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_ernest_james_renaud
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				army_regrouping_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	CAN_howard_reid = {
+		name = CAN_howard_reid
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_howard_reid.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = CAN_howard_reid
+			ledger = navy
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			traits = {
+				navy_screen_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### FOREIGN MINISTER ###
+
+	CAN_louis_st_laurent = {
+		name = CAN_louis_st_laurent
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_louis_st_laurent"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = CAN_louis_st_laurent
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_compromise_with_quebec
+				}
+			}
+			traits = {
+				compassionate_gentleman
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### INTERIOR MINISTER ###
+
+	CAN_fernand_rinfret = {
+		name = CAN_fernand_rinfret
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_fernand_rinfret.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = CAN_fernand_rinfret
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				patriot
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	CAN_norman_alexander_mcLarty = {
+		name = CAN_norman_alexander_mcLarty
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_norman_alexander_mcLarty.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = CAN_norman_alexander_mcLarty
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_commit_to_the_war
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				state_organizer
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	#CAN_thomas_crerar = {
+	#	name = CAN_thomas_crerar
+	#	portraits = {
+	#		army = {
+	#			small = "gfx/interface/ideas/idea_CAN_thomas_crerar.dds"
+	#		}
+	#	}
+	#	advisor = {
+	#		slot = interior_minister
+	#		idea_token = CAN_thomas_crerar
+	#		allowed = {
+	#			OR = {
+	#				original_tag = CAN
+	#				original_tag = ENG
+	#			}
+	#		}
+	#		cost = 100
+	#		available = {
+	#		}
+	#		traits = {
+	#			national_integralist
+	#		}
+	#	}
+	#}
+
+	#CAN_james_allison_glen = {
+	#	name = CAN_james_allison_glen
+	#	portraits = {
+	#		army = {
+	#			small = "gfx/interface/ideas/idea_CAN_james_allison_glen.dds"
+	#		}
+	#	}
+	#	advisor = {
+	#		slot = interior_minister
+	#		idea_token = CAN_james_allison_glen
+	#		allowed = {
+	#			OR = {
+	#				original_tag = CAN
+	#				original_tag = ENG
+	#			}
+	#		}
+	#		cost = 100
+	#		available = {
+	#		}
+	#		traits = {
+	#			press_censor
+	#		}
+	#	}
+	#}
+
+	### ECONOMIC MINISTER ###
+
+	CAN_william_daum_euler = {
+		name = CAN_william_daum_euler
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_william_daum_euler.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = CAN_william_daum_euler
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				captain_of_industry
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	CAN_james_angus_macKinnon = {
+		name = CAN_james_angus_macKinnon
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_james_angus_macKinnon.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = CAN_james_angus_macKinnon
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				war_industrialist
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					date > 1943.1.1
+				}
+
+				modifier = {
+					factor = 0
+					has_war = no
+				}
+			}
+		}
+	}
+
+	CAN_c_d_howe = {
+		name = CAN_c_d_howe
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_c_d_howe"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = CAN_c_d_howe
+			cost = 50
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_crown_corporations
+				}
+			}
+			traits = {
+				devoted_corporatist
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					date < 1943.1.1
+				}
+			}
+		}
+	}
+
+	### TRANSPORT MINISTER ###
+
+	CAN_arthur_cardin = {
+		name = CAN_arthur_cardin
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_arthur_cardin.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = CAN_arthur_cardin
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				industry_reformer
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	CAN_alphonse_fournier = {
+		name = CAN_alphonse_fournier
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_alphonse_fournier.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = CAN_alphonse_fournier
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+			}
+			traits = {
+				captain_of_manufacturing
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	### INTELLIGENCE MINISTER ###
+
+	CAN_chuck_crate = {
+		name = CAN_chuck_crate
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_chuck_crate.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = CAN_chuck_crate
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				fascist_demagogue
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	CAN_robert_manion = {
+		name = CAN_robert_manion
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_robert_manion"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = CAN_robert_manion
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_strengthen_the_commonwealth_ties
+				}
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				democratic_reformer
+			}
+			do_effect = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+	}
+
+	CAN_william_kashtan = {
+		name = CAN_william_kashtan
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_william_kashtan"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = CAN_william_kashtan
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			available = {
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				communist_revolutionary
+			}
+			do_effect = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### POLITICAL ADVISORS ###
+
+	CAN_ian_a_mackenzie = {
+		name = CAN_ian_a_mackenzie
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_ian_a_mackenzie.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = CAN_ian_a_mackenzie
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_department_of_munitions_and_supply
+				}
+			}
+			cost = 100
+			traits = {
+				quartermaster_general
+			}
+			ai_will_do = {
+				base = 0
+			}
+		}
+	}
+
+	CAN_r_b_bennett = {
+		name = CAN_r_b_bennett
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_r_b_bennett.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = CAN_r_b_bennett
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			traits = {
+				silent_workhorse
+			}
+			ai_will_do = {
+				base = 0
+			}
+		}
+	}
+
+	CAN_newton_wesley_rowell = {
+		name = CAN_newton_wesley_rowell
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_newton_wesley_rowell"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = CAN_newton_wesley_rowell
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			traits = {
+				ideological_crusader
+			}
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					add = 20
+					date < 1942.1.1
+				}
+			}
+		}
+	}
+
+	CAN_leo_richer_lafleche = {
+		name = CAN_leo_richer_lafleche
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_CAN_leo_richer_lafleche.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = CAN_leo_richer_lafleche
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = CAN
+					}
+					has_completed_focus = CAN_if_day
+				}
+			}
+			cost = 100
+			traits = {
+				popular_figurehead
+			}
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					add = 500
+					date > 1942.1.1
+				}
+			}
+		}
+	}
+
+	CAN_james_ilsley = {
+		name = CAN_james_ilsley
+		portraits = {
+			army = {
+				small = "GFX_idea_CAN_james_ilsley"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = CAN_james_ilsley
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = ENG
+				}
+			}
+			cost = 100
+			traits = {
+				human_rights_activist
+			}
+			ai_will_do = {
+				base = 0
+			}
+		}
+	}
+}

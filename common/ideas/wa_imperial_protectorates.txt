@@ -1,0 +1,808 @@
+ideas = {
+
+	global_organizations = {
+
+		JAP_co_prosperity_sphere_leader = {
+			picture = JAP_co_prosperity_sphere
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = MAN
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = MEN
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = PGC
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = REF
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = RNC
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = SIA
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPB
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPV
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPC
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPL
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPM
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPI
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = JVA
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = SMT
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = NCG
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPP
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPR
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPA
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+			targeted_modifier = {
+				tag = IPN
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+		}
+
+		JAP_co_prosperity_sphere_member = {
+			picture = JAP_co_prosperity_sphere
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				has_war_with = JAP
+			}
+
+			targeted_modifier = {
+				tag = JAP
+				trade_cost_for_target_factor = -0.25
+				extra_trade_to_target_factor = 0.25
+			}
+		}
+	}
+
+	country = {
+
+		JAP_gakutotai = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription_factor = 0.05
+				training_time_factor = -0.1
+			}
+		}
+
+		IPR_indian_national_army = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				weekly_manpower = 500
+				war_support_factor = 0.10
+			}
+
+			targeted_modifier = {
+				tag = RAJ
+				attack_bonus_against = 0.1
+			}
+		}
+
+		JAP_PUP_volunteer_corps = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.01
+			}
+		}
+
+		JAP_PUP_security_cooperation_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_secret_police
+
+			modifier = {
+				resistance_target = -0.10
+				compliance_growth = 0.10
+			}
+		}
+
+		JAP_PUP_path_to_autonomy = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				is_subject = no
+			}
+
+			picture = generic_victors_of_ww1
+
+			modifier = {
+				autonomy_gain = 0.1
+			}
+		}
+
+		JAP_PUP_path_to_autonomy_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				is_subject = no
+			}
+
+			picture = generic_victors_of_ww1
+
+			modifier = {
+				autonomy_gain = 0.3
+			}
+		}
+
+		JAP_military_administration_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+		}
+		JAP_military_administration_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+		}
+		JAP_military_administration_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.03
+			}
+		}
+		JAP_military_administration_4 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.04
+			}
+		}
+		JAP_military_administration_5 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+		JAP_military_administration_6 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.06
+			}
+		}
+		JAP_military_administration_7 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.07
+			}
+		}
+		JAP_military_administration_8 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.08
+			}
+		}
+		JAP_military_administration_9 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.09
+			}
+		}
+		JAP_military_administration_10 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.10
+			}
+		}
+
+		JAP_indochinese_rice_requisition = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_agrarian_reform
+
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+		}
+
+		JAP_geac_arms_production_small = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+		}
+
+		JAP_geac_arms_production_large = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		JAP_geac_development_small = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+		}
+
+		JAP_geac_development_large = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		JAP_geac_racial_equality = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+
+			modifier = {
+				war_support_weekly = 0.001
+			}
+		}
+
+		JAP_geac_defense_1 = {
+
+			name = JAP_geac_defense
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+			}
+		}
+
+		JAP_geac_defense_2 = {
+
+			name = JAP_geac_defense
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				industrial_capacity_factory = 0.06
+				industrial_capacity_dockyard = 0.06
+			}
+		}
+
+		JAP_geac_defense_3 = {
+
+			name = JAP_geac_defense
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				industrial_capacity_factory = 0.09
+				industrial_capacity_dockyard = 0.09
+			}
+		}
+
+		JAP_geac_defense_4 = {
+
+			name = JAP_geac_defense
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				industrial_capacity_factory = 0.12
+				industrial_capacity_dockyard = 0.12
+			}
+		}
+
+		JAP_geac_defense_5 = {
+
+			name = JAP_geac_defense
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_war_preparation
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+			}
+		}
+
+		# Japanese Imperialism - base version held from the start, swapped by the GEAC settlement
+		JAP_empire = {
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+			}
+		}
+
+		JAP_empire_2 = {
+			name = JAP_empire
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+				resistance_target = -0.15
+				subjects_autonomy_gain = -0.1
+			}
+		}
+
+		JAP_empire_3 = {
+			name = JAP_empire
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+				subjects_autonomy_gain = 0.1
+			}
+		}
+
+		# Independence-course upgrades - one stage per completed labor policy focus
+		JAP_empire_3_1 = {
+			name = JAP_empire
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+				subjects_autonomy_gain = 1.1
+				weekly_manpower = 500
+			}
+		}
+
+		JAP_empire_3_2 = {
+			name = JAP_empire
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+				subjects_autonomy_gain = 2.1
+				weekly_manpower = 1000
+			}
+		}
+
+		JAP_empire_3_3 = {
+			name = JAP_empire
+			picture = JAP_kokutai_ideology
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				non_core_manpower = 0.02
+				subjects_autonomy_gain = 3.1
+				weekly_manpower = 1500
+			}
+		}
+
+	}
+}

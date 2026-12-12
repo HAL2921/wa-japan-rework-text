@@ -1,0 +1,264 @@
+war_measures = {
+	JAP_trash_template_fix = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = JAP
+		}
+
+		available = {
+			is_ai = yes
+		}
+		visible = {
+			is_ai = yes
+			date > 1942.1.1
+		}
+		cost = 0
+
+		fire_only_once = no
+		days_re_enable = 30
+
+		ai_will_do = {
+			factor = 4000
+		}
+
+		complete_effect = {
+			IPP = {
+				if = {
+					limit = { has_template = "Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Infantry Division" disband = yes}
+				}
+			}
+			IPM = {
+				if = {
+					limit = { has_template = "Malaya Infantry Brigade" }
+					delete_unit_template_and_units = { division_template = "Malaya Infantry Brigade" disband = yes}
+				}
+			}
+			IPI = {
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" disband = yes}
+				}
+				if = {
+					limit = { has_template = "KNIL Koloniaal Garnizoen" }
+					delete_unit_template_and_units = { division_template = "KNIL Koloniaal Garnizoen" disband = yes}
+				}
+			}
+			JVA = {
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" disband = yes}
+				}
+				if = {
+					limit = { has_template = "KNIL Koloniaal Garnizoen" }
+					delete_unit_template_and_units = { division_template = "KNIL Koloniaal Garnizoen" disband = yes}
+				}
+			}
+			SMT = {
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" disband = yes}
+				}
+				if = {
+					limit = { has_template = "KNIL Koloniaal Garnizoen" }
+					delete_unit_template_and_units = { division_template = "KNIL Koloniaal Garnizoen" disband = yes}
+				}
+			}
+			NCG = {
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" disband = yes}
+				}
+				if = {
+					limit = { has_template = "KNIL Koloniaal Garnizoen" }
+					delete_unit_template_and_units = { division_template = "KNIL Koloniaal Garnizoen" disband = yes}
+				}
+			}
+			RNC = {
+				if = {
+					limit = { has_template = "Provisional Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Provisional Infantry Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Bicycle Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Bicycle Infantry Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Motorized-Division" }
+					delete_unit_template_and_units = { division_template = "Motorized-Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Provisional Infantry Brigade" }
+					delete_unit_template_and_units = { division_template = "Provisional Infantry Brigade" disband = yes}
+				}
+			}
+			JAP = {
+				if = {
+					limit = { has_template = "Infanterie Divisie" }
+					delete_unit_template_and_units = { division_template = "Infanterie Divisie" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Malaya Infantry Brigade" }
+					delete_unit_template_and_units = { division_template = "Malaya Infantry Brigade" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Infantry Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Provisional Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Provisional Infantry Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Bicycle Infantry Division" }
+					delete_unit_template_and_units = { division_template = "Bicycle Infantry Division" disband = yes}
+				}
+				if = {
+					limit = { has_template = "Provisional Infantry Brigade" }
+					delete_unit_template_and_units = { division_template = "Provisional Infantry Brigade" disband = yes}
+				}
+				if = {
+					limit = { has_template = "KNIL Koloniaal Garnizoen" }
+					delete_unit_template_and_units = { division_template = "KNIL Koloniaal Garnizoen" disband = yes}
+				}
+			}
+		}
+	}
+	
+	JAP_military_offensive_ai = {
+		icon = decision_category_military_operation
+
+		allowed = {
+			tag = JAP
+		}
+		
+		visible = {
+			is_ai = yes
+			CHI = {
+				is_ai = yes
+			}
+			has_war_with = CHI
+		}
+
+		available = {
+			date < 1941.1.1
+			NOT = {
+				controls_state = 620
+			}
+		}
+
+		days_remove = 45
+		
+		days_re_enable = 7
+
+		fire_only_once = no
+
+		complete_effect = {
+			620 = {
+				add_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			597 = {
+				add_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			607 = {
+				add_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			936 = {
+				add_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+		}
+
+		remove_effect = {
+			620 = {
+				remove_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			597 = {
+				remove_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			607 = {
+				remove_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+			936 = {
+				remove_dynamic_modifier = { modifier = JAP_planned_offensive_ai scope = JAP }
+			}
+		}
+
+		ai_will_do = {
+			factor = 5000
+		}
+	}
+}
+
+political_actions = {
+	JAP_field_marshal_fix = {
+		icon = generic_construction
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = {
+					is_character = JAP_tomoyuki_yamashita
+				}
+				NOT = {
+					is_character = JAP_toshizo_nishio
+				}
+				NOT = {
+					is_character = JAP_hatazo_adachi
+				}
+				NOT = {
+					is_character = JAP_seishiro_itagaki 
+				}
+				NOT = {
+					is_character = JAP_masaharu_homma
+				}
+				NOT = {
+					is_character = JAP_shizuichi_tanaka
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+
+		cancel_if_not_visible = yes
+
+		fire_only_once = no
+		days_re_enable = 5
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		complete_effect = {
+			every_army_leader = {
+				limit = {
+					is_field_marshal = yes
+					NOT = {
+						is_character = JAP_tomoyuki_yamashita
+					}
+					NOT = {
+						is_character = JAP_toshizo_nishio
+					}
+					NOT = {
+						is_character = JAP_hatazo_adachi
+					}
+					NOT = {
+						is_character = JAP_seishiro_itagaki 
+					}
+					NOT = {
+						is_character = JAP_masaharu_homma
+					}
+					NOT = {
+						is_character = JAP_shizuichi_tanaka
+					}
+				}
+				demote_leader = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,2856 @@
+STRATEGIC_REGION_mediterranean = {
+	ENG_retake_malta = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			116 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				116 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_malta_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_malta_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ENG_malta_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 5
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_malta = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				116 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			116 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_malta_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_malta_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ITA_malta_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 5
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_malta = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			116 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				116 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ITA_malta_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_malta_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ITA_malta_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 5
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_malta = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				116 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			116 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ENG_malta_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_malta_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ENG_malta_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 5
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_gibraltar = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			118 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				118 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_gibraltar_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_gibraltar_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ENG_gibraltar_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 10
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_gibraltar = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				118 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			118 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_gibraltar_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_gibraltar_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ITA_gibraltar_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 10
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_gibraltar = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			118 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				118 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ITA_gibraltar_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_gibraltar_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ITA_gibraltar_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 10
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_gibraltar = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				118 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			118 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ENG_gibraltar_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_gibraltar_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ENG_gibraltar_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 10
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_crete = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			182 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+						NOT = { has_war_with = ROOT }
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			GRE = {
+				has_war_with = ITA
+				is_in_faction = yes
+			}
+			NOT = {
+				182 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+							NOT = { has_war_with = ROOT }
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_crete_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_crete_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ENG_crete_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_crete = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				182 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			182 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_crete_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_crete_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ITA_crete_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_crete = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			182 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war_with = GRE
+			NOT = {
+				182 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ITA_crete_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_crete_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ITA_crete_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_crete = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				182 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			182 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ENG_crete_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_crete_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ENG_crete_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_cyprus = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			183 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				183 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_cyprus_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_cyprus_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ENG_cyprus_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_cyprus = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				183 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			183 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_cyprus_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_cyprus_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ITA_cyprus_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_cyprus = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			183 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				183 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ITA_cyprus_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_cyprus_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ITA_cyprus_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_cyprus = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				183 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			183 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ENG_cyprus_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_cyprus_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ENG_cyprus_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_egypt = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			and = {
+				923 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+				447 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			not = {
+				and = {
+					923 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					447 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_egypt_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_egypt_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ENG_egypt_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_l_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_egypt = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				and = {
+					923 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					447 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			and = {
+				923 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+				447 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_egypt_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_egypt_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ITA_egypt_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_g_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_egypt = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			and = {
+				923 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+				447 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				and = {
+					923 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					447 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+			}
+			has_country_flag = ITA_egypt_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_egypt_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ITA_egypt_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_l_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_egypt = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				and = {
+					923 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					447 = {
+						CONTROLLER = {
+							OR = {
+								original_tag = ROOT
+								is_in_faction_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			and = {
+				923 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+				447 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_egypt_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_egypt_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ENG_egypt_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_g_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_sicily = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			1032 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				1032 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_sicily_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_sicily_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ENG_sicily_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.06 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.03 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_l_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_sicily = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				1032 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			1032 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ITA_sicily_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_sicily_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ITA_sicily_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_g_tt
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_sicily = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			1032 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				1032 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_sicily_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_sicily_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ITA_sicily_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.12 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.06 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_l_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_sicily = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				1032 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			1032 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_sicily_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_sicily_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ENG_sicily_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.06 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.03 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_20_g_tt
+			add_to_variable = {
+			    var = ENG_med_control
+			    value = 20
+			}
+			add_to_variable = {
+			    var = ITA_med_control
+			    value = -20
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_tripoli = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			448 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				448 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_tripoli_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_tripoli_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ENG_tripoli_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_tripoli = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				448 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			448 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ITA_tripoli_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_tripoli_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ITA_tripoli_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_tripoli = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			448 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				448 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_tripoli_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_tripoli_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ITA_tripoli_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_tripoli = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				448 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			448 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_tripoli_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_tripoli_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ENG_tripoli_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_10_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 10
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -10
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+
+	ENG_retake_sardinia = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			114 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				114 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_sardinia_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_sardinia_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ENG_sardinia_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_sardinia = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				114 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			114 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ITA_sardinia_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_sardinia_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ITA_sardinia_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_sardinia = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			114 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				114 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_sardinia_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_sardinia_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ITA_sardinia_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.08 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.04 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_sardinia = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				114 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			114 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_sardinia_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_sardinia_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ENG_sardinia_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+
+	ENG_retake_benghasi = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			450 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				450 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_benghasi_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_benghasi_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ENG_benghasi_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_benghasi = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				450 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			450 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ITA_benghasi_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_benghasi_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ITA_benghasi_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.06 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.03 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_benghasi = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			450 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				450 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_benghasi_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_benghasi_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ITA_benghasi_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.06 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.03 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_benghasi = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				450 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			450 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_benghasi_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_benghasi_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ENG_benghasi_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ENG_retake_dodecanese = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			164 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				164 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_country_flag = ENG_dodecanese_taken
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = loss_of_dodecanese_ENG_tt
+			add_political_power = -30
+			hidden_effect = {
+				clr_country_flag = ENG_dodecanese_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ITA_hold_dodecanese = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			NOT = {
+				164 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			164 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			has_country_flag = ITA_dodecanese_lost
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			custom_effect_tooltip = gain_of_dodecanese_ITA_tt
+			add_political_power = 30
+			hidden_effect = {
+				clr_country_flag = ITA_dodecanese_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ITA_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ENG_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+
+	ITA_retake_dodecanese = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ITA
+		}
+
+		available = {
+			164 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			NOT = {
+				164 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NOT = { has_country_flag = ITA_dodecanese_lost }
+		}
+		is_good = no
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = loss_of_dodecanese_ITA_tt
+			add_political_power = -30
+			hidden_effect = {
+				set_country_flag = ITA_dodecanese_lost
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = -0.04 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = -0.02 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_l_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = 30
+		}
+	}
+
+	ENG_hold_dodecanese = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			NOT = {
+				164 = {
+					CONTROLLER = {
+						OR = {
+							original_tag = ROOT
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		activation = {
+			country_exists = ENG
+			country_exists = ITA
+			has_civil_war = no
+			has_war = yes
+			164 = {
+				CONTROLLER = {
+					OR = {
+						original_tag = ROOT
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = ENG_dodecanese_taken }
+		}
+		is_good = yes
+
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ENG_ITA_mediterranean_control
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ITA_mediterranean_control
+				}
+			}
+			custom_effect_tooltip = gain_of_dodecanese_ENG_tt
+			add_political_power = 30
+			hidden_effect = {
+				set_country_flag = ENG_dodecanese_taken
+				add_to_variable = { ENG_ITA_mediterranean_control_war_support_factor = 0.02 }
+				add_to_variable = { ENG_ITA_mediterranean_control_stability_factor = 0.01 }
+			}
+			custom_effect_tooltip = STRATEGIC_REGION_5_g_tt
+			add_to_variable = {
+				var = ENG_med_control
+				value = 5
+			}
+			add_to_variable = {
+				var = ITA_med_control
+				value = -5
+			}
+		}
+		complete_effect = {
+			add_political_power = -30
+		}
+	}
+}

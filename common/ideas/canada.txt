@@ -1,0 +1,1360 @@
+ideas = {
+
+	national_character = {
+
+		CAN_commit_to_the_war = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.001
+				army_core_defence_factor = 0.2
+				army_core_attack_factor = 0.2
+				stability_factor = 0.1
+			}
+
+		}
+	}
+
+	joint_chief_of_staff = {
+
+		CAN_general_Staff = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_completed_focus = CAN_canadian_chiefs_of_staff
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.05
+				planning_speed = 0.1
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+
+	country = {
+
+		CAN_great_depression_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.5
+				local_resources_factor = -0.2
+				production_speed_buildings_factor = -0.5
+				industrial_capacity_factory = -0.4
+				industrial_capacity_dockyard = -0.4
+				state_production_speed_arms_factory_factor = -0.5
+				state_production_speed_dockyard_factor = -0.5
+			}
+		}
+
+		CAN_great_depression_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.25
+				local_resources_factor = -0.1
+				production_speed_buildings_factor = -0.25
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.2
+				state_production_speed_arms_factory_factor = -0.25
+				state_production_speed_dockyard_factor = -0.25
+			}
+		}
+
+		government_relief_works = {
+			picture = HUN_treaty_of_trianon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.02
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		CAN_conscription_crisis = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.30
+			}
+		}
+
+		CAN_conscription_crisis_mended = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				conscription_factor = -0.1
+			}
+		}
+
+		royal_twenty_centres = {
+
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					has_war = yes
+					check_variable = { economic_fatigue = 0 }
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.1
+				stability_weekly = -0.001
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		royal_twenty_centres2 = {
+
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					has_war = yes
+					check_variable = { economic_fatigue = 0 }
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_cost = 0.2
+				stability_weekly = -0.002
+				production_speed_buildings_factor = 0.2
+			}
+		}
+
+		CAN_peace_keeping_force = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_factor = 1.0
+				max_command_power = -160
+				custom_modifier_tooltip = CAN_peace_keeping_force_tt
+				conscription_factor = -0.2
+			}
+		}
+
+		ten_year_rule = {
+
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = -0.1
+			}
+		}
+
+		crown_corporations = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		crown_corporations_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		crown_corporations_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		crown_corporations_4 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_buildings_factor = 0.05
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		crown_corporations_5 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_buildings_factor = 0.05
+				production_speed_industrial_complex_factor = 0.1
+				MONTHLY_POPULATION = 0.1
+			}
+		}
+
+		CAN_reciprocal_trade_agreement_treaty = {
+
+			allowed = {
+				OR = {
+					original_tag = "CAN"
+					original_tag = "ENG"
+				}
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					NOT = { country_exists = USA }
+					has_war_with = USA
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = -0.25
+			}
+		}
+
+		USA_reciprocal_trade_agreement_treaty = {
+
+			allowed = {
+				original_tag = "USA"
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					NOT = { country_exists = CAN }
+					has_war_with = CAN
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+
+			targeted_modifier = {
+				tag = CAN
+				trade_cost_for_target_factor = -0.25
+			}
+		}
+
+		CAN_cbc = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.001
+			}
+		}
+
+		diversified_farmland = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+
+		diversified_farmland_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+		}
+
+		CAN_patriation = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = democratic }
+			}
+
+			removal_cost = -1
+
+			picture = can_patriation
+
+			rule = { can_decline_call_to_war = yes }
+
+			modifier = {
+				autonomy_gain = 1
+			}
+		}
+
+		CAN_defence_of_canada_regulations_democratic = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = can_defence_of_canada_regulations_democratic
+
+			modifier = {
+				communism_drift = -0.01
+				fascism_drift = -0.01
+				foreign_subversive_activites = -0.50
+			}
+		}
+
+		CAN_defence_of_canada_regulations_fascism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = can_defence_of_canada_regulations_fascism
+
+			modifier = {
+				democratic_drift = -0.01
+				communism_drift = -0.01
+				foreign_subversive_activites = -0.50
+			}
+		}
+
+		CAN_defence_of_canada_regulations_communism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = can_defence_of_canada_regulations_communism
+
+			modifier = {
+				democratic_drift = -0.01
+				fascism_drift = -0.01
+				foreign_subversive_activites = -0.50
+			}
+		}
+
+		cmp_truck = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+		}
+
+		CAN_royal_canadian_army_headquarters = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+			}
+		}
+
+		CAN_national_resources_mobilization_act = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.02
+				industrial_capacity_dockyard = 0.02
+				conscription_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		CAN_wartime_prices_and_trade_board = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = can_wartime_prices_and_trade_board
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+				production_speed_industrial_complex_factor = -0.5
+			}
+		}
+
+		CAN_bits_and_pieces_program = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_factory_start_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+			}
+		}
+
+		CAN_send_in_the_zombies = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = can_send_in_the_zombies
+
+			modifier = {
+				conscription_factor = 0.1
+				conscription = 0.01
+			}
+		}
+
+		CAN_the_plan = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				is_in_faction_with = ENG
+			}
+
+			removal_cost = -1
+
+			picture = generic_air_bonus
+
+			modifier = {
+				air_ace_generation_chance_factor = 0.10
+				air_mission_xp_gain_factor = 0.15
+			}
+		}
+
+		CAN_swastika_clubs = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				fascism_drift = 0.2
+				#0.001
+			}
+		}
+
+		CAN_swastika_clubs_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				fascism_drift = 0.2
+				war_support_factor = 0.05
+				conscription = 0.02
+			}
+		}
+
+		CAN_swastika_clubs_skewer = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				fascism_drift = 0.2
+				war_support_factor = 0.05
+				conscription = 0.02
+				send_volunteer_divisions_required = -1
+				send_volunteer_size = 1
+				send_volunteers_tension = -0.4
+			}
+		}
+
+		CAN_communist_ideals = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				communism_drift = 0.2
+				#0.001
+			}
+		}
+
+		CAN_communist_ideals_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				communism_drift = 0.2
+				industrial_capacity_factory = 0.02
+				industrial_capacity_dockyard = 0.02
+			}
+		}
+
+		CAN_communist_ideals_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			rule = { can_send_volunteers = yes }
+
+			modifier = {
+				democratic_drift = -0.1
+				communism_drift = 0.2
+				industrial_capacity_factory = 0.04
+				industrial_capacity_dockyard = 0.04
+				subversive_activites_upkeep = -0.5
+			}
+		}
+
+		CAN_degauss_ship_hulls = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_degauss_ship_hulls
+
+			equipment_bonus = {
+				frigate = {
+					sub_detection = 0.1
+				}
+				destroyer = {
+					sub_detection = 0.1
+				}
+				light_cruiser = {
+					sub_detection = 0.1
+				}
+			}
+		}
+
+		CAN_trade_fleet = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = escort_effort_focus
+
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.25 instant = yes
+				}
+			}
+		}
+	}
+
+	# TECHNOLOGY
+
+	tank_manufacturer = {
+		designer = yes
+
+		dominion_foundries = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_the_ram_project
+			}
+			visible = {
+				hidden_trigger = {
+					NOT = { has_completed_focus = CAN_retool_angus_shops }
+				}
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { all_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		dominion_foundries_2 = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_the_ram_project
+			}
+			visible = {
+				hidden_trigger = {
+					has_completed_focus = CAN_retool_angus_shops
+				}
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { all_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		montreal_locomotive_works = {
+
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = QUE
+				}
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_procure_the_valentine_tank
+			}
+			visible = {
+				hidden_trigger = {
+					NOT = { has_completed_focus = CAN_retool_angus_shops }
+				}
+			}
+
+			research_bonus = {
+				armor = 0.05
+			}
+
+			traits = { support_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 0
+					has_completed_focus = CAN_the_ram_project
+				}
+			}
+		}
+
+		montreal_locomotive_works_2 = {
+
+			allowed = {
+				OR = {
+					original_tag = CAN
+					original_tag = QUE
+				}
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_procure_the_valentine_tank
+			}
+			visible = {
+				hidden_trigger = {
+					has_completed_focus = CAN_retool_angus_shops
+				}
+			}
+
+			research_bonus = {
+				armor = 0.05
+			}
+
+			traits = { support_tank_manufacturer }
+
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 0
+					has_completed_focus = CAN_the_ram_project
+				}
+			}
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		kingston_shipbuilding = {
+			picture = generic_naval_manufacturer_2
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			equipment_bonus = {
+			}
+
+			traits = { frigate_manufacturer }
+		}
+
+		halifax_shipyard_limited = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			equipment_bonus = {
+			}
+
+			traits = { destroyer_manufacturer }
+		}
+
+		united_shipyards = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			equipment_bonus = {
+			}
+
+			traits = { light_cruiser_manufacturer heavy_cruiser_manufacturer }
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		havilland_canada = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_canadian_associated_aircraft
+			}
+
+			research_bonus = {
+				air_equipment = 0.10
+				jet_technology = 0.1
+			}
+
+			traits = { heavy_fighter_manufacturer strike_bomber_manufacturer }
+
+			# heavy fighters like mosquito
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		canadian_car_foundry = {
+			picture = canadian_car_foundry
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_canadian_associated_aircraft
+			}
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { CAS_manufacturer multirole_manufacturer }
+
+			# fighter/interceptors like Hurricane
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		CAN_fairchild_aircraft_ltd = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_fund_fairchild_development
+			}
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { naval_nav_bomber_manufacturer patrol_manufacturer transport_manufacturer tac_bomber_manufacturer }
+
+			# fighter/interceptors like Hurricane
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		CAN_handley_page = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_cookie_carriers
+			}
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { tac_bomber_manufacturer strat_bomber_manufacturer }
+
+			# fighter/interceptors like Hurricane
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		john_inglis_company = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			available = {
+				has_completed_focus = CAN_john_inglis_and_company
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.10
+				support_tech = 0.10
+			}
+
+			traits = { support_equipment_manufacturer infantry_equipment_manufacturer }
+		}
+
+		small_arms_limited = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 25
+
+			available = {
+				has_completed_focus = CAN_department_of_munitions_and_supply
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+
+			traits = { infantry_equipment_manufacturer }
+		}
+
+		sorel_industries = {
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 25
+
+			available = {
+				has_completed_focus = CAN_department_of_munitions_and_supply
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.05
+				infantry_weapons = 0.05
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer }
+		}
+	}
+
+	industrial_concern = {
+
+		montreal_lab = {
+
+			picture = generic_industrial_concern_1
+
+			allowed = {
+				original_tag = CAN
+			}
+
+			available = {
+				has_completed_focus = CAN_montreal_labratory_collaboration
+			}
+
+			cost = 75
+
+			research_bonus = {
+				electronics = 0.1
+			}
+
+			modifier = {
+				production_speed_radar_station_factor = 0.1
+			}
+
+			traits = { electronics_concern }
+
+			modifier = {
+			}
+		}
+	}
+
+	resource_concern = {
+		stelco = {
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			traits = { small_steel_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+
+		aluminium_company_of_canada = {
+			allowed = {
+				original_tag = CAN
+			}
+
+			cost = 75
+
+			traits = { small_aluminium_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+
+		polymer_corporation = {
+			allowed = {
+				original_tag = CAN
+			}
+
+			available = {
+				has_completed_focus = CAN_polymer_corporation
+			}
+			cost = 75
+
+			traits = { small_rubber_concern }
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+
+			ai_will_do = {
+				factor = 40
+			}
+		}
+	}
+}

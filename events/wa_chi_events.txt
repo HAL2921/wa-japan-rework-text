@@ -1,0 +1,4133 @@
+add_namespace = chi_armor
+
+country_event = {
+	id = chi_armor.1
+	title = chi_armor.1.t
+	desc = chi_armor.1.d
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		date > 1936.1.1
+	}
+
+	immediate = {
+		hidden_effect = {
+			add_equipment_to_stockpile = { type = generic_light_equipment_1 amount = 30 producer = CHI }
+			add_equipment_to_stockpile = { type = ita_light_equipment_1 amount = 20 producer = CHI }
+			add_equipment_to_stockpile = { type = ger_light_equipment_0 amount = 10 producer = CHI }
+		}
+	}
+
+	option = {
+		name = chi_armor.1.a
+		custom_effect_tooltip = CHI_tank_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				load_oob = "CHI_tank"
+			}
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.2
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1936.1.1
+	}
+
+	immediate = {
+		set_technology = { ai_bunker = 1 }
+		226 = {
+			add_building_construction = {
+				type = bunker_ai
+				level = 1
+				instant_build = yes
+				province = 13445
+			}
+			add_building_construction = {
+				type = bunker_ai
+				level = 1
+				instant_build = yes
+				province = 13444
+			}
+		}
+		605 = {
+			add_building_construction = {
+				type = bunker_ai
+				level = 1
+				instant_build = yes
+				province = 13779
+			}
+		}
+		325 = {
+			add_building_construction = {
+				type = bunker
+				level = 7
+				instant_build = yes
+				province = 1319
+			}
+			add_building_construction = {
+				type = bunker_ai
+				level = 1
+				instant_build = yes
+				province = {
+					all_provinces = yes
+				}
+			}
+		}
+		929 = {
+			add_building_construction = {
+				type = bunker
+				level = 7
+				instant_build = yes
+				province = 4925
+			}
+		}
+		add_advisor_role = {
+			character = "CHI_wang_yaowu"
+			advisor = {
+				slot = high_command
+				idea_token = CHI_wang_yaowu
+				ledger = army
+				traits = {
+					army_concealment_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 100
+				}
+			}
+		}
+		CHI_feng_yuxiang = {
+			demote_leader = yes
+		}
+		CHI_he_yingqin = {
+			demote_leader = yes
+		}
+		CHI_gu_zhutong = {
+			demote_leader = yes
+		}
+		CHI_chen_cheng = {
+			demote_leader = yes
+		}
+		CHI_zhang_zhizhong = {
+			demote_leader = yes
+		}
+		CHI_chiang_kaishek = {
+			demote_leader = yes
+		}
+		CHI_hu_zongnan = {
+			demote_leader = yes
+		}
+		CHI_hsueh_yueh = {
+			promote_leader = yes
+		}
+		CHI_wang_yaowu = {
+			promote_leader = yes
+		}
+		CHI_sun_li_jen = {
+			promote_leader = yes
+		}
+		if = {
+			limit = { has_template = "Mín bīngtuán" }
+			delete_units = {
+				division_template = "Mín bīngtuán"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Qibing Jun" }
+			delete_units = {
+				division_template = "Qibing Jun"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Bubing Shi" }
+			delete_unit_template_and_units = { division_template = "Bubing Shi" }
+		}
+		division_template = {
+			name = "Bubing Shi"
+			division_names_group = CHI_INF_01
+			priority = 2
+
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+				heavy_infantry = { x = 1 y = 3 }
+
+				heavy_infantry = { x = 2 y = 0 }
+				heavy_infantry = { x = 2 y = 1 }
+				heavy_infantry = { x = 2 y = 2 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+
+				regimental_artillery = { x = 1 y = 0 }
+
+				regimental_artillery = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+
+				recon = { x = 1 y = 0 }
+			}
+		}
+		capital_scope = { #starting divs
+			create_unit = {
+				division = "division_template = \"Mín bīngtuán\" start_experience_factor = 0.45 start_equipment_factor = 0.4"
+				owner = CHI
+				count = 60
+			}
+			create_unit = {
+				division = "division_template = \"Bubing Shi\" start_experience_factor = 0.6 start_equipment_factor = 0.8"
+				owner = CHI
+				count = 18
+			}
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20000 producer = CHI }
+	}
+
+	option = {
+	}
+}
+
+country_event = {
+	id = chi_armor.3
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1940.1.1
+		#has_equipment = { support_equipment > 5000 }
+		has_template = "Bubing Shi"
+	}
+
+	immediate = {
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 5000 producer = CHI }
+		if = {
+			limit = { has_template = "Bubing Shi" }
+			add_units_to_division_template = {
+				template_name = "Bubing Shi"
+				support = {
+					horse_field_hospital = 0
+					horse_signal_company = 1
+				}
+			}
+		}
+		if = {
+			limit = { has_template = "Zhuangjia Shi" }
+			delete_units = {
+				division_template = "Zhuangjia Shi"
+				disband = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = chi_armor.4
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		has_completed_focus = CHI_the_daba_line
+	}
+
+	immediate = {
+		605 = {
+			add_building_construction = {
+				type = bunker
+				level = 4
+				instant_build = yes
+				province = 13708
+			}
+			add_building_construction = {
+				type = bunker
+				level = 4
+				instant_build = yes
+				province = 13709
+			}
+			add_building_construction = {
+				type = bunker
+				level = 6
+				instant_build = yes
+				province = 13779
+			}
+			add_building_construction = {
+				type = bunker
+				level = 5
+				instant_build = yes
+				province = 6999
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+country_event = {
+	id = chi_armor.801
+	title = chi_armor.801.t
+	desc = chi_armor.801.d
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		PRC = { exists = yes }
+		NOT = { PRC = { has_war_with = JAP } }
+		NOT = { CHI = { has_war_with = JAP } }
+		NOT = { 609 = { is_controlled_by = JAP } }
+		NOT = { country_exists = MAN }
+	}
+
+	option = {
+		name = chi_armor.801.a
+		trigger = {
+			is_in_faction = yes
+		}
+
+		CHI = {
+			add_ideas = {
+				internal_conflict
+			}
+			add_stability = 0.2
+		}
+	}
+
+	option = {
+		name = chi_armor.801.a
+		trigger = {
+			is_in_faction = no
+		}
+
+		set_rule = { can_create_factions = yes }
+		create_faction = "CHI_the_peoples_front"
+
+		CHI = {
+			add_ideas = {
+				internal_conflict
+			}
+			add_stability = 0.2
+		}
+	}
+}
+
+##################################### CHI Shanghai Incident
+
+country_event = {
+	id = chi_armor.802
+	title = chi_armor.802.t
+	desc = chi_armor.802.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.802.a
+		add_war_support = 0.05
+	}
+}
+
+##################################### SIC Leader dies
+
+country_event = {
+	id = chi_armor.803
+	title = chi_armor.803.t
+	desc = {
+		text = chi_armor.803.d
+		trigger = {
+			NOT = {
+				any_other_country = {
+					tag = CHI
+					has_war_with = ROOT
+				}
+			}
+		}
+	}
+	desc = {
+		text = chi_armor.803.d_war
+		trigger = {
+			any_other_country = {
+				tag = CHI
+				has_war_with = ROOT
+			}
+		}
+	}
+	picture = GFX_report_liu_xiang
+	fire_only_once = yes
+
+	trigger = {
+		tag = SIC
+		date > 1937.10.20
+		date < 1939.1.1
+		OR = {
+			is_in_faction_with = CHI
+			is_subject_of = CHI
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			event_target:WTT_current_china_leader = {
+				country_event = chi_armor.809
+			}
+			country_event = { id = chi_armor.804 days = 73 }
+		}
+	}
+	option = {
+		name = chi_armor.803.a
+		ai_chance = {
+			factor = 100
+		}
+		add_ideas = leader_hospitalized
+		effect_tooltip = {
+
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.804
+	title = chi_armor.804.t
+	desc = chi_armor.804.d
+	picture = GFX_report_liu_xiang
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			remove_ideas = leader_hospitalized
+			create_country_leader = {
+				name = "None"
+				desc = ""
+				picture = ""
+				expire = "1965.1.1"
+				ideology = despotism
+				traits = {}
+			}
+			if = {
+				limit = {
+					has_character = SIC_liu_xiang
+				}
+				retire_character = SIC_liu_xiang
+			}
+		}
+	}
+	option = {#submit
+		name = chi_armor.804.a
+		trigger = {
+			TAG = SIC
+		}
+		ai_chance = {
+			factor = 50
+		}
+		event_target:WTT_current_china_leader = {
+			country_event = chi_armor.808
+		}
+		custom_effect_tooltip = GAME_OVER_TT
+	}
+	option = {#request a new leader
+		name = chi_armor.804.b
+		trigger = {
+			TAG = SIC
+			NOT = {
+				event_target:WTT_current_china_leader = {
+					has_war_with = SIC
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+		event_target:WTT_current_china_leader = {
+			country_event = chi_armor.805
+		}
+	}
+}
+
+#SIC request leader (to CHI)
+country_event = {
+	id = chi_armor.805
+	title = chi_armor.805.t
+	desc = chi_armor.805.d
+	picture = GFX_report_event_chinese_officers
+	is_triggered_only = yes
+	option = {#nah annex them
+		name = chi_armor.805.a
+		ai_chance = {
+			factor = 0
+		}
+		SIC = {
+			country_event = { days = 3 id = chi_armor.807 }
+		}
+	}
+	option = {#sure
+		name = chi_armor.805.b
+		ai_chance = {
+			factor = 100
+		}
+		SIC = {
+			country_event = { days = 3 id = chi_armor.806 }
+		}
+		effect_tooltip = {
+			set_autonomy = {
+				target = SIC
+				autonomous_state = autonomy_rcm_provincial_government
+				freedom_level = 0.5
+			}
+			SIC = {
+				add_country_leader_role = {
+					character = SIC_Zhang_Qun
+					country_leader = {
+						expire = "1965.1.1"
+						ideology = despotism
+					}
+					promote_leader = yes
+				}
+			}
+		}
+	}
+}
+#SIC get new leader zhang qun
+country_event = {
+	id = chi_armor.806
+	title = chi_armor.806.t
+	desc = chi_armor.806.d
+	picture = GFX_report_zhang_qun
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.806.a
+		#custom_effect_tooltip = NDP_unite
+		FROM = {
+			set_autonomy = {
+				target = SIC
+				autonomous_state = autonomy_rcm_provincial_government
+				freedom_level = 0.65
+			}
+		}
+		hidden_effect = {
+			set_political_party = {
+				ideology = neutrality
+				popularity = 100
+			}
+			set_political_party = {
+				ideology = democratic
+				popularity = 0
+			}
+			set_political_party = {
+				ideology = communism
+				popularity = 0
+			}
+			set_political_party = {
+				ideology = fascism
+				popularity = 0
+			}
+		}
+		add_country_leader_role = {
+			character = SIC_Zhang_Qun
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = despotism
+			}
+			promote_leader = yes
+		}
+	}
+}
+
+# Chi still annex
+country_event = {
+	id = chi_armor.807
+	title = chi_armor.807.t
+	desc = chi_armor.807.d
+	picture = GFX_report_event_chinese_army_training
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.807.a
+		ai_chance = { factor = 100 }
+		annex_country = { target = SIC transfer_troops = yes }
+		hidden_effect = {
+			set_global_flag = joined_chi_SIC
+		}
+	}
+}
+
+# SIC submit voluntarily
+country_event = {
+	id = chi_armor.808
+	title = {
+		text = chi_armor.808.t
+		trigger = {
+			has_war_with = FROM
+		}
+	}
+	title = {
+		text = chi_armor.808.t_surrender
+		trigger = {
+			NOT = {
+				has_war_with = FROM
+			}
+		}
+	}
+	desc = chi_armor.808.d
+	picture = GFX_report_event_china_flag
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.808.a
+		ai_chance = { factor = 100 }
+		annex_country = { target = SIC transfer_troops = yes }
+		hidden_effect = {
+			set_global_flag = joined_chi_SIC
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.809
+	title = chi_armor.809.t
+	desc = chi_armor.809.d
+	picture = GFX_report_liu_xiang
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = chi_armor.809.a
+	}
+}
+
+##################################### Menjiang Loses East Suiyuan
+
+country_event = {
+	id = chi_armor.810
+	title = chi_armor.810.t
+	desc = chi_armor.810.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.810.a
+		add_war_support = 0.1
+	}
+}
+
+##################################### Menjiang wins East Suiyuan
+
+country_event = {
+	id = chi_armor.811
+	title = chi_armor.811.t
+	desc = chi_armor.811.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.811.a
+	}
+}
+
+##################################### HPC has fails
+
+country_event = {
+	id = chi_armor.812
+	title = chi_armor.812.t
+	desc = chi_armor.812.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		HPC = { has_war_with = JAP }
+		NOT = { has_war_with = HPC }
+		NOT = { 614 = { is_fully_controlled_by = HPC } }
+		NOT = { 1011 = { is_controlled_by = HPC } }
+		NOT = { 608 = { is_controlled_by = HPC } }
+		NOT = { 949 = { is_controlled_by = HPC } }
+	}
+
+	#annex
+	option = {
+		name = chi_armor.812.a
+		annex_country = { target = HPC transfer_troops = yes }
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	#last stand
+	option = {
+		name = chi_armor.812.b
+		HPC = { add_timed_idea = { idea = CHI_last_stand days = 30 } }
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+##################################### SHA Surrenders
+
+country_event = {
+	id = chi_armor.813
+	title = chi_armor.813.t
+	desc = chi_armor.813.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		SHA = { has_war_with = JAP }
+		NOT = { has_war_with = SHA }
+		SHA = { surrender_progress > 0.4 }
+	}
+
+	#annex
+	option = {
+		name = chi_armor.813.a
+		annex_country = { target = SHA }
+	}
+}
+
+##################################### Liangguang incident
+
+country_event = {
+	id = chi_armor.814
+	title = chi_armor.814.t
+	desc = chi_armor.814.d
+	picture = GFX_report_event_japanese_chinese_surrender
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.814.a
+		GUC = {
+			country_event = { days = 10 id = chi_armor.815 }
+		}
+	}
+}
+
+# GUC choose to join liangguang or not
+country_event = {
+	id = chi_armor.815
+	title = chi_armor.815.t
+	desc = chi_armor.815.d
+	picture = GFX_report_event_chinese_officers
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.815.a #accept
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 150
+				is_historical_focus_on = yes
+			}
+		}
+		GXC = {
+			country_event = { days = 5 id = chi_armor.816 }
+		}
+	}
+	option = {
+		name = chi_armor.815.b #refuse
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		GXC = {
+			country_event = { days = 5 id = chi_armor.817 }
+		}
+	}
+}
+#GUC accept war chi
+country_event = {
+	id = chi_armor.816
+	title = chi_armor.816.t
+	desc = chi_armor.816.d
+	picture = GFX_report_event_chinese_japanese_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.816.a
+		GXC = { country_event = { id = chi_armor.818 days = 5 } }#form anti-jap army
+		CHI = { country_event = { id = chi_armor.818 days = 5 } }
+	}
+}
+
+#GUC refuse war END of incident
+country_event = {
+	id = chi_armor.817
+	title = chi_armor.817.t
+	desc = chi_armor.817.d
+	picture = GFX_report_event_chinese_officers
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.817.a
+	}
+}
+
+#form anti_jap_salv_army#
+country_event = {
+	id = chi_armor.818
+	title = chi_armor.818.t
+	desc = {
+		text = chi_armor.818.d_chi
+		trigger = { TAG = CHI }
+	}
+	desc = {
+		text = chi_armor.818.d_gxc
+		trigger = { TAG = GXC }
+	}
+
+	picture = GFX_report_event_chinese_soldiers_02
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.818.a
+		trigger = { TAG = GXC }
+		set_rule = { can_create_factions = yes }
+		create_faction = "anti_jap_salv_army"
+		add_to_faction = GUC
+		CHI = {
+			country_event = { days = 10 id = chi_armor.819 }
+		}
+	}
+	option = {
+		name = chi_armor.818.b
+		trigger = { TAG = CHI }
+	}
+}
+
+
+#2g GUC rebel
+country_event = {
+	id = chi_armor.819
+	title = chi_armor.819.t
+	desc = chi_armor.819.d
+	picture = GFX_report_event_chinese_soldiers_running
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			has_war_with = GUC
+		}
+	}
+	fire_only_once = yes
+
+	option = { #buy
+		name = chi_armor.819.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 30
+				is_historical_focus_on = no
+				has_political_power < 50
+			}
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = cjt_ed
+		add_political_power = -100
+		#custom_effect_tooltip = if_buy_succ
+		effect_tooltip = {
+			if = {
+				limit = { is_historical_focus_on = no }
+				random_list = {
+					75 = {#buy success
+						GUC = { country_event = { days = 4 id = chi_armor.822 } }
+					}
+					25 = {#refuse
+						GUC = { country_event = { days = 4 id = chi_armor.823 } }
+					}
+				}
+				else = {
+					GUC = { country_event = { days = 4 id = chi_armor.822 } }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { is_historical_focus_on = no }
+				random_list = {
+					75 = {#buy success
+						GUC = { country_event = { days = 4 id = chi_armor.822 } }
+						CHI = { country_event = { days = 4 id = chi_armor.822 } }
+						GXC = { country_event = { days = 4 id = chi_armor.822 } }
+						PRC = { country_event = { days = 4 id = chi_armor.822 } }
+					}
+					25 = {#refuse
+						GUC = { country_event = { days = 4 id = chi_armor.823 } }
+						CHI = { country_event = { days = 4 id = chi_armor.823 } }
+						GXC = { country_event = { days = 4 id = chi_armor.823 } }
+						PRC = { country_event = { days = 4 id = chi_armor.823 } }
+					}
+				}
+			}
+			if = {
+				limit = { is_historical_focus_on = yes }
+				GUC = { country_event = { days = 4 id = chi_armor.822 } }
+				CHI = { country_event = { days = 4 id = chi_armor.822 } }
+				GXC = { country_event = { days = 4 id = chi_armor.822 } }
+				PRC = { country_event = { days = 4 id = chi_armor.822 } }
+			}
+		}
+	}
+	option = { #peace
+		name = chi_armor.819.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 25
+				is_historical_focus_on = no
+				has_political_power < 35
+			}
+		}
+		add_political_power = -75
+		GUC = { country_event = { id = chi_armor.820 } }
+		hidden_effect = {
+			country_event = { days = 8 id = chi_armor.824 }
+		}
+	}
+	option = { #war
+		name = chi_armor.819.c
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		GUC = { country_event = { id = chi_armor.821 } }
+		hidden_effect = {
+			country_event = { days = 8 id = chi_armor.824 }
+		}
+	}
+}
+#Chi offer peace
+country_event = {
+	id = chi_armor.820
+	title = chi_armor.820.t
+	desc = chi_armor.820.d
+	picture = GFX_report_event_chinese_officers
+
+	#mean_time_to_happen = {
+	#	days = 10
+	#}
+
+	is_triggered_only = yes
+
+	option = { #accept
+		name = chi_armor.820.a
+		ai_chance = { factor = 50 }
+		CHI = {
+			country_event = { days = 5 id = rcmchina.235 }
+		}
+		add_political_power = 50
+		GXC = {
+			country_event = { id = gxc.8 }
+			remove_from_faction = GUC
+		}
+	}
+	option = { #refuse
+		name = chi_armor.820.b
+		ai_chance = { factor = 50 }
+		CHI = {
+			country_event = { days = 5 id = rcmchina.236 }
+		}
+	}
+}
+
+#chi war
+country_event = {
+	id = chi_armor.821
+	title = chi_armor.821.t
+	desc = chi_armor.821.d
+	picture = GFX_report_event_chinese_soldiers_02
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.821.a
+		if = {
+			limit = { GXC = { has_war_with = CHI } }
+			add_to_war = { targeted_alliance = GXC enemy = CHI }
+			GXC = {
+				if = { limit = { GXC = { is_faction_leader = no } }
+					set_rule = { can_create_factions = yes }
+					create_faction = "anti_jap_salv_army"
+					add_to_faction = GUC
+				}
+				if = { limit = { GXC = { is_faction_leader = yes } }
+					add_to_faction = GUC
+				}
+			}
+		}
+		if = {
+			limit = { GXC = { NOT = { has_war_with = CHI } } }
+			set_global_flag = gud_ready
+		}
+	}
+}
+
+#CHI_buy_guc successful (bribing success)
+country_event = {
+	id = chi_armor.822
+	title = chi_armor.822.t
+	picture = GFX_report_event_huang_2g_bribed
+	desc = {
+		text = chi_armor.822.d_chi
+		trigger = { TAG = CHI }
+	}
+	desc = {
+		text = chi_armor.822.d
+		trigger = { NOT = { TAG = CHI } }
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = buy_gud
+	}
+
+	option = {
+		name = chi_armor.822.a
+		trigger = { original_tag = CHI }
+		GUC = {
+			every_unit_leader = {
+				set_nationality = CHI
+			}
+		}
+		annex_country = { target = GUC transfer_troops = yes }
+		set_country_flag = haung_guangrei_defects
+		activate_advisor = CHI_huang_guangrei
+		add_timed_idea = { idea = bribe_guc days = 90 }
+	}
+	option = {
+		name = chi_armor.822.b
+		trigger = {
+			NOT = { original_tag = CHI }
+			NOT = { original_tag = GXC }
+		}
+	}
+	option = {
+		name = chi_armor.822.c
+		trigger = {
+			original_tag = GXC
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		CHI = { country_event = { days = 10 id = chi_armor.824 } }
+	}
+	option = {
+		name = chi_armor.822.e
+		trigger = {
+			original_tag = GXC
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		dismantle_faction = yes
+		CHI = { country_event = { days = 5 id = chi_armor.825 } }
+	}
+}
+#CHI_buy_gud fail
+country_event = {
+	id = chi_armor.823
+	title = chi_armor.823.t
+	picture = GFX_report_event_huang_2g_bribed
+	desc = {
+		text = chi_armor.823.d_chi
+		trigger = { original_tag = CHI }
+	}
+	desc = {
+		text = chi_armor.823.d
+		trigger = { NOT = { original_tag = CHI } }
+	}
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.823.a
+		trigger = { TAG = CHI }
+	}
+	option = {
+		name = chi_armor.823.b
+		trigger = {
+			NOT = { original_tag = CHI }
+			NOT = { original_tag = GXC }
+		}
+	}
+	option = {
+		name = chi_armor.823.c
+		trigger = {
+			TAG = GXC
+		}
+		hidden_effect = {
+			CHI = { country_event = { days = 10 id = chi_armor.824 } }
+		}
+	}
+}
+#2g GXC rebel
+country_event = {
+	id = chi_armor.824
+	title = chi_armor.824.t
+	desc = chi_armor.824.d
+	picture = GFX_report_event_chinese_soldiers_running
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			has_war_with = GXC
+		}
+	}
+	option = { #peace
+		name = chi_armor.824.b
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 200
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = -75
+
+		GXC = { country_event = { days = 15 id = chi_armor.826 } }
+	}
+	option = { #buy
+		name = chi_armor.824.a
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = -40
+				has_political_power < 150
+				is_historical_focus_on = no
+			}
+			modifier = {
+				add = -40
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = lzr_ed
+		add_political_power = -200
+		#custom_effect_tooltip = if_buy_succ
+		effect_tooltip = {
+			annex_country = { target = GXC transfer_troops = yes }
+			#add_commander = bai
+		}
+		effect_tooltip = {
+			if = {
+				limit = { is_historical_focus_on = no }
+				random_list = {
+					60 = {#buy success
+						GXC = { country_event = { days = 4 id = chi_armor.828 } }
+					}
+					40 = {#refuse
+						GXC = { country_event = { days = 10 id = chi_armor.829 } }
+					}
+				}
+			}
+			if = {
+				limit = { is_historical_focus_on = yes }
+				random_list = {
+					70 = {#buy success
+						GXC = { country_event = { days = 4 id = chi_armor.828 } }
+					}
+					30 = {#refuse
+						GXC = { country_event = { days = 10 id = chi_armor.829 } }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { is_historical_focus_on = no }
+				random_list = {
+					60 = {#buy success
+						GUC = { country_event = { days = 4 id = chi_armor.828 } }
+						CHI = { country_event = { days = 4 id = chi_armor.828 } }
+						GXC = { country_event = { days = 4 id = chi_armor.828 } }
+						PRC = { country_event = { days = 4 id = chi_armor.828 } }
+						clr_global_flag = liangguang_incident_flag
+					}
+					40 = {#refuse
+						GUC = { country_event = { days = 4 id = chi_armor.829 } }
+						CHI = { country_event = { days = 4 id = chi_armor.829 } }
+						GXC = { country_event = { days = 10 id = chi_armor.829 } }
+						PRC = { country_event = { days = 4 id = chi_armor.829 } }
+					}
+				}
+			}
+			if = {
+				limit = { is_historical_focus_on = yes }
+				random_list = {
+					70 = {#buy success
+						GUC = { country_event = { days = 4 id = chi_armor.828 } }
+						CHI = { country_event = { days = 4 id = chi_armor.828 } }
+						GXC = { country_event = { days = 4 id = chi_armor.828 } }
+						PRC = { country_event = { days = 4 id = chi_armor.828 } }
+						clr_global_flag = liangguang_incident_flag
+					}
+					30 = {#refuse
+						GUC = { country_event = { days = 4 id = chi_armor.829 } }
+						CHI = { country_event = { days = 4 id = chi_armor.829 } }
+						GXC = { country_event = { days = 10 id = chi_armor.829 } }
+						PRC = { country_event = { days = 4 id = chi_armor.829 } }
+					}
+				}
+			}
+		}
+	}
+
+	option = { #war
+		name = chi_armor.824.c
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		GXC = { country_event = { days = 10 id = chi_armor.827 } }
+	}
+}
+
+#AntiJApdisband
+country_event = {
+	id = chi_armor.825
+	title = chi_armor.825.t
+	desc = chi_armor.825.d
+	picture = GFX_report_event_japanese_chinese_surrender
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = already_notified
+		}
+	}
+	#fire_only_once = yes
+	option = {
+		name = chi_armor.825.a
+		if = {
+			limit = {
+				is_faction_leader = yes
+				OR = {
+					tag = GXC
+					tag = GUC
+				}
+			}
+			dismantle_faction = yes
+		}
+		set_country_flag = already_notified
+	}
+}
+
+#chi offer peace
+country_event = {
+	id = chi_armor.826
+	title = chi_armor.826.t
+	desc = chi_armor.826.d
+	picture = GFX_report_event_chinese_officers
+
+	#mean_time_to_happen = {
+		#	days = 10
+		#}
+
+	is_triggered_only = yes
+	option = { #peace#accept
+		name = chi_armor.826.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 200
+				is_historical_focus_on = yes
+			}
+		}
+		CHI = {
+			country_event = { days = 5 id = chi_armor.831 }#GXC accept peace
+		}
+		add_political_power = 50
+		GUC = { country_event = { id = chi_armor.830 } }
+		set_country_flag = gxc_accept_peace
+		dismantle_faction = yes
+	}
+	option = { #war
+		name = chi_armor.826.b
+		ai_chance = { factor = 30 }
+		CHI = {
+			country_event = { days = 5 id = chi_armor.832 }
+		}
+	}
+}
+
+#chi war
+country_event = {
+	id = chi_armor.827
+	title = chi_armor.827.t
+	desc = chi_armor.827.d
+	picture = GFX_report_event_chiang_speech
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.827.a
+		effect_tooltip = {
+			create_wargoal = {
+				type = annex_everything
+				target = CHI
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				declare_war_on = { target = CHI type = annex_everything }
+				else = {
+					create_wargoal = {
+						type = annex_everything
+						target = CHI
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				GUC = { is_in_faction_with = GXC }
+				has_global_flag = gud_ready
+			}
+			GUC = { add_to_war = { targeted_alliance = GXC enemy = CHI } }
+		}
+	}
+}
+
+#CHI_buy_gxc succ
+country_event = {
+	id = chi_armor.828
+	title = chi_armor.828.t
+	picture = GFX_report_event_bai_bribed
+	desc = {
+		text = chi_armor.828.d_chi
+		trigger = { TAG = CHI }
+	}
+	desc = {
+		text = chi_armor.828.d
+		trigger = { NOT = { TAG = CHI } }
+	}
+	is_triggered_only = yes
+	immediate = {
+		set_global_flag = buy_gxc
+	}
+	option = {
+		name = chi_armor.828.a
+		trigger = { TAG = CHI }
+		GXC = {
+			every_unit_leader = {
+				set_nationality = CHI
+			}
+		}
+		annex_country = { target = GXC transfer_troops = yes }
+		create_field_marshal = {
+			name = "Bai Chongxi"
+			portrait_path = "gfx/leaders/CHI/Portrait_China_Bai.dds"
+			traits = { inspirational_leader }
+			skill = 3
+		}
+		if = {
+			limit = {
+				has_idea = bribe_guc
+			}
+			remove_ideas = bribe_guc
+			add_timed_idea = { idea = bribe_gxc days = 180 }
+		}
+		else = {
+			add_timed_idea = { idea = bribe_gxc days = 90 }
+		}
+	}
+	option = {
+		name = chi_armor.828.b
+		trigger = {
+			NOT = { TAG = CHI }
+		}
+		dismantle_faction = yes
+	}
+}
+#CHI_buy_gxc fail
+country_event = {
+	id = chi_armor.829
+	title = chi_armor.829.t
+	picture = GFX_report_event_bai_not_bribed
+	desc = {
+		text = chi_armor.829.d_chi
+		trigger = { original_tag = CHI }
+	}
+	desc = {
+		text = chi_armor.829.d
+		trigger = { NOT = { original_tag = CHI } }
+	}
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.829.a
+		trigger = { original_tag = CHI }
+	}
+	option = {
+		name = chi_armor.829.b
+		trigger = {
+			NOT = { original_tag = CHI }
+		}
+		if = {#war!!!
+			limit = { original_tag = GXC }
+			effect_tooltip = {
+				create_wargoal = {
+					type = annex_everything
+					target = CHI
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					declare_war_on = { target = CHI type = annex_everything }
+					else = {
+						create_wargoal = {
+							type = annex_everything
+							target = CHI
+						}
+					}
+				}
+			}
+		}
+	}
+}
+#2g GXC accept peace
+country_event = {
+	id = chi_armor.831
+	title = chi_armor.831.t
+	desc = chi_armor.831.d
+	picture = GFX_report_event_japanese_chinese_surrender
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = liangguang_incident_flag
+	}
+	#mean_time_to_happen = {
+		#	days = 10
+		#}
+
+	option = {
+		name = chi_armor.831.a
+	}
+}
+#2g GXC ref peace
+country_event = {
+	id = chi_armor.832
+	title = chi_armor.832.t
+	desc = chi_armor.832.d
+	picture = GFX_report_event_chinese_soldiers_02
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.832.a
+		ai_chance = { factor = 100 }
+		GXC = { country_event = { days = 15 id = chi_armor.827 } }
+	}
+}
+#(seen by GUC)gxc accepted chi's peace offer#
+country_event = {
+	id = chi_armor.830
+	title = chi_armor.830.t
+	desc = chi_armor.830.d
+	picture = GFX_report_event_chinese_soldiers_02
+	is_triggered_only = yes
+	option = {
+		name = chi_armor.830.a
+	}
+}
+
+############################################################# Election
+
+country_event = { #First General Election, main event
+	id = chi_armor.833
+	title = chi_armor.833.t
+	desc = chi_armor.833.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.833.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = election_result_depends_on_popularity_tt
+		hidden_effect = {
+			hold_first_general_election = yes
+		}
+	}
+}
+country_event = { #First General Election: KMT wins (KMT support greater than CNSP/CDL and Communists)
+	id = chi_armor.834
+	title = chi_armor.834.t
+	desc = chi_armor.834.d
+	picture = GFX_report_event_assembly_china
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.834.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = KMT_will_become_a_democratic_party_tt
+		if = {
+			limit = {
+				has_country_leader = {
+					character = CHI_chiang_kaishek
+					ruling_only = yes
+				}
+			}
+			set_country_flag = CKS_leads_KMT
+		}
+		else_if = {
+			limit = {
+				has_country_leader = {
+					character = CHI_he_yingqin
+					ruling_only = yes
+				}
+			}
+			set_country_flag = HYQ_leads_KMT
+		}
+		set_party_name = {
+		    ideology = democratic
+		    name = CHI_neutrality_party
+		    long_name = CHI_neutrality_party_long
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			#country_event = { #not for now
+			#	months = 46 id = rcmchina_nomination_convention_future.1
+			#}
+		}
+	}
+}
+country_event = { #First General Election: KMT wins , Sun fo is the candidate (KMT support greater than CNSP/CDL and Communists)
+	id = chi_armor.835
+	title = chi_armor.835.t
+	desc = chi_armor.835.d
+	picture = GFX_report_event_sun_fo
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.835.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = KMT_will_become_a_democratic_party_tt
+		set_party_name = {
+			ideology = democratic
+			name = CHI_neutrality_party
+			long_name = CHI_neutrality_party_long
+		}
+		add_country_leader_role = {
+			character = CHI_sun_fo
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = conservatism
+				traits = {
+
+				}
+			}
+			promote_leader = yes
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			country_event = {
+				months = 46 id = rcmchina_nomination_convention_future.1
+			}
+		}
+	}
+}
+country_event = { #First General Election: CNSP wins (CNSP support greater than KMT and commies, CDL doesn't exists)
+	id = chi_armor.836
+	title = chi_armor.836.t
+	desc = chi_armor.836.d
+	picture = GFX_report_event_carsun_chang
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.836.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = CNSP_become_ruling_party_politics_tt
+		set_party_name = {
+		    ideology = democratic
+		    name = CHI_democratic_party
+		    long_name = CHI_democratic_party_long
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			country_event = {
+				months = 46 id = rcmchina_nomination_convention_future.1
+			}
+		}
+	}
+}
+country_event = { #First General Election: CNSP wins Xu Fulin is candidate (CNSP support greater than KMT and commies, CDL doesn't exists)
+	id = chi_armor.837
+	title = chi_armor.837.t
+	desc = chi_armor.837.d
+	picture = GFX_report_event_xu_fulin
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.837.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = CNSP_become_ruling_party_politics_tt
+		add_country_leader_role = {
+			character = CHI_xu_fulin
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = socialism
+				traits = {
+					#
+				}
+			}
+			promote_leader = yes
+		}
+		set_party_name = {
+		    ideology = democratic
+		    name = CHI_democratic_party
+		    long_name = CHI_democratic_party_long
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			country_event = {
+				months = 46 id = rcmchina_nomination_convention_future.1
+			}
+		}
+	}
+}
+country_event = { #First General Election: CDL wins (CDL support greater than KMT and commies, CNSP is part of CDL)
+	id = chi_armor.838
+	title = chi_armor.838.t
+	desc = chi_armor.838.d
+	picture = GFX_report_event_zhang_lan
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.838.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = CDL_become_ruling_party_politics_tt
+		add_country_leader_role = {
+			character = CHI_zhang_lan
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = liberalism
+				traits = {
+					#
+				}
+			}
+		}
+		set_party_name = {
+		    ideology = democratic
+		    name = CHI_n_socialism_cdl
+		    long_name = CHI_n_socialism_cdl_long
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			country_event = {
+				months = 46 id = rcmchina_nomination_convention_future.1
+			}
+		}
+	}
+}
+country_event = { #First General Election: CDL wins, shen junru is candidate (CDL support greater than KMT and commies, CNSP is part of CDL)
+	id = chi_armor.839
+	title = chi_armor.839.t
+	desc = chi_armor.839.d
+	picture = GFX_report_event_shen_junru
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.839.a
+		ai_chance = {
+			factor = 100
+		}
+		custom_effect_tooltip = CDL_become_ruling_party_politics_tt
+		add_country_leader_role = {
+			character = CHI_shen_junru
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = liberalism
+				traits = {
+					#
+				}
+			}
+		}
+		set_party_name = {
+		    ideology = democratic
+		    name = CHI_n_socialism_cdl
+		    long_name = CHI_n_socialism_cdl_long
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.4
+		}
+		democratize_the_parties = yes
+		clear_prvious_election_flags = yes
+
+		hidden_effect = {
+			country_event = {
+				months = 46 id = rcmchina_nomination_convention_future.1
+			}
+		}
+	}
+}
+
+##################################### Chinese civil war begins
+
+country_event = {
+	id = chi_armor.799
+	hidden = yes
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		CHI = { has_war_with = PRC }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_variable = { var = chi_peoples_power_struggle_value_total value = CHI.chi_peoples_power_struggle_influence }
+			subtract_from_variable = { var = chi_peoples_power_struggle_value_total value = PRC.prc_peoples_power_struggle_influence }
+			set_country_flag = CHI_PRC_Calculation_ready
+		}
+	}
+
+	option = {
+	}
+}
+
+country_event = {
+	id = chi_armor.840
+	title = chi_armor.840.t
+	desc = {
+		text = chi_armor.840.d_lose
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 0 compare = less_than }
+		}
+	}
+	desc = {
+		text = chi_armor.840.d_equal
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 0 compare = equals }
+		}
+	}
+	desc = {
+		text = chi_armor.840.d_win
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 0 compare = greater_than }
+		}
+	}
+	picture = GFX_report_event_chinese_soldiers_01
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		has_country_flag = CHI_PRC_Calculation_ready
+	}
+
+	#PRC wins
+	option = {
+		name = chi_armor.840.a
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 1 compare = less_than }
+		}
+		add_ideas = CHI_low_peoples_support_civil_war
+		PRC = { add_ideas = CHI_high_peoples_support_civil_war }
+	}
+
+	#Equal
+	option = {
+		name = chi_armor.840.b
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 1 compare = equals }
+		}
+	}
+
+	#CHI wins
+	option = {
+		name = chi_armor.840.c
+		trigger = {
+			check_variable = { var = chi_peoples_power_struggle_value_total value = 1 compare = greater_than }
+		}
+		add_ideas = CHI_high_peoples_support_civil_war
+		PRC = { add_ideas = CHI_low_peoples_support_civil_war }
+	}
+}
+
+##################################### SHA has falls
+
+country_event = {
+	id = chi_armor.841
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_in_faction_with = SHA
+		country_exists = SHA
+		OR = {
+			SHA = { has_capitulated = yes }
+			surrender_progress > 0.27
+			casualties > 1750000
+			NOT = { 744 = { is_fully_controlled_by = ROOT } }
+			NOT = { 936 = { is_fully_controlled_by = ROOT } }
+			NOT = { 620 = { is_fully_controlled_by = ROOT } }
+			NOT = { 600 = { is_fully_controlled_by = ROOT } }
+			NOT = { 934 = { is_fully_controlled_by = ROOT } }
+			NOT = { 603 = { is_fully_controlled_by = ROOT } }
+			NOT = { 607 = { is_fully_controlled_by = ROOT } }
+			NOT = { 606 = { is_fully_controlled_by = ROOT } }
+		}
+	}
+
+	immediate = {
+		annex_country = { target = SHA transfer_troops = yes }
+	}
+
+	option = {}
+
+}
+
+
+##################################### HPC has falls
+
+country_event = {
+	id = chi_armor.842
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_in_faction_with = HPC
+		country_exists = HPC
+		OR = {
+			HPC = { has_capitulated = yes }
+			surrender_progress > 0.27
+			casualties > 1750000
+			NOT = { 744 = { is_fully_controlled_by = ROOT } }
+			NOT = { 936 = { is_fully_controlled_by = ROOT } }
+			NOT = { 620 = { is_fully_controlled_by = ROOT } }
+			NOT = { 600 = { is_fully_controlled_by = ROOT } }
+			NOT = { 934 = { is_fully_controlled_by = ROOT } }
+			NOT = { 603 = { is_fully_controlled_by = ROOT } }
+			NOT = { 607 = { is_fully_controlled_by = ROOT } }
+			NOT = { 606 = { is_fully_controlled_by = ROOT } }
+		}
+	}
+
+	immediate = {
+		annex_country = { target = HPC transfer_troops = yes }
+	}
+
+	option = {}
+
+}
+
+##################################### Sinkiang join united front?
+
+country_event = {
+	id = chi_armor.843
+	title = chi_armor.843.t
+	desc = chi_armor.843.d
+	picture = GFX_report_event_chinese_officers
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SIK
+		is_in_faction_with = SOV
+		SOV = { surrender_progress > 0.4 }
+		SOV = { has_war = yes }
+
+		NOT = { has_war_With = CHI }
+		country_exists = CHI
+		CHI = { is_subject = no }
+
+		NOT = { surrender_progress > 0 }
+	}
+
+	option = {
+		name = chi_armor.843.a
+		ai_chance = {
+			base = 90
+		}
+		SOV = {
+			country_event = { days = 5 id = chi_armor.844 }
+		}
+	}
+
+	option = {
+		name = chi_armor.843.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}
+
+##################################### Let Sinkiang leave?
+
+country_event = {
+	id = chi_armor.844
+	title = chi_armor.844.t
+	desc = chi_armor.844.d
+	picture = GFX_report_event_soviet_finnish_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.844.a
+		ai_chance = {
+			base = 90
+		}
+		SIK = {
+			country_event = { hours = 1 id = chi_armor.845 }
+		}
+	}
+
+	option = {
+		name = chi_armor.844.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		SIK = {
+			country_event = { hours = 1 id = chi_armor.846 }
+		}
+	}
+}
+
+##################################### Sinkiang leaves
+
+country_event = {
+	id = chi_armor.845
+	title = chi_armor.845.t
+	desc = chi_armor.845.d
+	picture = GFX_report_event_chiang_inspecting
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.845.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_subject_of = SOV
+				}
+			}
+			SOV = { set_autonomy = { target = SIK autonomy_state = autonomy_free } }
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_in_faction_with = SOV
+				}
+			}
+			SOV = {
+				remove_from_faction = SIK
+			}
+		}
+		every_other_country = {
+			limit = {
+				has_war_with = SIK
+			}
+			white_peace = SIK
+		}
+		If = {
+			limit = {
+				CHI = {
+					is_faction_leader = yes
+				}
+			}
+			CHI = {
+				country_event = generic.2
+			}
+		}
+		else_if = {
+			limit = {
+				PRC = {
+					is_faction_leader = yes
+				}
+			}
+			PRC = {
+				country_event = generic.2
+			}
+		}
+		hidden_effect = {
+			CHI = {
+				country_event = { hours = 12 id = chi_armor.847 }
+			}
+		}
+		if = {
+			limit = {
+				SIK = {has_government = communism}
+			}
+			set_country_leader_ideology = centrism
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = -100
+			}
+			remove_resource_rights = 617
+			remove_resource_rights = 619
+		}
+	}
+
+	option = {
+		name = chi_armor.845.b
+		ai_chance = {
+			base = 90
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_subject_of = SOV
+				}
+			}
+			SOV = { set_autonomy = { target = SIK autonomy_state = autonomy_free } }
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_in_faction_with = SOV
+				}
+			}
+			SOV = {
+				remove_from_faction = SIK
+			}
+		}
+		every_other_country = {
+			limit = {
+				has_war_with = SIK
+			}
+			white_peace = SIK
+		}
+		hidden_effect = {
+			CHI = {
+				country_event = { hours = 12 id = chi_armor.847 }
+			}
+		}
+		if = {
+			limit = {
+				SIK = {has_government = communism}
+			}
+			set_country_leader_ideology = centrism
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = -100
+			}
+			remove_resource_rights = 617
+			remove_resource_rights = 619
+		}
+	}
+}
+
+##################################### Soviets put their foot down
+
+country_event = {
+	id = chi_armor.846
+	title = chi_armor.846.t
+	desc = chi_armor.846.d
+	picture = GFX_report_event_soviet_finnish_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.846.a
+		ai_chance = {
+			base = 90
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_subject_of = SOV
+				}
+			}
+			SOV = { set_autonomy = { target = SIK autonomy_state = autonomy_free } }
+		}
+		if = {
+			limit = {
+				SIK = {
+					is_in_faction_with = SOV
+				}
+			}
+			SOV = {
+				remove_from_faction = SIK
+			}
+		}
+		every_other_country = {
+			limit = {
+				has_war_with = SIK
+			}
+			white_peace = SIK
+		}
+		SOV = {
+			country_event = { hours = 1 id = chi_armor.848 }
+		}
+	}
+
+	option = {
+		name = chi_armor.846.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}
+
+##################################### Sinkiang leaves, china seize control?
+
+country_event = {
+	id = chi_armor.847
+	title = chi_armor.847.t
+	desc = chi_armor.847.d
+	picture = GFX_report_event_chiang_inspecting
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.847.a
+		ai_chance = {
+			base = 90
+		}
+		if = {
+			limit = {
+				has_army_manpower = { size > 1999999 }
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = has_army_eq_tt
+						num_eq = "105.00K"
+					}
+					check_variable = { num_equipment_in_armies@infantry_equipment > 105000 }
+			   	}
+			}
+			country_event = { days = 3 id = chi_armor.852 }
+			hidden_effect = {
+				SIK = {
+					country_event = { days = 3 id = chi_armor.851 }
+				}
+			}
+
+		}
+		else_if = {
+			limit = {
+				has_army_manpower = { size > 1499999 } #120 div
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = has_army_eq_tt
+						num_eq = "80.00K"
+					}
+					check_variable = { num_equipment_in_armies@infantry_equipment > 80000 }
+			   }
+			}
+			random_list = {
+				75 = {
+					country_event = { days = 3 id = chi_armor.852 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.851 }
+						}
+					}
+				}
+				25 = {
+					country_event = { days = 3 id = chi_armor.850 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.849 }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_army_manpower = { size > 999999 } #80 div
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = has_army_eq_tt
+						num_eq = "55.00K"
+					}
+					check_variable = { num_equipment_in_armies@infantry_equipment > 55000 }
+				}
+			}
+			random_list = {
+				50 = {
+					country_event = { days = 3 id = chi_armor.852 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.851 }
+						}
+					}
+				}
+				50 = {
+					country_event = { days = 3 id = chi_armor.850 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.849 }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_army_manpower = { size > 499999 }
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = has_army_eq_tt
+						num_eq = "30.00K"
+					}
+					check_variable = { num_equipment_in_armies@infantry_equipment > 30000 }
+				}
+			}
+			random_list = {
+				25 = {
+					country_event = { days = 3 id = chi_armor.852 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.851 }
+						}
+					}
+				}
+				75 = {
+					country_event = { days = 3 id = chi_armor.850 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.849 }
+						}
+					}
+				}
+			}
+		}
+		else = {
+			random_list = {
+				5 = {
+					country_event = { days = 3 id = chi_armor.852 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.851 }
+						}
+					}
+				}
+				95 = {
+					country_event = { days = 3 id = chi_armor.850 }
+					hidden_effect = {
+						SIK = {
+							country_event = { days = 3 id = chi_armor.849 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = chi_armor.847.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}
+
+##################################### Sinkiang still wants to leave, go to war
+
+country_event = {
+	id = chi_armor.848
+	title = chi_armor.848.t
+	desc = chi_armor.848.d
+	picture = GFX_report_event_soviet_finnish_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.848.a
+		ai_chance = {
+			base = 1
+		}
+		declare_war_on = {
+			target = SIK
+			type = puppet_wargoal_focus
+		}
+	}
+}
+
+##################################### China fails at seizing Sinkiang! SIK
+
+country_event = {
+	id = chi_armor.849
+	title = chi_armor.849.t
+	desc = chi_armor.849.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.847.a
+		ai_chance = {
+			base = 1
+		}
+		effect_tooltip = {
+
+		}
+	}
+}
+
+##################################### China fails at seizing Sinkiang! CHI
+
+country_event = {
+	id = chi_armor.850
+	title = chi_armor.850.t
+	desc = chi_armor.850.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.850.a
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+##################################### China succeeds at seizing Sinkiang! SIK
+
+country_event = {
+	id = chi_armor.851
+	title = chi_armor.851.t
+	desc = chi_armor.851.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.851.a
+		ai_chance = {
+			base = 1
+		}
+		effect_tooltip = {
+			CHI = {
+				set_autonomy = {
+					target = FROM
+					autonomous_state = autonomy_rcm_provincial_government
+					freedom_level = 0.5
+				}
+			}
+		}
+	}
+}
+
+##################################### China succeeds at seizing Sinkiang! CHI
+
+country_event = {
+	id = chi_armor.852
+	title = chi_armor.852.t
+	desc = chi_armor.852.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.852.a
+		ai_chance = {
+			base = 1
+		}
+		set_autonomy = {
+			target = SIK
+			autonomous_state = autonomy_rcm_provincial_government
+			freedom_level = 0.5
+		}
+		SIK = {
+			every_unit_leader = {
+				set_nationality = ROOT
+			}
+		}
+	}
+}
+
+##################################### China asks for protection
+
+country_event = {
+	id = chi_armor.853
+	title = chi_armor.853.t
+	desc = chi_armor.853.d
+	picture = GFX_report_event_chinese_officers
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.853.a
+		diplomatic_relation = {
+			country = CHI
+			relation = guarantee
+			active = yes
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = chi_armor.853.a
+		ai_chance = {
+			base = 0
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}
+
+##################################### Burma Road
+
+country_event = {
+	id = chi_armor.854
+	title = chi_armor.854.t
+	desc = chi_armor.854.d
+	picture = GFX_report_event_burma_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.854.a
+	}
+}
+
+##################################### Gansu Road
+
+country_event = {
+	id = chi_armor.855
+	title = chi_armor.855.t
+	desc = chi_armor.855.d
+	picture = GFX_report_event_burma_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.855.a
+	}
+}
+
+##################################### Hanoi Route
+
+country_event = {
+	id = chi_armor.856
+	title = chi_armor.856.t
+	desc = chi_armor.856.d
+	picture = GFX_report_event_burma_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.856.a
+	}
+}
+
+##################################### The Hump
+
+country_event = {
+	id = chi_armor.857
+	title = chi_armor.857.t
+	desc = chi_armor.857.d
+	picture = GFX_report_event_burma_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.857.a
+	}
+}
+
+##################################### Assassinations
+
+country_event = {
+	id = chi_armor.858
+	title = chi_armor.858.t
+	desc = chi_armor.858.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.858.a
+	}
+}
+
+##################################### Treaty Demands
+
+country_event = {
+	id = chi_armor.859
+	title = chi_armor.859.t
+	desc = chi_armor.859.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.859.a
+		ai_chance = {
+			factor = 100
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.860 }
+		}
+		effect_tooltip = {
+			CHI = { transfer_state = 728 }
+		}
+	}
+
+	option = {
+		name = chi_armor.859.b
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.861 }
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.860
+	title = chi_armor.861.t
+	desc = chi_armor.861.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.861.a
+		transfer_state = 728
+	}
+}
+
+country_event = {
+	id = chi_armor.861
+	title = chi_armor.861.t
+	desc = chi_armor.861.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.861.a
+		unlock_decision_tooltip = CHI_fight_for_zhanjiang
+		hidden_effect = {
+			set_country_flag = CHI_fight_for_zhanjiang_flag
+		}
+	}
+}
+
+#Macau
+country_event = {
+	id = chi_armor.862
+	title = chi_armor.862.t
+	desc = chi_armor.862.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.862.a
+		ai_chance = {
+			factor = 100
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.863 }
+		}
+		effect_tooltip = {
+			CHI = { transfer_state = 729 }
+		}
+	}
+
+	option = {
+		name = chi_armor.862.b
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.864 }
+		}
+	}
+
+	option = {
+		name = chi_armor.862.c
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.865 }
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.863
+	title = chi_armor.863.t
+	desc = chi_armor.863.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.863.a
+		transfer_state = 729
+	}
+}
+
+country_event = {
+	id = chi_armor.864
+	title = chi_armor.864.t
+	desc = chi_armor.864.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.864.a
+		unlock_decision_tooltip = CHI_fight_for_macau
+		hidden_effect = {
+			set_country_flag = CHI_fight_for_macau_flag
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.865
+	title = chi_armor.865.t
+	desc = chi_armor.865.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.865.a
+		hidden_effect = {
+			set_country_flag = macau_promised_to_china
+		}
+	}
+
+	option = {
+		name = chi_armor.865.b
+		unlock_decision_tooltip = CHI_fight_for_macau
+		hidden_effect = {
+			set_country_flag = CHI_fight_for_macau_flag
+		}
+	}
+}
+
+#Hong Kong
+country_event = {
+	id = chi_armor.866
+	title = chi_armor.866.t
+	desc = chi_armor.866.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.866.a
+		ai_chance = {
+			factor = 100
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.863 }
+		}
+		effect_tooltip = {
+			CHI = { transfer_state = 326 }
+		}
+	}
+
+	option = {
+		name = chi_armor.866.b
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.864 }
+		}
+	}
+
+	option = {
+		name = chi_armor.866.c
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {
+			country_event = { days = 3 id = chi_armor.865 }
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.867
+	title = chi_armor.867.t
+	desc = chi_armor.867.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.867.a
+		transfer_state = 326
+	}
+}
+
+country_event = {
+	id = chi_armor.868
+	title = chi_armor.868.t
+	desc = chi_armor.868.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.868.a
+		unlock_decision_tooltip = CHI_fight_for_hongkong
+		hidden_effect = {
+			set_country_flag = CHI_fight_for_hongkong_flag
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.869
+	title = chi_armor.869.t
+	desc = chi_armor.869.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.869.a
+		hidden_effect = {
+			set_country_flag = hongkong_promised_to_china
+		}
+	}
+
+	option = {
+		name = chi_armor.869.b
+		unlock_decision_tooltip = CHI_fight_for_hongkong
+		hidden_effect = {
+			set_country_flag = CHI_fight_for_hongkong_flag
+		}
+	}
+}
+
+##################################### City loses
+
+#Shandong
+country_event = {
+	id = chi_armor.870
+	title = chi_armor.870.t
+	desc = chi_armor.870.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.870.a
+		add_stability = -0.1
+	}
+}
+
+#Nanjing
+country_event = {
+	id = chi_armor.871
+	title = chi_armor.871.t
+	desc = chi_armor.871.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.871.a
+		add_stability = -0.1
+	}
+}
+
+#Wuhan
+country_event = {
+	id = chi_armor.872
+	title = chi_armor.872.t
+	desc = chi_armor.872.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.872.a
+		add_stability = -0.1
+	}
+}
+
+#Port Cities
+country_event = {
+	id = chi_armor.873
+	title = chi_armor.873.t
+	desc = chi_armor.873.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.873.a
+		add_stability = -0.1
+		add_ideas = closed_economy
+	}
+}
+
+##################################### Sino Japanese war peace event - stelmate
+
+country_event = {
+	id = chi_armor.874
+	title = chi_armor.874.t
+	desc = chi_armor.874.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.874.a
+		effect_tooltip = {
+			JAP = {
+				add_stability = -0.3
+				add_war_support = -0.6
+				add_political_power = -150
+				every_state = {
+					limit = {
+						is_core_of = HPC
+						is_core_of = SHA
+						is_core_of = SHX
+						#OWNER = {
+						#	OR = {
+						#		original_tag = HPC
+						#		original_tag = SHA
+						#	}
+						#}
+						CONTROLLER = {
+							OR = {
+								is_in_faction_with = JAP
+								is_subject_of = JAP
+								tag = JAP
+							}
+						}
+					}
+					CONTROLLER = {
+						transfer_state = PREV
+					}
+				}
+				if = {
+					limit = {
+						CHI = { is_faction_leader = yes }
+					}
+					JAP = {
+						white_peace = CHI
+					}
+				}
+				else_if = {
+					limit = {
+						PRC = { is_faction_leader = yes }
+					}
+					JAP = {
+						white_peace = PRC
+					}
+				}
+			}
+		}
+		JAP = { country_event = { id = chi_armor.875 days = 1 } }
+	}
+
+	option = {
+		name = chi_armor.874.b
+		effect_tooltip = {
+			JAP = {
+				add_stability = -0.3
+				add_war_support = -0.6
+				add_political_power = -150
+			}
+		}
+		JAP = { country_event = { id = chi_armor.876 days = 1 } }
+	}
+}
+
+country_event = {
+	id = chi_armor.875
+	title = chi_armor.875.t
+	desc = chi_armor.875.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.875.a
+		every_state = {
+			limit = {
+				is_core_of = HPC
+				is_core_of = SHA
+				is_core_of = SHX
+				#OWNER = {
+				#	OR = {
+				#		original_tag = HPC
+				#		original_tag = SHA
+				#	}
+				#}
+				CONTROLLER = {
+					OR = {
+						is_in_faction_with = JAP
+						is_subject_of = JAP
+						tag = JAP
+					}
+				}
+			}
+			CONTROLLER = {
+				transfer_state = PREV
+			}
+		}
+		if = {
+			limit = {
+				CHI = { is_faction_leader = yes }
+			}
+			JAP = {
+				white_peace = CHI
+			}
+		}
+		else_if = {
+			limit = {
+				PRC = { is_faction_leader = yes }
+			}
+			JAP = {
+				white_peace = PRC
+			}
+		}
+	}
+}
+
+country_event = {
+	id = chi_armor.876
+	title = chi_armor.876.t
+	desc = chi_armor.876.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.876.a
+	}
+}
+
+##################################### Blue China?
+
+country_event = {
+	id = chi_armor.889
+	title = chi_armor.889.t
+	desc = chi_armor.889.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.889.a
+		add_political_power = 50
+		custom_effect_tooltip = CHI_blue_tt1
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = chi_armor.889.b
+		ai_chance = {
+			factor = 0
+		}
+		add_political_power = 50
+		custom_effect_tooltip = CHI_blue_tt2
+		hidden_effect = {
+			set_cosmetic_tag = CHI_blue
+			if = {
+				limit = {
+					country_exists = HPC
+				}
+				HPC = {
+					set_cosmetic_tag = HPC_blue
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SHA
+				}
+				SHA = {
+					set_cosmetic_tag = SHA_blue
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NEA
+				}
+				NEA = {
+					set_cosmetic_tag = NEA_blue
+				}
+			}
+		}
+	}
+}
+
+##################################### Chinese Unity
+
+country_event = {
+	id = chi_armor.890
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = GXC }
+		NOT = { country_exists = GUC }
+		NOT = { country_exists = SIC }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.891
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = XIK }
+		NOT = { country_exists = YUN }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.892
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = XSM }
+		NOT = { country_exists = TUG }
+		NOT = { country_exists = SIK }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.893
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = PRC }
+		NOT = { country_exists = SHX }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.894
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = CHI }
+		NOT = { country_exists = NEA }
+		NOT = { country_exists = HPC }
+		NOT = { country_exists = SHA }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.895
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = MAN }
+		NOT = { country_exists = MEN }
+	}
+
+	immediate = {
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					has_idea = CHI_nationalist_unity_1
+					has_idea = CHI_nationalist_unity_2
+					has_idea = CHI_nationalist_unity_3
+					has_idea = CHI_nationalist_unity_4
+					has_idea = CHI_nationalist_unity_5
+				}
+			}
+			CHI_unity_level_up = yes
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.896
+	title = chi_armor.896.t
+	desc = chi_armor.896.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = chi_armor.896.a
+		custom_effect_tooltip = chi_guerilla_warfare_tt
+	}
+}
+
+############################################################# Cheats
+
+country_event = {
+	id = chi_armor.901
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1937.5.8
+		date < 1938.5.8
+	}
+
+	immediate = {
+		set_technology = {
+			standard_industry = 0
+		}
+		set_technology = {
+			concentrated_industry = 1
+		}
+		if = {
+			limit = {
+				not = { has_dlc = "Arms Against Tyranny" }
+			}
+			set_technology = {
+				expanded_industry1_comp = 1
+			}
+		}
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			set_technology = {
+				expanded_industry1 = 1
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						is_researching_technology = improved_machine_tools
+						has_tech = improved_machine_tools
+					}
+				}
+			}
+			set_technology = {
+				improved_machine_tools = 1
+			}
+		}
+		add_political_power = 275
+		if = {
+			limit = {
+				has_bba = yes
+			}
+			add_equipment_to_stockpile = { type = USA_p_26_airframe amount = 100 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = usa_fighter_equipment_0 amount = 100 producer = CHI }
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.902
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1937.10.1
+		date < 1938.10.1
+	}
+
+	immediate = {
+		add_political_power = 100
+		#army_experience = 100
+		#add_equipment_to_stockpile = { type = chi_inf_1 amount = 4000 producer = CHI }
+		#add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+		#add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.903
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1938.1.1
+		date < 1939.1.1
+		has_war = yes
+	}
+
+	immediate = {
+		add_political_power = 650
+		#army_experience = 100
+		#add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 10000 producer = CHI }
+		random_owned_controlled_state = {
+			prioritize = { 929 }
+			limit = {
+				free_building_slots = {
+					building = arms_factory
+					size > 3
+					include_locked = yes
+				}
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 4
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.904
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1938.4.1
+		date < 1939.4.1
+		has_war = yes
+	}
+
+	immediate = {
+		add_political_power = 500
+		#army_experience = 100
+		set_technology = {
+			expanded_industry2 = 1
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.905
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1938.10.1
+		date < 1939.10.1
+		has_war = yes
+	}
+
+	immediate = {
+		random_owned_controlled_state = {
+			prioritize = { 929 }
+			limit = {
+				free_building_slots = {
+					building = arms_factory
+					size > 3
+					include_locked = yes
+				}
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 4
+				instant_build = yes
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 929 }
+			limit = {
+				free_building_slots = {
+					building = steel_refinery
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_building_construction = {
+				type = steel_refinery
+				level = 2
+				instant_build = yes
+			}
+		}
+		add_political_power = 500
+		#army_experience = 100
+		if = {
+			limit = {
+				controls_state = 620
+			}
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 25000 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 12500 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 500 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = CHI }
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.912
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1939.5.1
+		date < 1940.5.1
+		has_war = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				controls_state = 620
+			}
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 25000 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 12500 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 500 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = CHI }
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.906
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1940.1.1
+		date < 1941.1.1
+		has_war = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				controls_state = 620
+			}
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 25000 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 12500 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 500 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = CHI }
+		}
+		add_political_power = 1500
+		set_technology = {
+			expanded_industry3 = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						is_researching_technology  = advanced_machine_tools
+						has_tech = advanced_machine_tools
+					}
+				}
+			}
+			set_technology = {
+				advanced_machine_tools = 1
+			}
+		}
+		#add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 2500 producer = CHI }
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.907
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1941.1.1
+		date < 1942.1.1
+		has_war = yes
+	}
+
+	immediate = {
+		#upgrade_intelligence_agency = upgrade_form_department
+		#upgrade_intelligence_agency = upgrade_crypto_strength
+		#upgrade_intelligence_agency = upgrade_crypto_strength
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		#upgrade_intelligence_agency = upgrade_crypto_strength_2
+		add_political_power = 1000
+		if = {
+			limit = {
+				controls_state = 620
+			}
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 25000 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 12500 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 500 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = CHI }
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.908
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1938.1.1
+		has_war_with = JAP
+	}
+
+	immediate = {
+		add_equipment_to_stockpile = { type = convoy_1 amount = 40 producer = CHI }
+		add_ideas = intensive_propaganda_effort
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.909
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		#OR = {
+		#	tag = CHI
+		#	tag = GXC
+		#	tag = YUN
+		#	tag = XIK
+		#	tag = XSM
+		#}
+		tag = CHI
+		is_ai = yes
+		date > 1939.1.1
+		NOT = {
+			has_country_flag = CHI_army_reformed_once
+		}
+	}
+
+	immediate = {
+		set_technology = {
+			simplified_train = 1
+		}
+		set_country_flag = CHI_army_reformed_once
+		if = {
+			limit = { has_idea = CHI_army_corruption_1 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_1
+				add_idea = CHI_army_corruption_2
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_2 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_2
+				add_idea = CHI_army_corruption_3
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_3 }
+			remove_ideas = CHI_army_corruption_3
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.910
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		#OR = {
+		#	tag = CHI
+		#	tag = GXC
+		#	tag = YUN
+		#	tag = XIK
+		#	tag = XSM
+		#}
+		tag = CHI
+		is_ai = yes
+		date > 1940.1.1
+		NOT = {
+			has_country_flag = CHI_army_reformed_twice
+		}
+	}
+
+	immediate = {
+		set_country_flag = CHI_army_reformed_twice
+		if = {
+			limit = { has_idea = CHI_army_corruption_1 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_1
+				add_idea = CHI_army_corruption_2
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_2 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_2
+				add_idea = CHI_army_corruption_3
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_3 }
+			remove_ideas = CHI_army_corruption_3
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.911
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		#OR = {
+		#	tag = CHI
+		#	tag = GXC
+		#	tag = YUN
+		#	tag = XIK
+		#	tag = XSM
+		#}
+		tag = CHI
+		is_ai = yes
+		date > 1940.7.1
+		NOT = {
+			has_country_flag = CHI_army_reformed_thrice
+		}
+	}
+
+	immediate = {
+		set_country_flag = CHI_army_reformed_thrice
+		if = {
+			limit = { has_idea = CHI_army_corruption_1 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_1
+				add_idea = CHI_army_corruption_2
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_2 }
+			swap_ideas = {
+				remove_idea = CHI_army_corruption_2
+				add_idea = CHI_army_corruption_3
+			}
+		}
+		else_if = {
+			limit = { has_idea = CHI_army_corruption_3 }
+			remove_ideas = CHI_army_corruption_3
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.992
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		has_war = yes
+		date > 1942.1.1
+		date < 1943.1.1
+		OR = {
+			929 = { is_controlled_by = CHI }
+			605 = { is_controlled_by = CHI }
+		}
+	}
+
+	immediate = {
+		add_political_power = 3000
+		set_technology = {
+			wartime_train = 1
+		}
+		if = {
+			limit = {
+				929 = { is_controlled_by = CHI }
+			}
+			929 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				605 = { is_controlled_by = CHI }
+			}
+			605 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				controls_state = 620
+			}
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 25000 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 1000 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = CHI }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = chi_inf_1 amount = 12500 producer = CHI }
+			add_equipment_to_stockpile = { type = heavy_infantry_equipment_1 amount = 500 producer = CHI }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = CHI }
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.993
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		num_of_controlled_states < 2
+		524 = { is_controlled_by = CHI }
+	}
+
+	immediate = {
+		524 = {
+			create_unit = {
+				division = "division_template = \"Bubing Shi\" start_experience_factor = 0.45 start_equipment_factor = 0.1"
+				owner = CHI
+				count = 6
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.994
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		has_war = yes
+		date > 1940.1.1
+		929 = { is_controlled_by = CHI }
+		605 = { is_controlled_by = CHI }
+		NOT = { 620 = { is_controlled_by = CHI } }
+		NOT = { 598 = { is_controlled_by = CHI } }
+		JAP = { is_ai = no }
+	}
+
+	immediate = {
+		929 = {
+			create_unit = {
+				division = "division_template = \"Bubing Shi\" start_experience_factor = 0.45 start_equipment_factor = 0.1"
+				owner = CHI
+				count = 12
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.995
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		has_war = yes
+		date > 1941.1.1
+		929 = { is_controlled_by = CHI }
+		605 = { is_controlled_by = CHI }
+		NOT = { 620 = { is_controlled_by = CHI } }
+		NOT = { 598 = { is_controlled_by = CHI } }
+		JAP = { is_ai = no }
+	}
+
+	immediate = {
+		929 = {
+			create_unit = {
+				division = "division_template = \"Bubing Shi\" start_experience_factor = 0.45 start_equipment_factor = 0.1"
+				owner = CHI
+				count = 12
+			}
+		}
+	}
+
+	option = {}
+}
+
+country_event = {
+	id = chi_armor.996
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		date > 1943.5.1
+	}
+
+	immediate = {
+		add_political_power = 600
+	}
+
+	option = {}
+}
+
+########################################################## Hard AI
+
+country_event = {
+	id = chi_armor.1000 #Festung Chonqing
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		is_ai = yes
+		difficulty > 2 #Hard and above Difficulty
+		has_war_with_major = yes
+		surrender_progress > 0.5
+		has_completed_focus = CHI_the_daba_line
+	}
+
+	immediate = {
+		928 = {
+			add_dynamic_modifier = {
+				modifier = SOV_fortified_state
+				scope = CHI
+			}
+			if = {
+				limit = { has_dlc = "Gotterdammerung" }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_building_level = {
+				type = bunker
+				province = {
+					id = 7948
+					id = 10304
+					id = 4141
+					id = 13545
+					id = 4431
+					id = 11972
+					id = 13677
+					id = 4041
+					id = 13548
+					id = 13711
+					id = 13710
+					id = 13803
+				}
+				level = 7
+				instant_build = yes
+			}
+		}
+		605 = {
+			add_dynamic_modifier = {
+				modifier = SOV_fortified_state
+				scope = CHI
+			}
+			if = {
+				limit = { has_dlc = "Gotterdammerung" }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = 13708
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = 13709
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = 13779
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = 6999
+			}
+		}
+		929 = {
+			add_dynamic_modifier = {
+				modifier = SOV_fortified_state
+				scope = CHI
+			}
+			if = {
+				limit = { has_dlc = "Gotterdammerung" }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {}
+}

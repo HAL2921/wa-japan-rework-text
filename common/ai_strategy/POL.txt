@@ -1,0 +1,416 @@
+# befriend
+# conquer
+# antagonize
+# build_ship
+# build_army
+# unit_ratio
+# build_building
+# research_tech
+# garrison
+# protect
+# influence
+
+POL_british_help_against_germany = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		OR = {
+			GER = { has_completed_focus = GER_second_vienna_award }
+			GER = { has_war_with = POL }
+		}
+		country_exists = ENG
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = befriend
+		id = "ENG"
+		value = 200
+	}
+	ai_strategy = {
+		type = alliance
+		id = "ENG"
+		value = 200
+	}
+}
+
+POL_we_dont_like_czech = {
+	allowed = {
+		tag = POL
+	}
+
+	enable = {
+		has_war_with = GER
+		is_in_faction_with = CZE
+		has_global_flag = early_world_war_2
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "CZE"
+		value = 1000
+	}
+}
+
+POL_ignore_hungary = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		country_exists = HUN
+		has_war = yes
+		NOT = { has_war_with = HUN }
+	}
+	abort = {
+		has_war_with = HUN
+	}
+
+	ai_strategy = {
+		type = ignore
+		id = "HUN"
+		value = 1000
+	}
+}
+
+POL_ignore_romania = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		country_exists = ROM
+		has_war = yes
+		NOT = { has_war_with = ROM }
+	}
+	abort = {
+		has_war_with = ROM
+	}
+
+	ai_strategy = {
+		type = ignore
+		id = "ROM"
+		value = 1000
+	}
+}
+
+POL_war_with_GER = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		GER = { has_government = fascism }
+	}
+	abort = {
+		OR = {
+			NOT = { GER = { has_government = fascism } }
+			has_war_with = SOV
+		}
+	}
+
+	ai_strategy = {
+		type = ignore
+		id = "SOV"
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "GER"
+		value = 2000
+	}
+
+	ai_strategy = {
+		type = area_priority
+		id = east_europe
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = area_priority
+		id = germany
+		value = 1000
+	}
+}
+
+POL_two_front_war = {
+	allowed = {
+		tag = POL
+	}
+	abort_when_not_enabled = yes
+	enable = {
+		has_war_with = SOV
+		has_war_with = GER
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 15
+	}
+}
+
+POL_template_design = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		date < 1940.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = template_prio
+		id = motorized
+		value = -10
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = cavalry
+		value = -100
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = light_armor
+		value = 40
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = -10
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = heavy_armor
+		value = -50
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = paratroopers
+		value = -50
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = infantry
+		value = 75
+	}
+}
+
+POL_stands_alone = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		POL = { is_in_faction_with = ENG }
+		date < 1941.1.1
+		OR = {
+			has_war_with = GER
+			has_war_with = ITA
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ENG
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ENG
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = ENG
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = ENG
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = FRA
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = FRA
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = FRA
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = FRA
+		target = call_allies
+		value = -9999
+	}
+}
+
+POL_stands_alone_allies = {
+	enable = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_in_faction_with = ENG
+		}
+		POL = { is_in_faction_with = ENG }
+		OR = {
+			POL = { has_war_with = GER }
+			POL = { has_war_with = ITA }
+		}
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = POL
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = POL
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = POL
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = POL
+		target = call_allies
+		value = -9999
+	}
+}
+
+ROM_stands_alone_allies = {
+	allowed = {
+		is_historical_focus_on = no
+	}
+	enable = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_in_faction_with = ENG
+		}
+		ROM = { is_in_faction_with = ENG }
+		OR = {
+			ROM = { has_war_with = GER }
+			ROM = { has_war_with = ITA }
+		}
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ROM
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ROM
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = ROM
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = ROM
+		target = call_allies
+		value = -9999
+	}
+}
+
+BUL_stands_alone_allies = {
+	allowed = {
+		is_historical_focus_on = no
+	}
+	enable = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_in_faction_with = ENG
+		}
+		BUL = { is_in_faction_with = ENG }
+		OR = {
+			BUL = { has_war_with = GER }
+			BUL = { has_war_with = ITA }
+		}
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = BUL
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = BUL
+		target = call_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = BUL
+		target = join_allies
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = BUL
+		target = call_allies
+		value = -9999
+	}
+}

@@ -1,0 +1,91 @@
+spriteTypes = {
+
+	# TERRAIN
+
+	spriteType = {
+		name = "GFX_terrain_island"
+		textureFile = "gfx/interface/terrains/terrain_island.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_atoll"
+		textureFile = "gfx/interface/terrains/terrain_atoll.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_arid"
+		textureFile = "gfx/interface/terrains/terrain_arid.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_marsh_forest"
+		textureFile = "gfx/interface/terrains/terrain_marsh_forest.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_plains_impassable"
+		textureFile = "gfx/interface/terrains/terrain_plains.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_mountain_impassable"
+		textureFile = "gfx/interface/terrains/terrain_mountain.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_jungle_impassable"
+		textureFile = "gfx/interface/terrains/terrain_jungle.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_desert_impassable"
+		textureFile = "gfx/interface/terrains/terrain_desert.dds"
+	}
+
+	# TERRAIN WINTER
+
+	spriteType = {
+		name = "GFX_terrain_marsh_forest_winter"
+		textureFile = "gfx/interface/terrains/terrain_marsh_forest_winter.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_plains_impassable_winter"
+		textureFile = "gfx/interface/terrains/terrain_plains_winter.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_mountain_impassable_winter"
+		textureFile = "gfx/interface/terrains/terrain_mountain_winter.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_jungle_impassable_winter"
+		textureFile = "gfx/interface/terrains/terrain_jungle_winter.dds"
+	}
+
+	spriteType = {
+		name = "GFX_terrain_desert_impassable_winter"
+		textureFile = "gfx/interface/terrains/terrain_desert_winter.dds"
+	}
+
+	spriteType = {
+		name = "GFX_adjuster_marsh_forest_bg"
+		textureFile = "gfx//interface//marsh_forest_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_adjuster_arid_bg"
+		textureFile = "gfx//interface//arid_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_adjuster_atoll_bg"
+		textureFile = "gfx//interface//atoll_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_adjuster_island_bg"
+		textureFile = "gfx//interface//island_icon.dds"
+	}
+}

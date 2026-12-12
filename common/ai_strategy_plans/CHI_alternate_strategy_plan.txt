@@ -1,0 +1,120 @@
+CHI_alternate_plan_1 = {
+	name = "Nationalist China Alternate Scenario 1: Japan democratic"
+	desc = "With the threat of Japanese Imperialism gone, Nationalist China focuses on eradicating warlords instead"
+
+	allowed = {
+		is_literally_china = yes
+	}
+	enable = {
+		OR = {
+			original_tag = CHI
+			AND = {
+				is_chinese_warlord = yes
+				has_focus_tree = china_nationalist_focus
+			}
+		}
+		OR = {
+			AND = {
+				JAP = {
+					always = no
+				}
+				has_game_rule = {
+					rule = CHI_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = CHI_AI_RANDOM_ALTERNATE
+			has_game_rule = {
+				rule = CHI_ai_behavior
+				option = ALTERNATE
+			}
+		}
+	}
+	abort = {
+		has_war_with = JAP
+		has_game_rule = {
+			rule = CHI_ai_behavior
+			option = DEFAULT
+		}
+	}
+	ai_national_focuses = {
+		CHI_war_of_resistance
+		CHI_hold_at_all_costs
+		CHI_expand_guerilla_operations
+		CHI_utilize_guerilla_warfare
+		CHI_war_of_national_liberation
+		CHI_industrial_evacuations
+		CHI_scorched_earth_tactics
+		CHI_commit_to_a_war_of_attrition
+		CHI_dare_to_die_corps
+		CHI_emergency_production_quotas
+		CHI_maximum_taxes
+		CHI_emergency_powers
+		CHI_institute_penal_battalions
+
+		#1936
+		CHI_invite_foreign_investors
+		CHI_mission_to_germany
+		CHI_set_up_the_hapro_corporation
+		CHI_blue_sky_white_sun
+		CHI_unite_the_interior
+	CHI_take_over_guangdong
+		CHI_unified_industrial_planning
+		CHI_rural_reconstruction_movement
+		CHI_national_resources_commission
+		CHI_nationalize_key_resources
+		CHI_focus_on_aspiring_enteprises
+		CHI_hanyang_arsenal
+		CHI_hanyang_steelworks
+	CHI_destroy_the_communists
+		CHI_continue_the_peoples_tutelage
+		CHI_the_father
+		CHI_and_son_of_china
+		CHI_dang_guo
+		CHI_expand_the_mines
+		CHI_mission_to_the_us
+		CHI_hire_chennault
+		CHI_military_affairs_commission
+		CHI_the_wufu_line
+		CHI_the_chinese_hindenburg_line
+		CHI_lessons_from_the_1st_sino_japanese_war
+		CHI_creation_of_the_army_command_headquarters
+		CHI_army_reform
+		CHI_the_huoshan_line
+		CHI_reform_the_officer_core
+		CHI_the_fabian_strategy
+		CHI_whampoa_military_academy
+		CHI_the_daba_line
+		CHI_reach_out_to_france
+		CHI_expand_the_hanoi_route
+		CHI_expand_the_burma_road
+		CHI_expand_the_gansu_road
+		CHI_invite_soviet_advisors
+		CHI_soviet_air_volunteer_group
+		CHI_requesting_foreign_aid
+		CHI_further_coopertion_with_the_communists
+		CHI_jianqiao_industrial_complexes
+		CHI_jianqiao_foundries
+		CHI_subjugate_the_warlords
+	}
+	focus_factors = {
+
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1
+		modifier = {
+			factor = 2.0
+		}
+	}
+}

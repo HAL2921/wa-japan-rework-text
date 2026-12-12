@@ -1,0 +1,3394 @@
+SOV_internal_factions = {
+	SOV_Commissars_patriotic_fighting = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Commissars_patriotic_fighting_tt
+				check_variable = { SOV_commissars_attitude > 1 }
+				check_variable = { SOV_commissars_influence > 0 }
+			}
+		}
+
+		days_remove = COMMISSARS_INFLUENCE_LEVEL
+		days_re_enable = 90
+
+		cost = 25
+
+		fire_only_once = no
+
+		visible = {
+			has_completed_focus = SOV_expand_the_agitprop
+			check_variable = { SOV_commissars_attitude > -1 }
+			check_variable = { SOV_commissars_influence > -1 }
+		}
+
+		modifier = {
+			army_attack_factor = 0.1
+			air_intercept_efficiency = 0.05
+			air_superiority_efficiency = 0.05
+			air_cas_efficiency = 0.05
+			navy_capital_ship_attack_factor = 0.1
+			navy_carrier_air_attack_factor = 0.1
+			navy_screen_attack_factor = 0.1
+			navy_submarine_attack_factor = 0.1
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 4 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL = 35 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 3 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL = 28 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 2 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL = 21 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 1 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL = 14 }
+				}
+				else = {
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL = 7 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_Commissars_special_orders = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Commissars_special_orders_tt
+				check_variable = { SOV_commissars_attitude > 0 }
+				check_variable = { SOV_commissars_influence > 0 }
+			}
+		}
+
+		days_remove = COMMISSARS_INFLUENCE_LEVEL2
+		days_re_enable = 90
+
+		cost = 25
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_commissars_attitude > -1 }
+			check_variable = { SOV_commissars_influence > -1 }
+		}
+
+		modifier = {
+			command_power_gain = 0.5
+			political_power_gain = 0.1
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 4 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL2 = 150 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 3 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL2 = 120 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 2 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL2 = 90 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 1 }
+					}
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL2 = 60 }
+				}
+				else = {
+					set_variable = { COMMISSARS_INFLUENCE_LEVEL2 = 30 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Commissars_raise_nkvd_divisions = {
+
+		icon = generic_decision
+
+		allowed = {
+			tag = SOV
+		}
+
+		available = {
+			has_completed_focus = SOV_nkvd_divisions
+			custom_trigger_tooltip = {
+				tooltip = SOV_Commissars_raise_nkvd_divisions_tt
+				check_variable = { SOV_commissars_attitude > 0 }
+				check_variable = { SOV_commissars_influence > 0 }
+			}
+			check_variable = { SOV_nkvd_cap < 63 }
+		}
+
+		days_remove = 30
+		days_re_enable = 15
+
+		cost = 30
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_commissars_attitude > -1 }
+			check_variable = { SOV_commissars_influence > -1 }
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				add_to_variable = { SOV_nkvd_cap = 8 }
+				if = {
+					limit = { has_template = "NKVD Strelkovaya Diviziya" }
+					set_division_template_cap = { division_template = "NKVD Strelkovaya Diviziya" division_cap = SOV_nkvd_cap }
+				}
+				if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 4 }
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"NKVD Strelkovaya Diviziya\" force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}} start_experience_factor = 0.28 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = ROOT
+							count = 8
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 3 }
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"NKVD Strelkovaya Diviziya\" force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}} start_experience_factor = 0.3 start_equipment_factor = 0.8 start_manpower_factor = 0.8"
+							owner = ROOT
+							count = 8
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 2 }
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"NKVD Strelkovaya Diviziya\" force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}} start_experience_factor = 0.3 start_equipment_factor = 0.6 start_manpower_factor = 0.6"
+							owner = ROOT
+							count = 8
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_commissars_influence > 1 }
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"NKVD Strelkovaya Diviziya\" force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}} start_experience_factor = 0.3 start_equipment_factor = 0.4 start_manpower_factor = 0.4"
+							owner = ROOT
+							count = 8
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_manpower = -140000
+				capital_scope = {
+					create_unit = {
+						division = "division_template=\"Soviet Rifle Division\" start_experience_factor=0.2 start_equipment_factor=0.4"
+						owner = ROOT
+						count = 8
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 500
+
+			modifier = {
+				factor = 0
+				num_divisions > 250
+			}
+		}
+	}
+	SOV_release_generals_from_gulag = {
+		icon = GFX_decision_eng_trade_unions_support
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			#has_completed_focus = SOV_army_reorganization
+		}
+
+		visible = {
+			has_completed_focus = SOV_end_the_terror
+			any_character = {
+				has_character_flag = SOV_sent_to_gulag_flag
+			}
+		}
+
+		cost = 15
+
+		days_remove = 3
+
+		fire_only_once = no
+
+		complete_effect = {
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = SOV_release_generals_from_gulag_tt
+			random_character = {
+				limit = {
+					has_character_flag = SOV_sent_to_gulag_flag
+				}
+				custom_effect_tooltip = SOV_release_from_gulag_tt
+				clr_character_flag = SOV_sent_to_gulag_flag
+				if = {
+					limit = {
+						NOT = {
+							has_trait = large_front_commander
+						}
+						OWNER = {
+							has_completed_focus = SOV_reinstate_general_staff_academy
+						}
+					}
+					hidden_effect = {
+						add_trait = {
+							trait = large_front_commander
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_Army_free_thinking = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_Army_free_thinking_tt
+				check_variable = { SOV_army_attitude > 1 }
+				check_variable = { SOV_army_influence > 0 }
+			}
+		}
+
+		days_remove = ARMY_INFLUENCE_LEVEL2
+		days_re_enable = 90
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_army_attitude > -1 }
+			check_variable = { SOV_army_influence > -1 }
+		}
+
+		modifier = {
+			experience_gain_army = 0.05
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_army_influence > 4 }
+					}
+					set_variable = { ARMY_INFLUENCE_LEVEL2 = 150 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_army_influence > 3 }
+					}
+					set_variable = { ARMY_INFLUENCE_LEVEL2 = 120 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_army_influence > 2 }
+					}
+					set_variable = { ARMY_INFLUENCE_LEVEL2 = 90 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_army_influence > 1 }
+					}
+					set_variable = { ARMY_INFLUENCE_LEVEL2 = 60 }
+				}
+				else = {
+					set_variable = { ARMY_INFLUENCE_LEVEL2 = 30 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { SOV_army_influence > 4 }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_infantry }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_0_infantry
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_infantry }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_1_infantry
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 25
+						track = tier_2_infantry
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_armour }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_0_armour
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_armour }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_1_armour
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 25
+						track = tier_2_armour
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_artillery }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_0_artillery
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_artillery }
+					}
+					add_mastery = {
+						amount = 25
+						track = tier_1_artillery
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 25
+						track = tier_2_artillery
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 3 }
+				}
+
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_infantry }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_0_infantry
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_infantry }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_1_infantry
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 20
+						track = tier_2_infantry
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_armour }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_0_armour
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_armour }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_1_armour
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 20
+						track = tier_2_armour
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_artillery }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_0_artillery
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_artillery }
+					}
+					add_mastery = {
+						amount = 20
+						track = tier_1_artillery
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 20
+						track = tier_2_artillery
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 2 }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_infantry }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_0_infantry
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_infantry }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_1_infantry
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 15
+						track = tier_2_infantry
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_armour }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_0_armour
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_armour }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_1_armour
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 15
+						track = tier_2_armour
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_artillery }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_0_artillery
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_artillery }
+					}
+					add_mastery = {
+						amount = 15
+						track = tier_1_artillery
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 15
+						track = tier_2_artillery
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 1 }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_infantry }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_0_infantry
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_infantry }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_1_infantry
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 10
+						track = tier_2_infantry
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_armour }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_0_armour
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_armour }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_1_armour
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 10
+						track = tier_2_armour
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_artillery }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_0_artillery
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_artillery }
+					}
+					add_mastery = {
+						amount = 10
+						track = tier_1_artillery
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 10
+						track = tier_2_artillery
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_infantry }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_0_infantry
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_infantry }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_1_infantry
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 5
+						track = tier_2_infantry
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_armour }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_0_armour
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_armour }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_1_armour
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 5
+						track = tier_2_armour
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_track = tier_0_artillery }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_0_artillery
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_track = tier_1_artillery }
+					}
+					add_mastery = {
+						amount = 5
+						track = tier_1_artillery
+					}
+				}
+				else = {
+					add_mastery = {
+						amount = 5
+						track = tier_2_artillery
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Army_modernization_efforts = {
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_Army_modernization_efforts_tt
+				check_variable = { SOV_army_attitude > 0 }
+				check_variable = { SOV_army_influence > 0 }
+			}
+		}
+
+		days_re_enable = 90
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_army_attitude > -1 }
+			check_variable = { SOV_army_influence > -1 }
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { SOV_army_influence > 4 }
+				}
+				add_tech_bonus = {
+					name = SOV_Army_modernization_efforts
+					bonus = 0.5
+					uses = 3
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 3 }
+				}
+				add_tech_bonus = {
+					name = SOV_Army_modernization_efforts
+					bonus = 0.5
+					uses = 2
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 2 }
+				}
+				add_tech_bonus = {
+					name = SOV_Army_modernization_efforts
+					bonus = 0.5
+					uses = 1
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { SOV_army_influence > 1 }
+				}
+				add_tech_bonus = {
+					name = SOV_Army_modernization_efforts
+					bonus = 0.2
+					uses = 2
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = SOV_Army_modernization_efforts
+					bonus = 0.2
+					uses = 1
+					category = armor
+					category = artillery
+					category = cat_anti_tank
+					category = cat_anti_air
+					category = infantry_weapons
+					category = heavy_infantry_weapons
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Army_rebuild_the_army = {
+
+		icon = decision_category_military_operation
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			any_enemy_country = {
+				is_major = yes
+			}
+			if = {
+				limit = {
+					is_ai = no
+				}
+				has_army_size = {
+					size < 241
+					type = infantry
+				}
+				has_army_size = { #Small but elite army shouldnt count
+					size < 91
+					type = motorized
+				}
+			}
+			####AI can't cheese
+			#if = {
+			#	limit = {
+			#		is_ai = yes
+			#	}
+			#	OR = {
+			#		has_army_size = {
+			#			size < 241
+			#			type = infantry
+			#		}
+			#		has_country_flag = ai_barb_timer
+			#	}
+			#}
+			OR = {
+				#is_ai = yes
+				has_idea = service_by_requirement
+				has_idea = all_adults_serve
+				has_idea = scraping_the_barrel
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_rebuild_the_army
+		}
+
+		days_remove = 100
+
+		fire_only_once = no
+
+		modifier = {
+			training_time_army_factor = -0.5
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SOV_Army_conscript_troops = {
+
+		icon = decision_category_military_operation
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			any_enemy_country = {
+				is_major = yes
+			}
+			has_manpower > 135600
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				NOT = {
+					OR = {
+						check_variable = { ROOT.reserves = 10 }
+						check_variable = { ROOT.reserves = 20 }
+						check_variable = { ROOT.reserves = 30 }
+						check_variable = { ROOT.reserves = 40 }
+						check_variable = { ROOT.reserves = 50 }
+						check_variable = { ROOT.reserves = 60 }
+						check_variable = { ROOT.reserves = 70 }
+						check_variable = { ROOT.reserves = 80 }
+						check_variable = { ROOT.reserves = 90 }
+						check_variable = { ROOT.reserves = 100 }
+					}
+				}
+			}
+			#else = {
+			#	has_army_manpower = {
+			#		size < 4000001
+			#	}
+			#}
+			has_army_size = {
+				size < 241
+				type = infantry
+			}
+			has_army_size = { #Small but elite army shouldnt count
+				size < 91
+				type = motorized
+			}
+			if = {
+				limit = {
+					is_ai = no
+				}
+				has_template = "Prízyvnaya dívízíya"
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				has_template = "Soviet Rifle Division"
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_rebuild_the_army
+		}
+
+		days_remove = 7
+
+		fire_only_once = no
+
+		modifier = {
+			industrial_capacity_factory = -0.05
+		}
+
+		remove_effect = {
+			if = {
+				limit = { is_ai = no }
+				add_manpower = -135600
+				if = {
+					limit = {
+						controls_state = 219
+						has_full_control_of_state = 252
+					}
+					252 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 252
+						has_full_control_of_state = 249
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 249
+						has_full_control_of_state = 572
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						controls_state = 218
+						has_full_control_of_state = 217
+					}
+					217 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 217
+						has_full_control_of_state = 251
+					}
+					251 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 251
+						has_full_control_of_state = 876
+					}
+					876 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Prízyvnaya dívízíya\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					has_template = "Soviet Rifle Division"
+				}
+				add_manpower = -171600
+				if = {
+					limit = {
+						controls_state = 219
+						has_full_control_of_state = 252
+					}
+					252 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 252
+						has_full_control_of_state = 249
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 249
+						has_full_control_of_state = 572
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						controls_state = 218
+						has_full_control_of_state = 217
+					}
+					217 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 217
+						has_full_control_of_state = 251
+					}
+					251 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 251
+						has_full_control_of_state = 876
+					}
+					876 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.2 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 6
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 8000
+		}
+	}
+
+	SOV_ai_cant_recruit_enough_infantry = {
+
+		icon = decision_category_military_operation
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			any_enemy_country = {
+				is_major = yes
+			}
+			has_manpower > 135600
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				NOT = {
+					OR = {
+						check_variable = { ROOT.reserves = 10 }
+						check_variable = { ROOT.reserves = 20 }
+						check_variable = { ROOT.reserves = 30 }
+						check_variable = { ROOT.reserves = 40 }
+						check_variable = { ROOT.reserves = 50 }
+						check_variable = { ROOT.reserves = 60 }
+						check_variable = { ROOT.reserves = 70 }
+						check_variable = { ROOT.reserves = 80 }
+						check_variable = { ROOT.reserves = 90 }
+						check_variable = { ROOT.reserves = 100 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					difficulty > 2 #hard
+				}
+				has_army_size = {
+					size < 401
+					type = infantry
+				}
+			}
+			else = {
+				has_army_size = {
+					size < 301
+					type = infantry
+				}
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_rebuild_the_army
+			is_ai = yes
+		}
+
+		days_remove = 60
+
+		fire_only_once = no
+
+		modifier = {
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_template = "Soviet Rifle Division"
+				}
+				add_manpower = -171600
+				if = {
+					limit = {
+						controls_state = 242
+						has_full_control_of_state = 247
+					}
+					247 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 219
+						has_full_control_of_state = 252
+					}
+					252 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 252
+						has_full_control_of_state = 249
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 249
+						has_full_control_of_state = 572
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						controls_state = 221
+						has_full_control_of_state = 260
+					}
+					260 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 218
+						has_full_control_of_state = 217
+					}
+					217 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 217
+						has_full_control_of_state = 401
+					}
+					401 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 401
+						has_full_control_of_state = 251
+					}
+					251 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 251
+						has_full_control_of_state = 876
+					}
+					876 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Rifle Division\" start_experience_factor = 0.45 start_equipment_factor = 0.1 force_equipment_variants={sov_inf_1={owner=\"SOV\"}sov_hv_inf_1={owner=\"SOV\"}}"
+							owner = ROOT
+							count = 15
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 8000
+		}
+	}
+
+	SOV_ai_cant_recruit_enough_tanks = {
+
+		icon = decision_category_military_operation
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			any_enemy_country = {
+				is_major = yes
+			}
+			has_manpower > 90000
+			if = {
+				limit = {
+					difficulty > 2 #hard
+				}
+				has_army_size = {
+					size < 41
+					type = armor
+				}
+			}
+			else = {
+				has_army_size = {
+					size < 31
+					type = armor
+				}
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_rebuild_the_army
+			is_ai = yes
+		}
+
+		days_remove = 90
+
+		fire_only_once = no
+
+		modifier = {
+		}
+
+		remove_effect = { #Spawns with 30% equipment until we get the ai to use cutting corners module
+			if = {
+				limit = {
+					has_template = "Soviet Adv Medium Tank Division"
+					has_template = "Soviet Heavy Tank Division"
+				}
+				add_manpower = -90000
+				if = {
+					limit = {
+						controls_state = 242
+						has_full_control_of_state = 247
+					}
+					247 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 219
+						has_full_control_of_state = 252
+					}
+					252 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 252
+						has_full_control_of_state = 249
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 249
+						has_full_control_of_state = 572
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						controls_state = 221
+						has_full_control_of_state = 260
+					}
+					260 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 218
+						has_full_control_of_state = 217
+					}
+					217 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 217
+						has_full_control_of_state = 401
+					}
+					401 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 401
+						has_full_control_of_state = 251
+					}
+					251 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 251
+						has_full_control_of_state = 876
+					}
+					876 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Adv Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_template = "Soviet Medium Tank Division"
+					has_template = "Soviet Heavy Tank Division"
+				}
+				add_manpower = -90000
+				if = {
+					limit = {
+						controls_state = 242
+						has_full_control_of_state = 247
+					}
+					247 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 219
+						has_full_control_of_state = 252
+					}
+					252 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 252
+						has_full_control_of_state = 249
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 249
+						has_full_control_of_state = 572
+					}
+					249 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+							NOT = {
+								state = 1028
+								state = 1027
+								state = 581
+								state = 579
+								state = 516
+								state = 644
+								state = 953
+								state = 1046
+							}
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						controls_state = 221
+						has_full_control_of_state = 260
+					}
+					260 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 218
+						has_full_control_of_state = 217
+					}
+					217 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 217
+						has_full_control_of_state = 401
+					}
+					401 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 401
+						has_full_control_of_state = 251
+					}
+					251 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 251
+						has_full_control_of_state = 876
+					}
+					876 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 651
+						has_full_control_of_state = 572
+					}
+					572 = {
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else = {
+					random_core_state = {
+						prioritize = { 217 401 251 250 249 399 651 652 256 572 876 653 586 405 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							all_neighbor_state = { is_controlled_by = ROOT }
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Medium Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 5
+						}
+						create_unit = {
+							division = "division_template = \"Soviet Heavy Tank Division\" start_experience_factor = 0.45 start_equipment_factor = 0.3"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 8000
+		}
+	}
+
+	SOV_the_road_of_life = {
+		icon = decision_category_military_operation
+
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_completed_focus = SOV_the_road_of_life
+		}
+		available = {
+			OR = {
+				195 = {
+					#LENINGRAD
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = {
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				219 = {
+					#MOSCOW
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = {
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				217 = {
+					#STALINGRAD
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = {
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				137 = {
+					#SEVASTOPOL
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = {
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				202 = {
+					#Kiev
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = {
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		days_remove = 60
+
+		cost = 10
+
+		fire_only_once = no
+
+		complete_effect = {
+			if = {
+				limit = {	#LENINGRAD
+					195 = {
+						is_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = {
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+				}
+				195 = {
+					add_dynamic_modifier = { modifier = SOV_the_road_of_life scope = SOV }
+				}
+			}
+			if = {
+				limit = {	#MOSCOW
+					219 = {
+						is_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = {
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+				}
+				219 = {
+					add_dynamic_modifier = { modifier = SOV_the_road_of_life scope = SOV }
+				}
+			}
+			if = {
+				limit = {
+					217 = {
+						#STALINGRAD
+						is_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = {
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+				}
+				217 = {
+					add_dynamic_modifier = { modifier = SOV_the_road_of_life scope = SOV }
+				}
+			}
+			if = {
+				limit = {
+					137 = {
+						#SEVASTOPOL
+						is_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = {
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+				}
+				137 = {
+					add_dynamic_modifier = { modifier = SOV_the_road_of_life scope = SOV }
+				}
+			}
+			if = {
+				limit = {	#Kiev
+					202 = {
+						is_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = {
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+				}
+				202 = {
+					add_dynamic_modifier = { modifier = SOV_the_road_of_life scope = SOV }
+				}
+			}
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				every_core_state = {
+					limit = {
+						has_dynamic_modifier = {
+							modifier = SOV_the_road_of_life
+						}
+					}
+					remove_dynamic_modifier = {
+						modifier = SOV_the_road_of_life
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_Workers_fabricate_new_structures = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Workers_fabricate_new_structures_tt
+				check_variable = { SOV_workers_attitude > 1 }
+				check_variable = { SOV_workers_influence > 0 }
+			}
+		}
+
+		days_remove = WORKERS_INFLUENCE_LEVEL2
+		days_re_enable = 90
+
+		cost = 25
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_workers_attitude > -1 }
+			check_variable = { SOV_workers_influence > -1 }
+		}
+
+		modifier = {
+			production_speed_buildings_factor = 0.15
+			#stability_weekly = -0.005
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 4 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 3 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 2 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 1 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 28 }
+				}
+				else = {
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 14 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Workers_material_scavanging = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Workers_material_scavanging_tt
+				check_variable = { SOV_workers_attitude > 0 }
+				check_variable = { SOV_workers_influence > 0 }
+			}
+		}
+
+		days_remove = WORKERS_INFLUENCE_LEVEL2
+		days_re_enable = 90
+
+		cost = 25
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_workers_attitude > -1 }
+			check_variable = { SOV_workers_influence > -1 }
+		}
+
+		modifier = {
+			local_resources_factor = 0.1
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 4 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 3 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 2 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 1 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 28 }
+				}
+				else = {
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 14 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	SOV_Workers_intensify_aircraft_production = {
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_completed_focus = SOV_pc_of_aviation_industry
+			custom_trigger_tooltip = {
+				tooltip = SOV_Workers_material_scavanging_tt
+				check_variable = { SOV_workers_attitude > 0 }
+				check_variable = { SOV_workers_influence > 0 }
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_expand_the_agitprop
+		}
+
+		days_remove = WORKERS_INFLUENCE_LEVEL2
+		days_re_enable = 30
+
+		cost = WORKERS_INFLUENCE_LEVEL2
+
+		fire_only_once = no
+
+		modifier = {
+			production_factory_efficiency_gain_factor = -0.05
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_agitprop_propaganda_tt
+			add_to_variable = { SOV_propaganda_campaigns_taken = 1 } #Update propaganda campaigns counter
+			add_ideas = SOV_Workers_intensify_aircraft_production
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = SOV_Workers_intensify_aircraft_production
+				if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 4 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 3 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 2 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 1 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 28 }
+				}
+				else = {
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 14 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	SOV_Workers_intensify_armament_production = {
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_completed_focus = SOV_pc_of_armament
+			custom_trigger_tooltip = {
+				tooltip = SOV_Workers_material_scavanging_tt
+				check_variable = { SOV_workers_attitude > 0 }
+				check_variable = { SOV_workers_influence > 0 }
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_expand_the_agitprop
+		}
+
+		days_remove = WORKERS_INFLUENCE_LEVEL2
+		days_re_enable = 30
+
+		cost = WORKERS_INFLUENCE_LEVEL2
+
+		fire_only_once = no
+
+		modifier = {
+			production_factory_efficiency_gain_factor = -0.05
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_agitprop_propaganda_tt
+			add_to_variable = { SOV_propaganda_campaigns_taken = 1 } #Update propaganda campaigns counter
+			add_ideas = SOV_Workers_intensify_armament_production
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = SOV_Workers_intensify_armament_production
+				if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 4 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 3 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 2 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_workers_influence > 1 }
+					}
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 28 }
+				}
+				else = {
+					set_variable = { WORKERS_INFLUENCE_LEVEL2 = 14 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Peasants_stricter_rationing = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Peasants_stricter_rationing_tt
+				check_variable = { SOV_peasants_attitude > 1 }
+				check_variable = { SOV_peasants_influence > 0 }
+			}
+		}
+
+		days_remove = PEASANTS_INFLUENCE_LEVEL
+		days_re_enable = 90
+
+		cost = 50
+
+		fire_only_once = no
+
+		visible = {
+			check_variable = { SOV_peasants_attitude > -1 }
+			check_variable = { SOV_peasants_influence > -1 }
+		}
+
+		modifier = {
+			consumer_goods_expected_value = -0.04
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 4 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL = 150 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 3 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL = 120 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 2 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL = 90 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 1 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL = 60 }
+				}
+				else = {
+					set_variable = { PEASANTS_INFLUENCE_LEVEL = 30 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_Peasants_lessons_from_russia = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = SOV_Peasants_lessons_from_russia_tt
+				check_variable = { SOV_peasants_attitude > 0 }
+				check_variable = { SOV_peasants_influence > 0 }
+			}
+		}
+
+		days_remove = PEASANTS_INFLUENCE_LEVEL2
+		days_re_enable = 90
+
+		cost = 25
+
+		fire_only_once = no
+
+		visible = {
+			has_completed_focus = SOV_expand_the_agitprop
+		}
+
+		modifier = {
+			training_time_factor = -0.25
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 4 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL2 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 3 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL2 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 2 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL2 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 1 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL2 = 28 }
+				}
+				else = {
+					set_variable = { PEASANTS_INFLUENCE_LEVEL2 = 14 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SOV_agitprop_propaganda_peace = {
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_Peasants_lessons_from_russia_tt
+				check_variable = { SOV_peasants_attitude > 0 }
+				check_variable = { SOV_peasants_influence > 0 }
+			}
+		}
+
+		visible = {
+			has_war = no
+			has_completed_focus = SOV_expand_the_agitprop
+		}
+
+		days_remove = PEASANTS_INFLUENCE_LEVEL3
+		days_re_enable = 90
+
+		cost = 15
+
+		modifier = {
+			political_power_gain = -0.1
+			industrial_capacity_factory = 0.05
+			industrial_capacity_dockyard = 0.05
+			production_speed_buildings_factor = 0.05
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_agitprop_propaganda_tt
+			add_to_variable = { SOV_propaganda_campaigns_taken = 1 } #Update propaganda campaigns counter
+		}
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 4 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL3 = 190 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 3 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL3 = 112 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 2 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL3 = 84 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 1 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL3 = 56 }
+				}
+				else = {
+					set_variable = { PEASANTS_INFLUENCE_LEVEL3 = 28 }
+				}
+			}
+		}
+	}
+
+	SOV_agitprop_propaganda_war = {
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_Peasants_lessons_from_russia_tt
+				check_variable = { SOV_peasants_attitude > 0 }
+				check_variable = { SOV_peasants_influence > 0 }
+			}
+			any_enemy_country = {
+				is_major = yes
+			}
+		}
+
+		visible = {
+			has_completed_focus = SOV_expand_the_agitprop
+			OR = {
+				has_idea = great_patriotic_war
+				has_idea = great_patriotic_war_2
+			}
+		}
+
+		ai_will_do = {
+			factor = 2000
+
+			modifier = {
+				factor = 0
+				OR = {
+					AND = {
+						NOT = {
+							OR = {
+								has_idea = soviet_ai_3
+								has_idea = soviet_ai_hard_3
+							}
+						}
+						has_idea = mandatory_army_service
+					}
+					has_idea = soviet_ai_3
+					has_idea = soviet_ai_hard_3
+				}
+			}
+		}
+
+		days_remove = PEASANTS_INFLUENCE_LEVEL4
+		days_re_enable = 90
+
+		cost = 15
+
+		modifier = {
+			industrial_capacity_factory = 0.05
+			training_time_factor = -0.1
+			war_support_weekly = 0.002
+			minimum_training_level = -0.1
+			mobilization_speed = 0.1
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_agitprop_propaganda_tt
+			add_to_variable = { SOV_propaganda_campaigns_taken = 1 } #Update propaganda campaigns counter
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 4 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL4 = 70 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 3 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL4 = 56 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 2 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL4 = 42 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV_peasants_influence > 1 }
+					}
+					set_variable = { PEASANTS_INFLUENCE_LEVEL4 = 28 }
+				}
+				else = {
+					set_variable = { PEASANTS_INFLUENCE_LEVEL4 = 14 }
+				}
+			}
+		}
+	}
+
+	SOV_pay_for_new_agricultural_equipment = {
+
+		icon = generic_industry
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		cost = 50
+		days_remove = 30
+        fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 5
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = SOV_pay_for_new_agricultural_equipment_tt
+			hidden_effect = {
+				add_to_variable = { SOV_peasants_consumer_goods_factor = -0.02 }
+				add_to_variable = { SOV_peasants_influence = 1 }
+			}
+		}
+	}
+
+	###########################################################################################################
+	###########################################################################################################
+	###########################################################################################################
+
+
+	###########################################################################################################
+	###########################################################################################################
+	###########################################################################################################
+	SOV_take_besserabia = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		#Succeed trigger
+		available = {
+			80 = {
+				CONTROLLER = {
+					is_in_faction_with = SOV
+				}
+			}
+			78 = {
+				CONTROLLER = {
+					is_in_faction_with = SOV
+				}
+			}
+			766 = {
+				CONTROLLER = {
+					is_in_faction_with = SOV
+				}
+			}
+		}
+		days_mission_timeout = 90
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		is_good = no
+		#Fail
+		timeout_effect = {
+			add_war_support = -0.2
+		}
+		#Success
+		complete_effect = {
+			add_war_support = 0.1
+			add_political_power = 100
+			army_experience = 25
+		}
+	}
+	SOV_win_the_river_war = {
+		icon = eng_trade_unions_support
+
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_win_the_river_war_tt
+				controls_state = 199
+				controls_state = 198
+				controls_state = 192
+			}
+			OR = {
+				AND = {
+					controls_state = 80
+					controls_state = 78
+					controls_state = 766
+				}
+				ROM = { surrender_progress > 0.2 }
+			}
+		}
+
+		days_mission_timeout = 240
+		is_good = no
+
+		activation = {
+			has_war_with = ROM
+			#OR = {
+			#	ROM = { is_in_faction = no }
+			#	ROM = { is_faction_leader = yes }
+			#}
+			78 = { is_owned_by = ROM }
+			NOT = {
+				any_enemy_country = {
+					OR = {
+						original_tag = FRA
+						original_tag = ITA
+						original_tag = JAP
+						original_tag = GER
+						original_tag = SOV
+						original_tag = ENG
+						original_tag = USA
+					}
+				}
+			}
+			NOT = {
+				has_global_flag = SOV_rw_over
+			}
+		}
+
+		complete_effect = {
+			ROM = { country_event = { id = romania.7 } }
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							controls_state = 80
+							controls_state = 766
+						}
+						controls_state = 78
+					}
+				}
+				set_country_flag = SOV_river_war_phyrric_victory
+			}
+			country_event = { id = sov_armor.861 }
+		}
+	}
+}
+
+equipment_missions = {
+	SOV_the_greatest_tank_army = {
+
+		icon = generic_tank
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_tank_army_light_support_tt
+				check_variable = { num_equipment_in_armies@light_tank_support_chassis > 9999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_tank_army_light_tt
+				check_variable = { num_equipment_in_armies@light_tank_chassis > 4999 }
+			}
+			has_army_size = {
+				size > 29
+				type = armor
+			}
+		}
+
+		allowed = {
+			tag = SOV
+		}
+
+		days_mission_timeout = 2190
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			tag = SOV
+		}
+
+		complete_effect = {
+			add_political_power = 150
+			army_experience = 100
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:SOV_morozov_design_bureau_organization = {
+					add_mio_funds = 1800
+				}
+				mio:SOV_astrov_design_bureau_organization = {
+					add_mio_funds = 1800
+				}
+				mio:SOV_kirov_organization = {
+					add_mio_funds = 1800
+				}
+			}
+			WA_add_mastery_armour_100 = yes
+
+		}
+
+		timeout_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_the_greatest_airforce = {
+
+		icon = generic_air
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_airforce_fighter_tt
+				check_variable = { greatest_airforce_fighters > 5999 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_airforce_cas_tt
+				has_deployed_air_force_size = {
+					size > 999
+					type = cas
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_airforce_bomber_tt
+				check_variable = { greatest_airforce_tac > 2499 }
+			}
+		}
+
+		allowed = {
+			tag = SOV
+		}
+
+		days_mission_timeout = 2190
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			tag = SOV
+		}
+		complete_effect = {
+			add_political_power = 150
+			air_experience = 100
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = ENG_military_missions_tt
+				effect_tooltip = {
+					mio:SOV_mig_design_bureau_organization = {
+						add_mio_funds = 1800
+					}
+					mio:SOV_yakovlev_design_bureau_organization = {
+						add_mio_funds = 1800
+					}
+					mio:SOV_lavochkin_design_bureau_organization = {
+						add_mio_funds = 1800
+					}
+					mio:SOV_ilyushin_design_bureau_organization = {
+						add_mio_funds = 1800
+					}
+					mio:SOV_okb_organization = {
+						add_mio_funds = 1800
+					}
+					mio:SOV_tupolev_design_bureau_organization = {
+						add_mio_funds = 1800
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							mio:SOV_mig_design_bureau_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_mig_design_bureau_organization = {
+							add_mio_funds = 1800
+						}
+					}
+					if = {
+						limit = {
+							mio:SOV_yakovlev_design_bureau_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_yakovlev_design_bureau_organization = {
+							add_mio_funds = 1800
+						}
+					}
+					if = {
+						limit = {
+							mio:SOV_lavochkin_design_bureau_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_lavochkin_design_bureau_organization = {
+							add_mio_funds = 1800
+						}
+					}
+					if = {
+						limit = {
+							mio:SOV_ilyushin_design_bureau_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_ilyushin_design_bureau_organization = {
+							add_mio_funds = 1800
+						}
+					}
+					if = {
+						limit = {
+							mio:SOV_okb_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_okb_organization = {
+							add_mio_funds = 1800
+						}
+					}
+					if = {
+						limit = {
+							mio:SOV_tupolev_design_bureau_organization = {
+								has_mio_size > 2
+							}
+						}
+						mio:SOV_tupolev_design_bureau_organization = {
+							add_mio_funds = 1800
+						}
+					}
+				}
+			}
+			WA_add_mastery_fighter_100 = yes
+			hidden_effect = {
+				clear_variable = greatest_airforce_tac
+				clear_variable = sov_cur_tac
+				clear_variable = sov_cur_str
+			}
+		}
+
+		timeout_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_the_greatest_navy = {
+
+		icon = generic_naval
+		allowed = {
+			tag = SOV
+		}
+		available = {
+			has_tech = sov_battle_cruiser_1
+			has_tech = sov_battleship_2
+			has_tech = sov_carrier_1
+			has_tech = sov_destroyer_7
+			has_tech = sov_frigate_2
+			custom_trigger_tooltip = {
+				tooltip = SOV_the_greatest_navy_tt
+				has_navy_size = {
+					size > 1
+					archetype = ship_hull_carrier
+				}
+				has_navy_size = {
+					size > 14
+					archetype = ship_hull_heavy_battleship
+				}
+				has_navy_size = {
+					size > 7
+					archetype = ship_hull_heavy
+				}
+				has_navy_size = {
+					size > 7
+					archetype = ship_hull_heavy_cruiser
+				}
+				has_navy_size = {
+					size > 27
+					archetype = ship_hull_cruiser
+				}
+				has_navy_size = {
+					size > 163
+					archetype = ship_hull_light
+				}
+				has_navy_size = {
+					size > 211
+					archetype = ship_hull_very_light
+				}
+				has_navy_size = {
+					size > 224
+					archetype = sub_hull_cruiser_submarine
+				}
+				has_navy_size = {
+					size > 119
+					archetype = ship_hull_submarine
+				}
+			}
+		}
+
+		days_mission_timeout = 2920
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+
+		complete_effect = {
+			add_stability = 0.1
+			add_war_support = 0.1
+			add_political_power = 300
+			navy_experience = 100
+			WA_add_mastery_capital_ship_100 = yes
+			WA_add_mastery_screen_100 = yes
+			WA_add_mastery_submarine_100 = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_the_greatest_army = {
+
+		icon = generic_army_support
+
+		available = {
+			has_army_manpower = {
+				size > 3999999
+			}
+			has_army_size = {
+				size > 265
+			}
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = has_army_eq_tt
+					num_eq = "250.00K"
+				}
+				check_variable = { num_equipment_in_armies@infantry_equipment > 250000 }
+			}
+		}
+
+		allowed = {
+			tag = SOV
+		}
+
+		days_mission_timeout = 730
+		is_good = no
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+
+		complete_effect = {
+			add_political_power = 300
+			add_war_support = 0.1
+			add_tech_bonus = {
+				name = SOV_the_greatest_army
+				bonus = 0.5
+				category = mountaineers_tech
+				category = para_tech
+			}
+		}
+
+		timeout_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

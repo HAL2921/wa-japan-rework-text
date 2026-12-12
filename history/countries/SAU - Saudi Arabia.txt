@@ -1,0 +1,56 @@
+﻿capital = 292
+
+oob = "SAU_1936"
+
+recruit_character = SAU_abdulaziz_ibn_saud
+recruit_character = SAU_philip_gordon_lee
+recruit_character = SAU_youssef_al_bishi
+recruit_character = SAU_hamadan_al_odha
+recruit_character = SAU_sa_ad_shaddad_al_outaibi
+recruit_character = SAU_karim_nassar
+recruit_character = SAU_hamed_al_sabani
+recruit_character = SAU_saud_al_saud
+recruit_character = SAU_ismail_ali_al_salhi
+recruit_character = SAU_ali_muhammed_khan
+recruit_character = SAU_faisal_al_saud
+recruit_character = SAU_faisal_saud
+recruit_character = SAU_gholam_wali
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	#generic_light_1 = 1
+	tech_support = 1
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+}
+set_variable = { economic_fatigue = 0 }
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}

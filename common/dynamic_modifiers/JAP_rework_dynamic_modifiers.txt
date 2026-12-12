@@ -1,0 +1,192 @@
+# Permanent railway construction boost across the Burmese protectorate
+IPB_railway_construction = {
+	enable = { always = yes }
+	icon = GFX_IPB_railway_modifier_icon
+
+	state_production_speed_rail_way_factor = 0.5
+}
+
+# Philippine guerrilla system (port of the Yugoslav partisan mechanics)
+PHI_organized_guerrilla_activity = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_JAP_modifier_guerrillas
+
+	resistance_damage_to_garrison = 0.5
+	compliance_gain = -0.05
+	resistance_growth = 0.2
+	resistance_target = 0.8
+	resistance_decay = -0.2
+}
+
+PHI_dispersed_guerrilla_activity = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_JAP_modifier_guerrillas
+
+	resistance_growth = 0.1
+	resistance_target = 0.3
+	resistance_decay = -0.10
+}
+
+# Tokyo Express (Bismarck Sea prototype): single stacking supply bonus while the run is active.
+# The strength lives in JAP_te_supply_var on the state itself (pattern: vanilla
+# SOV_increased_metals_production) and is refreshed by JAP_te_tick_mission from last week's
+# surviving IJN destroyer count, so losses show up on the next tick rather than instantly.
+# local_supplies_for_controller is engine-guaranteed to feed the state controller only,
+# and the enable check restricts it to JAP-controlled states, so the bonus is JAP-only.
+# Tokyo Express: 7-day burst applied to IJN right after the destroyers change hands, so the
+# requisitioned flotilla races to the target sea zone instead of crawling there (pseudo-warp;
+# the engine has no ship teleport). Added with days = 7, so it expires on its own.
+IJN_te_flank_speed = { #COUNTRY MODIFIER
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_supply
+
+	naval_speed_factor = 50
+}
+
+JAP_te_supply = { #STATE MODIFIER
+	# Conditions do NOT belong in enable: trigger blocks there are silently discarded
+	# and the modifier stays always-on (observed in-game 2026-07-15 - every South China
+	# Sea coast lit up, Chinese Guangdong included). Attachment is managed entirely by
+	# JAP_te_refresh_supply_effect on the WEEKLY tick: only Japan-controlled states get
+	# the modifier, but a state lost mid-week keeps it until the next tick - the landed
+	# stockpile is CAPTURED, feeding the new controller (user ruling 2026-07-15; also
+	# why there is deliberately no remove_trigger).
+	enable = { always = yes }
+
+	icon = GFX_JAP_te_supply_icon
+
+	local_supplies_for_controller = JAP_te_supply_var
+}
+
+# Manchukuo-Soviet border fortress zone (focus JAP_border_fortifications). Built like SOV_fortified_state.
+JAP_manchurian_border_fortress = {
+	enable = { always = yes }
+
+	icon = GFX_JAP_modifier_military_plans
+
+	remove_trigger = {
+		ROOT = {
+			is_fully_controlled_by = controller
+			CONTROLLER = { has_war_with = JAP }
+		}
+	}
+
+	army_defence_factor = 0.2
+	max_dig_in = 10
+}
+
+# Continental corridor (JAP_island_garrisons, common/scripted_effects/JAP_corridor_effects.txt).
+# On Kanto: what the shipped southern states were producing. The values are variables on the state.
+JAP_corridor_received = {	#STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_IPB_railway_modifier_icon
+
+	state_resource_oil = JAP_corridor_in_oil
+	state_resource_aluminium = JAP_corridor_in_aluminium
+	state_resource_rubber = JAP_corridor_in_rubber
+	state_resource_tungsten = JAP_corridor_in_tungsten
+	state_resource_steel = JAP_corridor_in_steel
+	state_resource_chromium = JAP_corridor_in_chromium
+	state_resource_coal = JAP_corridor_in_coal
+	state_resource_bauxite = JAP_corridor_in_bauxite
+	state_resource_iron = JAP_corridor_in_iron
+}
+
+# On each shipped southern state: it no longer produces for whoever holds it.
+JAP_corridor_shipped = {	#STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_JAP_modifier_sabotaged_resource
+
+	state_resources_factor = JAP_corridor_share	# -0.2 for every railway level of the route (JAP_corridor_effects.txt)
+}
+
+# On Kanto: what the shipped states of the Soviet Far East were producing (JAP_corridor_effects.txt).
+JAP_far_east_received = {	#STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_IPB_railway_modifier_icon
+
+	state_resource_oil = JAP_far_east_in_oil
+	state_resource_aluminium = JAP_far_east_in_aluminium
+	state_resource_rubber = JAP_far_east_in_rubber
+	state_resource_tungsten = JAP_far_east_in_tungsten
+	state_resource_steel = JAP_far_east_in_steel
+	state_resource_chromium = JAP_far_east_in_chromium
+	state_resource_coal = JAP_far_east_in_coal
+	state_resource_bauxite = JAP_far_east_in_bauxite
+	state_resource_iron = JAP_far_east_in_iron
+}
+
+# On Kanto: what the shipped states of the Burma and India up to Calcutta were producing (JAP_corridor_effects.txt).
+JAP_india_received = {	#STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_IPB_railway_modifier_icon
+
+	state_resource_oil = JAP_india_in_oil
+	state_resource_aluminium = JAP_india_in_aluminium
+	state_resource_rubber = JAP_india_in_rubber
+	state_resource_tungsten = JAP_india_in_tungsten
+	state_resource_steel = JAP_india_in_steel
+	state_resource_chromium = JAP_india_in_chromium
+	state_resource_coal = JAP_india_in_coal
+	state_resource_bauxite = JAP_india_in_bauxite
+	state_resource_iron = JAP_india_in_iron
+}
+
+# Southern Operation Priority: Japanese divisions fighting in the southern
+# resource area at the opening of the war (state modifier, scope = JAP)
+JAP_southern_operation_offensive = {
+	enable = { always = yes }
+	icon = GFX_unplanned_offensive
+
+	army_attack_factor = 0.15
+	army_speed_factor = 0.1
+}
+
+# State 422: the local workers are kept on, so resistance stays lower,
+# and its resources come back without going past what the state has. Active only while Japan controls it.
+JAP_ceylon_rubber_estates = {	#STATE MODIFIER
+	enable = { is_controlled_by = JAP }
+	icon = GFX_JAP_modifier_industry
+
+	resistance_growth = -0.2
+	resistance_target = -0.1
+}
+
+# State 635: the local workers are kept on, so resistance stays lower,
+# and its resources come back without going past what the state has. Active only while Japan controls it.
+JAP_new_caledonia_mines = {	#STATE MODIFIER
+	enable = { is_controlled_by = JAP }
+	icon = GFX_JAP_modifier_metal_production
+
+	resistance_growth = -0.2
+	resistance_target = -0.1
+}
+
+# Imperial Diet, placeholder decision JAP_diet_budget_approval: the more seats behind the government, the stronger.
+# JAP_diet_budget_bonus is kept up to date by JAP_diet_recalc.
+JAP_diet_budget_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+
+	production_speed_buildings_factor = JAP_diet_budget_bonus
+}
+
+# Homeland decisive battle positions (decision JAP_build_homeland_battle_positions), dug state by state on the home
+# islands after the First and Second General Armies, like the Manchurian border fortresses above.
+JAP_homeland_battle_positions = {
+	enable = { always = yes }
+
+	icon = GFX_JAP_modifier_military_plans
+
+	remove_trigger = {
+		ROOT = {
+			is_fully_controlled_by = controller
+			CONTROLLER = { has_war_with = JAP }
+		}
+	}
+
+	army_defence_factor = 0.2
+	max_dig_in = 10
+}

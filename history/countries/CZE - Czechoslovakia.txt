@@ -1,0 +1,434 @@
+﻿capital = 9
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_oob = "CZE_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "CZE_1936_land_nsb"
+}
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "CZE_1936_air_legacy" #set_air_oob = "CZE_1936_air_bba"
+    else = {
+        set_air_oob = "CZE_1936_air_legacy"
+    }
+}
+
+recruit_character = CZE_karl_albrecht
+recruit_character = CZE_edvard_benesh
+recruit_character = CZE_jaroslav_krejchi
+recruit_character = CZE_klement_gottwald
+recruit_character = CZE_vojtyech_luzha
+recruit_character = CZE_josef_shnejdarek
+recruit_character = CZE_richard_tesarzhik
+recruit_character = CZE_sergej_vojcechovsky
+recruit_character = CZE_frantishek_havlik
+recruit_character = CZE_rudolf_viest
+recruit_character = CZE_alois_vicherek
+recruit_character = CZE_antonin_hasal
+recruit_character = CZE_jaroslav_fajfr
+recruit_character = CZE_jan_golian
+recruit_character = CZE_karel_janousek
+recruit_character = CZE_josef_frantisek
+recruit_character = CZE_ludvik_krejci
+recruit_character = CZE_karel_vaclav_petrik
+recruit_character = CZE_karel_kuttelwascher
+recruit_character = CZE_ludvik_svoboda
+recruit_character = CZE_frantisek_havel
+recruit_character = CZE_stefan_osusky
+recruit_character = CZE_ferdinand_catlos
+recruit_character = CZE_jozef_tiso
+recruit_character = CZE_vojtech_tuka
+recruit_character = CZE_konrad_henlein
+recruit_character = CZE_gustav_husak
+
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	cze_infantry_weapons_1 = 1
+	cze_infantry_weapons_2 = 1
+	cze_heavy_infantry_weapons_1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_special_forces = 1
+	cze_pack_artillery_1 = 1
+	cze_artillery_1 = 1
+	cze_heavy_artillery_1 = 1
+	cze_anti_tank_1 = 1
+	cze_heavy_anti_air_1 = 1
+	early_fighter = 1
+	early_bomber = 1
+	# = 1
+	fuel_silos = 1
+	basic_train = 1
+
+	cze_motorised_infantry = 1
+}
+
+set_grand_doctrine = integrated_strategy
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = decisive_strategy
+add_mastery = {
+	amount = 100
+	sub_doctrine = decisive_strategy
+}
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		cze_scout_car_1 = 1
+		cze_light_0 = 1
+		cze_light_1 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		cze_scout_armoured_car_1 = 1
+		cze_light_tank_chassis_2 = 1
+		cze_light_tank_chassis_3 = 1
+	}
+}
+
+#starting_train_buffer = 1
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 118 producer = CZE }
+
+set_country_flag = League_of_nations_member_flag
+
+set_research_slots = 4
+
+69 = {
+	add_dynamic_modifier = {
+		modifier = uranium_deposits
+	}
+}
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_25
+	league_of_nations
+	CZE_skoda_works
+	CZE_divided_nation
+	state_sponsored_economy
+}
+set_variable = { economic_fatigue = 25 }
+give_guarantee = YUG
+give_guarantee = ROM
+
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.5.19"
+	election_frequency = 60
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 65
+	neutrality = 20
+	fascism = 5
+	communism = 10
+}
+
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_inf_1
+			creator = "CZE"
+		}
+		requested_factories = 3
+		progress = 0.18
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_zbrojovka_brno_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_inf_1
+			creator = "CZE"
+		}
+		requested_factories = 5
+		progress = 0.18
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_zbrojovka_brno_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 5
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_ckd_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_p_art_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_art_1
+			creator = "CZE"
+		}
+		requested_factories = 3
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_art_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_at_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_aa_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = motorized_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 3
+		progress = 0.20
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_praga_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = tank_cze_light_chassis_3
+			creator = "CZE"
+		}
+		requested_factories = 2
+		progress = 0.20
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_skoda_armor_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = tank_cze_scout_car_chassis_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_tatra_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_ckd_organization
+	}
+}
+if = {
+	limit = {
+		NOT = {has_dlc = "No Step Back"}
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_inf_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.18
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_inf_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.18
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_art_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_art_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_at_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_hv_aa_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = motorized_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = tank_cze_light_chassis_3
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = cze_scout_car_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = train_equipment_1
+			creator = "CZE"
+		}
+		requested_factories = 1
+		progress = 0.48
+		efficiency = 100
+	}
+}
+### Air Production ###
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	add_equipment_production = {
+		equipment = {
+			type = fighter_equipment_0
+			creator = "ENG"
+		}
+		requested_factories = 2
+		progress = 0.20
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_avia_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = tac_bomber_equipment_0
+			creator = "ENG"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+		industrial_manufacturer = mio:CZE_letov_organization
+	}
+}

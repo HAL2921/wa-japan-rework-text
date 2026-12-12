@@ -1,0 +1,2614 @@
+technologies = {
+
+	cze_light_0 = { #Lt vz 34
+
+		allow_branch = {
+			NOT = { has_dlc = "No Step Back" }
+		}
+
+		enable_equipments = {
+			cze_interwar_equipment_1
+		}
+
+		path = {
+			leads_to_tech = cze_light_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = cze_medium_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1932
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 0 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_scout_car_1 = { #OA vz. 23
+
+		allow_branch = {
+			NOT = { has_dlc = "No Step Back" }
+		}
+
+		enable_equipments = {
+			cze_scout_car_equipment_1
+		}
+
+		research_cost = 2.5
+		start_year = 1934
+		folder = {
+			name = cze_armour_folder
+			position = { x = -7 y = 0 }
+		}
+
+		categories = {
+			cat_armored_cars
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	cze_motorised_infantry = {
+
+		enable_subunits = {
+			motorized
+			motorized_light
+			motorized_anti_tank_brigade
+			motorized_heavy_anti_tank_brigade
+			motorized_artillery_brigade
+			motorized_heavy_artillery_brigade
+			motorized_anti_air_brigade
+			motorized_heavy_anti_air_brigade
+		}
+
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_motorized
+		}
+
+		enable_equipments = {
+			motorized_equipment_1
+		}
+
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = motorized
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				load_oob = "unlock_motorized"
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+		}
+
+		path = {
+			leads_to_tech = cze_mechanized_infantry_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3
+		start_year = 1936
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -10 y = 0 }
+		}
+
+		categories = {
+			motorized_equipment
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	cze_mechanized_infantry_1 = { #HKL6p Haki
+
+		enable_equipments = {
+			cze_mechanized_equipment_1
+		}
+
+		path = {
+			leads_to_tech = cze_mechanized_equipment_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1945
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -10 y = 20 }
+		}
+
+		categories = {
+			cat_mechanized_equipment
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1947.1.1"
+			}
+		}
+	}
+
+	cze_light_1 = { #Lt vz 35
+
+		enable_equipments = {
+			cze_light_equipment_1
+		}
+
+		path = {
+			leads_to_tech = cze_light_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_2 = { #Lt vz 38
+
+		enable_equipments = {
+			cze_light_equipment_2
+		}
+
+		path = {
+			leads_to_tech = cze_light_3
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_light_td_2
+		}
+
+		research_cost = 2.5
+		start_year = 1938
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_td_2 = { #SID 32
+
+		enable_equipments = {
+			cze_light_td_equipment_2
+		}
+
+		research_cost = 1
+		start_year = 1938
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+		}
+
+		categories = {
+			armor
+		}
+	}
+
+	cze_light_3 = { #Lt vz 40
+
+		enable_equipments = {
+			cze_light_equipment_3
+		}
+
+		research_cost = 1.5
+		start_year = 1940
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 10 }
+		}
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1942.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_medium_1 = { #ST vz. 39
+
+		enable_equipments = {
+			cze_medium_equipment_1
+		}
+
+		path = {
+			leads_to_tech = cze_medium_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1939
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 8 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1941.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_2 = { #Škoda T-24
+
+		enable_equipments = {
+			cze_medium_equipment_2
+		}
+
+		path = {
+			leads_to_tech = cze_medium_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1941
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 12 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1943.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_3 = { #Škoda T-25
+
+		enable_equipments = {
+			cze_medium_equipment_3
+		}
+
+		path = {
+			leads_to_tech = cze_medium_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1942
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 14 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1944.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_4 = { #Škoda T-40
+
+		enable_equipments = {
+			cze_medium_equipment_4
+		}
+
+		path = {
+			leads_to_tech = cze_modern_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 18 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1944.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1946.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_modern_1 = { #Škoda T-50
+
+		enable_equipments = {
+			cze_modern_equipment_1
+		}
+		enable_subunits = {
+			modern_armor
+		}
+
+		path = {
+			leads_to_tech = cze_modern_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1946
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 22 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1947.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1948.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_modern_2 = { #Škoda T-51
+
+		enable_equipments = {
+			cze_modern_equipment_2
+		}
+
+		research_cost = 1.5
+		start_year = 1947
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 0 y = 24 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1947.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1949.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+ ########    ###    ##    ## ##    ##   ########  ########  ######  ####  ######   ##    ## ######## ########
+	##      ## ##   ###   ## ##   ##    ##     ## ##       ##    ##  ##  ##    ##  ###   ## ##       ##     ##
+	##     ##   ##  ####  ## ##  ##     ##     ## ##       ##        ##  ##        ####  ## ##       ##     ##
+	##    ##     ## ## ## ## #####      ##     ## ######    ######   ##  ##   #### ## ## ## ######   ########
+	##    ######### ##  #### ##  ##     ##     ## ##             ##  ##  ##    ##  ##  #### ##       ##   ##
+	##    ##     ## ##   ### ##   ##    ##     ## ##       ##    ##  ##  ##    ##  ##   ### ##       ##    ##
+	##    ##     ## ##    ## ##    ##   ########  ########  ######  ####  ######   ##    ## ######## ##     ##
+
+	cze_scout_armoured_car_1 = { #OA vz. 23
+
+		allow_branch = {
+			has_dlc = "No Step Back"
+		}
+
+		enable_equipments = {
+			tank_cze_scout_car_chassis_1
+		}
+		enable_equipment_modules = {
+		}
+
+		research_cost = 2.5
+		start_year = 1934
+		folder = {
+			name = cze_armour_folder
+			position = { x = -7 y = 0 }
+		}
+
+		categories = {
+			cat_armored_cars
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+#	cze_light_tank_chassis_1 = { #MU-4
+#
+#		allow_branch = {
+#			has_dlc = "No Step Back"
+#		}
+#
+#		enable_equipments = {
+#			tank_cze_light_chassis_1
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_mu6_turret_type_1
+#			cze_tank_small_main_armament_1
+#			tank_leaf_spring_suspension
+#			tank_bogie_suspension
+#			tank_unsprung_suspension
+#			smoke_launchers
+#			tank_crew_radios
+#			additional_machine_gun
+#		}
+#
+#		sub_technologies = {
+#			cze_light_tank_1_td
+#			cze_light_tank_1_spg
+#			cze_light_tank_1_aa
+#		}
+#
+#		research_cost = 2.5
+#		start_year = 1934
+#		folder = {
+#			name = cze_armour_folder
+#			position = { x = -1 y = 0 }
+#		}
+#
+#		ai_will_do = {
+#			factor = 4
+#
+#			modifier = {
+#				factor = 35
+#				date > "1936.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1937.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1938.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#			cat_light_armor
+#		}
+#	}
+#
+#	cze_light_tank_1_td = { #PÚV-6
+#
+#		enable_equipments = {
+#
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_mu6_turret_type_4
+#			cze_tank_small_td_armament_1
+#		}
+#		on_research_complete = {
+#			hidden_effect = {
+#				create_equipment_variant = {
+#					name = "PUV-6"
+#					type = light_tank_destroyer_chassistank_cze_light_chassis_1
+#					parent_version = 0
+#					modules = {
+#						main_armament_slot = cze_tank_small_td_armament_1
+#						turret_type_slot = tank_cze_mu6_turret_type_4
+#						engine_type_slot = tank_cze_tiny_engine_type_2
+#						suspension_type_slot = tank_leaf_spring_suspension
+#						special_type_slot_1 = empty
+#						special_type_slot_2 = empty
+#					}
+#					icon = "gfx/interface/technologies/cze_light_1.dds"
+#				}
+#			}
+#		}
+#
+#		research_cost = 1
+#		start_year = 1936
+#
+#		ai_will_do = {
+#			base = 0
+#
+#			modifier = {
+#				add = 80
+#				date > "1936.9.1"
+#			}
+#
+#			modifier = {
+#				add = 40
+#				date > "1937.1.1"
+#			}
+#
+#			modifier = {
+#				add = 160
+#				date > "1938.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#		}
+#	}
+#
+#	cze_light_tank_1_aa = { #MU-4 47mm Z-2 SPAA
+#
+#		enable_equipments = {
+#
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_mu6_turret_type_2
+#			cze_tank_semi_medium_spaa_armament_x1_1
+#		}
+#		on_research_complete = {
+#			hidden_effect = {
+#				create_equipment_variant = {
+#					name = "MU-4 47mm Z-2 SPAA"
+#					type = light_tank_aa_chassistank_cze_light_chassis_1
+#					parent_version = 0
+#					modules = {
+#						main_armament_slot = cze_tank_semi_medium_spaa_armament_x1_1
+#						turret_type_slot = tank_cze_mu6_turret_type_2
+#						engine_type_slot = tank_cze_tiny_engine_type_2
+#						suspension_type_slot = tank_leaf_spring_suspension
+#						special_type_slot_1 = empty
+#						special_type_slot_2 = empty
+#					}
+#					icon = "gfx/interface/technologies/cze_light_1.dds"
+#				}
+#			}
+#		}
+#
+#		research_cost = 1
+#		start_year = 1938
+#
+#		ai_will_do = {
+#			factor = 4
+#
+#			modifier = {
+#				factor = 35
+#				date > "1938.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1939.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1940.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#		}
+#	}
+#
+#	cze_light_tank_1_spg = { #MU-4/I 70mm
+#
+#		enable_equipments = {
+#
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_mu6_turret_type_3
+#			cze_tank_semi_medium_assault_armament_1
+#		}
+#		on_research_complete = {
+#			hidden_effect = {
+#				create_equipment_variant = {
+#					name = "MU-4/I 70mm"
+#					type = light_tank_assault_chassistank_cze_light_chassis_1
+#					parent_version = 0
+#					modules = {
+#						main_armament_slot = cze_tank_semi_medium_assault_armament_1
+#						turret_type_slot = tank_cze_mu6_turret_type_3
+#						engine_type_slot = tank_cze_tiny_engine_type_1
+#						suspension_type_slot = tank_leaf_spring_suspension
+#						special_type_slot_1 = empty
+#						special_type_slot_2 = empty
+#					}
+#					icon = "gfx/interface/technologies/cze_light_1.dds"
+#				}
+#			}
+#		}
+#
+#		research_cost = 1
+#		start_year = 1936
+#
+#		ai_will_do = {
+#			factor = 4
+#
+#			modifier = {
+#				factor = 35
+#				date > "1936.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1937.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1938.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#		}
+#	}
+
+	cze_light_tank_chassis_2 = { #Lt vz. 34
+
+		allow_branch = {
+			has_dlc = "No Step Back"
+		}
+
+		enable_equipments = {
+			tank_cze_light_chassis_2
+		}
+		enable_equipment_modules = {
+			cze_tank_small_main_armament_2
+			tank_cze_ltvz_34_turret_type_1
+			tank_leaf_spring_suspension
+			tank_bogie_suspension
+			tank_unsprung_suspension
+			smoke_launchers
+			tank_crew_radios
+			additional_machine_gun
+			rubber_tracks
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1934
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 0 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_chassis_3 = { #Lt vz. 35
+
+		enable_equipments = {
+			tank_cze_light_chassis_3
+		}
+		enable_equipment_modules = {
+			tank_cze_ltvz_35_turret_type_1
+			cze_tank_small_main_armament_2
+			tank_cze_small_engine_type_4
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_4
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = cze_medium_tank_chassis_1
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_light_tank_1_td
+		}
+
+		research_cost = 1.5
+		start_year = 1936
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_1_td = { #SID 32
+
+		enable_equipments = {
+			tank_cze_light_chassis_td_3
+		}
+		enable_equipment_modules = {
+			cze_tank_small_main_armament_2
+			tank_cze_ltvz_35_turret_type_2
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_td
+		}
+	}
+
+	cze_light_tank_chassis_4 = { #Lt vz. 38
+
+		enable_equipments = {
+			tank_cze_light_chassis_4
+		}
+		enable_equipment_modules = {
+			tank_cze_ltvz_38_turret_type_1
+			cze_tank_small_main_armament_3
+			tank_cze_small_engine_type_5
+			tank_cze_radio_module_1
+			tank_crew_radios
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_5
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_light_tank_2_spg
+			cze_light_tank_2_td
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_2_spg = { #SnH-LT-38 10.5cm
+
+		enable_equipments = {
+			tank_cze_light_chassis_spg_4
+		}
+		enable_equipment_modules = {
+			tank_cze_ltvz_38_turret_type_3
+			cze_tank_large_spg_armament_1
+		}
+
+		research_cost = 1
+		start_year = 1939
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1941.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_spg
+		}
+	}
+
+	cze_light_tank_2_td = { #T-1D
+
+		enable_equipments = {
+			tank_cze_light_chassis_td_4
+		}
+		enable_equipment_modules = {
+			tank_cze_ltvz_38_turret_type_2
+			cze_tank_semi_medium_main_armament_1
+		}
+
+		research_cost = 1
+		start_year = 1938
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1938.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_td
+		}
+	}
+
+	cze_light_tank_chassis_5 = { #Lt vz 40
+
+		enable_equipments = {
+			tank_cze_light_chassis_5
+		}
+		enable_equipment_modules = {
+			tank_cze_ltvz_35_turret_type_3
+			cze_tank_semi_medium_main_armament_1
+			tank_cze_radio_module_1
+			tank_crew_radios
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_8
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1940
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 10 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1942.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+#	cze_light_tank_chassis_6 = { #Skoda T-12
+#
+#		enable_equipments = {
+#
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_ltvz_40_turret_type_1
+#			tank_cze_radio_module_1
+#			tank_crew_radios
+#		}
+#		on_research_complete = {
+#			hidden_effect = {
+#				create_equipment_variant = {
+#					name = "T-12"
+#					type = tank_cze_light_chassis_3
+#					parent_version = 0
+#					modules = {
+#						main_armament_slot = cze_tank_semi_medium_main_armament_1
+#						turret_type_slot = tank_cze_ltvz_35_turret_type_3
+#						engine_type_slot = tank_cze_semi_medium_engine_type_1
+#						suspension_type_slot = tank_leaf_spring_suspension
+#						special_type_slot_1 = tank_cze_radio_module_1
+#						special_type_slot_2 = tank_crew_radios
+#						special_type_slot_3 = empty
+#						armor_type_slot = empty
+#					}
+#					#upgrades = {
+#						#tank_nsb_engine_upgrade = 4
+#						#tank_nsb_armor_upgrade = 4
+#					#}
+#					icon = "gfx/interface/technologies/cze_light_6.dds"
+#				}
+#			}
+#		}
+#
+#		path = {
+#			leads_to_tech = cze_light_tank_chassis_7
+#			research_cost_coeff = 1
+#		}
+#
+#		research_cost = 1.5
+#		start_year = 1940
+#
+#		folder = {
+#			name = cze_armour_folder
+#			position = { x = -4 y = 10 }
+#		}
+#
+#		ai_will_do = {
+#			factor = 4
+#
+#			modifier = {
+#				factor = 35
+#				date > "1940.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1941.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1942.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#			cat_light_armor
+#		}
+#	}
+
+#	cze_light_tank_chassis_7 = { #T-14M
+#
+#		enable_equipments = {
+#
+#		}
+#		enable_equipment_modules = {
+#			tank_cze_ltvz_35_turret_type_4
+#			cze_tank_semi_medium_main_armament_2
+#			tank_cze_small_engine_type_8
+#			assisted_turret_drive
+#		}
+#		on_research_complete = {
+#			hidden_effect = {
+#				create_equipment_variant = {
+#					name = "T-14M"
+#					type = tank_cze_light_chassis_3
+#					parent_version = 0
+#					modules = {
+#						main_armament_slot = cze_tank_semi_medium_main_armament_2
+#						turret_type_slot = tank_cze_ltvz_35_turret_type_4
+#						engine_type_slot = tank_cze_small_engine_type_8
+#						suspension_type_slot = tank_leaf_spring_suspension
+#						special_type_slot_1 = tank_cze_radio_module_1
+#						special_type_slot_2 = tank_crew_radios
+#						special_type_slot_3 = assisted_turret_drive
+#						special_type_slot_4 = empty
+#						armor_type_slot = tank_armor_plate_25
+#					}
+#					#upgrades = {
+#						#tank_nsb_engine_upgrade = 4
+#						#tank_nsb_armor_upgrade = 4
+#					#}
+#					icon = "gfx/interface/technologies/cze_light_7.dds"
+#				}
+#			}
+#		}
+#
+#		research_cost = 1.5
+#		start_year = 1941
+#
+#		folder = {
+#			name = cze_armour_folder
+#			position = { x = 7 y = 12 }
+#		}
+#
+#		ai_will_do = {
+#			factor = 4
+#
+#			modifier = {
+#				factor = 35
+#				date > "1941.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1942.1.1"
+#			}
+#
+#			modifier = {
+#				factor = 35
+#				date > "1943.1.1"
+#			}
+#		}
+#
+#		categories = {
+#			armor
+#			cat_light_armor
+#		}
+#	}
+
+	cze_light_tank_chassis_8 = { #T-15
+
+		enable_equipments = {
+			tank_cze_light_chassis_6
+		}
+		enable_equipment_modules = {
+			tank_cze_t15_turret_type_1
+			tank_cze_small_engine_type_6
+			assisted_turret_drive
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_9
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1941
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 12 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1943.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_chassis_9 = { #T-15A
+
+		enable_equipments = {
+			tank_cze_light_chassis_6_2
+		}
+		enable_equipment_modules = {
+			cze_tank_small_main_armament_4
+			auto_loader
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_10
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 16 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1944.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1945.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_chassis_10 = { #T-16
+
+		enable_equipments = {
+			tank_cze_light_chassis_7
+		}
+		enable_equipment_modules = {
+			cze_tank_semi_medium_main_armament_3
+			auto_loader
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_11
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_light_tank_3_td
+		}
+
+		research_cost = 1.5
+		start_year = 1945
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 20 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1947.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_3_td = { #ShPTK-T-16 A19
+
+		enable_equipments = {
+			tank_cze_light_chassis_td_7
+		}
+		enable_equipment_modules = {
+			tank_cze_t16_turret_type_3
+			cze_tank_medium_main_armament_3
+		}
+
+		research_cost = 1
+		start_year = 1945
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1947.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_td
+		}
+	}
+
+	cze_light_tank_chassis_11 = { #TNH 57/900
+
+		enable_equipments = {
+			tank_cze_light_chassis_8
+		}
+		enable_equipment_modules = {
+			tank_cze_tnh_57_900_turret_type_1
+			cze_tank_semi_medium_main_armament_4
+			auto_loader
+		}
+
+		path = {
+			leads_to_tech = cze_light_tank_chassis_12
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1948
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 26 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1949.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1950.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_chassis_12 = { #T-17
+
+		enable_equipments = {
+			tank_cze_light_chassis_9
+		}
+		enable_equipment_modules = {
+			tank_cze_tnh_57_900_turret_type_1
+			tank_cze_t17_turret_type_1
+			tank_cze_semi_large_engine_type_2
+			cze_tank_medium_main_armament_4
+		}
+
+		research_cost = 1.5
+		start_year = 1950
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = -4 y = 30 }
+		}
+
+		sub_technologies = {
+			cze_light_tank_4_td
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1950.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1951.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1952.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_armor
+		}
+	}
+
+	cze_light_tank_4_td = { #ShPTK-LP A19
+
+		enable_equipments = {
+			tank_cze_light_chassis_td_9
+		}
+		enable_equipment_modules = {
+			tank_cze_t17_turret_type_4
+		}
+
+		research_cost = 1
+		start_year = 1950
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1950.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1951.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1952.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_light_td
+		}
+	}
+
+	cze_medium_tank_chassis_1 = { #St vz. 39
+
+		enable_equipments = {
+			tank_cze_medium_chassis_1
+		}
+		enable_equipment_modules = {
+			cze_tank_semi_medium_main_armament_1
+			tank_cze_stvz_39_turret_type_1
+		}
+
+		path = {
+			leads_to_tech = cze_medium_tank_chassis_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1939
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 8 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1941.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_tank_chassis_2 = { #T-23M
+
+		enable_equipments = {
+			tank_cze_medium_chassis_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t23m_turret_type_1
+		}
+
+		path = {
+			leads_to_tech = cze_medium_tank_chassis_3
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_medium_tank_1_td
+			cze_medium_tank_1_spg
+		}
+
+		research_cost = 2.5
+		start_year = 1940
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 10 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1942.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_tank_1_spg = { #SnH T-23M 15cm
+
+		enable_equipments = {
+			tank_cze_medium_chassis_spg_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t23m_turret_type_3
+			cze_tank_massive_spg_armament_1
+		}
+
+		research_cost = 1
+		start_year = 1940
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1943.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_spg
+		}
+	}
+
+	cze_medium_tank_1_td = { #T-23M 75mm TD
+
+		enable_equipments = {
+			tank_cze_medium_chassis_td_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t23m_turret_type_2
+			cze_tank_medium_main_armament_2
+		}
+
+		research_cost = 1
+		start_year = 1941
+
+		ai_will_do = {
+			base = 0
+
+			modifier = {
+				add = 80
+				date > "1941.9.1"
+			}
+
+			modifier = {
+				add = 40
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				add = 160
+				date > "1943.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_td
+		}
+	}
+
+	cze_medium_tank_chassis_3 = { #T-24
+
+		enable_equipments = {
+			tank_cze_medium_chassis_3
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t24_turret_type_1
+			cze_tank_medium_main_armament_1
+			tank_cze_medium_engine_type_2
+		}
+
+		path = {
+			leads_to_tech = cze_medium_tank_chassis_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1941
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 12 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1943.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_tank_chassis_4 = { #T-25
+
+		enable_equipments = {
+			tank_cze_medium_chassis_3_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t25_turret_type_1
+			cze_tank_medium_main_armament_2
+			assisted_turret_drive
+			auto_loader
+			wet_ammo_storage
+			easy_maintenance
+		}
+
+		path = {
+			leads_to_tech = cze_heavy_tank_chassis_3
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = cze_medium_tank_chassis_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1942
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 14 }
+		}
+
+		sub_technologies = {
+			cze_medium_tank_2_spg
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1944.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_medium_tank_2_spg = { #SnH T-25 10.5cm
+
+		enable_equipments = {
+			tank_cze_medium_chassis_spg_3
+		}
+		enable_equipment_modules = {
+			tank_cze_snh_t25_turret_type_1
+			cze_tank_large_spg_armament_2
+			assisted_turret_drive
+			wet_ammo_storage
+			easy_maintenance
+		}
+
+		research_cost = 1
+		start_year = 1942
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1944.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_spg
+		}
+	}
+
+	cze_medium_tank_chassis_5 = { #T-40
+
+		enable_equipments = {
+			tank_cze_medium_chassis_4
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t40_turret_type_1
+			cze_tank_semi_large_main_armament_1
+			rangefinder
+			stabilizer
+			auto_loader
+		}
+
+		path = {
+			leads_to_tech = cze_modern_tank_chassis_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 18 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1944.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1946.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_medium_armor
+		}
+	}
+
+	cze_modern_tank_chassis_1 = { #T-50
+
+		enable_equipments = {
+			tank_cze_modern_chassis_1
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t50_turret_type_1
+			cze_tank_large_main_armament_1
+			tank_cze_large_engine_type_1
+			tank_cze_radio_module_3
+		}
+
+		path = {
+			leads_to_tech = cze_modern_tank_chassis_2
+			research_cost_coeff = 1
+		}
+
+		sub_technologies = {
+			cze_modern_tank_1_spg
+			cze_modern_tank_1_td
+		}
+
+		research_cost = 2.5
+		start_year = 1947
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 24 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1947.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1949.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_armor
+		}
+	}
+
+	cze_modern_tank_1_spg = { #ShH-TVP 15cm
+
+		enable_equipments = {
+			tank_cze_modern_chassis_spg_1
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t51_turret_type_2
+		}
+
+		research_cost = 1
+		start_year = 1948
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1949.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1950.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_spg
+		}
+	}
+
+	cze_modern_tank_1_td = { #ShPTK-TVP-T
+
+		enable_equipments = {
+			tank_cze_modern_chassis_td_1
+		}
+		enable_equipment_modules = {
+			tank_cze_shptk_tvpt_turret_type_1
+			cze_tank_large_main_armament_2
+		}
+
+		research_cost = 1
+		start_year = 1947
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1947.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1949.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_td
+		}
+	}
+
+	cze_modern_tank_chassis_2 = { #T-51
+
+		enable_equipments = {
+			tank_cze_modern_chassis_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t51_turret_type_1
+			cze_tank_large_main_armament_2
+			tank_cze_large_engine_type_2
+
+		}
+
+		path = {
+			leads_to_tech = cze_modern_tank_chassis_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1948
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 26 }
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1948.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1949.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1950.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_armor
+		}
+	}
+
+	cze_modern_tank_chassis_3 = { #T-51/54
+
+		enable_equipments = {
+			tank_cze_modern_chassis_2_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t51_54_turret_type_1
+			cze_tank_large_main_armament_2
+			tank_cze_large_engine_type_2
+
+		}
+
+		research_cost = 2.5
+		start_year = 1950
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 2 y = 30 }
+		}
+
+		sub_technologies = {
+			cze_modern_tank_2_spg
+			cze_modern_tank_2_td
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 40
+				date > "1950.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1951.1.1"
+			}
+
+			modifier = {
+				factor = 40
+				date > "1952.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_armor
+		}
+	}
+
+	cze_modern_tank_2_spg = { #ShH-TVP 30.5cm
+
+		enable_equipments = {
+			tank_cze_modern_chassis_spg_2
+		}
+		enable_equipment_modules = {
+			tank_cze_skoda_t51_54_turret_type_2
+			cze_tank_colossal_spg_armament_1
+		}
+
+		research_cost = 1
+		start_year = 1950
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1951.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1952.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1953.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_spg
+		}
+	}
+
+	cze_modern_tank_2_td = { #TVP-STT
+
+		enable_equipments = {
+
+		}
+		enable_equipment_modules = {
+			tank_cze_tvp_stt_turret_type_1
+			cze_tank_gigantic_main_armament_1
+		}
+
+		research_cost = 1
+		start_year = 1950
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 35
+				date > "1950.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1951.1.1"
+			}
+
+			modifier = {
+				factor = 35
+				date > "1952.1.1"
+			}
+		}
+
+		categories = {
+			armor
+			cat_modern_td
+		}
+	}
+
+	cze_heavy_tank_chassis_3 = { #T-45
+
+		enable_equipments = {
+			tank_cze_heavy_chassis_3
+        }
+        enable_equipment_modules = {
+			cze_tank_semi_large_main_armament_1
+			tank_cze_skoda_t45_turret_type_1
+			tank_cze_massive_engine_type_1
+        }
+
+		path = {
+			leads_to_tech = cze_heavy_tank_chassis_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 5 y = 16 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		categories = {
+			armor
+			cat_heavy_armor
+		}
+	}
+
+	cze_heavy_tank_chassis_4 = { #Tatra vz. 47
+
+		enable_equipments = {
+			tank_cze_heavy_chassis_4
+        }
+        enable_equipment_modules = {
+			cze_tank_large_main_armament_2
+			tank_cze_tatra_vz47_turret_type_1
+			rangefinder
+			stabilizer
+			auto_loader
+        }
+
+		path = {
+			leads_to_tech = cze_heavy_tank_chassis_5
+			research_cost_coeff = 1
+		}
+
+#		path = {
+#			leads_to_tech = cze_super_heavy_tank_chassis_1
+#			research_cost_coeff = 1
+#		}
+
+		research_cost = 1.5
+		start_year = 1947
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 5 y = 24 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		categories = {
+			armor
+			cat_heavy_armor
+		}
+	}
+
+	cze_heavy_tank_chassis_5 = { #TNH vz. 51
+
+		enable_equipments = {
+			tank_cze_heavy_chassis_5
+        }
+        enable_equipment_modules = {
+			cze_tank_massive_main_armament_1
+			tank_cze_tnh_vz51_turret_type_1
+			tank_cze_gigantic_engine_type_1
+        }
+
+		research_cost = 1.5
+		start_year = 1950
+
+		folder = {
+			name = cze_armour_folder
+			position = { x = 5 y = 30 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		categories = {
+			armor
+			cat_heavy_armor
+		}
+	}
+
+#	cze_super_heavy_tank_chassis_1 = { #Tatra T-32
+#
+#		enable_equipments = {
+#
+#        }
+#        enable_equipment_modules = {
+#			cze_tank_massive_main_armament_2
+#			tank_cze_tatra_T32_turret_type_1
+#			tank_cze_colossal_engine_type_1
+#        }
+#        on_research_complete = {
+#            hidden_effect = {
+#                create_equipment_variant = {
+#                    name = "Tatra T-32"
+#                    type = tank_cze_super_heavy_chassis_1
+#                    parent_version = 0
+#                    modules = {
+#                        main_armament_slot = cze_tank_massive_main_armament_2
+#                        turret_type_slot = tank_cze_tatra_T32_turret_type_1
+#                        engine_type_slot = tank_cze_colossal_engine_type_1
+#                        suspension_type_slot = tank_torsion_bar_suspension
+#                        special_type_slot_1 = tank_cze_radio_module_4
+#                        special_type_slot_2 = tank_crew_radios
+#						special_type_slot_3 = assisted_turret_drive
+#						special_type_slot_4 = auto_loader
+#						special_type_slot_5 = rangefinder
+#						special_type_slot_6 = empty
+#						armor_type_slot = empty
+#					}
+#
+#					#upgrades = {
+#					#	tank_nsb_engine_upgrade = 0
+#					#	tank_nsb_armor_upgrade = 0
+#					#}
+#					icon = "gfx/interface/technologies/cze_light_1.dds"
+#                }
+#            }
+#        }
+#
+#		research_cost = 1.5
+#		start_year = 1947
+#
+#		folder = {
+#			name = cze_armour_folder
+#			position = { x = 8 y = 24 }
+#		}
+#
+#		path = {
+#			leads_to_tech = cze_super_heavy_tank_chassis_2
+#			research_cost_coeff = 1
+#		}
+#
+#		ai_will_do = {
+#			factor = 0
+#		}
+#
+#		categories = {
+#			armor
+#			cat_heavy_armor
+#		}
+#	}
+#
+#	cze_super_heavy_tank_chassis_2 = { #Tatra T-34
+#
+#		enable_equipments = {
+#
+#        }
+#        enable_equipment_modules = {
+#			cze_tank_colossal_main_armament_1
+#			tank_cze_tatra_t34_turret_type_1
+#			tank_cze_colossal_engine_type_2
+#        }
+#        on_research_complete = {
+#            hidden_effect = {
+#                create_equipment_variant = {
+#                    name = "Tatra T-34"
+#                    type = tank_cze_super_heavy_chassis_2
+#                    parent_version = 0
+#                    modules = {
+#                        main_armament_slot = cze_tank_colossal_main_armament_1
+#                        turret_type_slot = tank_cze_tatra_t34_turret_type_1
+#                        engine_type_slot = tank_cze_colossal_engine_type_2
+#                        suspension_type_slot = tank_torsion_bar_suspension
+#                        special_type_slot_1 = tank_cze_radio_module_4
+#                        special_type_slot_2 = tank_crew_radios
+#						special_type_slot_3 = assisted_turret_drive
+#						special_type_slot_4 = auto_loader
+#						special_type_slot_5 = rangefinder
+#						special_type_slot_6 = wet_ammo_storage
+#						armor_type_slot = empty
+#					}
+#
+#					#upgrades = {
+#					#	tank_nsb_engine_upgrade = 0
+#					#	tank_nsb_armor_upgrade = 0
+#					#}
+#					icon = "gfx/interface/technologies/cze_light_1.dds"
+#                }
+#            }
+#        }
+#
+#		research_cost = 1.5
+#		start_year = 1950
+#
+#		folder = {
+#			name = cze_armour_folder
+#			position = { x = 8 y = 30 }
+#		}
+#
+#		ai_will_do = {
+#			factor = 0
+#		}
+#
+#		categories = {
+#			armor
+#			cat_heavy_armor
+#		}
+#	}
+}

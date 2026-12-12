@@ -1,0 +1,4283 @@
+### AI ###
+#BUL_is_historical_ai
+#BUL_is_communist_stalinist_ai
+#BUL_is_communist_balkan_ai
+#BUL_is_democratic_socialist_ai
+#BUL_is_democratic_liberal_ai
+#BUL_is_fascist_axis_ai
+#BUL_is_monarchist_ferdinand_ai
+
+ideas = {
+
+	national_character = {
+
+		BUL_depawed_lion = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+				industrial_capacity_factory = -0.25
+				industrial_capacity_dockyard = -0.25
+				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.1
+				war_support_weekly = 0.001
+			}
+		}
+
+		BUL_bulgarian_irredentism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				justify_war_goal_time = -0.25
+				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.1
+				war_support_weekly = 0.003
+			}
+		}
+	}
+
+	joint_chief_of_staff = {
+
+		BUL_great_war_leadership_1 = {
+			name = BUL_great_war_leadership
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_planning = 0.05
+				max_dig_in_factor = 0.05
+                experience_gain_artillery_combat_factor = 0.05
+				army_attack_factor = -0.15
+				army_speed_factor = -0.3
+				experience_gain_factor = -0.15
+				land_doctrine_cost_factor = 0.3
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n15
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.15
+					tier_1_artillery_track_mastery_gain_factor = -0.15
+					tier_2_artillery_track_mastery_gain_factor = -0.15
+					tier_3_artillery_track_mastery_gain_factor = -0.15
+					tier_0_armour_track_mastery_gain_factor = -0.15
+					tier_1_armour_track_mastery_gain_factor = -0.15
+					tier_2_armour_track_mastery_gain_factor = -0.15
+					tier_3_armour_track_mastery_gain_factor = -0.15
+					tier_0_infantry_track_mastery_gain_factor = -0.15
+					tier_1_infantry_track_mastery_gain_factor = -0.15
+					tier_2_infantry_track_mastery_gain_factor = -0.15
+					tier_3_infantry_track_mastery_gain_factor = -0.15
+					#tier_0_operations_track_mastery_gain_factor = -0.15
+					tier_1_operations_track_mastery_gain_factor = -0.15
+					tier_2_operations_track_mastery_gain_factor = -0.15
+					tier_3_operations_track_mastery_gain_factor = -0.15
+				}
+				naval_doctrine_cost_factor = 0.3
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_n15
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.15
+					tier_1_capital_ship_track_mastery_gain_factor = -0.15
+					tier_2_capital_ship_track_mastery_gain_factor = -0.15
+					tier_3_capital_ship_track_mastery_gain_factor = -0.15
+					tier_0_carrier_track_mastery_gain_factor = -0.15
+					tier_1_carrier_track_mastery_gain_factor = -0.15
+					tier_2_carrier_track_mastery_gain_factor = -0.15
+					tier_3_carrier_track_mastery_gain_factor = -0.15
+					tier_0_screen_track_mastery_gain_factor = -0.15
+					tier_1_screen_track_mastery_gain_factor = -0.15
+					tier_2_screen_track_mastery_gain_factor = -0.15
+					tier_3_screen_track_mastery_gain_factor = -0.15
+					tier_0_submarine_track_mastery_gain_factor = -0.15
+					tier_1_submarine_track_mastery_gain_factor = -0.15
+					tier_2_submarine_track_mastery_gain_factor = -0.15
+					tier_3_submarine_track_mastery_gain_factor = -0.15
+				}
+				air_doctrine_cost_factor = 0.6
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n30
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.3
+					tier_1_fighter_track_mastery_gain_factor = -0.3
+					tier_2_fighter_track_mastery_gain_factor = -0.3
+					tier_3_fighter_track_mastery_gain_factor = -0.3
+					tier_0_strike_track_mastery_gain_factor = -0.3
+					tier_1_strike_track_mastery_gain_factor = -0.3
+					tier_2_strike_track_mastery_gain_factor = -0.3
+					tier_3_strike_track_mastery_gain_factor = -0.3
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.3
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.3
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.3
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.3
+					tier_0_bomber_track_mastery_gain_factor = -0.3
+					tier_1_bomber_track_mastery_gain_factor = -0.3
+					tier_2_bomber_track_mastery_gain_factor = -0.3
+					tier_3_bomber_track_mastery_gain_factor = -0.3
+				}
+			}
+		}
+
+		BUL_great_war_leadership_2 = {
+			name = BUL_great_war_leadership
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_planning = 0.05
+				max_dig_in_factor = 0.05
+                experience_gain_artillery_combat_factor = 0.05
+				army_attack_factor = -0.1
+				army_speed_factor = -0.2
+				experience_gain_factor = -0.1
+				land_doctrine_cost_factor = 0.2
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.1
+					tier_1_artillery_track_mastery_gain_factor = -0.1
+					tier_2_artillery_track_mastery_gain_factor = -0.1
+					tier_3_artillery_track_mastery_gain_factor = -0.1
+					tier_0_armour_track_mastery_gain_factor = -0.1
+					tier_1_armour_track_mastery_gain_factor = -0.1
+					tier_2_armour_track_mastery_gain_factor = -0.1
+					tier_3_armour_track_mastery_gain_factor = -0.1
+					tier_0_infantry_track_mastery_gain_factor = -0.1
+					tier_1_infantry_track_mastery_gain_factor = -0.1
+					tier_2_infantry_track_mastery_gain_factor = -0.1
+					tier_3_infantry_track_mastery_gain_factor = -0.1
+					#tier_0_operations_track_mastery_gain_factor = -0.1
+					tier_1_operations_track_mastery_gain_factor = -0.1
+					tier_2_operations_track_mastery_gain_factor = -0.1
+					tier_3_operations_track_mastery_gain_factor = -0.1
+				}
+				naval_doctrine_cost_factor = 0.2
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.1
+					tier_1_capital_ship_track_mastery_gain_factor = -0.1
+					tier_2_capital_ship_track_mastery_gain_factor = -0.1
+					tier_3_capital_ship_track_mastery_gain_factor = -0.1
+					tier_0_carrier_track_mastery_gain_factor = -0.1
+					tier_1_carrier_track_mastery_gain_factor = -0.1
+					tier_2_carrier_track_mastery_gain_factor = -0.1
+					tier_3_carrier_track_mastery_gain_factor = -0.1
+					tier_0_screen_track_mastery_gain_factor = -0.1
+					tier_1_screen_track_mastery_gain_factor = -0.1
+					tier_2_screen_track_mastery_gain_factor = -0.1
+					tier_3_screen_track_mastery_gain_factor = -0.1
+					tier_0_submarine_track_mastery_gain_factor = -0.1
+					tier_1_submarine_track_mastery_gain_factor = -0.1
+					tier_2_submarine_track_mastery_gain_factor = -0.1
+					tier_3_submarine_track_mastery_gain_factor = -0.1
+				}
+				air_doctrine_cost_factor = 0.4
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n20
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.2
+					tier_1_fighter_track_mastery_gain_factor = -0.2
+					tier_2_fighter_track_mastery_gain_factor = -0.2
+					tier_3_fighter_track_mastery_gain_factor = -0.2
+					tier_0_strike_track_mastery_gain_factor = -0.2
+					tier_1_strike_track_mastery_gain_factor = -0.2
+					tier_2_strike_track_mastery_gain_factor = -0.2
+					tier_3_strike_track_mastery_gain_factor = -0.2
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.2
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.2
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.2
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.2
+					tier_0_bomber_track_mastery_gain_factor = -0.2
+					tier_1_bomber_track_mastery_gain_factor = -0.2
+					tier_2_bomber_track_mastery_gain_factor = -0.2
+					tier_3_bomber_track_mastery_gain_factor = -0.2
+				}
+			}
+		}
+
+		BUL_great_war_leadership_3 = {
+			name = BUL_great_war_leadership
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_planning = 0.05
+				max_dig_in_factor = 0.05
+                experience_gain_artillery_combat_factor = 0.05
+				army_attack_factor = -0.05
+				army_speed_factor = -0.1
+				experience_gain_factor = -0.05
+				land_doctrine_cost_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.05
+					tier_1_artillery_track_mastery_gain_factor = -0.05
+					tier_2_artillery_track_mastery_gain_factor = -0.05
+					tier_3_artillery_track_mastery_gain_factor = -0.05
+					tier_0_armour_track_mastery_gain_factor = -0.05
+					tier_1_armour_track_mastery_gain_factor = -0.05
+					tier_2_armour_track_mastery_gain_factor = -0.05
+					tier_3_armour_track_mastery_gain_factor = -0.05
+					tier_0_infantry_track_mastery_gain_factor = -0.05
+					tier_1_infantry_track_mastery_gain_factor = -0.05
+					tier_2_infantry_track_mastery_gain_factor = -0.05
+					tier_3_infantry_track_mastery_gain_factor = -0.05
+					#tier_0_operations_track_mastery_gain_factor = -0.05
+					tier_1_operations_track_mastery_gain_factor = -0.05
+					tier_2_operations_track_mastery_gain_factor = -0.05
+					tier_3_operations_track_mastery_gain_factor = -0.05
+				}
+				naval_doctrine_cost_factor = 0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_n5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = -0.05
+					tier_1_capital_ship_track_mastery_gain_factor = -0.05
+					tier_2_capital_ship_track_mastery_gain_factor = -0.05
+					tier_3_capital_ship_track_mastery_gain_factor = -0.05
+					tier_0_carrier_track_mastery_gain_factor = -0.05
+					tier_1_carrier_track_mastery_gain_factor = -0.05
+					tier_2_carrier_track_mastery_gain_factor = -0.05
+					tier_3_carrier_track_mastery_gain_factor = -0.05
+					tier_0_screen_track_mastery_gain_factor = -0.05
+					tier_1_screen_track_mastery_gain_factor = -0.05
+					tier_2_screen_track_mastery_gain_factor = -0.05
+					tier_3_screen_track_mastery_gain_factor = -0.05
+					tier_0_submarine_track_mastery_gain_factor = -0.05
+					tier_1_submarine_track_mastery_gain_factor = -0.05
+					tier_2_submarine_track_mastery_gain_factor = -0.05
+					tier_3_submarine_track_mastery_gain_factor = -0.05
+				}
+				air_doctrine_cost_factor = 0.2
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_n10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = -0.1
+					tier_1_fighter_track_mastery_gain_factor = -0.1
+					tier_2_fighter_track_mastery_gain_factor = -0.1
+					tier_3_fighter_track_mastery_gain_factor = -0.1
+					tier_0_strike_track_mastery_gain_factor = -0.1
+					tier_1_strike_track_mastery_gain_factor = -0.1
+					tier_2_strike_track_mastery_gain_factor = -0.1
+					tier_3_strike_track_mastery_gain_factor = -0.1
+					tier_0_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_1_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_2_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_3_naval_aviation_track_mastery_gain_factor = -0.1
+					tier_0_bomber_track_mastery_gain_factor = -0.1
+					tier_1_bomber_track_mastery_gain_factor = -0.1
+					tier_2_bomber_track_mastery_gain_factor = -0.1
+					tier_3_bomber_track_mastery_gain_factor = -0.1
+				}
+			}
+		}
+
+		BUL_great_war_leadership_4 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.05
+				command_power_gain = 0.1
+				max_planning = 0.05
+				max_dig_in_factor = 0.05
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+
+	country = { #DLC
+
+		BUL_komsomol_activists = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_war_with = SOV
+					SOV = { has_capitulated = yes }
+					NOT = { country_exists = SOV }
+					has_global_flag = GER_SOV_ceasefire
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						has_war_with = SOV
+					}
+					add_stability = -0.3
+					hidden_effect = {
+						if = {
+							limit = {
+								NOT = { has_country_flag = BUL_fatherland_front_formed_flag }
+								NOT = { has_completed_focus = BUL_the_fatherland_front }
+								is_subject = no
+							}
+							BUL_communists_try_to_form_ff_effect = yes
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_zveno_attitude > -5 }
+							}
+							set_variable = { BUL_zveno_attitude = -4 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_socialist_attitude > -5 }
+							}
+							set_variable = { BUL_socialist_attitude = -4 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_socialist_industrial_capacity_factory_and_dockyard > 0 }
+							}
+							set_variable = { BUL_socialist_industrial_capacity_factory_and_dockyard = 0 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_socialist_stability > 0 }
+							}
+							set_variable = { BUL_socialist_stability = 0 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_agrarian_attitude > -5 }
+							}
+							set_variable = { BUL_agrarian_attitude = -4 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_agrarian_consumer_goods_factor < 0 }
+							}
+							set_variable = { BUL_agrarian_consumer_goods_factor = 0 }
+						}
+						if = {
+							limit = {
+								check_variable = { BUL_agrarian_stability > 0 }
+							}
+							set_variable = { BUL_agrarian_stability = 0 }
+						}
+					}
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = BUL_komsomol_activists_tt
+				communism_drift = 0.03
+			}
+		}
+
+		BUL_treaty_of_neuilly_sur_seine = {
+			picture = HUN_treaty_of_trianon
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			cancel = {
+				has_country_flag = BUL_uk_demands_nap_with_balkan_nation_flag
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						has_country_flag = BUL_uk_demands_nap_with_balkan_nation_flag
+						NOT = { has_country_flag = BUL_refused_arms_restrictions_flag }
+						NOT = { has_country_flag = BUL_uk_gives_in_to_pressure_flag }
+					}
+					country_event = bftb_bulgaria_rearmament.4
+					ENG = { country_event = bftb_bulgaria_rearmament.5 }
+				}
+				if = {
+					limit = { has_country_flag = BUL_refused_arms_restrictions_flag }
+					clr_country_flag = BUL_refused_arms_restrictions_flag
+				}
+				if = {
+					limit = { has_country_flag = BUL_uk_gives_in_to_pressure_flag }
+					clr_country_flag = BUL_uk_gives_in_to_pressure_flag
+				}
+				if = {
+					limit = { has_country_flag = BUL_uk_demands_nap_with_balkan_nation_flag }
+					clr_country_flag = BUL_uk_demands_nap_with_balkan_nation_flag
+				}
+				country_lock_all_division_template = no
+				set_rule = {
+					can_not_declare_war = no
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = BUL_army_restrictions_mobilization_law_tt
+			}
+		}
+
+		BUL_treaty_of_salonkia = {
+			picture = HUN_treaty_of_trianon
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_war = yes
+					ROM = { has_capitulated = yes }
+					YUG = { has_capitulated = yes }
+					GRE = { has_capitulated = yes }
+					TUR = { has_capitulated = yes }
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = BUL_treaty_of_salonkia_tt
+			}
+		}
+
+		BUL_second_national_catastrophe = {
+			picture = bul_second_national_catastrophe
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			cancel = {
+				BUL_has_restored_greater_bulgaria = yes
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.1
+				custom_modifier_tooltip = BUL_second_national_catastrophe_wa_tt
+			}
+		}
+
+		BUL_second_national_catastrophe_02 = {
+			name = BUL_second_national_catastrophe
+			picture = bul_second_national_catastrophe
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			cancel = {
+				BUL_has_restored_greater_bulgaria = yes
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.1
+				custom_modifier_tooltip = BUL_second_national_catastrophe_wa_tt
+			}
+		}
+
+		BUL_imro_01 = { #Initial negative NS
+			picture = bul_imro
+			name = BUL_imro_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+				political_power_gain = -0.3
+				opinion_gain_monthly_factor = -0.15
+			}
+		}
+
+		BUL_imro_02 = { #Condemn 1
+			picture = bul_imro
+			name = BUL_imro_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+			}
+		}
+
+		BUL_imro_03 = { #Support 1
+			picture = bul_imro
+			name = BUL_imro_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.1
+				opinion_gain_monthly_factor = -0.2
+			}
+		}
+
+		BUL_imro_04 = { #Support 2
+			picture = bul_imro
+			name = BUL_imro_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.02
+				political_power_gain = -0.05
+				opinion_gain_monthly_factor = -0.25
+				war_support_factor = 0.1
+				army_core_defence_factor = 0.04
+				army_core_attack_factor = 0.04
+			}
+		}
+
+		BUL_imro_05 = { #Support 3
+			picture = bul_imro
+			name = BUL_imro_04
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.02
+				political_power_gain = -0.05
+				opinion_gain_monthly_factor = -0.25
+				trade_opinion_factor = -0.15
+				war_support_factor = 0.15
+				army_core_defence_factor = 0.08
+				army_core_attack_factor = 0.08
+			}
+		}
+
+		BUL_tsarist_reforms = {
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				command_power_gain = -0.1
+				neutrality_drift = 0.01
+			}
+		}
+
+		BUL_legacy_of_kaliakra = {
+
+			allowed = {
+				original_tag = BUL
+		    }
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_reveal_chance_factor = -0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+				experience_gain_navy = -0.15
+
+			}
+			equipment_bonus = {
+				destroyer = {
+					build_cost_ic = 0.05 instant = yes
+				}
+				frigate = {
+					naval_speed = 0.1 instant = yes
+				}
+				submarine = {
+					build_cost_ic = 0.1 instant = yes
+				}
+
+			}
+
+		}
+
+		BUL_legacy_of_kaliakra_ic_malus = {
+
+			name = BUL_legacy_of_kaliakra
+
+			allowed = {
+				original_tag = BUL
+		    }
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_reveal_chance_factor = -0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+				experience_gain_navy = -0.15
+
+			}
+			equipment_bonus = {
+				frigate = {
+					naval_speed = 0.1 instant = yes
+				}
+			}
+		}
+
+		BUL_legacy_of_kaliakra_xp = {
+
+			name = BUL_legacy_of_kaliakra
+
+			allowed = {
+				original_tag = BUL
+		    }
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_reveal_chance_factor = -0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+				mines_planting_by_fleets_factor = 0.05
+			}
+			equipment_bonus = {
+				destroyer = {
+					build_cost_ic = 0.05 instant = yes
+				}
+				frigate = {
+					naval_speed = 0.1 instant = yes
+				}
+				submarine = {
+					build_cost_ic = 0.1 instant = yes
+				}
+
+			}
+
+		}
+
+		BUL_legacy_of_kaliakra_final = {
+
+			name = BUL_legacy_of_kaliakra
+
+			allowed = {
+				original_tag = BUL
+		    }
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_torpedo_reveal_chance_factor = -0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+				mines_planting_by_fleets_factor = 0.05
+			}
+			equipment_bonus = {
+				frigate = {
+					naval_speed = 0.1 instant = yes
+				}
+
+			}
+
+		}
+
+		BUL_tsar_boris_positive_01 = {
+			picture = bul_tsar_boris_positive
+
+			allowed = {
+				original_tag = BUL
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+			}
+
+			allowed_civil_war = {
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				neutrality_drift = 0.05
+			}
+		}
+
+		BUL_tsar_boris_positive_02 = {
+			picture = bul_tsar_boris_positive
+			name = BUL_tsar_boris_positive_01
+
+			allowed = {
+				original_tag = BUL
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+			}
+
+			allowed_civil_war = {
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.25
+			}
+		}
+
+		BUL_tsar_boris_positive_03 = {
+			picture = bul_tsar_boris_positive
+			name = BUL_tsar_boris_positive_01
+
+			allowed = {
+				original_tag = BUL
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+			}
+
+			allowed_civil_war = {
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.4
+				drift_defence_factor = 0.15
+			}
+		}
+
+		BUL_tsar_boris_negative_01 = {
+			picture = bul_tsar_boris_negative
+
+			allowed = {
+				original_tag = BUL
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+			}
+
+			allowed_civil_war = {
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+				BUL_has_abolished_monarchy = no
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.2
+			}
+		}
+
+		BUL_tsar_boris_negative_02 = {
+			name = BUL_tsar_boris_positive_01
+			picture = bul_tsar_boris_positive
+
+			allowed = {
+				original_tag = BUL
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+			}
+
+			allowed_civil_war = {
+				has_country_leader = {
+					character = BUL_boris_iii
+				}
+				has_completed_focus = BUL_seek_cooperation_with_the_tsar
+				NOT = {
+					any_other_country = {
+						tag = BUL
+						has_country_leader = {
+							character = BUL_boris_iii
+						}
+					}
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.15
+				join_faction_tension = -0.2
+			}
+		}
+
+		BUL_zveno_ns = {
+			picture = bul_zveno
+
+			allowed = {
+				original_tag = BUL
+				NOT = { has_country_flag = BUL_zveno_coup_flag }
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				NOT = { has_country_flag = BUL_zveno_coup_flag }
+				NOT = { has_cosmetic_tag = BUL_zveno_bulgaria }
+			}
+			removal_cost = -1
+
+			cancel = {
+				has_country_flag = BUL_zveno_coup_flag
+				has_country_flag = BUL_zveno_destroyed_flag
+			}
+
+			modifier = {
+				army_leader_cost_factor = 0.25
+				training_time_factor = 0.15
+				experience_gain_army_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+			}
+		}
+
+		BUL_fatherland_front_positive = {
+			picture = bul_fatherland_front_positive
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.003
+				communism_drift = 0.3
+				drift_defence_factor = 0.15
+			}
+		}
+
+		BUL_fatherland_front_negative = {
+			picture = bul_fatherland_front_negative
+			name = BUL_fatherland_front_positive
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_ff_destroyed_flag
+					has_country_flag = BUL_ff_civil_war_flag
+				}
+			}
+
+			modifier = {
+				stability_factor = -0.2
+				communism_drift = 0.2
+			}
+		}
+
+		BUL_fatherland_front_negative_02 = {
+			picture = bul_fatherland_front_negative
+			name = BUL_fatherland_front_positive
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_ff_destroyed_flag
+					has_country_flag = BUL_ff_civil_war_flag
+				}
+			}
+
+			modifier = {
+				stability_factor = -0.15
+				communism_drift = 0.15
+			}
+		}
+
+		BUL_fatherland_front_negative_03 = {
+			picture = bul_fatherland_front_negative
+			name = BUL_fatherland_front_positive
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_ff_destroyed_flag
+					has_country_flag = BUL_ff_civil_war_flag
+				}
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				communism_drift = 0.1
+			}
+		}
+
+		BUL_paramilitary_organizations = {
+			picture = ast_volunteer_defence_corps
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+			removal_cost = -1
+
+			modifier = {
+				weekly_manpower = 500
+			}
+		}
+
+		BUL_brannik = {
+			picture = MEX_politicised_army
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_completed_focus = BUL_encourage_fascist_youth_groups
+					has_government = fascism
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.005
+				fascism_drift = 0.02
+				war_support_weekly = 0.001
+			}
+		}
+
+		BUL_liberal_trade_policies = {
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+					has_government = fascism
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				trade_laws_cost_factor = -0.50
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		BUL_bulgarian_patriarchate_restored = {
+			picture = YUG_orthodox_church_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.15
+			}
+		}
+
+		BUL_national_industry_01 = {
+			picture = bul_national_industry
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		BUL_national_industry_02 = {
+			picture = bul_national_industry
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.01
+				production_factory_max_efficiency_factor = 0.02
+				consumer_goods_expected_value = 0.04
+			}
+		}
+
+		BUL_national_industry_03 = {
+			picture = bul_national_industry
+			name = BUL_national_industry_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.02
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_expected_value = 0.08
+			}
+		}
+
+		BUL_national_industry_04 = {
+			picture = bul_national_industry
+			name = BUL_national_industry_02
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_factory_max_efficiency_factor = 0.1
+				global_building_slots_factor = 0.2
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		BUL_tobacco_exports = {
+			picture = bul_tobacco_exports
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		BUL_the_chamber_of_commerece = {
+			picture = bul_tobacco_exports
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		BUL_nationalized_industry = {
+			picture = bul_nationalized_industry
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+
+		BUL_aircraft_repair_facilities = {
+			picture = generic_bomber_production_diverted
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				air_accidents_factor = -0.25
+			}
+		}
+
+		BUL_international_pilot_training_program = {
+			picture = generic_air_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_air = 0.05
+				experience_gain_air_factor = 0.5
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+				air_training_xp_gain_factor = 0.1
+			}
+		}
+
+		BUL_bulgarian_army_01 = {
+			picture = generic_reserve_divisions
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.05
+			}
+		}
+
+		BUL_bulgarian_army_02 = {
+			picture = generic_reserve_divisions
+			name = BUL_bulgarian_army_01
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_navy_factor = 0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.1
+					tier_1_capital_ship_track_mastery_gain_factor = 0.1
+					tier_2_capital_ship_track_mastery_gain_factor = 0.1
+					tier_3_capital_ship_track_mastery_gain_factor = 0.1
+					tier_0_carrier_track_mastery_gain_factor = 0.1
+					tier_1_carrier_track_mastery_gain_factor = 0.1
+					tier_2_carrier_track_mastery_gain_factor = 0.1
+					tier_3_carrier_track_mastery_gain_factor = 0.1
+					tier_0_screen_track_mastery_gain_factor = 0.1
+					tier_1_screen_track_mastery_gain_factor = 0.1
+					tier_2_screen_track_mastery_gain_factor = 0.1
+					tier_3_screen_track_mastery_gain_factor = 0.1
+					tier_0_submarine_track_mastery_gain_factor = 0.1
+					tier_1_submarine_track_mastery_gain_factor = 0.1
+					tier_2_submarine_track_mastery_gain_factor = 0.1
+					tier_3_submarine_track_mastery_gain_factor = 0.1
+				}
+				experience_gain_army_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+				army_leader_cost_factor = -0.25
+			}
+		}
+
+		BUL_bulgarian_army_03 = {
+			picture = generic_reserve_divisions
+			name = BUL_bulgarian_army_01
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.05
+				experience_gain_navy_factor = 0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.1
+					tier_1_capital_ship_track_mastery_gain_factor = 0.1
+					tier_2_capital_ship_track_mastery_gain_factor = 0.1
+					tier_3_capital_ship_track_mastery_gain_factor = 0.1
+					tier_0_carrier_track_mastery_gain_factor = 0.1
+					tier_1_carrier_track_mastery_gain_factor = 0.1
+					tier_2_carrier_track_mastery_gain_factor = 0.1
+					tier_3_carrier_track_mastery_gain_factor = 0.1
+					tier_0_screen_track_mastery_gain_factor = 0.1
+					tier_1_screen_track_mastery_gain_factor = 0.1
+					tier_2_screen_track_mastery_gain_factor = 0.1
+					tier_3_screen_track_mastery_gain_factor = 0.1
+					tier_0_submarine_track_mastery_gain_factor = 0.1
+					tier_1_submarine_track_mastery_gain_factor = 0.1
+					tier_2_submarine_track_mastery_gain_factor = 0.1
+					tier_3_submarine_track_mastery_gain_factor = 0.1
+				}
+				experience_gain_army_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+				army_leader_cost_factor = -0.25
+			}
+		}
+
+		BUL_prussia_of_the_balkans_01 = {
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.1
+					tier_1_capital_ship_track_mastery_gain_factor = 0.1
+					tier_2_capital_ship_track_mastery_gain_factor = 0.1
+					tier_3_capital_ship_track_mastery_gain_factor = 0.1
+					tier_0_carrier_track_mastery_gain_factor = 0.1
+					tier_1_carrier_track_mastery_gain_factor = 0.1
+					tier_2_carrier_track_mastery_gain_factor = 0.1
+					tier_3_carrier_track_mastery_gain_factor = 0.1
+					tier_0_screen_track_mastery_gain_factor = 0.1
+					tier_1_screen_track_mastery_gain_factor = 0.1
+					tier_2_screen_track_mastery_gain_factor = 0.1
+					tier_3_screen_track_mastery_gain_factor = 0.1
+					tier_0_submarine_track_mastery_gain_factor = 0.1
+					tier_1_submarine_track_mastery_gain_factor = 0.1
+					tier_2_submarine_track_mastery_gain_factor = 0.1
+					tier_3_submarine_track_mastery_gain_factor = 0.1
+				}
+				experience_gain_army_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+				army_leader_cost_factor = -0.25
+				navy_leader_cost_factor = -0.25
+				army_leader_start_level = 2
+				navy_leader_start_level	= 2
+				army_morale_factor = 0.1
+				max_command_power = 25
+			}
+		}
+
+		BUL_prussia_of_the_balkans_02 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.1
+					tier_1_capital_ship_track_mastery_gain_factor = 0.1
+					tier_2_capital_ship_track_mastery_gain_factor = 0.1
+					tier_3_capital_ship_track_mastery_gain_factor = 0.1
+					tier_0_carrier_track_mastery_gain_factor = 0.1
+					tier_1_carrier_track_mastery_gain_factor = 0.1
+					tier_2_carrier_track_mastery_gain_factor = 0.1
+					tier_3_carrier_track_mastery_gain_factor = 0.1
+					tier_0_screen_track_mastery_gain_factor = 0.1
+					tier_1_screen_track_mastery_gain_factor = 0.1
+					tier_2_screen_track_mastery_gain_factor = 0.1
+					tier_3_screen_track_mastery_gain_factor = 0.1
+					tier_0_submarine_track_mastery_gain_factor = 0.1
+					tier_1_submarine_track_mastery_gain_factor = 0.1
+					tier_2_submarine_track_mastery_gain_factor = 0.1
+					tier_3_submarine_track_mastery_gain_factor = 0.1
+				}
+				experience_gain_army_factor = 0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+				army_leader_cost_factor = -0.25
+				navy_leader_cost_factor = -0.25
+				army_leader_start_level = 2
+				navy_leader_start_level	= 2
+				army_morale_factor = 0.1
+				max_command_power = 50
+				army_org_factor = 0.05
+			}
+		}
+
+		BUL_prussia_of_the_balkans_03 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.15
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p15
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.15
+					tier_1_capital_ship_track_mastery_gain_factor = 0.15
+					tier_2_capital_ship_track_mastery_gain_factor = 0.15
+					tier_3_capital_ship_track_mastery_gain_factor = 0.15
+					tier_0_carrier_track_mastery_gain_factor = 0.15
+					tier_1_carrier_track_mastery_gain_factor = 0.15
+					tier_2_carrier_track_mastery_gain_factor = 0.15
+					tier_3_carrier_track_mastery_gain_factor = 0.15
+					tier_0_screen_track_mastery_gain_factor = 0.15
+					tier_1_screen_track_mastery_gain_factor = 0.15
+					tier_2_screen_track_mastery_gain_factor = 0.15
+					tier_3_screen_track_mastery_gain_factor = 0.15
+					tier_0_submarine_track_mastery_gain_factor = 0.15
+					tier_1_submarine_track_mastery_gain_factor = 0.15
+					tier_2_submarine_track_mastery_gain_factor = 0.15
+					tier_3_submarine_track_mastery_gain_factor = 0.15
+				}
+				experience_gain_army_factor = 0.15
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p15
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.15
+					tier_1_artillery_track_mastery_gain_factor = 0.15
+					tier_2_artillery_track_mastery_gain_factor = 0.15
+					tier_3_artillery_track_mastery_gain_factor = 0.15
+					tier_0_armour_track_mastery_gain_factor = 0.15
+					tier_1_armour_track_mastery_gain_factor = 0.15
+					tier_2_armour_track_mastery_gain_factor = 0.15
+					tier_3_armour_track_mastery_gain_factor = 0.15
+					tier_0_infantry_track_mastery_gain_factor = 0.15
+					tier_1_infantry_track_mastery_gain_factor = 0.15
+					tier_2_infantry_track_mastery_gain_factor = 0.15
+					tier_3_infantry_track_mastery_gain_factor = 0.15
+					#tier_0_operations_track_mastery_gain_factor = 0.15
+					tier_1_operations_track_mastery_gain_factor = 0.15
+					tier_2_operations_track_mastery_gain_factor = 0.15
+					tier_3_operations_track_mastery_gain_factor = 0.15
+				}
+				army_leader_cost_factor = -0.25
+				navy_leader_cost_factor = -0.25
+				army_leader_start_level = 2
+				navy_leader_start_level	= 2
+				army_morale_factor = 0.1
+				max_command_power = 75
+				army_org_factor = 0.1
+			}
+		}
+
+		BUL_prussia_of_the_balkans_04 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.15
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p15
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.15
+					tier_1_capital_ship_track_mastery_gain_factor = 0.15
+					tier_2_capital_ship_track_mastery_gain_factor = 0.15
+					tier_3_capital_ship_track_mastery_gain_factor = 0.15
+					tier_0_carrier_track_mastery_gain_factor = 0.15
+					tier_1_carrier_track_mastery_gain_factor = 0.15
+					tier_2_carrier_track_mastery_gain_factor = 0.15
+					tier_3_carrier_track_mastery_gain_factor = 0.15
+					tier_0_screen_track_mastery_gain_factor = 0.15
+					tier_1_screen_track_mastery_gain_factor = 0.15
+					tier_2_screen_track_mastery_gain_factor = 0.15
+					tier_3_screen_track_mastery_gain_factor = 0.15
+					tier_0_submarine_track_mastery_gain_factor = 0.15
+					tier_1_submarine_track_mastery_gain_factor = 0.15
+					tier_2_submarine_track_mastery_gain_factor = 0.15
+					tier_3_submarine_track_mastery_gain_factor = 0.15
+				}
+				experience_gain_army_factor = 0.15
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p15
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.15
+					tier_1_artillery_track_mastery_gain_factor = 0.15
+					tier_2_artillery_track_mastery_gain_factor = 0.15
+					tier_3_artillery_track_mastery_gain_factor = 0.15
+					tier_0_armour_track_mastery_gain_factor = 0.15
+					tier_1_armour_track_mastery_gain_factor = 0.15
+					tier_2_armour_track_mastery_gain_factor = 0.15
+					tier_3_armour_track_mastery_gain_factor = 0.15
+					tier_0_infantry_track_mastery_gain_factor = 0.15
+					tier_1_infantry_track_mastery_gain_factor = 0.15
+					tier_2_infantry_track_mastery_gain_factor = 0.15
+					tier_3_infantry_track_mastery_gain_factor = 0.15
+					#tier_0_operations_track_mastery_gain_factor = 0.15
+					tier_1_operations_track_mastery_gain_factor = 0.15
+					tier_2_operations_track_mastery_gain_factor = 0.15
+					tier_3_operations_track_mastery_gain_factor = 0.15
+				}
+				army_leader_cost_factor = -0.5
+				navy_leader_cost_factor = -0.5
+				army_leader_start_level = 3
+				navy_leader_start_level	= 3
+				army_morale_factor = 0.1
+				max_command_power = 100
+				army_org_factor = 0.15
+			}
+		}
+
+		BUL_prussia_of_the_balkans_weakened_01 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				experience_gain_army_factor = 0.05
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				army_leader_cost_factor = -0.25
+				navy_leader_cost_factor = -0.25
+				army_leader_start_level = 2
+				navy_leader_start_level	= 2
+				army_morale_factor = 0.1
+			}
+		}
+
+		BUL_prussia_of_the_balkans_weakened_02 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				experience_gain_army_factor = 0.05
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				army_leader_start_level = 2
+				navy_leader_start_level	= 2
+				army_morale_factor = 0.05
+			}
+		}
+
+		BUL_prussia_of_the_balkans_weakened_03 = {
+			name = BUL_prussia_of_the_balkans_01
+
+			picture = bul_prussia_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.1
+				experience_gain_navy_factor = 0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				experience_gain_army_factor = 0.05
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				army_morale_factor = 0.05
+			}
+		}
+
+		BUL_supremacy_on_the_bosporus = {
+			picture = bul_supremacy_on_the_bosphorus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				amphibious_invasion = 0.1
+				amphibious_invasion_defence = 0.2
+				invasion_preparation = -0.2
+			}
+		}
+
+		BUL_bulgarian_shipping_chamber = {
+			picture = bul_bulgarian_shipping_chamber
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+
+			modifier = {
+				repair_speed_factor = 0.1
+				refit_speed = 0.1
+			}
+		}
+
+		BUL_worker_strikes = {
+			picture = FRA_factory_strikes
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_bs_destroyed_flag
+					has_country_flag = BUL_bs_integrated_flag
+				}
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_speed_buildings_factor = -0.1
+			}
+		}
+
+		BUL_buhovo_uranium_mines = {
+			picture = ast_all_in
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			on_remove = {
+				if = {
+					limit = {
+						BUL = { has_idea = BUL_uranium_concession_agreement_ns }
+					}
+					BUL = { set_country_flag = BUL_uranium_concession_agreement_ended_flag }
+				}
+			}
+
+			cancel = {
+				has_war_with = BUL
+			}
+
+			modifier = {
+				production_speed_nuclear_reactor_factor = 0.1
+				nuclear_production_factor = 0.1
+			}
+			research_bonus = {
+				nuclear = 0.05
+			}
+		}
+
+		BUL_uranium_concession_agreement_ns = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			cancel = {
+				has_country_flag = BUL_uranium_concession_agreement_ended_flag
+			}
+
+			on_remove = {
+				clr_country_flag = BUL_uranium_concession_agreement_ended_flag
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		BUL_volunteers_in_spain_republican = {
+			picture = FRA_scw_intervention_republicans_focus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				send_volunteer_divisions_required = -0.75
+				send_volunteer_size = 3
+				send_volunteers_tension = -1
+			}
+		}
+
+		BUL_volunteers_in_spain_nationalist = {
+			picture = FRA_scw_intervention_nationalists_focus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				send_volunteer_divisions_required = -0.75
+				send_volunteer_size = 3
+				send_volunteers_tension = -1
+			}
+		}
+
+		BUL_the_peoples_militia_directorate = {
+			picture = MEX_revolutionary_army
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.15
+				foreign_subversive_activites = -0.5
+			}
+		}
+
+		BUL_the_peoples_militia_directorate_lar = {
+			name = BUL_the_peoples_militia_directorate
+
+			picture = MEX_revolutionary_army
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				operative_slot = 1
+				enemy_operative_capture_chance_factor = 0.05
+				intelligence_agency_defense = 0.15
+				drift_defence_factor = 0.15
+			}
+		}
+
+		BUL_elites_crushed = {
+			picture = SPR_class_war #eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.3
+				military_leader_cost_factor = 0.25
+				foreign_minister_cost_factor = 0.25
+				interior_minister_cost_factor = 0.25
+				economic_minister_cost_factor = 0.25
+				transport_minister_cost_factor = 0.25
+				intelligence_minister_cost_factor = 0.25
+				political_advisor_cost_factor = 0.25
+			}
+		}
+
+		BUL_government_reforms_communists_01 = {
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				conscription = 0.02
+			}
+		}
+
+		BUL_government_reforms_communists_02 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				conscription = 0.02
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		BUL_trained_youth_wings = {
+			picture = HUN_secret_rearmament
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.15
+				training_time_factor = -0.1
+				army_org_factor = -0.05
+			}
+		}
+
+		BUL_anti_capitalism = { #This NS relies on hidden NSs with targeted modifiers to be applied to the appropriate nations
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				has_government = communism
+			}
+			removal_cost = -1
+
+			on_remove = {
+				set_country_flag = BUL_anti_capitalism_ns_expired_flag
+			}
+
+			modifier = {
+				custom_modifier_tooltip = BUL_anti_capitalism_tt
+			}
+		}
+
+		BUL_the_balkans_united = {
+			picture = generic_volunteer_expedition_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					has_government = fascism
+					AND = {
+						NOT = { tag = BUL }
+						NOT = { is_in_faction_with = BUL }
+					}
+				}
+			}
+
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				army_org_factor = 0.1
+			}
+		}
+
+		BUL_balkan_federation_project_propaganda = {
+			picture = por_iberian_workers_united
+
+			allowed = {
+				BUL_is_balkan_nation = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					BUL = { has_capitulated = yes }
+					NOT = { country_exists = BUL }
+				}
+			}
+
+			modifier = {
+				communism_drift = 0.2
+			}
+		}
+
+		BUL_defying_moscow = {
+			picture = trotskyite_plot
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+		}
+
+		BUL_balkan_trade_union_secretariat = {
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				trade_laws_cost_factor = -0.35
+				economy_cost_factor = -0.35
+			}
+		}
+
+		BUL_total_war = {
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.05
+				mobilization_laws_cost_factor = -0.35
+				economy_cost_factor = -0.35
+			}
+		}
+
+		BUL_total_war_02 = {
+			name = BUL_total_war
+
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.05
+				mobilization_laws_cost_factor = -0.35
+				economy_cost_factor = -0.35
+			}
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+		}
+
+		BUL_ferdinands_puppet = {
+
+			picture = generic_monarchist_uprising
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				is_subject_of = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				cic_to_overlord_factor = 0.4
+				mic_to_overlord_factor = 0.4
+				master_ideology_drift = 0.5
+			}
+		}
+
+		BUL_gold_purchases = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		BUL_gold_sales = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		BUL_the_fate_of_the_balkans = {
+
+			picture = bul_the_fate_of_the_balkans
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				NOT = {
+					has_government = communism
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+			}
+		}
+
+		BUL_the_bulgarian_threat = {
+
+			picture = bul_the_fate_of_the_balkans
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = -0.2
+			}
+		}
+
+		BUL_toppling_giants = {
+
+			picture = chi_wargaming_division
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				set_country_flag = BUL_toppling_giants_ns_expired_flag
+			}
+
+			modifier = {
+				surrender_limit = 0.2
+				weekly_manpower = 1000
+				custom_modifier_tooltip = BUL_toppling_giants_ns_target_tt
+			}
+		}
+
+		BUL_nationalist_propaganda = {
+
+			picture = generic_morale_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.005
+				weekly_manpower = 500
+				neutrality_drift = 0.1
+			}
+		}
+
+		BUL_nationalist_propaganda_fascism = {
+			name = BUL_nationalist_propaganda
+
+			picture = generic_morale_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.005
+				weekly_manpower = 500
+				fascism_drift = 0.1
+			}
+		}
+
+		BUL_nationalist_propaganda_weak = {
+			name = BUL_nationalist_propaganda
+
+			picture = generic_morale_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			on_add = {
+				add_manpower = 10000
+			}
+
+			modifier = {
+				war_support_factor = 0.05
+				neutrality_drift = 0.1
+			}
+		}
+
+		BUL_nationalist_propaganda_weak_fascism = {
+			name = BUL_nationalist_propaganda
+
+			picture = generic_morale_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			on_add = {
+				add_manpower = 10000
+			}
+
+			modifier = {
+				war_support_factor = 0.05
+				fascism_drift = 0.1
+			}
+		}
+
+		BUL_guardians_of_the_balkans = {
+			picture = YUG_federal_defense_council
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_radar_station_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_air_base_factor = 0.2
+			}
+		}
+
+		BUL_defender_of_the_balkans = {
+
+			picture = YUG_federal_defense_council
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				is_subject_of = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+				production_speed_radar_station_factor = 0.1
+				production_speed_naval_base_factor = 0.1
+				production_speed_air_base_factor = 0.1
+			}
+		}
+
+		BUL_military_dictatorship = {
+			picture = generic_intel_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.005
+				conscription = 0.01
+			}
+		}
+
+		BUL_ratniks = {
+			picture = bul_ratniks
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.02
+				conscription_factor = 0.1
+			}
+		}
+
+		BUL_government_reforms_fascists_01 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				economy_cost_factor = -0.1
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		BUL_government_reforms_fascists_02 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = FRA_market_dynamism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			on_add = {
+				add_ideas = limited_exports
+			}
+
+			modifier = {
+				economy_cost_factor = -0.1
+				production_speed_industrial_complex_factor = 0.15
+				consumer_goods_expected_value = -0.02
+				trade_laws_cost_factor = 0.5
+				min_export = -0.15
+			}
+		}
+
+		BUL_government_reforms_fascists_03 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = FRA_market_dynamism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				economy_cost_factor = -0.1
+				production_speed_industrial_complex_factor = 0.2
+				consumer_goods_expected_value = -0.07
+				trade_laws_cost_factor = 0.5
+				min_export = -0.15
+				local_resources_factor = 0.15
+			}
+		}
+
+		BUL_petorka = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+			removal_cost = -1
+
+			modifier = {
+				foreign_minister_cost_factor = -0.3
+				interior_minister_cost_factor = -0.3
+				economic_minister_cost_factor = -0.3
+				transport_minister_cost_factor = -0.3
+				intelligence_minister_cost_factor = -0.3
+				political_advisor_cost_factor = -0.3
+				political_power_gain = 0.1
+				democratic_drift = 0.05
+			}
+		}
+
+		BUL_government_reforms_democratic_01 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				production_speed_buildings_factor = 0.05
+				global_building_slots_factor = 0.1
+			}
+		}
+
+		BUL_government_reforms_democratic_02 = {
+			name = BUL_government_reforms_communists_01
+
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_start_efficiency_factor = 0.1
+				line_change_production_efficiency_factor = 0.1
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		BUL_third_bulgarian_state = {
+			picture = bul_third_bulgarian_state
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.002
+				research_speed_factor = 0.05
+			}
+		}
+
+		BUL_the_fight_against_tyranny = {
+
+			picture = SPR_anti_fascist_crusade
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = -0.15
+				army_morale_factor = 0.05
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		BUL_the_fight_against_bolshevism = {
+
+			picture = ger_bulwark_against_bolshevism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				set_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+			}
+
+			modifier = {
+				custom_modifier_tooltip = BUL_the_fight_against_bolshevism_ns_target_tt
+			}
+		}
+
+		BUL_bulgarian_capital_injection = {
+
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				drift_defence_factor = -0.5
+				democratic_drift = 0.05
+			}
+		}
+
+	}
+
+
+########  ########  ######  ####  ######   ##    ## ######## ########   ######
+##     ## ##       ##    ##  ##  ##    ##  ###   ## ##       ##     ## ##    ##
+##     ## ##       ##        ##  ##        ####  ## ##       ##     ## ##
+##     ## ######    ######   ##  ##   #### ## ## ## ######   ########   ######
+##     ## ##             ##  ##  ##    ##  ##  #### ##       ##   ##         ##
+##     ## ##       ##    ##  ##  ##    ##  ##   ### ##       ##    ##  ##    ##
+########  ########  ######  ####  ######   ##    ## ######## ##     ##  ######
+
+
+	tank_manufacturer = {
+
+		designer = yes
+
+		BUL_chavdar = {
+
+			cost = 75
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			research_bonus = {
+				armor = 0.1
+			}
+
+			traits = { all_tank_manufacturer }
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		BUL_varna_naval_dockyard = {
+
+			picture = generic_naval_manufacturer_2
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_expand_varna_naval_base
+			}
+
+			research_bonus = {
+				naval_equipment = 0.1
+			}
+
+			traits = { heavy_cruiser_manufacturer }
+
+			modifier = {
+				repair_speed_factor = 0.05
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		BUL_dar = { #DLC
+			picture = bul_dar
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+
+			}
+
+			available = {
+				has_completed_focus = BUL_darzhavna_aeroplanna_rabotilnitsa
+			}
+
+			research_bonus = {
+				air_equipment = 0.1
+			}
+
+			traits = { multirole_manufacturer }
+
+			modifier = {
+			}
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUL_kaproni_bulgarski = { #DLC
+
+			picture = bul_kaproni_bulgarski
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_improve_production_lines
+			}
+
+			research_bonus = {
+				air_equipment = 0.1
+			}
+
+			traits = { CAS_manufacturer }
+
+			modifier = {
+			}
+		}
+
+		dar = { #VANILLA
+
+			picture = generic_air_manufacturer_1
+
+
+			allowed = {
+				original_tag = BUL
+				NOT = { has_dlc = "Battle for the Bosporus" }
+			}
+
+			cost = 75
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { multirole_manufacturer }
+
+			# licenced Focke-Wulf Fw 44, built own trainers DAR 6 and DAR 9.
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		BUL_dvf = { #DLC
+
+			picture = bul_darzhavna_voenna_fabrika
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_darzhavna_voenna_fabrika
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.1
+			}
+
+			traits = { infantry_equipment_manufacturer }
+
+			modifier = {
+			}
+		}
+
+		BUL_dvf_sopot = { #DLC
+
+			picture = generic_artillery_manufacturer_1
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_found_dvf_sopot
+			}
+
+			research_bonus = {
+				artillery = 0.1
+			}
+
+			traits = { artillery_manufacturer }
+
+			modifier = {
+			}
+		}
+	}
+
+	industrial_concern = {
+
+		BUL_ira = {
+
+			picture = bul_ira
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_begin_industrial_rearmament
+			}
+
+			research_bonus = {
+				electronics = 0.1
+			}
+
+			modifier = {
+				production_speed_radar_station_factor = 0.1
+			}
+
+			traits = { electronics_developer }
+		}
+
+		BUL_pirin = {
+
+			picture = bul_pirin
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_begin_industrial_rearmament
+			}
+
+			research_bonus = {
+				industry_not_resource = 0.05
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+
+			traits = { construction_company }
+		}
+
+		BUL_vulkan_cement = {
+
+			picture = generic_industrial_concern_3
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_begin_industrial_rearmament
+			}
+
+			research_bonus = {
+				industry_not_resource = 0.1
+			}
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+			}
+
+			traits = { industrial_concern }
+		}
+	}
+
+	resource_concern = {
+
+		BUL_petrol_ad = {
+
+			picture = bul_petrol_ad
+
+			allowed = {
+				original_tag = BUL
+				has_dlc = "Battle for the Bosporus"
+			}
+
+			cost = 75
+
+			visible = {
+			}
+
+			available = {
+				has_completed_focus = BUL_begin_industrial_rearmament
+			}
+
+			research_bonus = {
+				synth_resources = 0.1
+			}
+
+			traits = { oil_and_rubber_concern }
+		}
+	}
+
+
+##     ## #### ########  ########  ######## ##    ##    #### ########  ########    ###     ######
+##     ##  ##  ##     ## ##     ## ##       ###   ##     ##  ##     ## ##         ## ##   ##    ##
+##     ##  ##  ##     ## ##     ## ##       ####  ##     ##  ##     ## ##        ##   ##  ##
+#########  ##  ##     ## ##     ## ######   ## ## ##     ##  ##     ## ######   ##     ##  ######
+##     ##  ##  ##     ## ##     ## ##       ##  ####     ##  ##     ## ##       #########       ##
+##     ##  ##  ##     ## ##     ## ##       ##   ###     ##  ##     ## ##       ##     ## ##    ##
+##     ## #### ########  ########  ######## ##    ##    #### ########  ######## ##     ##  ######
+
+
+	hidden_ideas = {
+
+		BUL_anti_capitalism_eng = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = ENG
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_fra = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = FRA
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_ger = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_ita = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_sov = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_spr = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SPR
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_hol = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = HOL
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_aus = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_hun = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = HUN
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_cze = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = CZE
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_pol = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = POL
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_rom = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = ROM
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_yug = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = YUG
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_gre = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = GRE
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_tur = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_swe = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SWE
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_fin = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = FIN
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_den = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = DEN
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_nor = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = NOR
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_swi = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SWI
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_por = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = POR
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_bel = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = BEL
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_ire = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = IRE
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_lux = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = LUX
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_alb = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = ALB
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_est = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = EST
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_lat = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = LAT
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+
+		BUL_anti_capitalism_lit = {
+			name = BUL_anti_capitalism
+
+			picture = eng_tackle_capitalism
+
+			allowed = {
+				original_tag = BUL
+			}
+
+			allowed_civil_war = {
+				tag = BUL
+				if = {
+					limit = {
+						has_completed_focus = BUL_the_anti_capitalist_fight
+					}
+					has_government = communism
+				}
+			}
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = LIT
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			cancel = {
+				OR = {
+					has_country_flag = BUL_anti_capitalism_ns_expired_flag
+					has_country_flag = BUL_toppling_giants_ns_expired_flag
+					has_country_flag = BUL_the_fight_against_bolshevism_ns_expired_flag
+				}
+			}
+		}
+	}
+
+}

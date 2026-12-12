@@ -1,0 +1,1875 @@
+﻿#!gfx:interface\afo_focuses.gfx
+focus_tree = {
+	id = vichy_french_focus
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 3
+			tag = VIC
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 100 y = 1300 }
+
+	focus = {
+		id = VIC_emergency_powers_to_petain
+		icon = GFX_goal_VIC_emergency_powers_to_petain
+		x = 8
+		y = 0
+		prerequisite = {}
+		mutually_exclusive = { }
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_country_leader = { ruling_only = yes character = FRA_philippe_petain }
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_country_leader_trait = emergency_powers
+			FRA_remove_disjointed_government = yes
+		}
+	}
+
+	### occupation ###
+
+	focus = {
+		id = VIC_concessions_to_the_germans
+		icon = GFX_goal_VIC_concessions_to_the_germans
+		prerequisite = { focus = VIC_emergency_powers_to_petain }
+		x = -3
+		y = 1
+		relative_position_id = VIC_emergency_powers_to_petain
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			16 = {
+				is_controlled_by = GER
+			}
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_FRA_OCCUPATION_COST }
+		completion_reward = {
+			unlock_decision_category_tooltip = VIC_concessions_to_the_germans
+			hidden_effect = {
+				set_country_flag = VIC_concessions_to_the_germans_dd_flag
+			}
+		}
+	}
+	focus = {
+		id = VIC_mandatory_work_service
+		icon = GFX_goal_generic_forced_labour
+		prerequisite = { focus = VIC_concessions_to_the_germans }
+		x = 0
+		y = 1
+		relative_position_id = VIC_concessions_to_the_germans
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_FRA_OCCUPATION_COST }
+		completion_reward = {
+			#reduce_occupation_cost_effect = yes
+			GER = { add_ideas = FRA_mandatory_work_service }
+			add_stability = -0.1
+		}
+	}
+	focus = {
+		id = VIC_negotiate_more_gentle_reparations
+		icon = GFX_goal_generic_cooperate_with_the_fascists
+		prerequisite = { focus = VIC_mandatory_work_service }
+		x = 0
+		y = 1
+		relative_position_id = VIC_mandatory_work_service
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_country_flag = {
+				flag = VIC_concessions_to_the_germans_dd_flag
+				days > 365
+			}
+			custom_trigger_tooltip = {
+				tooltip = VIC_concessions_to_the_germans_dd_tt
+				has_country_flag = {
+					flag = VIC_concessions_to_the_germans_dd_flag
+					days > 365
+				}
+			}
+			has_country_flag = VIC_send_guest_workers
+			has_country_flag = VIC_sent_air_parts
+			has_country_flag = VIC_sent_french_volunteer_legion
+			has_country_flag = VIC_adopted_national_socialism
+			has_country_flag = VIC_sent_bauxit
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_FRA_OCCUPATION_COST }
+		completion_reward = {
+			unlock_decision_tooltip = VIC_ask_for_gentler_rep
+		}
+	}
+	focus = {
+		id = VIC_end_the_occupation
+		icon = GFX_goal_VIC_end_the_occupation
+		prerequisite = { focus = VIC_negotiate_more_gentle_reparations }
+		x = 0
+		y = 1
+		relative_position_id = VIC_negotiate_more_gentle_reparations
+
+		cost = 10
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				is_historical_focus_on = yes
+				NOT = {
+					219 = { is_controlled_by = GER }
+					219 = { is_controlled_by = RSO }
+				}
+				factor = 0
+			}
+		}
+		available = {
+			has_country_flag = {
+				flag = VIC_concessions_to_the_germans_dd_flag
+				days > 730
+			}
+			custom_trigger_tooltip = {
+				tooltip = VIC_concessions_to_the_germans_dd_tt
+				has_country_flag = {
+					flag = VIC_concessions_to_the_germans_dd_flag
+					days > 730
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			unlock_decision_tooltip = VIC_ask_for_end_of_occupation
+		}
+	}
+	focus = {
+		id = VIC_reclaim_the_north
+		icon = GFX_goal_VIC_prepare_for_our_final_struggle
+		prerequisite = { focus = VIC_end_the_occupation }
+		x = 0
+		y = 1
+		relative_position_id = VIC_end_the_occupation
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			#29 = { is_fully_controlled_by = ROOT }
+			785 = { is_fully_controlled_by = ROOT }
+			855 = { is_fully_controlled_by = ROOT }
+			16 = { is_fully_controlled_by = ROOT }
+			18 = { is_fully_controlled_by = ROOT }
+			17 = { is_fully_controlled_by = ROOT }
+			27 = { is_fully_controlled_by = ROOT }
+			24 = { is_fully_controlled_by = ROOT }
+			1016 = { is_fully_controlled_by = ROOT }
+			15 = { is_fully_controlled_by = ROOT }
+			14 = { is_fully_controlled_by = ROOT }
+			30 = { is_fully_controlled_by = ROOT }
+			23 = { is_fully_controlled_by = ROOT }
+			19 = { is_fully_controlled_by = ROOT }
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			unlock_decision_tooltip = VIC_establish_french_state_authority
+			remove_ideas = VIC_depowered_government
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_political_power = 1200
+			}
+		}
+	}
+
+	### military ###
+
+	focus = {
+		id = VIC_prosecute_the_losers
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = VIC_emergency_powers_to_petain }
+		x = -6
+		y = 1
+		relative_position_id = VIC_emergency_powers_to_petain
+
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = -0.05
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.1
+			}
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = VIC_reform_the_military_departments
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = VIC_prosecute_the_losers }
+		x = -1
+		y = 1
+		relative_position_id = VIC_prosecute_the_losers
+
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 4
+		}
+	}
+	focus = {
+		id = VIC_secret_military_training
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = VIC_reform_the_military_departments }
+		x = -1
+		y = 1
+		relative_position_id = VIC_reform_the_military_departments
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = recruiting_reserves
+			hidden_effect = {
+				add_to_variable = {
+					ROOT.reserves = 10
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_analyze_our_defeat
+		icon = GFX_goal_ROM_failure_of_france
+		prerequisite = { focus = VIC_prosecute_the_losers }
+		x = 1
+		y = 1
+		relative_position_id = VIC_prosecute_the_losers
+
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+		}
+	}
+	focus = {
+		id = VIC_form_the_armistice_army
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = VIC_analyze_our_defeat focus = VIC_reform_the_military_departments }
+		x = -1
+		y = 1
+		relative_position_id = VIC_analyze_our_defeat
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			VIC_armistice_army_large_effect = yes
+			random_owned_state = {
+				prioritize = {
+					26
+				}
+				create_unit = {
+					division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = VIC
+				}
+				create_unit = {
+					division = "name = \"Régiment d'Infanterie 2\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = VIC
+				}
+				create_unit = {
+					division = "name = \"Régiment d'Infanterie 3\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = VIC
+				}
+				create_unit = {
+					division = "name = \"Régiment d'Infanterie 4\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = VIC
+				}
+				create_unit = {
+					division = "name = \"Régiment d'Infanterie 5\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = VIC
+				}
+			}
+			IF = {
+				limit = {
+					FRN = {
+						is_subject_of = ROOT
+					}
+				}
+				FRN = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 3\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRM = {
+						is_subject_of = ROOT
+					}
+				}
+				FRM = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 3\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRT = {
+						is_subject_of = ROOT
+					}
+				}
+				FRT = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRS = {
+						is_subject_of = ROOT
+					}
+				}
+				FRS = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 2\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 3\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 4\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRC = {
+						is_subject_of = ROOT
+					}
+				}
+				FRC = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 3\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRW = {
+						is_subject_of = ROOT
+					}
+				}
+				FRW = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 2\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 2\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 3\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 4\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 5\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 6\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRV = {
+						is_subject_of = ROOT
+					}
+				}
+				FRV = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+			IF = {
+				limit = {
+					FRI = {
+						is_subject_of = ROOT
+					}
+				}
+				FRI = {
+					VIC_armistice_army_small_effect = yes
+					VIC_armistice_army_large_effect = yes
+					random_owned_state = {
+						create_unit = {
+							division = "name = \"Régiment d'Infanterie 1\" division_template = \"Régiment d'Infanterie\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+						create_unit = {
+							division = "name = \"Régiment Colonial 1\" division_template = \"Division Colonial\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = prev
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_rebuild_the_military
+		icon = GFX_focus_generic_fascist_troops
+		prerequisite = { focus = VIC_form_the_armistice_army }
+		prerequisite = { focus = VIC_end_the_occupation }
+		x = 0
+		y = 2
+		relative_position_id = VIC_form_the_armistice_army
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			NOT = { has_idea = VIC_depowered_government }
+		}
+
+		bypass = {
+			num_of_military_factories > 34
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_timed_idea = { idea = FRA_rebuild_the_military days = 365 }
+			if = {
+				limit = {
+					OR = {
+						has_idea = civilian_economy
+						has_idea = low_economic_mobilisation
+					}
+				}
+				add_ideas = partial_economic_mobilisation
+			}
+			if = {
+				limit = {
+					OR = {
+						has_idea = disarmed_nation
+						has_idea = volunteer_only
+					}
+				}
+				add_ideas = limited_conscription
+			}
+			if = {
+				limit = {
+					has_idea = FRA_static_command_radios
+				}
+				swap_ideas = {
+					remove_idea = FRA_static_command_radios
+					add_idea = FRA_new_military_bureau_radios
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_static_command
+				}
+				swap_ideas = {
+					remove_idea = FRA_static_command
+					add_idea = FRA_new_military_bureau
+				}
+			}
+			else = {
+				add_ideas = FRA_new_military_bureau_radios
+			}
+			# set_grand_doctrine = noria_tactics
+		}
+	}
+	focus = {
+		id = VIC_invest_in_aircraft
+		icon = GFX_goal_generic_research_planes
+		prerequisite = { focus = VIC_rebuild_the_military }
+		x = -2
+		y = 1
+		relative_position_id = VIC_rebuild_the_military
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_invest_in_aircraft
+				bonus = 1
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+	focus = {
+		id = VIC_setup_our_special_forces
+		icon = GFX_goal_FRA_french_special_forces
+		prerequisite = { focus = VIC_invest_in_aircraft }
+		x = 0
+		y = 1
+		relative_position_id = VIC_invest_in_aircraft
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_setup_our_special_forces
+				bonus = 0.5
+				category = para_tech
+				category = mountaineers_tech
+				category = marine_tech
+				uses = 3
+			}
+		}
+	}
+	focus = {
+		id = VIC_invest_in_tanks
+		icon = GFX_goal_generic_research_tanks
+		prerequisite = { focus = VIC_rebuild_the_military }
+		x = 0
+		y = 1
+		relative_position_id = VIC_rebuild_the_military
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_invest_in_tanks
+				bonus = 1.0
+				uses = 1
+				category = armor
+			}
+		}
+	}
+	focus = {
+		id = VIC_contract_rising_stars
+		icon = GFX_goal_generic_improve_relations_scientists
+		prerequisite = { focus = VIC_invest_in_tanks }
+		x = 0
+		y = 1
+		relative_position_id = VIC_invest_in_tanks
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = VIC_amx
+			show_ideas_tooltip = VIC_mas
+			show_ideas_tooltip = VIC_giat
+		}
+	}
+	focus = {
+		id = VIC_invest_in_ships
+		icon = GFX_goal_generic_research_ships
+		prerequisite = { focus = VIC_rebuild_the_military }
+		x = 2
+		y = 1
+		relative_position_id = VIC_rebuild_the_military
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_invest_in_ships
+				bonus = 1.0
+				uses = 2
+				category = naval_equipment
+			}
+		}
+	}
+	focus = {
+		id = VIC_modernize_our_equipment
+		icon = GFX_goal_generic_equip_troops
+		prerequisite = { focus = VIC_invest_in_ships }
+		x = 0
+		y = 1
+		relative_position_id = VIC_invest_in_ships
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_modernize_our_equipment
+				bonus = 1.0
+				uses = 4
+				category = infantry_tech
+				category = artillery
+				category = engineers_tech
+			}
+		}
+	}
+	focus = {
+		id = VIC_combined_military_exercise
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = VIC_setup_our_special_forces focus = VIC_contract_rising_stars focus = VIC_modernize_our_equipment }
+		x = 0
+		y = 1
+		relative_position_id = VIC_contract_rising_stars
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			is_in_faction = yes
+		}
+
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			WA_add_mastery_infantry_50 = yes
+			WA_add_mastery_fighter_50 = yes
+			WA_add_mastery_capital_ship_50 = yes
+		}
+	}
+
+	### politics ###
+
+	focus = {
+		id = VIC_reverse_liberal_reforms
+		icon = GFX_goal_generic_contract_break
+		prerequisite = { focus = VIC_emergency_powers_to_petain }
+		x = 0
+		y = 1
+		relative_position_id = VIC_emergency_powers_to_petain
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			remove_ideas = FRA_emancipate_women
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.1
+			}
+		}
+	}
+	focus = {
+		id = VIC_legionary_service_order
+		icon = GFX_focus_ITA_generic_fascist_workers
+		prerequisite = { focus = VIC_reverse_liberal_reforms }
+		x = -1
+		y = 1
+		relative_position_id = VIC_reverse_liberal_reforms
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = VIC_legionary_service_order_spirit
+			custom_effect_tooltip = VIC_legionary_service_order_tt
+			hidden_effect = {
+				add_to_variable = { FRA_far_right_attitude = 1 }
+				add_to_variable = { FRA_far_right_influence = 1 }
+			}
+		}
+	}
+	focus = {
+		id = VIC_form_the_malice
+		icon = GFX_focus_fra_milice
+		prerequisite = { focus = VIC_legionary_service_order }
+		x = 0
+		y = 1
+		relative_position_id = VIC_legionary_service_order
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			unlock_decision_tooltip = VIC_promote_cooperation
+			unlock_decision_tooltip = VIC_form_police_units
+			unlock_decision_tooltip = VIC_indocrinate_schools
+			swap_ideas = {
+				remove_idea = VIC_legionary_service_order_spirit
+				add_idea = VIC_legionary_service_order_spirit_2
+			}
+			custom_effect_tooltip = VIC_form_the_malice_tt
+			hidden_effect = {
+				add_to_variable = { FRA_far_right_attitude = 1 }
+				add_to_variable = { FRA_far_right_influence = 3 }
+			}
+		}
+	}
+	focus = {
+		id = VIC_the_national_revolution
+		icon = GFX_focus_generic_fascist_propaganda
+		prerequisite = { focus = VIC_reverse_liberal_reforms }
+		x = 1
+		y = 1
+		relative_position_id = VIC_reverse_liberal_reforms
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 75
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.1
+			}
+		}
+	}
+	focus = {
+		id = VIC_down_with_marianne
+		icon = GFX_focus_focus_fra_down_marianne
+		prerequisite = { focus = VIC_the_national_revolution }
+		x = 0
+		y = 1
+		relative_position_id = VIC_the_national_revolution
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_timed_idea = {
+				idea = FRA_down_with_marianne
+				days = 730
+			}
+			custom_effect_tooltip = VIC_down_with_marianne_tt
+			hidden_effect = {
+				add_to_variable = { FRA_far_right_influence = 1 }
+			}
+		}
+	}
+	focus = {
+		id = VIC_up_with_jean_darc
+		icon = GFX_goal_VIC_up_with_jean_darc
+		prerequisite = { focus = VIC_down_with_marianne focus = VIC_form_the_malice }
+		prerequisite = { focus = VIC_end_the_occupation }
+		x = -1
+		y = 2
+		relative_position_id = VIC_down_with_marianne
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = VIC_french_devotion
+		}
+	}
+	focus = {
+		id = VIC_work
+		icon = GFX_goal_VIC_work
+		prerequisite = { focus = VIC_up_with_jean_darc }
+		x = -2
+		y = 1
+		relative_position_id = VIC_up_with_jean_darc
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = FRA_work_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = FRA_work_family_fatherland
+							}
+						}
+					}
+					set_variable = { FRA_work_var = 0 }
+					set_variable = { FRA_family_var= 0 }
+					set_variable = { FRA_father_var = 0 }
+					add_dynamic_modifier = {
+						modifier = FRA_work_family_fatherland
+					}
+				}
+				set_variable = {
+					FRA_work_var = 0.1
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_family
+		icon = GFX_goal_VIC_family
+		prerequisite = { focus = VIC_up_with_jean_darc }
+		x = 0
+		y = 1
+		relative_position_id = VIC_up_with_jean_darc
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = FRA_family_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = FRA_work_family_fatherland
+							}
+						}
+					}
+					set_variable = { FRA_work_var = 0 }
+					set_variable = { FRA_family_var= 0 }
+					set_variable = { FRA_father_var = 0 }
+					add_dynamic_modifier = {
+						modifier = FRA_work_family_fatherland
+					}
+				}
+				set_variable = {
+					FRA_family_var = 0.1
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_fatherland
+		icon = GFX_goal_VIC_fatherland
+		prerequisite = { focus = VIC_up_with_jean_darc }
+		x = 2
+		y = 1
+		relative_position_id = VIC_up_with_jean_darc
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = FRA_fatherland_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = FRA_work_family_fatherland
+							}
+						}
+					}
+					set_variable = { FRA_work_var = 0 }
+					set_variable = { FRA_family_var= 0 }
+					set_variable = { FRA_father_var = 0 }
+					add_dynamic_modifier = {
+						modifier = FRA_work_family_fatherland
+					}
+				}
+				set_variable = {
+					FRA_father_var = 0.1
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_utilize_the_leagues
+		icon = GFX_goal_VIC_utilize_the_leagues
+		prerequisite = { focus = VIC_work }
+		prerequisite = { focus = VIC_family }
+		prerequisite = { focus = VIC_fatherland }
+		x = 0
+		y = 1
+		relative_position_id = VIC_family
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = VIC_utilize_the_leagues_tt
+			hidden_effect = {
+				add_to_variable = { FRA_far_right_political_power_gain = 0.1 }
+				add_to_variable = { FRA_far_right_stability_factor = 0.1 }
+				add_to_variable = { FRA_far_right_war_support_factor = 0.1 }
+			}
+		}
+	}
+	focus = {
+		id = VIC_prepare_for_our_final_struggle
+		icon = GFX_goal_generic_war_with_comintern
+		prerequisite = { focus = VIC_utilize_the_leagues }
+		x = 0
+		y = 1
+		relative_position_id = VIC_utilize_the_leagues
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			NOT = { has_idea = VIC_depowered_government }
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = FRA_anti_bolshevist_volunteers
+		}
+	}
+
+	### economy ###
+
+	focus = {
+		id = VIC_rebuild_the_economy
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = VIC_emergency_powers_to_petain }
+		x = 6
+		y = 1
+		relative_position_id = VIC_emergency_powers_to_petain
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			add_timed_idea = {
+				idea = VIC_rebuild_the_economy
+				days = 730
+			}
+		}
+	}
+	focus = {
+		id = VIC_empty_the_coffers
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		prerequisite = { focus = VIC_rebuild_the_economy }
+		x = -1
+		y = 1
+		relative_position_id = VIC_rebuild_the_economy
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			economy_fatigue_level_down_10 = yes
+		}
+	}
+	focus = {
+		id = VIC_economic_control
+		icon = GFX_goal_generic_economic_interventionism
+		prerequisite = { focus = VIC_rebuild_the_economy }
+		x = 1
+		y = 1
+		relative_position_id = VIC_rebuild_the_economy
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			random_owned_state = {
+				prioritize = {
+					26
+				}
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 5
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 6
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_the_national_bureau_of_statistics
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = VIC_empty_the_coffers }
+		x = -1
+		y = 1
+		relative_position_id = VIC_empty_the_coffers
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_timed_idea = {
+				idea = FRA_national_bureau_of_statistics
+				days = 730
+			}
+		}
+	}
+	focus = {
+		id = VIC_aid_small_businesses
+		icon = GFX_goal_generic_loans
+		prerequisite = { focus = VIC_empty_the_coffers focus = VIC_economic_control }
+		x = 1
+		y = 1
+		relative_position_id = VIC_empty_the_coffers
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			economy_fatigue_level_down_5 = yes
+			random_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_cultivate_industrial_specialists
+		icon = GFX_goal_generic_improve_relations_industrialists
+		prerequisite = { focus = VIC_economic_control }
+		x = 3
+		y = 1
+		relative_position_id = VIC_empty_the_coffers
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = {
+				name = VIC_cultivate_industrial_specialists
+				category = industry
+				bonus = 2.0
+				uses = 1
+			}
+		}
+	}
+	focus = {
+		id = VIC_four_year_plan
+		icon = GFX_goal_GER_start_the_four_year_plan
+		prerequisite = { focus = VIC_aid_small_businesses }
+		x = 0
+		y = 1
+		relative_position_id = VIC_aid_small_businesses
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = {
+				idea = VIC_4_year_plan
+				days = 1460
+			}
+		}
+	}
+	focus = {
+		id = VIC_new_ministry_of_war
+		icon = GFX_goal_FRA_merge_the_ministries_of_war
+		prerequisite = { focus = VIC_four_year_plan }
+		prerequisite = { focus = VIC_end_the_occupation }
+		x = 0
+		y = 1
+		relative_position_id = VIC_four_year_plan
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			NOT = { has_idea = VIC_depowered_government }
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = unlock_war_economy
+			add_ideas = FRA_french_ministry_of_war
+		}
+	}
+	focus = {
+		id = VIC_beauce_breadbasket
+		icon = GFX_focus_SOV_breadbasket_of_the_union
+		prerequisite = { focus = VIC_new_ministry_of_war }
+		x = -1
+		y = 1
+		relative_position_id = VIC_new_ministry_of_war
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_full_control_of_state = 24
+			has_full_control_of_state = 16
+			has_full_control_of_state = 1016
+			has_full_control_of_state = 15
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = FRA_Beauce_breadbasket
+		}
+	}
+	focus = {
+		id = VIC_mechanize_southern_farms
+		icon = GFX_goal_generic_agriculture
+		prerequisite = { focus = VIC_beauce_breadbasket }
+		x = 0
+		y = 1
+		relative_position_id = VIC_beauce_breadbasket
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_full_control_of_state = 33
+			has_full_control_of_state = 26
+			has_full_control_of_state = 31
+			has_full_control_of_state = 20
+			has_full_control_of_state = 25
+			has_full_control_of_state = 32
+			has_full_control_of_state = 21
+			has_full_control_of_state = 22
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			33 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+					}
+			}
+			26 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+					}
+			}
+			31 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+					}
+			}
+			20 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+					}
+			}
+			25 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+				}
+			}
+			32 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+				}
+			}
+			21 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+				}
+			}
+			22 = {
+				add_extra_state_shared_building_slots = 3
+				add_dynamic_modifier = {
+					modifier = mechanize_farms
+					days = 365
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_victorieux_factories
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = VIC_new_ministry_of_war }
+		x = 1
+		y = 1
+		relative_position_id = VIC_new_ministry_of_war
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+			has_full_control_of_state = 16
+			has_full_control_of_state = 855
+			has_full_control_of_state = 20
+			has_full_control_of_state = 14
+			has_full_control_of_state = 19
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 16 }
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_variable = military_goal }
+						add_to_variable = { military_goal = 3 }
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 855 }
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_variable = military_goal }
+						add_to_variable = { military_goal = 3 }
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 20 }
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_variable = military_goal }
+						add_to_variable = { military_goal = 3 }
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 14 }
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_variable = military_goal }
+						add_to_variable = { military_goal = 3 }
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 19 }
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_variable = military_goal }
+						add_to_variable = { military_goal = 3 }
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = VIC_respark_the_war_machine
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = VIC_victorieux_factories }
+		x = 0
+		y = 1
+		relative_position_id = VIC_victorieux_factories
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war_support > 0.8
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.1
+			custom_effect_tooltip = unlock_tot_economic_mobilisation
+		}
+	}
+
+	focus = {
+		id = VIC_bring_back_french_traditions
+		icon = GFX_goal_FRA_levee_en_masse
+		prerequisite = { focus = VIC_new_ministry_of_war }
+		x = 0
+		y = 3
+		relative_position_id = VIC_new_ministry_of_war
+
+		cost = 6
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = FRA_levee_en_masse_tt
+			set_variable = { ROOT.reserves_equipment = 0.5 }
+			add_ideas = FRA_levee_en_masse
+			add_ideas = FRA_firepower
+		}
+	}
+}

@@ -1,0 +1,57 @@
+﻿capital = 732
+
+#oob = ""
+
+recruit_character = KYR_ncs
+recruit_character = KYR_pot
+recruit_character = KYR_nccr
+recruit_character = KYR_fascist_guy
+recruit_character = KYR_coi
+recruit_character = KYR_ai2
+recruit_character = KYR_democratic_guy
+recruit_character = KYR_ar
+recruit_character = KYR_acgs
+recruit_character = KYR_awt
+recruit_character = KYR_acd2
+recruit_character = KYR_nt
+recruit_character = KYR_aco2
+recruit_character = KYR_acas
+recruit_character = KYR_acr
+recruit_character = KYR_mt
+recruit_character = KYR_stc
+recruit_character = KYR_aa2
+recruit_character = KYR_ncm
+recruit_character = KYR_communist_guy
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+set_convoys = 20
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 50
+	fascism = 1
+	communism = 40
+	neutrality = 9
+}
+

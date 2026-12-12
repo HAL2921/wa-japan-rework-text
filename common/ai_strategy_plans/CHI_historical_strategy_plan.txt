@@ -1,0 +1,156 @@
+CHI_nationalist_historical_plan = {
+	name = "Nationalist China historical plan"
+	desc = "Essentially historical behavior for Nationalist China"
+
+	allowed = {
+		original_tag = CHI
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = CHI_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = CHI_AI_RANDOM_HISTORICAL
+			has_game_rule = {
+				rule = CHI_ai_behavior
+				option = HISTORICAL
+			}
+		}
+	}
+	abort = {
+		JAP = {
+			OR = {
+				is_in_faction_with = ENG
+				is_in_faction_with = USA
+			}
+		}
+		has_game_rule = {
+			rule = CHI_ai_behavior
+			option = ALTERNATE
+		}
+		MAN = {
+			is_subject = no
+		}
+	}
+
+	ai_national_focuses = {
+		CHI_war_of_resistance
+		CHI_expand_guerilla_operations
+		CHI_hold_at_all_costs
+		CHI_the_huoshan_line
+		CHI_utilize_guerilla_warfare
+		CHI_war_of_national_liberation
+		CHI_industrial_evacuations
+		CHI_scorched_earth_tactics
+		CHI_commit_to_a_war_of_attrition
+		CHI_dare_to_die_corps
+		CHI_emergency_production_quotas
+		CHI_maximum_taxes
+		CHI_emergency_powers
+		CHI_desperate_defenses
+		CHI_institute_penal_battalions
+		CHI_integrate_militia_units
+
+		#1936
+		CHI_invite_foreign_investors
+		CHI_mission_to_germany
+		CHI_set_up_the_hapro_corporation
+		CHI_blue_sky_white_sun
+		CHI_unite_the_interior
+	CHI_take_over_guangdong
+		CHI_unified_industrial_planning
+		CHI_rural_reconstruction_movement
+		CHI_national_resources_commission
+		CHI_nationalize_key_resources
+		CHI_focus_on_aspiring_enteprises
+		CHI_hanyang_arsenal
+		CHI_hanyang_steelworks
+		CHI_continue_the_peoples_tutelage
+		CHI_the_father
+		CHI_and_son_of_china
+	CHI_destroy_the_communists
+		CHI_united_front
+		CHI_dang_guo
+		CHI_expand_the_mines
+		CHI_mission_to_the_us
+		CHI_hire_chennault
+		CHI_military_affairs_commission
+		CHI_the_wufu_line
+		CHI_the_chinese_hindenburg_line
+		CHI_lessons_from_the_1st_sino_japanese_war
+		CHI_mission_to_the_soviet_union
+		CHI_creation_of_the_army_command_headquarters
+		CHI_reach_out_to_france
+		CHI_british_cooperation
+		CHI_army_reform
+		CHI_the_huoshan_line
+		CHI_the_fabian_strategy
+		CHI_reform_the_officer_core
+		CHI_whampoa_military_academy
+		CHI_the_daba_line
+		CHI_reach_out_to_france
+		CHI_expand_the_hanoi_route
+		CHI_expand_the_burma_road
+		CHI_expand_the_gansu_road
+		CHI_invite_soviet_advisors
+		CHI_soviet_air_volunteer_group
+		CHI_requesting_foreign_aid
+		CHI_further_coopertion_with_the_communists
+		CHI_jianqiao_industrial_complexes
+		CHI_jianqiao_foundries
+		CHI_subjugate_the_warlords
+		CHI_bureau_of_investigation_and_statistics
+		CHI_solidify_control_over_the_kmt
+		CHI_wartime_measures
+		CHI_force_farmers_into_factories
+		CHI_compulsory_education
+		CHI_nationalize_key_industries
+		CHI_ensure_total_army_loyalty
+		CHI_fund_assassinations
+		CHI_take_advantage_of_corruption
+		CHI_the_director_general_of_the_kmt
+		CHI_a_party_with_an_army
+		CHI_reform_the_academica_sinica
+		CHI_colonial_education
+		CHI_academia_expansions
+		CHI_sichuan_army_and_research_centre
+		CHI_hunan_machine_works
+		CHI_abandon_the_silver_standard
+		CHI_introduce_the_fabi
+		CHI_reform_the_national_bank
+		CHI_forced_loans
+		CHI_invite_the_foreign_legion
+		CHI_invite_the_flying_tigers
+		CHI_sino_american_cooperative_org
+		CHI_chinese_expeditionary_force
+		CHI_expand_the_hump
+		CHI_cbi_theater_airfields
+		CHI_price_controls
+		CHI_standardize_taxation
+		CHI_china_commando_group
+		CHI_invite_the_royal_engineers
+		CHI_facilitate_the_ledo_road
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

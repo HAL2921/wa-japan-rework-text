@@ -1,0 +1,300 @@
+opinion_modifiers = {
+	# Manchukuo-Soviet Border Dispute Guidelines
+	JAP_border_guidelines_opinion = {
+		value = -10
+	}
+	# Occupation of Northern Indochina
+	JAP_northern_indochina_opinion = {
+		value = -5
+	}
+	# Occupation of Southern Indochina
+	JAP_southern_indochina_opinion = {
+		value = -20
+	}
+	# Cut the Supply Routes to Chiang
+	JAP_chiang_supply_routes_opinion = {
+		value = -5
+	}
+	# Transoceanic Bombing: the bombing of open cities in China (August 1937)
+	JAP_transoceanic_bombing_opinion = {
+		value = -1
+	}
+	# What the West thinks of Japan: the embargo comes at -20 (common/decisions/USA.txt USA_embargo_japan,
+	# common/decisions/ENG.txt ENG_embargo_lon). The United States, Britain, the Netherlands and the East Indies start
+	# at +50 (same government +10, strong trade relations +40); +40 once Japan is non-aligned. Democracies lose 2 for
+	# every point of world tension Japan generates, taken as about -30 by 1940: +10. Then the Chiang supply routes
+	# (-5), Northern Indochina (-5), the Tripartite Pact (-15: -3 and Matsuoka's point a
+	# month, -12 by July 1941): -15, which is the embargo before Southern Indochina
+	# unless Japan has spent focuses on goodwill: the Arita-Craigie Agreement and Nomura as Foreign Minister, +10 each.
+	# Southern Indochina (-20) brings the embargo either way.
+	# Tripartite Pact
+	# -3 at once; the rest comes through Matsuoka, a point a month (JAP_matsuoka_opinion_N below): -12 over the
+	# twelve months he held office (July 1940 to July 1941), -15 in all. Keep him longer and it goes on falling;
+	# be rid of him sooner and the rest is saved.
+	JAP_tripartite_pact_opinion = {
+		value = -3
+	}
+	# Negotiations with the United States: three months of grace, nothing more
+	JAP_us_negotiations_opinion = {
+		value = 20
+		months = 3
+	}
+	# Britain and the Dutch at the start: with Germany to face they want no quarrel with Japan. The counterpart of the
+	# United States' strong_trade_relations (+40).
+	JAP_german_threat_opinion = {
+		value = 40
+	}
+	# The Panay incident (events/MTG_USA.txt), in place of vanilla's panay_inc_opinion_modifier (-30): smaller,
+	# because the embargo on Japan comes when American opinion falls to -20. Britain's panay_inc2_opinion_modifier
+	# (HMS Ladybird, -15, events/NewsEvents.txt) becomes JAP_ladybird_opinion (-5): trade stops at -20 whether or
+	# not anyone has declared an embargo, and Britain must not get there before the United States.
+	JAP_panay_opinion = {
+		value = -10
+		months = 120
+		decay = 0.125
+	}
+	JAP_ladybird_opinion = {
+		value = -5
+		months = 60
+		decay = 0.125
+	}
+	# Japan refuses to apologise and pay for the Panay (panay_incident.3, second option): on top of JAP_panay_opinion,
+	# which paying would have removed. Enough to bring the embargo.
+	JAP_panay_refused_opinion = {
+		value = -50
+	}
+	# The two optional focuses that buy goodwill in the West
+	JAP_arita_craigie_opinion = {
+		value = 10
+	}
+	JAP_nomura_opinion = {
+		value = 10
+	}
+	# Matsuoka as Foreign Minister: the West loses a point a month for as long as he sits there, Germany and Italy gain one
+	# (common/on_actions/JAP_matsuoka_on_actions.txt).
+	# The same modifier does not stack, so there is one for every month and the last is swapped for the next.
+	JAP_matsuoka_opinion_1 = {
+		value = -1
+	}
+	JAP_matsuoka_opinion_2 = {
+		value = -2
+	}
+	JAP_matsuoka_opinion_3 = {
+		value = -3
+	}
+	JAP_matsuoka_opinion_4 = {
+		value = -4
+	}
+	JAP_matsuoka_opinion_5 = {
+		value = -5
+	}
+	JAP_matsuoka_opinion_6 = {
+		value = -6
+	}
+	JAP_matsuoka_opinion_7 = {
+		value = -7
+	}
+	JAP_matsuoka_opinion_8 = {
+		value = -8
+	}
+	JAP_matsuoka_opinion_9 = {
+		value = -9
+	}
+	JAP_matsuoka_opinion_10 = {
+		value = -10
+	}
+	JAP_matsuoka_opinion_11 = {
+		value = -11
+	}
+	JAP_matsuoka_opinion_12 = {
+		value = -12
+	}
+	JAP_matsuoka_opinion_13 = {
+		value = -13
+	}
+	JAP_matsuoka_opinion_14 = {
+		value = -14
+	}
+	JAP_matsuoka_opinion_15 = {
+		value = -15
+	}
+	JAP_matsuoka_opinion_16 = {
+		value = -16
+	}
+	JAP_matsuoka_opinion_17 = {
+		value = -17
+	}
+	JAP_matsuoka_opinion_18 = {
+		value = -18
+	}
+	JAP_matsuoka_opinion_19 = {
+		value = -19
+	}
+	JAP_matsuoka_opinion_20 = {
+		value = -20
+	}
+	JAP_matsuoka_opinion_21 = {
+		value = -21
+	}
+	JAP_matsuoka_opinion_22 = {
+		value = -22
+	}
+	JAP_matsuoka_opinion_23 = {
+		value = -23
+	}
+	JAP_matsuoka_opinion_24 = {
+		value = -24
+	}
+	JAP_matsuoka_opinion_25 = {
+		value = -25
+	}
+	JAP_matsuoka_opinion_26 = {
+		value = -26
+	}
+	JAP_matsuoka_opinion_27 = {
+		value = -27
+	}
+	JAP_matsuoka_opinion_28 = {
+		value = -28
+	}
+	JAP_matsuoka_opinion_29 = {
+		value = -29
+	}
+	JAP_matsuoka_opinion_30 = {
+		value = -30
+	}
+	JAP_matsuoka_opinion_31 = {
+		value = -31
+	}
+	JAP_matsuoka_opinion_32 = {
+		value = -32
+	}
+	JAP_matsuoka_opinion_33 = {
+		value = -33
+	}
+	JAP_matsuoka_opinion_34 = {
+		value = -34
+	}
+	JAP_matsuoka_opinion_35 = {
+		value = -35
+	}
+	JAP_matsuoka_opinion_36 = {
+		value = -36
+	}
+	JAP_matsuoka_axis_opinion_1 = {
+		value = 1
+	}
+	JAP_matsuoka_axis_opinion_2 = {
+		value = 2
+	}
+	JAP_matsuoka_axis_opinion_3 = {
+		value = 3
+	}
+	JAP_matsuoka_axis_opinion_4 = {
+		value = 4
+	}
+	JAP_matsuoka_axis_opinion_5 = {
+		value = 5
+	}
+	JAP_matsuoka_axis_opinion_6 = {
+		value = 6
+	}
+	JAP_matsuoka_axis_opinion_7 = {
+		value = 7
+	}
+	JAP_matsuoka_axis_opinion_8 = {
+		value = 8
+	}
+	JAP_matsuoka_axis_opinion_9 = {
+		value = 9
+	}
+	JAP_matsuoka_axis_opinion_10 = {
+		value = 10
+	}
+	JAP_matsuoka_axis_opinion_11 = {
+		value = 11
+	}
+	JAP_matsuoka_axis_opinion_12 = {
+		value = 12
+	}
+	JAP_matsuoka_axis_opinion_13 = {
+		value = 13
+	}
+	JAP_matsuoka_axis_opinion_14 = {
+		value = 14
+	}
+	JAP_matsuoka_axis_opinion_15 = {
+		value = 15
+	}
+	JAP_matsuoka_axis_opinion_16 = {
+		value = 16
+	}
+	JAP_matsuoka_axis_opinion_17 = {
+		value = 17
+	}
+	JAP_matsuoka_axis_opinion_18 = {
+		value = 18
+	}
+	JAP_matsuoka_axis_opinion_19 = {
+		value = 19
+	}
+	JAP_matsuoka_axis_opinion_20 = {
+		value = 20
+	}
+	JAP_matsuoka_axis_opinion_21 = {
+		value = 21
+	}
+	JAP_matsuoka_axis_opinion_22 = {
+		value = 22
+	}
+	JAP_matsuoka_axis_opinion_23 = {
+		value = 23
+	}
+	JAP_matsuoka_axis_opinion_24 = {
+		value = 24
+	}
+	JAP_matsuoka_axis_opinion_25 = {
+		value = 25
+	}
+	JAP_matsuoka_axis_opinion_26 = {
+		value = 26
+	}
+	JAP_matsuoka_axis_opinion_27 = {
+		value = 27
+	}
+	JAP_matsuoka_axis_opinion_28 = {
+		value = 28
+	}
+	JAP_matsuoka_axis_opinion_29 = {
+		value = 29
+	}
+	JAP_matsuoka_axis_opinion_30 = {
+		value = 30
+	}
+	JAP_matsuoka_axis_opinion_31 = {
+		value = 31
+	}
+	JAP_matsuoka_axis_opinion_32 = {
+		value = 32
+	}
+	JAP_matsuoka_axis_opinion_33 = {
+		value = 33
+	}
+	JAP_matsuoka_axis_opinion_34 = {
+		value = 34
+	}
+	JAP_matsuoka_axis_opinion_35 = {
+		value = 35
+	}
+	JAP_matsuoka_axis_opinion_36 = {
+		value = 36
+	}
+	# The Hull Note (JAP_pol_hull_note): each of the two thinks 100 less of the other
+	JAP_hull_note_opinion = {
+		value = -100
+	}
+	# The Basic National Policy Outline (JAP_pol_basic_national_policy_outline): a new order for Greater East Asia, said aloud
+	JAP_basic_national_policy_opinion = {
+		value = -5
+	}
+}

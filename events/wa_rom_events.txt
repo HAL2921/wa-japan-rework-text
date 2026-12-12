@@ -1,0 +1,1648 @@
+﻿add_namespace = rom_armor
+
+country_event = {
+	id = rom_armor.1
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		is_ai = yes
+		OR = {
+			has_tech = generic_anti_tank_1
+			has_tech = ger_anti_tank_1
+		}
+		has_tech = tech_recon
+		has_tech = tech_logistics_company
+	}
+
+	immediate = {
+		division_template = {
+			name = "Romanian Infantry Division"
+			division_names_group = ROM_INF_01
+			priority = 1
+
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+				heavy_infantry = { x = 1 y = 3 }
+
+				heavy_infantry = { x = 2 y = 0 }
+				heavy_infantry = { x = 2 y = 1 }
+				heavy_infantry = { x = 2 y = 2 }
+
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				anti_tank_brigade = { x = 3 y = 3 }
+				anti_tank_brigade = { x = 3 y = 4 }
+			}
+			regimental_support = {
+				regimental_artillery = { x = 0 y = 0 }
+				regimental_anti_tank = { x = 0 y = 1 }
+
+				regimental_artillery = { x = 1 y = 0 }
+				regimental_anti_tank = { x = 1 y = 1 }
+
+				regimental_artillery = { x = 2 y = 0 }
+				regimental_anti_tank = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+       			horse_logistics_company = { x = 0 y = 1 }
+				artillery = { x = 0 y = 2 }
+
+		        recon = { x = 1 y = 0 }
+				horse_field_hospital = { x = 1 y = 1 }
+				horse_signal_company = { x = 1 y = 2 }
+			}
+		}
+		set_country_flag = infantry_template_rom
+		ROM_leonard_mociulschi = {
+			add_trait = { trait = infantry_leader }
+		}
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add_advisor_role = {
+				character = "ROM_leonard_mociulschi"
+				advisor = {
+					slot = high_command
+					idea_token = ROM_leonard_mociulschi
+					ledger = army
+					traits = {
+						army_infantry_2
+					}
+					cost = 100
+					ai_will_do = {
+						factor = 100
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+	}
+}
+
+country_event = {
+	id = rom_armor.2
+	hidden = yes
+
+	mean_time_to_happen = { days = 2 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		is_ai = yes
+		has_country_flag = infantry_template_rom
+		has_war = no
+	}
+
+	immediate = {
+		if = {
+			limit = { has_template = "Divizia de Infanterie" }
+			delete_unit_template_and_units = {
+				division_template = "Divizia de Infanterie"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Divizia Paza" }
+			delete_unit_template_and_units = {
+				division_template = "Divizia Paza"
+				disband = yes
+			}
+		}
+		load_oob = "ROM_Infantry"
+	}
+
+	option = {
+	}
+}
+
+country_event = {
+	id = rom_armor.3
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		is_ai = yes
+		has_civil_war = no
+		date > 1940.1.1
+	}
+
+	immediate = {
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 600 producer = ROM } ###I need to find another fix
+		activate_advisor = ROM_leonard_mociulschi
+		activate_advisor = ROM_gheorghe_avramescu
+		if = {
+			limit = { has_template = "Brigada Grăniceri" }
+			delete_unit_template_and_units = {
+				division_template = "Brigada Grăniceri"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Divizia de Cavalerie" }
+			delete_unit_template_and_units = {
+				division_template = "Divizia de Cavalerie"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Regimentul de Blindate" }
+			delete_unit_template_and_units = {
+				division_template = "Regimentul de Blindate"
+				disband = yes
+			}
+		}
+		if = {
+			limit = { has_template = "Divizia Gărzii Regale" }
+			delete_unit_template_and_units = {
+				division_template = "Divizia Gărzii Regale"
+				disband = yes
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PREV
+				steel_refinery < 5
+			}
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = steel_refinery
+				level = 5
+				instant_build = yes
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PREV
+				steel_refinery < 2
+			}
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = steel_refinery
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {}
+
+}
+
+#################################################################################### MIO
+
+country_event = {
+	id = rom_armor.501
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			mio:ROM_iar_organization = {
+				add_mio_funds_gain_factor = -0.5
+			}
+		}
+	}
+
+	option = {
+	}
+}
+
+############################################ Mausoleum
+
+country_event = {
+	id = rom_armor.801
+	title = rom_armor.801.t
+	desc = rom_armor.801.d
+	picture = GFX_report_event_mausoleum_of_marasesti
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.801.a
+		add_ideas = mausoleum_of_marasesti_never_again
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = rom_armor.801.b
+		add_ideas = mausoleum_of_marasesti_romanian_resiliance
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+############################################ CZECH
+
+country_event = {
+	id = rom_armor.802
+	title = rom_armor.802.t
+	desc = rom_armor.802.d
+
+	is_triggered_only = yes
+
+	option = { #Normal
+		name = rom_armor.802.a
+		CZE = { country_event = { id = rom_armor.803 hours = 6 } }
+		effect_tooltip = {
+			CZE = { add_timed_idea = { idea = payment_reciever_small days = 365 } }
+			add_timed_idea = { idea = payment_sender_small days = 365 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = rom_armor.802.b
+		CZE = { country_event = { id = rom_armor.804 hours = 6 } }
+		effect_tooltip = {
+			CZE = { add_timed_idea = { idea = payment_reciever_small days = 1095 } }
+			add_timed_idea = { idea = payment_sender_small days = 1095 }
+		}
+		custom_effect_tooltip = czech_integration_tt
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+country_event = { #Normal
+	id = rom_armor.803
+	title = rom_armor.803.t
+	desc = rom_armor.803.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.803.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_opinion	= {
+					target = ROM
+					value > 50
+				}
+			}
+			modifier = {
+				factor = 0
+				ROM = {
+					has_completed_focus = ROM_tear_down_the_balkan_pact
+				}
+			}
+		}
+		ROM = { country_event = { id = rom_armor.806 hours = 6 } }
+		ROM = { add_timed_idea = { idea = payment_sender_small days = 365 } }
+		add_timed_idea = { idea = payment_reciever_small days = 365 }
+		if = {
+			limit = {
+				has_tech = cze_infantry_weapons_2
+			}
+			ROM = {
+				set_technology = {
+					cze_infantry_weapons_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_infantry_weapons_3
+			}
+			ROM = {
+				set_technology = {
+					cze_infantry_weapons_3 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_heavy_infantry_weapons_2
+			}
+			ROM = {
+				set_technology = {
+					cze_heavy_infantry_weapons_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_heavy_infantry_weapons_3
+			}
+			ROM = {
+				set_technology = {
+					cze_heavy_infantry_weapons_3 = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = rom_armor.803.b
+		ROM = { country_event = { id = rom_armor.805 hours = 6 } }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 20
+				has_opinion	= {
+					target = ROM
+					value < 0
+				}
+			}
+			modifier = {
+				factor = 20
+				ROM = {
+					has_completed_focus = ROM_tear_down_the_balkan_pact
+				}
+			}
+			modifier = {
+				factor = 0
+				ROM = {
+					has_completed_focus = ROM_strengthen_the_balkan_pact
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.804
+	title = rom_armor.804.t
+	desc = rom_armor.804.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.804.a
+		ROM = { country_event = { id = rom_armor.806 hours = 6 } }
+		custom_effect_tooltip = romanian_integration_tt
+		FRA = { add_timed_idea = { idea = payment_sender_small days = 1095 } }
+		add_timed_idea = { idea = payment_reciever_small days = 1095 }
+		hidden_effect = {
+			set_country_flag = romanian_technologies_tree_flag
+			ROM = {
+				set_country_flag = czechoslovakia_technologies_tree_flag
+				set_technology = {
+					cze_infantry_weapons_1 = 1
+					cze_infantry_weapons_2 = 1
+					cze_heavy_infantry_weapons_1 = 1
+					cze_artillery_1 = 1
+					cze_heavy_artillery_1 = 1
+					cze_anti_tank_1 = 1
+					cze_heavy_anti_air_1 = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				ROM = {
+					has_completed_focus = ROM_tear_down_the_balkan_pact
+				}
+			}
+		}
+	}
+
+	option = {
+		name = rom_armor.804.b
+		ROM = { country_event = { id = rom_armor.807 hours = 6 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = rom_armor.804.c
+		ROM = { country_event = { id = rom_armor.805 hours = 6 } }
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 50
+				ROM = {
+					has_completed_focus = ROM_tear_down_the_balkan_pact
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.805
+	title = rom_armor.805.t
+	desc = rom_armor.805.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.805.a
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.806
+	title = rom_armor.806.t
+	desc = rom_armor.806.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.806.a
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.807
+	title = rom_armor.807.t
+	desc = rom_armor.807.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.807.a
+		CZE = { country_event = { id = rom_armor.808 hours = 1 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.808
+	title = rom_armor.808.t
+	desc = rom_armor.808.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.808.a
+		if = {
+			limit = {
+				has_tech = cze_infantry_weapons_2
+			}
+			ROM = {
+				set_technology = {
+					cze_infantry_weapons_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_infantry_weapons_3
+			}
+			ROM = {
+				set_technology = {
+					cze_infantry_weapons_3 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_heavy_infantry_weapons_2
+			}
+			ROM = {
+				set_technology = {
+					cze_heavy_infantry_weapons_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = cze_heavy_infantry_weapons_3
+			}
+			ROM = {
+				set_technology = {
+					cze_heavy_infantry_weapons_3 = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+############################################ Soviet Union accepts Peace
+
+country_event = {
+	id = rom_armor.810
+	title = rom_armor.810.t
+	desc = rom_armor.810.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.810.a
+		GER = {
+			remove_resource_rights = 900
+		}
+		if = {
+			limit = { is_in_faction_with = GER }
+			add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			reverse_add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			GER = {
+				remove_from_faction = ROM
+			}
+		}
+		SOV = {
+			white_peace = {
+				tag = ROM
+				message = ROM_white_peace
+			}
+		}
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes}
+				has_war_with = ENG
+			}
+			ENG = {
+				white_peace = {
+					tag = ROM
+					message = ROM_white_peace
+				}
+			}
+		}
+		if = {
+			limit = {
+				USA = { is_faction_leader = yes}
+				has_war_with = USA
+			}
+			USA = {
+				white_peace = {
+					tag = ROM
+					message = ROM_white_peace
+				}
+			}
+		}
+		SOV = {
+			add_to_faction = ROM
+		}
+	}
+}
+
+############################################ Soviet Union demand us being their Puppet
+
+country_event = {
+	id = rom_armor.811
+	title = rom_armor.811.t
+	desc = rom_armor.811.d
+
+	is_triggered_only = yes
+
+	option = { #Yes
+		name = rom_armor.811.a
+		ai_chance = {
+			factor = 90
+		}
+		GER = {
+			remove_resource_rights = 900
+		}
+		if = {
+			limit = { is_in_faction_with = GER }
+			add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			reverse_add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			GER = {
+				remove_from_faction = ROM
+			}
+		}
+		SOV = {
+			white_peace = {
+				tag = ROM
+				message = ROM_switches_sides
+			}
+		}
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes }
+				has_war_with = ENG
+			}
+			ENG = {
+				white_peace = {
+					tag = ROM
+					message = ROM_switches_sides
+				}
+			}
+		}
+		if = {
+			limit = {
+				USA = { is_faction_leader = yes }
+				has_war_with = USA
+			}
+			USA = {
+				white_peace = {
+					tag = ROM
+					message = ROM_switches_sides
+				}
+			}
+		}
+		SOV = {
+			add_to_faction = ROM
+			set_autonomy = { target = ROM autonomy_state = autonomy_puppet }
+			hidden_effect = {
+				ROM = {
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = no
+					}
+					set_popularities = {
+						neutrality = 2
+						fascism = 14
+						communism = 19
+						democratic = 65
+					}
+				}
+			}
+		}
+	}
+
+	option = { #No
+		name = rom_armor.811.b
+		ai_chance = {
+			factor = 10
+		}
+		SOV = { country_event = { days = 1 id = sov_armor.803 } }
+	}
+}
+
+############################################ Soviet Union rejects Peace
+
+
+country_event = {
+	id = rom_armor.812
+	title = rom_armor.812.t
+	desc = rom_armor.812.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.812.a
+		trigger = {
+			NOT = {
+				has_war_with = ENG
+				has_war_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = rom_armor.812.b
+		trigger = {
+			OR = {
+				has_war_with = ENG
+				has_war_with = USA
+			}
+		}
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes}
+				has_war_with = ENG
+			}
+			ENG = { country_event = { days = 1 id = eng_armor.802 } }
+		}
+		if = {
+			limit = {
+				USA = { is_faction_leader = yes}
+				has_war_with = USA
+			}
+			USA = { country_event = { days = 1 id = usa_armor.802 } }
+		}
+	}
+}
+
+############################################ Allies accept Peace
+
+
+country_event = {
+	id = rom_armor.813
+	title = rom_armor.813.t
+	desc = rom_armor.813.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.813.a
+		GER = {
+			remove_resource_rights = 900
+		}
+		if = {
+			limit = { is_in_faction_with = GER }
+			add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			reverse_add_opinion_modifier = { target = GER modifier = romania_betrayed_us }
+			GER = {
+				remove_from_faction = ROM
+			}
+		}
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes}
+				has_war_with = ENG
+			}
+			ENG = {
+				white_peace = {
+					tag = ROM
+					message = ROM_white_peace
+				}
+			}
+		}
+		if = {
+			limit = {
+				USA = { is_faction_leader = yes}
+				has_war_with = USA
+			}
+			USA = {
+				white_peace = {
+					tag = ROM
+					message = ROM_white_peace
+				}
+			}
+		}
+	}
+}
+
+############################################ Allies rejects Peace
+
+country_event = {
+	id = rom_armor.814
+	title = rom_armor.814.t
+	desc = rom_armor.814.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.814.a
+	}
+}
+
+############################################ 1937 Election
+
+country_event = {
+	id = rom_armor.815
+	title = rom_armor.815.t
+	desc = rom_armor.815.d
+	picture = GFX_report_event_rom_fascist_elections
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = ROM_1937_election_flag
+			#if = {
+			#	limit = {
+			#		has_completed_focus = ROM_continue_the_violence
+			#	}
+			#	unlock_national_focus = ROM_everything_for_the_country
+			#}
+		}
+	}
+
+	option = {
+		name = rom_armor.815.a
+		ai_chance = {
+			factor = 1
+		}
+		add_political_power = -150
+		add_stability = 0.05
+		add_popularity = {
+			ideology = fascism
+			popularity = -0.05
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = -0.05
+		}
+	}
+
+	option = {
+		name = rom_armor.815.b
+		ai_chance = {
+			factor = 0
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = -0.1
+		}
+	}
+}
+
+############################################ Iron Guard terror
+
+country_event = {
+	id = rom_armor.816
+	title = rom_armor.816.t
+	desc = rom_armor.816.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	immediate = {
+	}
+
+	option = {
+		name = rom_armor.816.a
+		add_political_power = -100
+		hidden_effect = {
+			country_event = { days = 1 id = rom_armor.817 }
+		}
+		kill_ideology_leader = fascism
+		add_popularity = { ideology = fascism popularity = -0.2 }
+	}
+}
+
+country_event = {
+	id = rom_armor.817
+	title = rom_armor.817.t
+	desc = rom_armor.817.d
+	picture = GFX_report_event_iron_guard
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.817.a
+		swap_ideas = {
+			remove_idea = ROM_iron_guard
+			add_idea = ROM_iron_guard_2
+		}
+	}
+}
+
+############################################ Calinescu Assasinated
+
+country_event = {
+	id = rom_armor.818
+	title = rom_armor.818.t
+	desc = rom_armor.818.d
+	picture = GFX_report_event_armand_calinescu
+
+	mean_time_to_happen = { days = 7 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		threat > 0.5
+		any_country = {
+			is_major = yes
+			any_enemy_country = {
+				is_major = yes
+			}
+		}
+		NOT = { has_completed_focus = ROM_continue_the_violence }
+		NOT = { has_completed_focus = ROM_constitutional_guarantees }
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_armand_calinescu
+				}
+				remove_ideas = ROM_armand_calinescu
+			}
+			set_country_flag = armand_calinescu_died
+		}
+	}
+
+	option = {
+		name = rom_armor.818.a
+		add_stability = -0.05
+	}
+}
+
+############################################ French Armour designs
+
+country_event = {
+	id = rom_armor.819
+	title = rom_armor.819.t
+	desc = rom_armor.819.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.819.a
+		ROM = { country_event = { id = rom_armor.820 } }
+		ROM = { add_timed_idea = { idea = payment_sender_small days = 365 } }
+		add_timed_idea = { idea = payment_reciever_small days = 365 }
+		if = {
+			limit = {
+				has_tech = fra_artillery_2
+			}
+			ROM = {
+				set_technology = {
+					fra_artillery_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = fra_heavy_artillery_0
+			}
+			ROM = {
+				set_technology = {
+					fra_heavy_artillery_0 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = fra_heavy_artillery_1
+			}
+			ROM = {
+				set_technology = {
+					fra_heavy_artillery_1 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = fra_anti_tank_1
+			}
+			ROM = {
+				set_technology = {
+					fra_anti_tank_1 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_tech = fra_anti_tank_2
+			}
+			ROM = {
+				set_technology = {
+					fra_anti_tank_2 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dlc = "No Step Back"
+			}
+			ROM = {
+				set_technology = {
+					rom_light_tank_chassis_1 = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_dlc = "No Step Back" }
+			}
+			ROM = {
+				set_technology = {
+					rom_light_1 = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				ROM = {
+					has_completed_focus = ROM_tear_down_the_balkan_pact
+				}
+			}
+		}
+	}
+
+	option = {
+		name = rom_armor.819.b
+		ROM = { country_event = { id = rom_armor.821 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.820
+	title = rom_armor.820.t
+	desc = rom_armor.820.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.820.a
+		add_equipment_to_stockpile = { type = tank_rom_light_chassis_1 amount = 50 producer = ROM }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+country_event = {
+	id = rom_armor.821
+	title = rom_armor.821.t
+	desc = rom_armor.821.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.821.a
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+############################################ Fascist Events
+
+#Violence
+country_event = {
+	id = rom_armor.830
+	title = rom_armor.830.t
+	desc = rom_armor.830.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.830.a
+		ai_chance = {
+			factor = 25
+		}
+		effect_tooltip = {
+			add_stability = -0.05
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+				}
+				prioritize = { 79 }
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+				}
+				prioritize = { 900 }
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+				}
+				prioritize = { 76 }
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+		}
+	}
+}
+
+#Steal Carol's Records
+country_event = {
+	id = rom_armor.831
+	title = rom_armor.831.t
+	desc = rom_armor.831.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.831.a
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+
+#Civil war
+country_event = {
+	id = rom_armor.832
+	title = rom_armor.832.t
+    desc = rom_armor.832.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ROM_corneliu_codreanu = { set_character_flag = ROM_legionare_advisor }
+			ROM_horia_sima = { set_character_flag = ROM_legionare_advisor }
+			ROM_ilie_steflea = { set_character_flag = ROM_legionare_advisor }
+			ROM_mihail_sturdza = { set_character_flag = ROM_legionare_advisor }
+			ROM_mihai_antonescu = { set_character_flag = ROM_legionare_advisor }
+			ROM_dumitru_i_popescu = { set_character_flag = ROM_legionare_advisor }
+			ROM_nicolae_malaxa = { set_character_flag = ROM_legionare_advisor }
+			ROM_ion_c_marinescu = { set_character_flag = ROM_legionare_advisor }
+			ROM_petre_bejan = { set_character_flag = ROM_legionare_advisor }
+			ROM_stelian_popescu = { set_character_flag = ROM_legionare_advisor }
+			ROM_eugen_cristescu = { set_character_flag = ROM_legionare_advisor }
+
+			set_global_flag = ROM_civil_war
+			add_ideas = national_socialism
+			add_ideas = internal_conflict
+			#set_party_name = { ideology = fascism long_name = GER_neutrality_party_civil_war name = GER_neutrality_party_civil_war }
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			hidden_effect = { set_cosmetic_tag = ROM_IRON }
+			set_capital = { state = 83 }
+			division_template = {
+				name = "Regimentul de Fier"
+				is_locked = yes
+
+				division_names_group = ROM_Inf_01
+
+				regiments = {
+					heavy_militia = { x = 0 y = 0 }
+					militia = { x = 0 y = 1 }
+					militia = { x = 0 y = 2 }
+
+					heavy_militia = { x = 1 y = 0 }
+					militia = { x = 1 y = 1 }
+					militia = { x = 1 y = 2 }
+
+					heavy_militia = { x = 2 y = 0 }
+					militia = { x = 2 y = 1 }
+					militia = { x = 2 y = 2 }
+				}
+			}
+			every_character = {
+				limit = {
+					NOT = { has_trait = trait_ROM_legionare }
+					NOT = { has_character_flag = ROM_legionare_advisor }
+				}
+				set_nationality = RMC
+				set_character_flag = ROM_character_government_flag
+			}
+			RMC = {
+				set_capital = { state = 46 }
+				inherit_technology = ROM
+				ROM_gheorghe_tatarescu = {
+					promote_leader = yes
+				}
+				division_template = {
+					name = "Regimentul de santinelă"
+					is_locked = yes
+
+					division_names_group = ROM_Inf_01
+
+					regiments = {
+						heavy_militia = { x = 0 y = 0 }
+						militia = { x = 0 y = 1 }
+						militia = { x = 0 y = 2 }
+
+						heavy_militia = { x = 1 y = 0 }
+						militia = { x = 1 y = 1 }
+						militia = { x = 1 y = 2 }
+
+						heavy_militia = { x = 2 y = 0 }
+						militia = { x = 2 y = 1 }
+						militia = { x = 2 y = 2 }
+					}
+				}
+				load_focus_tree = {
+					tree = romanian_focus
+					keep_completed = no
+				}
+				unlock_national_focus = ROM_flexible_foreign_policy
+				unlock_national_focus = ROM_appoint_allied_friendly_government
+				unlock_national_focus = ROM_appoint_calinescu
+			}
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					check_variable = { ROM_garrison_control = 2 compare = less_than_or_equals }
+				}
+				RMC = {
+					transfer_state = PREV
+				}
+			}
+			transfer_units_fraction = {
+				target = RMC
+				size = 0.5
+				stockpile_ratio = 0.5
+				army_ratio = ROM.iron_legion_civil_war_army_actual_counter_var
+				navy_ratio = ROM.iron_legion_civil_war_air_actual_counter_var
+				air_ratio = ROM.iron_legion_civil_war_navy_actual_counter_var
+				keep_unit_leaders = {
+
+				}
+				keep_unit_leaders_trigger = {
+					has_trait = trait_ROM_legionare
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					check_variable = { ROM_garrison_control = 0 compare = equals }
+				}
+				set_state_flag = ROM_fascist_stronghold
+				create_unit = {
+					division = "division_template = \"Regimentul de santinelă\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = RMC
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					check_variable = { ROM_garrison_control = 1 compare = equals }
+				}
+				set_state_flag = ROM_fascist_stronghold
+				create_unit = {
+					division = "division_template = \"Regimentul de santinelă\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = RMC
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"Regimentul de Fier\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROM
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					check_variable = { ROM_garrison_control = 2 compare = equals }
+				}
+				set_state_flag = ROM_fascist_stronghold
+				create_unit = {
+					division = "division_template = \"Regimentul de santinelă\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = RMC
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+				create_unit = {
+					division = "division_template = \"Regimentul de Fier\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROM
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					check_variable = { ROM_garrison_control = 3 compare = equals }
+				}
+				create_unit = {
+					division = "division_template = \"Regimentul de Fier\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROM
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+			declare_war_on = {
+				target = RMC
+				type = civil_war
+			}
+			add_civil_war_target = RMC
+			RMC = {
+				set_popularities = {
+					neutrality = 100
+				}
+				#promote_character = ROM_king_carol
+				add_ideas = economy_fatigue_20
+				set_variable = { economic_fatigue = 20 }
+				add_ideas = limited_exports
+				add_ideas = extensive_conscription
+				add_ideas = partial_economic_mobilisation
+				add_ideas = state_sponsored_economy
+				add_ideas = ROM_disinclined_economy
+				add_ideas = ROM_king_carol_ii
+				add_ideas = ROM_greater_romania
+				add_ideas = ROM_nationwide_corruption
+				add_ideas = ROM_foreign_designed_military
+				add_ideas = internal_conflict
+			}
+			#add_stability = 0.5
+			#news_event = { id = wtt_news.1 hours = 6 } Need News Event still
+		}
+	}
+
+	option = {
+		name = rom_armor.832.a
+	}
+}
+
+#Civil War End
+country_event = {
+	id = rom_armor.833
+	title = rom_armor.833.t
+	desc = rom_armor.833.d
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_template = "Regimentul de Fier" }
+				delete_unit_template_and_units = { division_template = "Regimentul de Fier" }
+			}
+			if = {
+				limit = { has_template = "Regimentul de santinelă" }
+				delete_unit_template_and_units = { division_template = "Regimentul de santinelă" }
+			}
+		}
+	}
+
+	option = {
+		name = rom_armor.833.a
+		effect_tooltip = {
+			add_ideas = ROM_peasant_revolt
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+#Law and order returns
+country_event = {
+	id = rom_armor.834
+	title = rom_armor.834.t
+	desc = rom_armor.834.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.834.a
+		if = {
+			limit = {
+				has_idea = ROM_peasant_revolt_4
+			}
+			remove_ideas = ROM_peasant_revolt_4
+		}
+		else_if = {
+			limit = {
+				has_idea = ROM_peasant_revolt_3
+			}
+			swap_ideas = {
+				remove_idea = ROM_peasant_revolt_3
+				add_idea = ROM_peasant_revolt_4
+			}
+			hidden_effect = {
+				country_event = { id = rom_armor.834 days = 40 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = ROM_peasant_revolt_2
+			}
+			swap_ideas = {
+				remove_idea = ROM_peasant_revolt_2
+				add_idea = ROM_peasant_revolt_3
+			}
+			hidden_effect = {
+				country_event = { id = rom_armor.834 days = 40 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+#Purge of the Elites
+country_event = {
+	id = rom_armor.835
+	title = rom_armor.835.t
+	desc = rom_armor.835.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	immediate = {
+	}
+
+	option = {
+		name = rom_armor.835.a
+		effect_tooltip = {
+			add_stability = 0.15
+			add_political_power = -100
+			add_popularity = { ideology = neutrality popularity = -0.2 }
+		}
+	}
+}
+
+############################################ King Abdication
+
+country_event = {
+	id = rom_armor.822
+	title = rom_armor.822.t
+	desc = rom_armor.822.d
+	picture = GFX_report_event_carol_abdication
+
+	is_triggered_only = yes
+
+	option = {
+		name = rom_armor.822.a
+		trigger = {
+			has_completed_focus = ROM_rise_of_the_amicii
+		}
+		ai_chance = {
+			factor = 1
+		}
+		add_stability = 0.1
+		if = {
+			limit = {
+				has_idea = neutrality_idea
+			}
+			remove_ideas = neutrality_idea
+		}
+		if = {
+			limit = {
+				has_idea = ROM_king_carol_ii_hedonist
+			}
+			swap_ideas = {
+				add_idea = ROM_figurehead_king_michael
+				remove_idea = ROM_king_carol_ii_hedonist
+			}
+			add_timed_idea = { idea = ROM_king_carol_emptied_accounts days = 180 }
+		}
+		if = {
+			limit = {
+				has_idea = ROM_king_carol_ii_handled
+			}
+			swap_ideas = {
+				add_idea = ROM_figurehead_king_michael
+				remove_idea = ROM_king_carol_ii_handled
+			}
+		}
+		if = {
+			limit = {
+				has_idea = ROM_the_sentinel_of_the_motherland
+			}
+			remove_ideas = ROM_the_sentinel_of_the_motherland
+		}
+		add_popularity = {
+			popularity = 0.4
+			ideology = communism
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = yes
+		}
+		hidden_effect = {
+			news_event = { id = news.323 days = 1 }
+		}
+	}
+
+	option = {
+		name = rom_armor.822.b
+		trigger = {
+			has_completed_focus = ROM_rise_of_the_iron_guard
+		}
+		ai_chance = {
+			factor = 1
+		}
+		add_stability = 0.1
+		if = {
+			limit = {
+				has_idea = neutrality_idea
+			}
+			remove_ideas = neutrality_idea
+		}
+		if = {
+			limit = {
+				has_idea = ROM_king_carol_ii_hedonist
+			}
+			swap_ideas = {
+				add_idea = ROM_figurehead_king_michael
+				remove_idea = ROM_king_carol_ii_hedonist
+			}
+			add_timed_idea = { idea = ROM_king_carol_emptied_accounts days = 180 }
+		}
+		if = {
+			limit = {
+				has_idea = ROM_king_carol_ii_handled
+			}
+			swap_ideas = {
+				add_idea = ROM_figurehead_king_michael
+				remove_idea = ROM_king_carol_ii_handled
+			}
+		}
+		if = {
+			limit = {
+				has_idea = ROM_the_sentinel_of_the_motherland
+			}
+			remove_ideas = ROM_the_sentinel_of_the_motherland
+		}
+		add_popularity = {
+			popularity = 0.4
+			ideology = fascism
+		}
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = yes
+		}
+		set_party_name = { ideology = fascism long_name = ROM_ion_antonescu_party_long name = ROM_ion_antonescu_party }
+		promote_character = ROM_ion_antonescu
+		hidden_effect = {
+			news_event = { id = news.323 days = 1 }
+			swap_ideas = {
+				remove_idea = national_syndicalism
+				add_idea = national_socialism
+			}
+		}
+	}
+
+}
+
+
+
+#################################################################################### Cheats
+
+country_event = {
+	id = rom_armor.901
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		is_ai = yes
+		date > 1942.6.1
+		NOT = { date > 1943.6.1 }
+		#not = {has_global_flag = disable_cheats}
+	}
+
+	immediate = {
+		add_political_power = 2000
+	}
+
+	option = {}
+
+}
+
+
+country_event = {
+	id = rom_armor.902
+	hidden = yes
+
+	mean_time_to_happen = { days = 1 }
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ROM
+		is_ai = yes
+		has_war_with = SOV
+		date > 1941.9.1
+	}
+
+	immediate = {
+		set_technology = {
+			motorised_infantry = 1
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 500 producer = ROM }
+		add_equipment_to_stockpile = { type = train_equipment_2 amount = 500 producer = ROM }
+	}
+
+	option = {}
+
+}

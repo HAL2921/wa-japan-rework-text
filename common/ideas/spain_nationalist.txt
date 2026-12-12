@@ -1,0 +1,1760 @@
+ideas = {
+
+	hidden_ideas = { # Used to prevent AI to hold outside of the Iberian Peninsula during the SCW
+		SPA_death_before_surrender_capitulation = {
+
+			name = SPR_death_before_surrender
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 1
+			}
+		}
+	}
+
+	national_character = {
+
+		SPA_arriba_espana = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+
+			available = {
+				has_completed_focus = SPA_arriba_espana
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.002
+				army_core_defence_factor = 0.1
+				army_attack_factor = 0.05
+				army_core_attack_factor = 0.05
+				surrender_limit = 0.1
+				resistance_growth_on_our_occupied_states = 0.1
+			}
+		}
+	}
+
+	joint_chief_of_staff = {
+
+		SPR_general_staff = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_completed_focus = SPR_creation_of_a_general_staff
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.05
+				planning_speed = 0.1
+				land_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+				naval_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.05
+					tier_1_capital_ship_track_mastery_gain_factor = 0.05
+					tier_2_capital_ship_track_mastery_gain_factor = 0.05
+					tier_3_capital_ship_track_mastery_gain_factor = 0.05
+					tier_0_carrier_track_mastery_gain_factor = 0.05
+					tier_1_carrier_track_mastery_gain_factor = 0.05
+					tier_2_carrier_track_mastery_gain_factor = 0.05
+					tier_3_carrier_track_mastery_gain_factor = 0.05
+					tier_0_screen_track_mastery_gain_factor = 0.05
+					tier_1_screen_track_mastery_gain_factor = 0.05
+					tier_2_screen_track_mastery_gain_factor = 0.05
+					tier_3_screen_track_mastery_gain_factor = 0.05
+					tier_0_submarine_track_mastery_gain_factor = 0.05
+					tier_1_submarine_track_mastery_gain_factor = 0.05
+					tier_2_submarine_track_mastery_gain_factor = 0.05
+					tier_3_submarine_track_mastery_gain_factor = 0.05
+				}
+				air_doctrine_cost_factor = -0.1
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.05
+					tier_1_fighter_track_mastery_gain_factor = 0.05
+					tier_2_fighter_track_mastery_gain_factor = 0.05
+					tier_3_fighter_track_mastery_gain_factor = 0.05
+					tier_0_strike_track_mastery_gain_factor = 0.05
+					tier_1_strike_track_mastery_gain_factor = 0.05
+					tier_2_strike_track_mastery_gain_factor = 0.05
+					tier_3_strike_track_mastery_gain_factor = 0.05
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.05
+					tier_0_bomber_track_mastery_gain_factor = 0.05
+					tier_1_bomber_track_mastery_gain_factor = 0.05
+					tier_2_bomber_track_mastery_gain_factor = 0.05
+					tier_3_bomber_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+	}
+
+	country = {
+
+		SPA_death_before_surrender = {
+
+			name = SPR_death_before_surrender
+
+			picture = SPR_nationalist_remnants
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.05
+				war_support_factor = 0.5
+			}
+		}
+
+		SPA_equipment_and_export_bans = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					has_war = yes
+					has_global_flag = ww2_has_ended
+					USA = { has_War = no }
+				}
+			}
+
+			modifier = {
+			}
+		}
+
+		SPA_anti_republican_offensive = {
+
+			picture = SPR_nationalist_remnants
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			targeted_modifier = {
+				tag = SPD
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.05
+			}
+		}
+
+		SPA_anti_anarchist_offensive = {
+
+			picture = SPR_nationalist_remnants
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			targeted_modifier = {
+				tag = SPC
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.05
+			}
+		}
+
+		SPA_anti_carlist_offensive = {
+
+			picture = SPR_nationalist_remnants
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			targeted_modifier = {
+				tag = SPB
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.05
+			}
+		}
+
+		SPA_fallen_government = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				political_power_gain = -0.6
+				stability_factor = -0.2
+			}
+		}
+
+		SPA_policia_armada = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				political_power_gain = -0.1
+				resistance_damage_to_garrison = -0.25
+				foreign_subversive_activites = -0.3
+				fascism_drift = 0.06
+				conscription = 0.002
+				experience_gain_army = 0.02
+			}
+		}
+
+		SPA_neutral_policy = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			modifier = {
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				ai_get_ally_desire_factor = -1000
+				guarantee_tension = 1.0
+			}
+		}
+
+		SPA_non_belligerence = {
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			modifier = {
+				join_faction_tension = 1.00
+				ai_get_ally_desire_factor = -1000
+				mobilization_laws_cost_factor = -0.25
+				economy_cost_factor = -0.25
+				war_support_weekly = 0.001
+				guarantee_tension = 1.0
+			}
+		}
+
+		SPA_recovering_from_civil_war = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.6
+				industrial_capacity_dockyard = -0.6
+				production_speed_buildings_factor = -0.4
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_2 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.57
+				industrial_capacity_dockyard = -0.57
+				production_speed_buildings_factor = -0.38
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_3 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.54
+				industrial_capacity_dockyard = -0.54
+				production_speed_buildings_factor = -0.36
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_4 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.51
+				industrial_capacity_dockyard = -0.51
+				production_speed_buildings_factor = -0.34
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_5 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.48
+				industrial_capacity_dockyard = -0.48
+				production_speed_buildings_factor = -0.32
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_6 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.45
+				industrial_capacity_dockyard = -0.45
+				production_speed_buildings_factor = -0.30
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_7 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.42
+				industrial_capacity_dockyard = -0.42
+				production_speed_buildings_factor = -0.28
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_8 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.39
+				industrial_capacity_dockyard = -0.39
+				production_speed_buildings_factor = -0.26
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_9 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.36
+				industrial_capacity_dockyard = -0.36
+				production_speed_buildings_factor = -0.24
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_10 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.33
+				industrial_capacity_dockyard = -0.33
+				production_speed_buildings_factor = -0.22
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_11 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.30
+				industrial_capacity_dockyard = -0.30
+				production_speed_buildings_factor = -0.20
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_12 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.27
+				industrial_capacity_dockyard = -0.27
+				production_speed_buildings_factor = -0.18
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_13 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.24
+				industrial_capacity_dockyard = -0.24
+				production_speed_buildings_factor = -0.16
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_14 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.21
+				industrial_capacity_dockyard = -0.21
+				production_speed_buildings_factor = -0.14
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_15 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.18
+				industrial_capacity_dockyard = -0.18
+				production_speed_buildings_factor = -0.12
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_16 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+				production_speed_buildings_factor = -0.10
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_17 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.12
+				industrial_capacity_dockyard = -0.12
+				production_speed_buildings_factor = -0.08
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_18 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.09
+				industrial_capacity_dockyard = -0.09
+				production_speed_buildings_factor = -0.06
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_19 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.06
+				industrial_capacity_dockyard = -0.06
+				production_speed_buildings_factor = -0.04
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_recovering_from_civil_war_20 = {
+			name = SPA_recovering_from_civil_war
+			picture = SPA_Recovering_from_war
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				join_faction_tension = 0.5
+				industrial_capacity_factory = -0.03
+				industrial_capacity_dockyard = -0.03
+				production_speed_buildings_factor = -0.02
+			}
+
+			rule = { can_decline_call_to_war = yes }
+
+		}
+
+		SPA_awaiting_the_rebellion = {
+
+			picture = generic_morale_bonus
+
+			allowed = {
+				tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				political_power_gain = -1
+			}
+		}
+
+		SPA_carlism_1 = {
+
+			name = SPA_carlism
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+				OR = {
+					has_government = democratic
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				stability_weekly = -0.003
+				neutrality_drift = 0.05
+				army_defence_factor = -0.1
+				army_attack_factor = -0.1
+			}
+		}
+
+		SPA_carlism_2 = {
+
+			name = SPA_carlism
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				stability_weekly = -0.001
+				neutrality_drift = 0.02
+				army_defence_factor = -0.05
+				army_attack_factor = -0.05
+			}
+		}
+
+		SPA_carlism_3 = {
+
+			name = SPA_carlism
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				stability_weekly = -0.001
+				war_support_weekly = 0.001
+				neutrality_drift = 0.02
+				army_defence_factor = -0.05
+				army_attack_factor = -0.05
+				conscription = 0.01
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+			}
+		}
+
+		SPA_carlism_4 = {
+
+			name = SPA_carlism
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				conscription = 0.01
+				war_support_weekly = 0.002
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+			}
+		}
+
+		SPA_carlism_5 = {
+
+			name = SPA_carlism
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+
+			}
+		}
+
+		SPA_planned_uprising = {
+
+			picture = generic_infantry_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				no_supply_grace = 72
+			}
+		}
+
+		SPA_ITA_spanish_civil_war_commitments = {
+
+			picture = generic_manpower_bonus
+
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				if = {
+					limit = {
+						NOT = { has_dlc = "La Resistance" }
+					}
+					SPR = {
+						has_civil_war = no
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPA = { has_civil_war = no }
+				}
+			}
+
+			modifier = {
+				send_volunteer_size = 3
+				send_volunteers_tension = -0.4
+				lend_lease_tension = -0.3
+			}
+		}
+
+		SPA_spanish_civil_war_commitments = {
+
+			picture = generic_manpower_bonus
+
+			allowed = {
+				OR = {
+					original_tag = GER
+					original_tag = SOV
+					original_tag = FRA
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				if = {
+					limit = {
+						NOT = { has_dlc = "La Resistance" }
+					}
+					SPR = {
+						has_civil_war = no
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPA = { has_civil_war = no }
+				}
+			}
+
+			modifier = {
+				send_volunteers_tension = -0.4
+				lend_lease_tension = -0.3
+			}
+		}
+
+		SPA_foreign_training_staff = {
+
+			picture = german_advisors
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				training_time_factor = -0.15
+			}
+		}
+
+		SPA_eliminate_the_carlists = {
+
+			picture = SPA_eliminate_the_carlists
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			targeted_modifier = {
+				tag = SPB
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.05
+			}
+		}
+
+		SPA_no_compromise_on_carlist_ideals = {
+
+			picture = SPA_carlism
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			targeted_modifier = {
+				tag = SPA
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.05
+			}
+		}
+
+		SPA_expand_conscription = {
+
+			picture = generic_manpower_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				conscription = 0.02
+			}
+		}
+
+		SPA_regional_agrarian_commissions = {
+
+			picture = generic_agrarian_reform
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		SPA_embrace_the_spanish_destiny = {
+
+			picture = SPA_embrace_the_spanish_destiny
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				mobilization_speed = 0.2
+				offence = 0.05
+			}
+		}
+
+		SPA_mandatory_pre_military_training_1 = {
+
+			name = SPA_mandatory_pre_military_training
+
+			picture = generic_infantry_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				training_time_factor = -0.1
+				minimum_training_level = -0.1
+			}
+		}
+
+		SPA_mandatory_pre_military_training_2 = {
+
+			name = SPA_mandatory_pre_military_training
+
+			picture = generic_infantry_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				conscription = 0.02
+				training_time_factor = -0.1
+				minimum_training_level = -0.1
+			}
+		}
+
+		SPA_fascist_economic_aid = {
+
+			picture = generic_production_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				local_resources_factor = 0.1
+			}
+		}
+
+		SPA_capitalist_economic_aid = {
+
+			picture = generic_production_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		SPR_soviet_recovery_aid = {
+
+			picture = generic_production_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		SPA_italian_shipbuilding_expertise = {
+
+			picture = generic_navy_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+
+		SPA_the_duty_to_work = {
+
+			picture = SPA_duty_to_work
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		SPA_national_recovery_1 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				stability_weekly = 0.001
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		SPA_national_recovery_2 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		SPA_national_recovery_3 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+
+		SPA_national_recovery_4 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				production_speed_infrastructure_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		SPA_national_recovery_5 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				production_speed_infrastructure_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		SPA_national_recovery_6 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				production_speed_infrastructure_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		SPA_national_recovery_7 = {
+
+			name = SPA_national_recovery
+
+			picture = SPA_national_recovery
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				production_speed_infrastructure_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		SPA_expand_the_axis_gold_trade = {
+
+			picture = SPR_seize_the_gold_reserves
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		SPA_a_methodical_approach = {
+
+			picture = CZE_planning_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				max_planning = 0.1
+				command_power_gain = 0.1
+			}
+		}
+
+		SPA_the_plan_imperial = {
+
+			picture = generic_sea_focused_navy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+
+		SPA_la_division_azul = {
+
+			picture = SPA_la_division_azul
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				send_volunteer_size = 1
+				send_volunteers_tension = -0.40
+				send_volunteer_divisions_required = -0.75
+			}
+		}
+
+		SPA_disjointed_carlist_juntas = {
+
+			picture = SPA_disjointed_carlist_juntas
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				stability_weekly = -0.005
+				army_defence_factor = -0.1
+				army_attack_factor = -0.1
+			}
+		}
+
+		SPA_crusade_against_democracy_1 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.02
+			}
+		}
+
+		SPA_crusade_against_democracy_2 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.04
+				conscription = 0.03
+			}
+		}
+
+		SPA_crusade_against_democracy_3 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.04
+				training_time_factor = -0.2
+				conscription = 0.05
+			}
+		}
+
+		SPA_crusade_against_democracy_4 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.02
+				army_morale_factor = 0.1
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_5 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.04
+				offence = 0.04
+				army_org_factor = 0.02
+				army_morale_factor = 0.15
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_6 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.04
+				conscription = 0.03
+				army_morale_factor = 0.1
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_7 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.02
+				offence = 0.02
+				army_org_factor = 0.04
+				training_time_factor = -0.2
+				conscription = 0.05
+				army_morale_factor = 0.1
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_8 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.04
+				offence = 0.04
+				army_org_factor = 0.04
+				conscription = 0.03
+				army_morale_factor = 0.15
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_9 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.04
+				offence = 0.04
+				army_org_factor = 0.04
+				training_time_factor = -0.2
+				conscription = 0.05
+				army_morale_factor = 0.15
+				political_power_gain = 0.15
+			}
+		}
+
+		SPA_crusade_against_democracy_10 = {
+
+			name = SPA_crusade_against_democracy
+
+			picture = SPA_crusade_against_democracy
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				defence = 0.04
+				offence = 0.08
+				army_org_factor = 0.04
+				army_speed_factor = 0.05
+				training_time_factor = -0.2
+				conscription = 0.05
+				army_morale_factor = 0.15
+				political_power_gain = 0.15
+				conscription_factor = 0.2
+				experience_loss_factor = -0.25
+				breakthrough_factor = 0.05
+				no_supply_grace = 48
+			}
+		}
+
+		SPA_rebuild_the_battlefleet = {
+
+			picture = generic_navy_bonus
+
+			allowed = {
+				original_tag = SPR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			equipment_bonus = {
+				heavy_cruiser = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				light_cruiser = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				ship_hull_heavy_battleship = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+	}
+}

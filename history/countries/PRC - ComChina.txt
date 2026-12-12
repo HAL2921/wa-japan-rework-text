@@ -1,0 +1,128 @@
+﻿capital = 1080
+
+oob = "PRC_1936"
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	basic_train = 1
+	generic_pack_artillery_1 = 1
+
+	makeshift_support = 1
+}
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+
+starting_train_buffer = 1
+
+recruit_character = PRC_mao_zedong
+recruit_character = PRC_zhu_de
+recruit_character = PRC_chen_yi
+recruit_character = PRC_peng_dehuai
+recruit_character = PRC_lin_biao
+recruit_character = PRC_kwong_hu
+recruit_character = PRC_luo_zhao
+recruit_character = PRC_liang_ma
+recruit_character = PRC_ma_jin
+recruit_character = PRC_ziao_jingguang
+recruit_character = PRC_nie_rongzhen
+recruit_character = PRC_su_yu
+recruit_character = PRC_liu_bocheng
+recruit_character = PRC_chen_geng
+recruit_character = PRC_gao_qiu
+recruit_character = PRC_liang_shen
+recruit_character = PRC_otto_braun
+recruit_character = PRC_gao_gang
+recruit_character = PRC_fang_zeyi
+recruit_character = PRC_xu_xiangqian
+recruit_character = PRC_deng_ye_peng
+recruit_character = PRC_ye_jianying
+recruit_character = PRC_hsia_tian
+recruit_character = PRC_zhang_wei
+recruit_character = PRC_zhou_enlai
+recruit_character = PRC_liu_shaoqi
+recruit_character = PRC_dong_biwu
+
+#NCNS
+recruit_character = PRC_bo_gu
+recruit_character = PRC_deng_zihiu
+recruit_character = PRC_li_zhen
+recruit_character = PRC_zuo_quan
+recruit_character = PRC_he_long
+recruit_character = PRC_zhang_zongxun
+recruit_character = PRC_ulanhu
+recruit_character = PRC_zhang_dingcheng
+recruit_character = PRC_lu_sheng
+recruit_character = PRC_zhang_yunyi
+recruit_character = PRC_xiao_ke
+recruit_character = PRC_ye_ting
+recruit_character = PRC_luo_ronghuan
+recruit_character = PRC_cheng_zihua
+recruit_character = PRC_zhang_qinqiu
+recruit_character = PRC_rao_shoukun
+recruit_character = PRC_su_zhenhua
+
+#wa
+recruit_character = PRC_lin_boqu
+recruit_character = PRC_li_kenong
+recruit_character = PRC_peng_shuzhi
+recruit_character = PRC_chen_duxiu
+recruit_character = PRC_nan_hanchen
+recruit_character = PRC_huang_jing
+recruit_character = PRC_kang_sheng
+recruit_character = PRC_luo_ruiqing
+recruit_character = PRC_deng_xiaoping
+recruit_character = PRC_wang_fanxi
+
+set_stability = 0.7
+set_war_support = 0.7
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+1077 = {
+	add_dynamic_modifier = { modifier = PRC_the_yulin_garrison }
+}
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	improvised_weapons
+	PRC_the_long_march_1
+	PRC_low_popular_support_5
+	PRC_red_army_weakened_1
+	irregular_army
+	CHI_army_corruption_1
+	closed_economy
+	partial_economic_mobilisation
+}
+set_variable = { economic_fatigue = 0 }
+
+save_global_event_target_as = WTT_communist_china
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 100
+}
+
+set_variable = { var = prc_peoples_power_struggle_influence value = 10 }
+
+add_opinion_modifier = { target = CHI modifier = hostile_status }

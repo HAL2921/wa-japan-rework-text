@@ -1,0 +1,37 @@
+
+state = {
+	id = 450
+	name ="STATE_450"
+	manpower = 82535
+
+	state_category = rural
+
+	history = {
+		owner = ITL
+
+		victory_points = {
+			11954 5
+		}
+		victory_points = {
+			1127 1
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 1
+			11954 = {
+				naval_base = 2
+			}
+		}
+		add_core_of = LBA
+	}
+
+	provinces = {
+		1127
+		1062
+		4120
+		10123
+		11954
+		13509
+	}
+}

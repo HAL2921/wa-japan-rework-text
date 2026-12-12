@@ -1,0 +1,2747 @@
+# AI tank design for testing
+
+ENG_light_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = { ENG }
+
+	roles = {
+		land_light_tank
+	}
+
+	priority = {
+		factor = 1000
+	}
+
+	light_tank_1 = { #Vickers Mk VI
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = eng_light_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_light_chassis_1
+			modules = {
+				main_armament_slot = eng_tank_mg_armament_2
+				turret_type_slot = tank_eng_vickers_turret_type_1
+				engine_type_slot = tank_eng_tiny_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = smoke_launchers
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_mg_armament_2
+			tank_eng_vickers_turret_type_1
+			tank_eng_tiny_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_1
+			smoke_launchers
+		}
+	}
+
+	light_tank_2 = { #Tetrarch
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_light_tank_chassis_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_eng_light_chassis_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_tetrarch_turret_type_1
+				engine_type_slot = tank_eng_tiny_engine_type_2
+				suspension_type_slot = tank_vertical_spring_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = empty
+				special_type_slot_3 = smoke_launchers
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_tetrarch_turret_type_1
+			tank_eng_tiny_engine_type_2
+			tank_vertical_spring_suspension
+			tank_eng_radio_module_2
+			smoke_launchers
+		}
+	}
+
+	light_tank_3 = { #Hopkins A25
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_light_tank_chassis_5
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_eng_light_chassis_3
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_hopkins_turret_type_1
+				engine_type_slot = tank_eng_tiny_engine_type_2
+				suspension_type_slot = tank_vertical_spring_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_hopkins_turret_type_1
+			tank_eng_tiny_engine_type_2
+			tank_vertical_spring_suspension
+			tank_eng_radio_module_2
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+
+	light_tank_4 = { #FV301
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_light_tank_chassis_6
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_eng_light_chassis_4
+			modules = {
+				main_armament_slot = eng_tank_semi_large_main_armament_1
+				turret_type_slot = tank_eng_fv301_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_5
+				suspension_type_slot = tank_torsion_bar_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_main_armament_1
+			tank_eng_fv301_turret_type_1
+			tank_eng_medium_engine_type_5
+			tank_torsion_bar_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+
+	light_tank_5 = { #GSR Setter
+		priority = {
+			factor = 100
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_eng_light_chassis_5
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_4
+				turret_type_slot = tank_eng_gsr_setter_turret_type_1
+				engine_type_slot = tank_eng_tiny_engine_type_3
+				suspension_type_slot = tank_torsion_bar_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_4
+			tank_eng_gsr_setter_turret_type_1
+			tank_eng_tiny_engine_type_3
+			tank_torsion_bar_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+}
+
+ENG_light_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_light_tank_artillery
+	}
+
+	priority = {
+		factor = 50
+	}
+	light_tank_artillery_1 = { #Alecto
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_light_tank_spg_4
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_light_tank_spg_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_light_chassis_spg_3
+			modules = {
+				main_armament_slot = eng_tank_medium_spg_armament_1
+				turret_type_slot = tank_eng_hopkins_turret_type_2
+				engine_type_slot = tank_eng_tiny_engine_type_2
+				suspension_type_slot = tank_vertical_spring_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_medium_spg_armament_1
+			tank_eng_hopkins_turret_type_2
+			tank_eng_tiny_engine_type_2
+			tank_vertical_spring_suspension
+			tank_eng_radio_module_2
+			tank_crew_radios
+		}
+	}
+	light_tank_artillery_2 = { #FV304
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_light_tank_spg_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_light_chassis_spg_4
+			modules = {
+				main_armament_slot = eng_tank_semi_large_spg_armament_1
+				turret_type_slot = tank_eng_fv301_turret_type_2
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_torsion_bar_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_spg_armament_1
+			tank_eng_fv301_turret_type_2
+			tank_eng_large_engine_type_1
+			tank_torsion_bar_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+		}
+	}
+}
+
+ENG_medium_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_medium_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	medium_tank_1 = { #Cruiser Mk III
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_1_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_1
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_cruiser_iii_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_2
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_cruiser_iii_turret_type_1
+			tank_eng_medium_engine_type_2
+			tank_christie_suspension
+			tank_eng_radio_module_1
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+	medium_tank_2 = { #Cruiser Mk IV
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_1_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_1_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_cruiser_iv_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_2
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = empty
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 1
+				#tank_nsb_armor_upgrade = 1
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_cruiser_iv_turret_type_1
+			tank_eng_medium_engine_type_2
+			tank_christie_suspension
+			tank_eng_radio_module_2
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+	medium_tank_3 = { #Covenanter
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_3
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_covenanter_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_covenanter_turret_type_1
+			tank_eng_medium_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+			tank_armor_plate_10
+		}
+	}
+	medium_tank_4 = { #Crusader Mk I
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_3_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_3
+				turret_type_slot = tank_eng_covenanter_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_3
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = eng_secondary_turret_mg_armament_1
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_3
+			tank_eng_covenanter_turret_type_1
+			tank_eng_medium_engine_type_3
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+			eng_secondary_turret_mg_armament_1
+			tank_armor_plate_10
+		}
+	}
+	medium_tank_5 = { #Crusader Mk III
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_4
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_3_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_3_2
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_1
+				turret_type_slot = tank_eng_crusader_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_4
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_20
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_1
+			tank_eng_crusader_turret_type_1
+			tank_eng_medium_engine_type_4
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+			tank_armor_plate_20
+		}
+	}
+	medium_tank_6 = { #Cavalier
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_4_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_4
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_2
+				turret_type_slot = tank_eng_cavalier_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_5
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_20
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_2
+			tank_eng_cavalier_turret_type_1
+			tank_eng_medium_engine_type_5
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+			tank_armor_plate_20
+		}
+	}
+	medium_tank_7 = { #Cromwell
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_5
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_4_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_4_2
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_4
+				turret_type_slot = tank_eng_cromwell_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_25
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_4
+			tank_eng_cromwell_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+			tank_armor_plate_25
+		}
+	}
+}
+
+ENG_medium_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_medium_tank_destroyer
+	}
+
+	priority = {
+		factor = 50
+		modifier = {
+			has_template_containing_unit = medium_tank_destroyer_brigade
+			factor = 10
+		}
+	}
+	medium_tank_destroyer_1 = { #Sherman Firefly
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = eng_medium_tank_td_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_td_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_td_9
+			modules = {
+				main_armament_slot = eng_tank_large_td_armament_1
+				turret_type_slot = tank_eng_sherman_turret_type_2
+				engine_type_slot = tank_eng_semi_large_engine_type_2
+				suspension_type_slot = tank_volute_spring_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_td_armament_1
+			tank_eng_sherman_turret_type_2
+			tank_eng_semi_large_engine_type_2
+			tank_volute_spring_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_2 = { #Avenger
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = eng_medium_tank_td_7
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_td_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_td_4
+			modules = {
+				main_armament_slot = eng_tank_large_td_armament_1
+				turret_type_slot = tank_eng_avenger_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_td_armament_1
+			tank_eng_avenger_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_3 = { #Challenger
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = eng_medium_tank_td_8
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_td_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_td_4_2
+			modules = {
+				main_armament_slot = eng_tank_large_td_armament_1
+				turret_type_slot = tank_eng_challenger_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_td_armament_1
+			tank_eng_challenger_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_4 = { #Charioteer
+		priority = {
+			factor = 70
+		}
+		enable = {
+			has_tech = eng_medium_tank_td_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_td_5
+			modules = {
+				main_armament_slot = eng_tank_massive_td_armament_1
+				turret_type_slot = tank_eng_charioteer_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_td_armament_1
+			tank_eng_charioteer_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+		}
+	}
+}
+
+ENG_medium_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_medium_tank_artillery
+	}
+
+	priority = {
+		factor = 200
+		modifier = {
+			has_template_containing_unit = medium_sp_artillery_brigade
+			factor = 10
+		}
+	}
+	medium_tank_artillery_1 = { #Sexton
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_spg_7
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_spg_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_spg_9
+			modules = {
+				main_armament_slot = eng_tank_semi_large_spg_armament_1
+				turret_type_slot = tank_eng_sherman_turret_type_3
+				engine_type_slot = tank_usa_medium_engine_type_2
+				suspension_type_slot = tank_volute_spring_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_spg_armament_1
+			tank_eng_sherman_turret_type_3
+			tank_usa_medium_engine_type_2
+			tank_volute_spring_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+		}
+	}
+	medium_tank_artillery_2 = { #Cromwell GC
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_spg_8
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_spg_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_spg_4
+			modules = {
+				main_armament_slot = eng_tank_semi_large_spg_armament_1
+				turret_type_slot = tank_eng_cromwell_turret_type_5
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_spg_armament_1
+			tank_eng_cromwell_turret_type_5
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+		}
+	}
+	medium_tank_artillery_3 = { #Comet GC
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_medium_tank_spg_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_spg_5
+			modules = {
+				main_armament_slot = eng_tank_semi_large_spg_armament_1
+				turret_type_slot = tank_eng_comet_turret_type_2
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_spg_armament_1
+			tank_eng_comet_turret_type_2
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+		}
+	}
+}
+
+ENG_medium_tank_anti_air = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_medium_tank_anti_air
+	}
+
+	priority = {
+		factor = 15
+	}
+	medium_tank_anti_air_1 = { #Crusader AA Mk I
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_medium_tank_aa_5
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_aa_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_medium_chassis_aa_3
+			modules = {
+				main_armament_slot = eng_tank_small_spaa_armament_x1_1
+				turret_type_slot = tank_eng_crusader_turret_type_2
+				engine_type_slot = tank_eng_medium_engine_type_3
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_spaa_armament_x1_1
+			tank_eng_crusader_turret_type_2
+			tank_eng_medium_engine_type_3
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+	medium_tank_anti_air_2 = { #Crusader AA Mk II
+		priority = {
+			factor = 20
+			modifier = {
+				has_tech = eng_medium_tank_aa_7
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_aa_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_medium_chassis_aa_3_2
+			modules = {
+				main_armament_slot = eng_tank_tiny_spaa_armament_x2_1
+				turret_type_slot = tank_eng_crusader_turret_type_3
+				engine_type_slot = tank_eng_medium_engine_type_4
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_tiny_spaa_armament_x2_1
+			tank_eng_crusader_turret_type_3
+			tank_eng_medium_engine_type_4
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+	medium_tank_anti_air_3 = { #Centaur AA
+		priority = {
+			factor = 30
+		}
+		enable = {
+			has_tech = eng_medium_tank_aa_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_medium_chassis_aa_4
+			modules = {
+				main_armament_slot = eng_tank_tiny_spaa_armament_x2_2
+				turret_type_slot = tank_eng_cavalier_turret_type_2
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_tiny_spaa_armament_x2_2
+			tank_eng_cavalier_turret_type_2
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+}
+
+ENG_infantry_support_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_infantry_support_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	infantry_support_tank_1 = { #Cruiser Mk III CS
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_chassis_3
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_spg_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_infantry_support_1
+			modules = {
+				main_armament_slot = eng_tank_medium_assault_armament_1
+				turret_type_slot = tank_eng_cruiser_iii_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_2
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_medium_assault_armament_1
+			tank_eng_cruiser_iii_turret_type_1
+			tank_eng_medium_engine_type_2
+			tank_christie_suspension
+			tank_eng_radio_module_1
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+	infantry_support_tank_2 = { #Crusader CS
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_medium_tank_spg_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_medium_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_infantry_support_3
+			modules = {
+				main_armament_slot = eng_tank_medium_assault_armament_1
+				turret_type_slot = tank_eng_crusader_turret_type_1
+				engine_type_slot = tank_eng_medium_engine_type_4
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_medium_assault_armament_1
+			tank_eng_crusader_turret_type_1
+			tank_eng_medium_engine_type_4
+			tank_christie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+	infantry_support_tank_3 = { #Cromwell CS
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_medium_tank_spg_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_infantry_support_4
+			modules = {
+				main_armament_slot = eng_tank_semi_large_assault_armament_1
+				turret_type_slot = tank_eng_cromwell_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_christie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = smoke_launchers
+				special_type_slot_4 = assisted_turret_drive
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 5
+				#tank_nsb_armor_upgrade = 5
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_assault_armament_1
+			tank_eng_cromwell_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_christie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+			assisted_turret_drive
+		}
+	}
+}
+
+ENG_support_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_support_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	support_tank_1 = { #Cruiser Mk I
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_support_tank_chassis_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_support_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_support_10
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_cruiser_i_turret_type_1
+				engine_type_slot = tank_eng_small_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_cruiser_i_turret_type_1
+			tank_eng_small_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_1
+		}
+	}
+	support_tank_2 = { #Cruiser Mk II
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_support_tank_chassis_3
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_support_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_support_10_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_cruiser_ii_turret_type_1
+				engine_type_slot = tank_eng_small_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = empty
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_cruiser_ii_turret_type_1
+			tank_eng_small_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_2
+			assisted_turret_drive
+		}
+	}
+	support_tank_3 = { #Valentine Mk III
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_support_tank_chassis_3_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_support_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_support_11
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_valentine_turret_type_1
+				engine_type_slot = tank_eng_semi_medium_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_valentine_turret_type_1
+			tank_eng_semi_medium_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+	support_tank_4 = { #Valentine Mk X
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_support_tank_chassis_3_3
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = eng_support_tank_chassis_3_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_support_11_2
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_2
+				turret_type_slot = tank_eng_valentine_turret_type_2
+				engine_type_slot = tank_eng_semi_medium_engine_type_3
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_2
+			tank_eng_valentine_turret_type_2
+			tank_eng_semi_medium_engine_type_3
+			tank_horstmann_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+	support_tank_5 = { #Valentine Mk XI
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_support_tank_chassis_3_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_support_11_3
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_4
+				turret_type_slot = tank_eng_valentine_turret_type_2
+				engine_type_slot = tank_eng_semi_medium_engine_type_4
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_4
+			tank_eng_valentine_turret_type_2
+			tank_eng_semi_medium_engine_type_4
+			tank_horstmann_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+}
+
+###HEAVY TANKS
+ENG_heavy_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_heavy_tank
+	}
+
+	priority = {
+		factor = 200
+		modifier = {
+			num_of_factories < 50
+			factor = 0
+		}
+	}
+
+	heavy_tank_1 = { #Matilda Mk1
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_1
+			modules = {
+				main_armament_slot = eng_tank_mg_armament_2
+				turret_type_slot = tank_eng_matilda_i_turret_type_1
+				engine_type_slot = tank_eng_small_engine_type_1
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_mg_armament_1
+			tank_eng_matilda_i_turret_type_1
+			tank_eng_small_engine_type_1
+			tank_bogie_suspension
+			tank_eng_radio_module_1
+		}
+	}
+
+	heavy_tank_2 = { #Matilda Mk2
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_2
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_matilda_ii_turret_type_1
+				engine_type_slot = tank_eng_semi_medium_engine_type_2
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_matilda_ii_turret_type_1
+			tank_eng_semi_medium_engine_type_2
+			tank_bogie_suspension
+			tank_eng_radio_module_2
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+
+	heavy_tank_3 = { #Churchill Mk I
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_3_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_3
+			modules = {
+				main_armament_slot = eng_tank_small_main_armament_2
+				turret_type_slot = tank_eng_churchill_turret_type_1
+				engine_type_slot = tank_eng_semi_large_engine_type_3
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = eng_tank_secondary_medium_assault_armament_1
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_small_main_armament_2
+			tank_eng_churchill_turret_type_1
+			tank_eng_semi_large_engine_type_3
+			tank_bogie_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			eng_tank_secondary_medium_assault_armament_1
+		}
+	}
+
+	heavy_tank_4 = { #Churchill MkIII
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_3_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_3_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_3_2
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_2
+				turret_type_slot = tank_eng_churchill_turret_type_2
+				engine_type_slot = tank_eng_semi_large_engine_type_3
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_15
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_2
+			tank_eng_churchill_turret_type_2
+			tank_eng_semi_large_engine_type_3
+			tank_bogie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			tank_armor_plate_15
+		}
+	}
+
+	heavy_tank_5 = { #Churchill Mk VII
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_4
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_3_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_3_3
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_main_armament_4
+				turret_type_slot = tank_eng_churchill_turret_type_3
+				engine_type_slot = tank_eng_semi_large_engine_type_3
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_main_armament_4
+			tank_eng_churchill_turret_type_3
+			tank_eng_semi_large_engine_type_3
+			tank_bogie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+
+	heavy_tank_6 = { #Black Prince
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_5
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_4
+			modules = {
+				main_armament_slot = eng_tank_large_main_armament_1
+				turret_type_slot = tank_eng_black_prince_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_main_armament_1
+			tank_eng_black_prince_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_bogie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+
+	heavy_tank_7 = { #Caernarvon
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_chassis_6
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_6
+			modules = {
+				main_armament_slot = eng_tank_massive_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_2
+				engine_type_slot = tank_eng_massive_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_main_armament_1
+			tank_eng_centurion_turret_type_2
+			tank_eng_massive_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+
+	heavy_tank_8 = { #Conqueror
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = eng_heavy_tank_chassis_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_6_2
+			modules = {
+				main_armament_slot = eng_tank_colossal_main_armament_1
+				turret_type_slot = tank_eng_conqueror_turret_type_1
+				engine_type_slot = tank_eng_massive_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_6
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_colossal_main_armament_1
+			tank_eng_conqueror_turret_type_1
+			tank_eng_massive_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_6
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+}
+
+ENG_heavy_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_heavy_tank_destroyer
+	}
+
+	priority = {
+		factor = 50
+	}
+
+	heavy_tank_destroyer_1 = { #Valentine AT
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_td_8
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_td_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_medium_chassis_td_10
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_td_armament_1
+				turret_type_slot = tank_eng_valentine_turret_type_3
+				engine_type_slot = tank_eng_semi_medium_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_td_armament_1
+			tank_eng_valentine_turret_type_3
+			tank_eng_semi_medium_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+		}
+	}
+	heavy_tank_destroyer_2 = { #Tortoise
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_td_10
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_td_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_heavy_chassis_td_5
+			modules = {
+				main_armament_slot = eng_tank_massive_td_armament_2
+				turret_type_slot = tank_eng_Tortoise_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_2
+				suspension_type_slot = tank_torsion_bar_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_td_armament_2
+			tank_eng_Tortoise_turret_type_1
+			tank_eng_large_engine_type_2
+			tank_torsion_bar_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+	heavy_tank_destroyer_3 = { #Badger
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = eng_heavy_tank_td_10
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_eng_heavy_chassis_td_6
+			modules = {
+				main_armament_slot = eng_tank_colossal_td_armament_1
+				turret_type_slot = tank_eng_conqueror_turret_type_2
+				engine_type_slot = tank_eng_massive_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_colossal_td_armament_1
+			tank_eng_conqueror_turret_type_2
+			tank_eng_massive_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			smoke_launchers
+		}
+	}
+}
+
+ENG_infantry_support_tank = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_heavy_tank_infantry_support
+	}
+
+	priority = {
+		factor = 50
+	}
+	heavy_infantry_support_tank_1 = { #Churchill AVRE
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_spg_8
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_spg_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_infantry_support_3
+			modules = {
+				main_armament_slot = eng_tank_colossal_assault_armament_1
+				turret_type_slot = tank_eng_churchill_turret_type_2
+				engine_type_slot = tank_eng_semi_large_engine_type_3
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_colossal_assault_armament_1
+			tank_eng_churchill_turret_type_2
+			tank_eng_semi_large_engine_type_3
+			tank_bogie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+	heavy_infantry_support_tank_2 = { #Churchill Ardeer Aggie
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = eng_heavy_tank_spg_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_infantry_support_3_2
+			modules = {
+				main_armament_slot = eng_tank_colossal_assault_armament_2
+				turret_type_slot = tank_eng_churchill_turret_type_4
+				engine_type_slot = tank_eng_semi_large_engine_type_3
+				suspension_type_slot = tank_bogie_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_colossal_assault_armament_2
+			tank_eng_churchill_turret_type_4
+			tank_eng_semi_large_engine_type_3
+			tank_bogie_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+}
+
+ENG_heavy_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_heavy_tank_artillery
+	}
+
+	priority = {
+		factor = 50
+	}
+	heavy_tank_artillery_1 = { #Bishop
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_spg_9
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_spg_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_medium_chassis_spg_10
+			modules = {
+				main_armament_slot = eng_tank_semi_large_spg_armament_1
+				turret_type_slot = tank_eng_valentine_turret_type_5
+				engine_type_slot = tank_eng_semi_medium_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_large_spg_armament_1
+			tank_eng_valentine_turret_type_5
+			tank_eng_semi_medium_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+		}
+	}
+	heavy_tank_artillery_2 = { #FV207
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = eng_heavy_tank_spg_10
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_heavy_tank_spg_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_spg_6
+			modules = {
+				main_armament_slot = eng_tank_massive_spg_armament_3
+				turret_type_slot = tank_eng_centurion_turret_type_6
+				engine_type_slot = tank_eng_massive_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_spg_armament_3
+			tank_eng_centurion_turret_type_6
+			tank_eng_massive_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+		}
+	}
+	heavy_tank_artillery_3 = { #Conqueror GC
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = eng_heavy_tank_spg_10
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_heavy_chassis_spg_6_2
+			modules = {
+				main_armament_slot = eng_tank_gigantic_spg_armament_1
+				turret_type_slot = tank_eng_conqueror_turret_type_3
+				engine_type_slot = tank_eng_massive_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_gigantic_spg_armament_1
+			tank_eng_conqueror_turret_type_3
+			tank_eng_massive_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+		}
+	}
+}
+
+ENG_super_heavy_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_super_heavy_tank
+	}
+
+	priority = {
+		factor = 100
+		modifier = {
+			num_of_factories < 400
+			factor = 0
+		}
+	}
+
+	super_heavy_tank_1 = { #TOG II
+		priority = {
+			factor = 1
+		}
+		enable = {
+			has_tech = eng_super_heavy_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_super_heavy_chassis_2
+			modules = {
+				main_armament_slot = eng_tank_large_main_armament_1
+				turret_type_slot = tank_eng_tog_ii_turret_type_1
+				engine_type_slot = tank_eng_colossal_engine_type_2
+				suspension_type_slot = tank_torsion_bar_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_main_armament_1
+			tank_eng_tog_ii_turret_type_1
+			tank_eng_colossal_engine_type_2
+			tank_torsion_bar_suspension
+			tank_eng_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+}
+
+ENG_modern_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_modern_tank
+	}
+
+	priority = {
+		factor = 200
+	}
+
+	modern_tank_1 = {  #Centurion MK I
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_modern_tank_chassis_1_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_modern_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_eng_modern_chassis_1
+			modules = {
+				main_armament_slot = eng_tank_large_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_1
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_main_armament_1
+			tank_eng_centurion_turret_type_1
+			tank_eng_large_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+
+	modern_tank_2 = {  #Centurion Mk III
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_modern_tank_chassis_1_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_modern_tank_chassis_1_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_eng_modern_chassis_1_2
+			modules = {
+				main_armament_slot = eng_tank_massive_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_2
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_main_armament_1
+			tank_eng_centurion_turret_type_2
+			tank_eng_large_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+
+	modern_tank_3 = {  #Centurion Mk V
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_modern_tank_chassis_1_4
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_modern_tank_chassis_1_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_eng_modern_chassis_1_3
+			modules = {
+				main_armament_slot = eng_tank_massive_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_3
+				engine_type_slot = tank_eng_large_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 3
+				#tank_nsb_armor_upgrade = 3
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_main_armament_1
+			tank_eng_centurion_turret_type_3
+			tank_eng_large_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+
+	modern_tank_4 = {  #Centurion MkVII
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_modern_tank_chassis_1_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_eng_modern_chassis_1_4
+			modules = {
+				main_armament_slot = eng_tank_gigantic_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_3
+				engine_type_slot = tank_eng_large_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_6
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_gigantic_main_armament_1
+			tank_eng_centurion_turret_type_3
+			tank_eng_large_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_6
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+		}
+	}
+}
+
+ENG_modern_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_modern_tank_destroyer
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_destroyer_1 = {
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_modern_tank_td_3
+		}
+
+		history = yes
+		target_variant = { #Conway
+			match_value = 1000
+			type = tank_eng_modern_chassis_td_1
+			modules = {
+				main_armament_slot = eng_tank_colossal_main_armament_1
+				turret_type_slot = tank_eng_centurion_turret_type_4
+				engine_type_slot = tank_eng_large_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_colossal_main_armament_1
+			tank_eng_centurion_turret_type_4
+			tank_eng_large_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+			smoke_launchers
+			stabilizer
+		}
+	}
+}
+
+ENG_modern_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_modern_tank_artillery
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_artillery_1 = { #FV3805
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = eng_modern_tank_spg_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = eng_modern_tank_spg_2
+		}
+
+		history = yes
+		target_variant = { #GW Panther
+			match_value = 1000
+			type = tank_eng_modern_chassis_spg_1
+			modules = {
+				main_armament_slot = eng_tank_massive_spg_armament_2
+				turret_type_slot = tank_eng_centurion_turret_type_5
+				engine_type_slot = tank_eng_large_engine_type_1
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_5
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_massive_spg_armament_2
+			tank_eng_centurion_turret_type_5
+			tank_eng_large_engine_type_1
+			tank_horstmann_suspension
+			tank_eng_radio_module_5
+			tank_crew_radios
+		}
+	}
+
+	modern_tank_artillery_2 = { #FV433 Abbot
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_modern_tank_spg_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_eng_modern_chassis_spg_2
+			modules = {
+				main_armament_slot = eng_tank_large_spg_armament_1
+				turret_type_slot = tank_eng_fv430_turret_type_1
+				engine_type_slot = tank_eng_small_engine_type_3
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_6
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_large_spg_armament_1
+			tank_eng_fv430_turret_type_1
+			tank_eng_small_engine_type_3
+			tank_horstmann_suspension
+			tank_eng_radio_module_6
+			tank_crew_radios
+			smoke_launchers
+		}
+	}
+}
+
+ENG_modern_tank_anti_air = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {ENG}
+
+	roles = {
+		land_modern_tank_anti_air
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_anti_air_1 = {
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = eng_modern_tank_aa_3
+		}
+
+		history = yes
+		target_variant = { #Falcon
+			match_value = 1000
+			type = tank_eng_modern_chassis_aa_2
+			modules = {
+				main_armament_slot = eng_tank_semi_medium_spaa_armament_x2_1
+				turret_type_slot = tank_eng_fv430_turret_type_2
+				engine_type_slot = tank_eng_large_engine_type_2
+				suspension_type_slot = tank_horstmann_suspension
+				#special_type_slot_1 = armour_piercing
+				special_type_slot_1 = tank_eng_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			eng_tank_semi_medium_spaa_armament_x2_1
+			tank_eng_fv430_turret_type_2
+			tank_eng_large_engine_type_2
+			tank_horstmann_suspension
+			tank_eng_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+}

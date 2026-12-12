@@ -1,0 +1,2471 @@
+# AI tank design for testing
+
+JAP_light_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = { JAP }
+
+	roles = {
+		land_light_tank
+	}
+
+	priority = {
+		factor = 1000
+	}
+
+	light_tank_1 = { #Otsu Gata Sensha
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = jap_light_tank_chassis_1
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_2
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_1
+				turret_type_slot = tank_jap_otsu_gata_sensha_turret_type_1
+				engine_type_slot = tank_jap_tiny_engine_type_3
+				suspension_type_slot = tank_volute_spring_suspension
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_1
+			tank_jap_otsu_gata_sensha_turret_type_1
+			tank_jap_tiny_engine_type_3
+			tank_volute_spring_suspension
+		}
+	}
+
+	light_tank_2 = { #Ha Go
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_3
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_3
+				turret_type_slot = tank_jap_ha_go_turret_type_1
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_3
+			tank_jap_ha_go_turret_type_1
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+		}
+	}
+
+	light_tank_2_1 = { #Ha Go Kai
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_3_2
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_5
+				turret_type_slot = tank_jap_ha_go_turret_type_1
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = smoke_launchers
+				armor_type_slot = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_5
+			tank_jap_ha_go_turret_type_1
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			smoke_launchers
+		}
+	}
+
+	light_tank_3 = { #Ke-Nu
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_4
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_3_3
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_4
+				turret_type_slot = tank_jap_ha_go_turret_type_3
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = smoke_launchers
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_4
+			tank_jap_ha_go_turret_type_3
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			smoke_launchers
+			tank_armor_plate_5
+		}
+	}
+
+	light_tank_4 = { #Type 98 Ke-Ni
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_5
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_4
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_6
+				turret_type_slot = tank_jap_ke_ni_turret_type_1
+				engine_type_slot = tank_jap_small_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 5
+				#tank_nsb_armor_upgrade = 5
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_6
+			tank_jap_ke_ni_turret_type_1
+			tank_jap_small_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+		}
+	}
+
+	light_tank_5 = { #Ke To
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_6
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_4_2
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_7
+				turret_type_slot = tank_jap_ke_ni_turret_type_2
+				engine_type_slot = tank_jap_small_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_7
+			tank_jap_ke_ni_turret_type_2
+			tank_jap_small_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+		}
+	}
+
+	light_tank_6 = { #Ke Ho
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_chassis_7
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_5
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_5
+				turret_type_slot = tank_jap_ke_ho_turret_type_1
+				engine_type_slot = tank_jap_small_engine_type_3
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_5
+			tank_jap_ke_ho_turret_type_1
+			tank_jap_small_engine_type_3
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			tank_armor_plate_5
+		}
+	}
+
+	light_tank_7 = { #Ke Ho Kai
+		priority = {
+			factor = 100
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = tank_jap_light_chassis_5_2
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_5
+				turret_type_slot = tank_jap_ke_ho_turret_type_2
+				engine_type_slot = tank_jap_small_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_5
+			tank_jap_ke_ho_turret_type_2
+			tank_jap_small_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_light_tank_destroyers = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_light_tank_destroyer
+	}
+
+	priority = {
+		factor = 10
+	}
+	light_tank_destroyer_1 = { #Ho Ru
+		priority = {
+			factor = 100
+			modifier = {
+				has_template_containing_unit = light_tank_destroyer_brigade
+				factor = 10
+			}
+			modifier = {
+				has_tech = jap_light_tank_td_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_light_tank_td_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_td_3
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_td_armament_3
+				turret_type_slot = tank_jap_ha_go_turret_type_2
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_td_armament_3
+			tank_jap_ha_go_turret_type_2
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+		}
+	}
+	light_tank_destroyer_2 = { #Ho He
+		priority = {
+			factor = 100
+			modifier = {
+				has_template_containing_unit = light_tank_destroyer_brigade
+				factor = 10
+			}
+		}
+		enable = {
+			has_tech = jap_light_tank_td_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_td_5
+			modules = {
+				main_armament_slot = jap_tank_medium_td_armament_2
+				turret_type_slot = tank_jap_ke_ho_turret_type_3
+				engine_type_slot = tank_jap_small_engine_type_3
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_td_armament_2
+			tank_jap_ke_ho_turret_type_3
+			tank_jap_small_engine_type_3
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+}
+
+JAP_light_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_light_tank_artillery
+	}
+
+	priority = {
+		factor = 50
+	}
+	light_tank_artillery_1 = { #Ho To
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_light_tank_spg_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_light_tank_spg_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_spg_3
+			modules = {
+				main_armament_slot = jap_tank_large_spg_armament_2
+				turret_type_slot = tank_jap_ha_go_turret_type_4
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_spg_armament_2
+			tank_jap_ha_go_turret_type_4
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+		}
+	}
+	light_tank_artillery_2 = { #Ku Se
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_light_tank_spg_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_spg_5
+			modules = {
+				main_armament_slot = jap_tank_large_spg_armament_3
+				turret_type_slot = tank_jap_ke_ho_turret_type_4
+				engine_type_slot = tank_jap_small_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_spg_armament_3
+			tank_jap_ke_ho_turret_type_4
+			tank_jap_small_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+}
+
+JAP_light_tank_anti_air = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_light_tank_anti_air
+	}
+
+	priority = {
+		factor = 25
+	}
+	light_tank_anti_air_1 = { #Ki To
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_light_tank_aa_5
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_light_tank_aa_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_aa_1
+			modules = {
+				main_armament_slot = jap_tank_tiny_spaa_armament_x1_1
+				turret_type_slot = tank_jap_sokosha_turret_type_4
+				engine_type_slot = tank_jap_tiny_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_tiny_spaa_armament_x1_1
+			tank_jap_sokosha_turret_type_4
+			tank_jap_tiny_engine_type_1
+			tank_bell_crank_suspension
+		}
+	}
+	light_tank_anti_air_2 = { #Ta Se
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_light_tank_aa_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_light_tank_aa_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_aa_4
+			modules = {
+				main_armament_slot = jap_tank_tiny_spaa_armament_x1_1
+				turret_type_slot = tank_jap_ke_ni_turret_type_4
+				engine_type_slot = tank_jap_small_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_tiny_spaa_armament_x1_1
+			tank_jap_ke_ni_turret_type_4
+			tank_jap_small_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+	light_tank_anti_air_3 = { #Ta Se AAG
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_light_tank_aa_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_light_chassis_aa_4_2
+			modules = {
+				main_armament_slot = jap_tank_tiny_spaa_armament_x1_1
+				turret_type_slot = tank_jap_ke_ni_turret_type_5
+				engine_type_slot = tank_jap_small_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_tiny_spaa_armament_x1_1
+			tank_jap_ke_ni_turret_type_5
+			tank_jap_small_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_10
+		}
+	}
+}
+
+JAP_medium_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_medium_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	medium_tank_1 = { #Yi-Go
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_1
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_2
+				turret_type_slot = tank_jap_i_go_turret_type_1
+				engine_type_slot = tank_jap_small_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_2
+			tank_jap_i_go_turret_type_1
+			tank_jap_small_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+		}
+	}
+	medium_tank_2 = { #Chi-Ni
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_3
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_2
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_4
+				turret_type_slot = tank_jap_chi_ni_turret_type_1
+				engine_type_slot = tank_jap_tiny_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_4
+			tank_jap_chi_ni_turret_type_1
+			tank_jap_tiny_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			tank_armor_plate_5
+		}
+	}
+	medium_tank_3 = { #Chi Ha
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_4
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_3
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_4
+				turret_type_slot = tank_jap_chi_ha_turret_type_1
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = smoke_launchers
+				special_type_slot_3 = empty
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_4
+			tank_jap_chi_ha_turret_type_1
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			smoke_launchers
+			tank_armor_plate_5
+		}
+	}
+	medium_tank_4 = { #Chi Ha kai
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_5
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_3_2
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_3
+				turret_type_slot = tank_jap_chi_he_turret_type_2
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 2
+				#tank_nsb_armor_upgrade = 2
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_3
+			tank_jap_chi_he_turret_type_2
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+			tank_armor_plate_10
+		}
+	}
+	medium_tank_5 = { #Chi Ho
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_4
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_2
+				turret_type_slot = tank_jap_chi_ho_turret_type_1
+				engine_type_slot = tank_jap_small_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = assisted_turret_drive
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_2
+			tank_jap_chi_ho_turret_type_1
+			tank_jap_small_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			assisted_turret_drive
+		}
+	}
+	medium_tank_6 = { #Chi He
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_8
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_5
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_3
+				turret_type_slot = tank_jap_chi_he_turret_type_1
+				engine_type_slot = tank_jap_medium_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_3
+			tank_jap_chi_he_turret_type_1
+			tank_jap_medium_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_5
+		}
+	}
+	medium_tank_7 = { #Chi-Nu
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_7
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_5_2
+			modules = {
+				main_armament_slot = jap_tank_medium_main_armament_2
+				turret_type_slot = tank_jap_chi_nu_turret_type_1
+				engine_type_slot = tank_jap_medium_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_main_armament_2
+			tank_jap_chi_nu_turret_type_1
+			tank_jap_medium_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_5
+		}
+	}
+	medium_tank_8 = { #Chi To
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_chassis_9
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_6
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_4
+				turret_type_slot = tank_jap_chi_to_turret_type_1
+				engine_type_slot = tank_jap_semi_large_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				armor_type_slot = tank_armor_plate_15
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_4
+			tank_jap_chi_to_turret_type_1
+			tank_jap_semi_large_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_15
+		}
+	}
+	medium_tank_9 = { #Chi Ri
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_medium_tank_chassis_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_7
+			modules = {
+				main_armament_slot = jap_tank_medium_main_armament_3
+				turret_type_slot = tank_jap_chi_ri_turret_type_1
+				engine_type_slot = tank_jap_large_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = auto_loader
+				special_type_slot_5 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_main_armament_3
+			tank_jap_chi_ri_turret_type_1
+			tank_jap_large_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			auto_loader
+		}
+	}
+}
+
+JAP_medium_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_medium_tank_destroyer
+	}
+
+	priority = {
+		factor = 50
+		modifier = {
+			has_template_containing_unit = medium_tank_destroyer_brigade
+			factor = 10
+		}
+	}
+	medium_tank_destroyer_1 = { #Ho Ni TD
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = jap_medium_tank_td_6
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_td_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_td_3
+			modules = {
+				main_armament_slot = jap_tank_medium_td_armament_2
+				turret_type_slot = tank_jap_chi_ha_turret_type_3
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_td_armament_2
+			tank_jap_chi_ha_turret_type_3
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_2 = { #Ho Nu
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = jap_medium_tank_td_7
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_td_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_td_5
+			modules = {
+				main_armament_slot = jap_tank_medium_td_armament_2
+				turret_type_slot = tank_jap_chi_he_turret_type_6
+				engine_type_slot = tank_jap_medium_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_td_armament_2
+			tank_jap_chi_he_turret_type_6
+			tank_jap_medium_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_3 = { #Ka-To
+		priority = {
+			factor = 70
+			modifier = {
+				has_tech = jap_medium_tank_td_9
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_td_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_td_6
+			modules = {
+				main_armament_slot = jap_tank_massive_td_armament_1
+				turret_type_slot = tank_jap_chi_to_turret_type_2
+				engine_type_slot = tank_jap_semi_large_engine_type_4
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_td_armament_1
+			tank_jap_chi_to_turret_type_2
+			tank_jap_semi_large_engine_type_4
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+	medium_tank_destroyer_4 = { #Ho Ri
+		priority = {
+			factor = 70
+		}
+		enable = {
+			has_tech = jap_medium_tank_td_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_td_7
+			modules = {
+				main_armament_slot = jap_tank_massive_td_armament_1
+				turret_type_slot = 	tank_jap_chi_ri_turret_type_3
+				engine_type_slot = tank_jap_large_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = auto_loader
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_25
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_td_armament_1
+			tank_jap_chi_ri_turret_type_3
+			tank_jap_large_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			auto_loader
+			tank_armor_plate_25
+		}
+	}
+}
+
+JAP_medium_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_medium_tank_artillery
+	}
+
+	priority = {
+		factor = 200
+		modifier = {
+			has_template_containing_unit = medium_sp_artillery_brigade
+			factor = 10
+		}
+	}
+	medium_tank_artillery_1 = { #Ho Ni
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_spg_8
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_spg_4
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_spg_3
+			modules = {
+				main_armament_slot = jap_tank_large_spg_armament_3
+				turret_type_slot = tank_jap_chi_ha_turret_type_4
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_spg_armament_3
+			tank_jap_chi_ha_turret_type_4
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+		}
+	}
+	medium_tank_artillery_2 = { #Ho Ro
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_medium_tank_spg_9
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_medium_tank_spg_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_spg_5
+			modules = {
+				main_armament_slot = jap_tank_massive_spg_armament_1
+				turret_type_slot = tank_jap_chi_he_turret_type_4
+				engine_type_slot = tank_jap_medium_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_spg_armament_1
+			tank_jap_chi_he_turret_type_4
+			tank_jap_medium_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+	medium_tank_artillery_3 = { #Ho Chi
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_medium_tank_spg_9
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_spg_7
+			modules = {
+				main_armament_slot = jap_tank_massive_spg_armament_2
+				turret_type_slot = 	tank_jap_chi_ri_turret_type_2
+				engine_type_slot = tank_jap_large_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_spg_armament_2
+			tank_jap_chi_ri_turret_type_2
+			tank_jap_large_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+}
+
+JAP_medium_tank_anti_air = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_medium_tank_anti_air
+	}
+
+	priority = {
+		factor = 15
+	}
+	medium_tank_anti_air_1 = { #Ta Ha
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_medium_tank_aa_8
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_medium_chassis_aa_5
+			modules = {
+				main_armament_slot = jap_tank_small_spaa_armament_x3_1
+				turret_type_slot = tank_jap_chi_he_turret_type_3
+				engine_type_slot = tank_jap_medium_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_spaa_armament_x3_1
+			tank_jap_chi_he_turret_type_3
+			tank_jap_medium_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+		}
+	}
+}
+
+JAP_infantry_support_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_infantry_support_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	infantry_support_tank_1 = { #Chi-Ha 120
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_infantry_support_tank_chassis_2
+				factor = 0
+			}
+		}
+		enable = {
+			has_tech = jap_infantry_support_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_infantry_support_3
+			modules = {
+				main_armament_slot = jap_tank_medium_assault_armament_2
+				turret_type_slot = tank_jap_chi_ha_turret_type_5
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_2
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_assault_armament_2
+			tank_jap_chi_ha_turret_type_5
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+			assisted_turret_drive
+		}
+	}
+	infantry_support_tank_2 = { #Ho I
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_infantry_support_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_medium_chassis_infantry_support_5
+			modules = {
+				main_armament_slot = jap_tank_medium_assault_armament_3
+				turret_type_slot = tank_jap_chi_ha_turret_type_6
+				engine_type_slot = tank_jap_small_engine_type_5
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				armor_type_slot = tank_armor_plate_20
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_assault_armament_3
+			tank_jap_chi_ha_turret_type_6
+			tank_jap_small_engine_type_5
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_20
+		}
+	}
+}
+
+###HEAVY TANKS
+JAP_heavy_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_heavy_tank
+	}
+
+	priority = {
+		factor = 200
+		modifier = {
+			num_of_factories < 50
+			factor = 0
+		}
+	}
+
+	heavy_tank_1 = { #Type 91
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_heavy_tank_chassis_1
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_0
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_1
+			modules = {
+				main_armament_slot = jap_tank_small_main_armament_2
+				turret_type_slot = tank_jap_type_91_turret_type_1
+				engine_type_slot = tank_jap_semi_large_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = empty
+				special_type_slot_2 = jap_secondary_turret_mg_armament_1
+				special_type_slot_3 = jap_secondary_turret_mg_armament_1
+				armor_type_slot = empty
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_main_armament_2
+			tank_jap_type_91_turret_type_1
+			tank_jap_semi_large_engine_type_1
+			tank_bell_crank_suspension
+			jap_secondary_turret_mg_armament_1
+		}
+	}
+
+	heavy_tank_2 = { #Type 95 Ro Go
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_heavy_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_2
+			modules = {
+				main_armament_slot = jap_tank_semi_medium_main_armament_1
+				turret_type_slot = tank_jap_ro_go_turret_type_1
+				engine_type_slot = tank_jap_semi_large_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = jap_secondary_turret_small_armament_3
+				special_type_slot_4 = jap_secondary_turret_mg_armament_1
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_semi_medium_main_armament_1
+			tank_jap_ro_go_turret_type_1
+			tank_jap_semi_large_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			jap_secondary_turret_small_armament_3
+			jap_secondary_turret_mg_armament_1
+			tank_armor_plate_10
+		}
+	}
+
+	heavy_tank_3 = { #Ju-I
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_heavy_tank_chassis_5
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_3
+			modules = {
+				main_armament_slot = jap_tank_medium_main_armament_1
+				turret_type_slot = tank_jap_ju_i_turret_type_1
+				engine_type_slot = tank_jap_semi_large_engine_type_3
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				armor_type_slot = tank_armor_plate_5
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_medium_main_armament_1
+			tank_jap_ju_i_turret_type_1
+			tank_jap_semi_large_engine_type_3
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			tank_armor_plate_5
+		}
+	}
+
+	heavy_tank_4 = { #Chi Se
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_heavy_tank_chassis_6
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_5
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_5
+			modules = {
+				main_armament_slot = jap_tank_massive_main_armament_1
+				turret_type_slot = tank_jap_chi_se_turret_type_1
+				engine_type_slot = tank_jap_massive_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_main_armament_1
+			tank_jap_chi_se_turret_type_1
+			tank_jap_massive_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_30
+		}
+	}
+
+	heavy_tank_5 = { #Chi Se Kai
+		priority = {
+			factor = 10
+			modifier = {
+				has_tech = jap_heavy_tank_chassis_7
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_5_2
+			modules = {
+				main_armament_slot = jap_tank_massive_main_armament_2
+				turret_type_slot = tank_jap_chi_se_kai_turret_type_1
+				engine_type_slot = tank_jap_massive_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = rangefinder
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_main_armament_2
+			tank_jap_chi_se_kai_turret_type_1
+			tank_jap_massive_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			rangefinder
+			tank_armor_plate_30
+		}
+	}
+
+	heavy_tank_6 = { #Ju-To
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_6
+			modules = {
+				main_armament_slot = jap_tank_gigantic_main_armament_3
+				turret_type_slot = tank_jap_ju_to_turret_type_1
+				engine_type_slot = tank_jap_massive_engine_type_2
+				suspension_type_slot = tank_torsion_bar_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = rangefinder
+				special_type_slot_5 = smoke_launchers
+				special_type_slot_6 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_gigantic_main_armament_3
+			tank_jap_ju_to_turret_type_1
+			tank_jap_massive_engine_type_2
+			tank_torsion_bar_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			rangefinder
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_heavy_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_heavy_tank_destroyer
+	}
+
+	priority = {
+		factor = 50
+	}
+
+	heavy_tank_destroyer_1 = { #Ho Ri Kai
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_td_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_heavy_chassis_td_5
+			modules = {
+				main_armament_slot = jap_tank_massive_td_armament_2
+				turret_type_slot = tank_jap_chi_se_turret_type_2
+				engine_type_slot = tank_jap_massive_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_td_armament_2
+			tank_jap_chi_se_turret_type_2
+			tank_jap_massive_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_heavy_assault_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_heavy_assault_tank
+	}
+
+	priority = {
+		factor = 2000
+	}
+
+	heavy_assault_tank_1 = { #Ho-O
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_spg_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = tank_jap_heavy_chassis_assault_5
+			modules = {
+				main_armament_slot = jap_tank_colossal_assault_armament_1
+				turret_type_slot = tank_jap_chi_se_turret_type_3
+				engine_type_slot = tank_jap_massive_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_20
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_colossal_assault_armament_1
+			tank_jap_chi_se_turret_type_3
+			tank_jap_massive_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			tank_armor_plate_20
+		}
+	}
+}
+
+JAP_heavy_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_heavy_tank_artillery
+	}
+
+	priority = {
+		factor = 50
+	}
+	heavy_tank_artillery_1 = { #Ro-Go SPG
+		priority = {
+			factor = 10
+		}
+		enable = {
+			has_tech = jap_heavy_tank_chassis_spg_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_heavy_chassis_spg_2
+			modules = {
+				main_armament_slot = jap_tank_large_spg_armament_1
+				turret_type_slot = tank_jap_ro_go_turret_type_4
+				engine_type_slot = tank_jap_semi_large_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				armor_type_slot = tank_armor_plate_10
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_spg_armament_1
+			tank_jap_ro_go_turret_type_4
+			tank_jap_semi_large_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_1
+			tank_armor_plate_10
+		}
+	}
+}
+
+JAP_super_heavy_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_super_heavy_tank
+	}
+
+	priority = {
+		factor = 100
+		modifier = {
+			num_of_factories < 400
+			factor = 0
+		}
+	}
+
+	super_heavy_tank_1 = { #O i
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = jap_super_heavy_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_super_heavy_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_super_heavy_chassis_1
+			modules = {
+				main_armament_slot = jap_tank_gigantic_main_armament_1
+				turret_type_slot = tank_jap_o_i_turret_type_1
+				engine_type_slot = tank_jap_colossal_engine_type_1
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_1
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = jap_secondary_turret_semi_medium_armament_3
+				special_type_slot_5 = jap_secondary_turret_semi_medium_armament_3
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_gigantic_main_armament_1
+			tank_jap_o_i_turret_type_1
+			tank_jap_colossal_engine_type_1
+			tank_bell_crank_suspension
+			tank_jap_radio_module_2
+			tank_crew_radios
+			assisted_turret_drive
+			jap_secondary_turret_semi_medium_armament_3
+			tank_armor_plate_30
+		}
+	}
+
+	super_heavy_tank_2 = { #O Ro
+		priority = {
+			factor = 2
+			modifier = {
+				has_tech = jap_super_heavy_tank_chassis_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_super_heavy_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_super_heavy_chassis_2
+			modules = {
+				main_armament_slot = jap_tank_gigantic_main_armament_2
+				turret_type_slot = tank_jap_o_ro_turret_type_1
+				engine_type_slot = tank_jap_colossal_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = jap_secondary_turret_semi_medium_armament_4
+				special_type_slot_5 = jap_secondary_turret_semi_medium_armament_4
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_gigantic_main_armament_2
+			tank_jap_o_ro_turret_type_1
+			tank_jap_colossal_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			jap_secondary_turret_semi_medium_armament_4
+			tank_armor_plate_30
+		}
+	}
+
+	super_heavy_tank_3 = { #O-Ha
+		priority = {
+			factor = 2
+		}
+		enable = {
+			has_tech = jap_super_heavy_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_super_heavy_chassis_3
+			modules = {
+				main_armament_slot = jap_tank_colossal_main_armament_1
+				turret_type_slot = tank_jap_o_ha_turret_type_1
+				engine_type_slot = tank_jap_colossal_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_3
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = rangefinder
+				special_type_slot_5 = empty
+				special_type_slot_6 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_colossal_main_armament_1
+			tank_jap_o_ha_turret_type_1
+			tank_jap_colossal_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_3
+			tank_crew_radios
+			assisted_turret_drive
+			rangefinder
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_modern_tanks = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_modern_tank
+	}
+
+	priority = {
+		factor = 200
+	}
+
+	modern_tank_1 = {  #Chi Ri Kai
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_modern_tank_chassis_2
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_modern_tank_chassis_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_jap_modern_chassis_1
+			modules = {
+				main_armament_slot = jap_tank_large_main_armament_3
+				turret_type_slot = tank_jap_chi_ri_kai_turret_type_1
+				engine_type_slot = tank_jap_large_engine_type_2
+				suspension_type_slot = tank_interleaved_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_main_armament_3
+			tank_jap_chi_ri_kai_turret_type_1
+			tank_jap_large_engine_type_2
+			tank_interleaved_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+
+	modern_tank_2 = {  #Chi Ru
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = jap_modern_tank_chassis_3
+				factor = 0 #let's not waste XP here
+			}
+		}
+		enable = {
+			has_tech = jap_modern_tank_chassis_2
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_jap_modern_chassis_2
+			modules = {
+				main_armament_slot = jap_tank_large_main_armament_4
+				turret_type_slot = tank_jap_chi_ru_turret_type_1
+				engine_type_slot = tank_jap_large_engine_type_2
+				suspension_type_slot = tank_torsion_bar_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = auto_loader
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_large_main_armament_4
+			tank_jap_chi_ru_turret_type_1
+			tank_jap_large_engine_type_2
+			tank_torsion_bar_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			auto_loader
+			tank_armor_plate_30
+		}
+	}
+
+	modern_tank_3 = {  #Chi O
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_modern_tank_chassis_3
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = tank_jap_modern_chassis_3
+			modules = {
+				main_armament_slot = jap_tank_massive_main_armament_3
+				turret_type_slot = tank_jap_chi_o_turret_type_1
+				engine_type_slot = tank_jap_large_engine_type_3
+				suspension_type_slot = tank_torsion_bar_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = stabilizer
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+				#tank_nsb_engine_upgrade = 4
+				#tank_nsb_armor_upgrade = 4
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_main_armament_3
+			tank_jap_chi_o_turret_type_1
+			tank_jap_large_engine_type_3
+			tank_torsion_bar_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			smoke_launchers
+			stabilizer
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_modern_tank_destroyer = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_modern_tank_destroyer
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_destroyer_1 = { #Ho Go TD
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_modern_tank_td_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_modern_chassis_td_1
+			modules = {
+				main_armament_slot = jap_tank_massive_td_armament_2
+				turret_type_slot = tank_jap_chi_ri_kai_turret_type_2
+				engine_type_slot = tank_jap_large_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = auto_loader
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 6
+			#	tank_nsb_armor_upgrade = 6
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_td_armament_2
+			tank_jap_chi_ri_kai_turret_type_2
+			tank_jap_large_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			auto_loader
+			smoke_launchers
+			tank_armor_plate_30
+		}
+	}
+}
+
+JAP_modern_tank_artillery = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_modern_tank_artillery
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_artillery_1 = { #Ho Go
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_modern_tank_spg_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_modern_chassis_spg_1
+			modules = {
+				main_armament_slot = jap_tank_massive_spg_armament_2
+				turret_type_slot = tank_jap_chi_ri_kai_turret_type_2
+				engine_type_slot = tank_jap_large_engine_type_2
+				suspension_type_slot = tank_interleaved_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = empty
+				special_type_slot_4 = smoke_launchers
+				special_type_slot_5 = empty
+				armor_type_slot = empty
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_massive_spg_armament_2
+			tank_jap_chi_ri_kai_turret_type_2
+			tank_jap_large_engine_type_2
+			tank_interleaved_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			smoke_launchers
+		}
+	}
+}
+
+JAP_modern_tank_anti_air = {
+	category = land
+
+	blocked_for = {}
+
+	available_for = {JAP}
+
+	roles = {
+		land_modern_tank_anti_air
+	}
+
+	priority = {
+		factor = 100
+	}
+
+	modern_tank_anti_air_1 = { #Ta-Ri
+		priority = {
+			factor = 100
+		}
+		enable = {
+			has_tech = jap_modern_tank_aa_1
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = tank_jap_modern_chassis_aa_1
+			modules = {
+				main_armament_slot = jap_tank_small_spaa_armament_x2_3
+				turret_type_slot = tank_jap_chi_ri_kai_turret_type_3
+				engine_type_slot = tank_jap_large_engine_type_2
+				suspension_type_slot = tank_bell_crank_suspension
+				special_type_slot_1 = tank_jap_radio_module_4
+				special_type_slot_2 = tank_crew_radios
+				special_type_slot_3 = assisted_turret_drive
+				special_type_slot_4 = empty
+				special_type_slot_5 = empty
+				armor_type_slot = tank_armor_plate_30
+			}
+			#upgrades = {
+			#	tank_nsb_engine_upgrade = 0
+			#	tank_nsb_armor_upgrade = 0
+			#}
+		}
+
+		allowed_modules = {
+			jap_tank_small_spaa_armament_x2_3
+			tank_jap_chi_ri_kai_turret_type_3
+			tank_jap_large_engine_type_2
+			tank_bell_crank_suspension
+			tank_jap_radio_module_4
+			tank_crew_radios
+			assisted_turret_drive
+			tank_armor_plate_30
+		}
+	}
+}

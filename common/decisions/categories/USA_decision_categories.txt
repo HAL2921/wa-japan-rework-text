@@ -1,0 +1,147 @@
+################
+##### USA ######
+################
+
+USA_internal_factions = {
+
+	allowed = {
+		original_tag = USA
+	}
+
+	visible = {
+		original_tag = USA
+	}
+
+	scripted_gui = usa_internal_factions_decision_ui
+
+	visible_when_empty = yes
+
+	priority = 90
+}
+
+USA_war_measures = {
+
+	allowed = {
+		original_tag = USA
+	}
+
+	priority = 3
+}
+
+USA_industry_relocation = {
+
+	allowed = {
+		original_tag = USA
+	}
+
+	available = {
+	}
+
+	visible = {
+		has_war = yes
+		has_civil_war = no
+		has_completed_focus = USA_victory_at_all_costs
+	}
+
+	priority = 3
+}
+
+USA_aid_soviet_union = {
+
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		OR = {
+			has_global_flag = soviet_union_defeated
+			AND = {
+				SOV = { has_war_with = GER }
+				NOT = { GER = { has_government = ROOT } }
+			}
+			AND = {
+				SOV = { has_war_with = ENG }
+				NOT = { ENG = { has_government = ROOT } }
+			}
+			AND = {
+				SOV = { has_war_with = FRA }
+				NOT = { FRA = { has_government = ROOT } }
+			}
+		}
+		NOT = { SOV = { has_war_with = ROOT } }
+		NOT = {
+			AND = {
+				SOV = { has_war_with = ENG }
+				ENG = { has_government = ROOT }
+			}
+		}
+	}
+
+	priority = 85
+}
+
+USA_aid_britain = {
+
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		ENG = {
+			has_war = yes
+			has_government = ROOT
+		}
+	}
+
+	priority = 80
+}
+
+USA_aid_china = {
+
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		CHI = { has_war_with = JAP }
+		NOT = {
+			has_government = fascism
+		}
+		is_ai = yes
+	}
+
+	priority = 75
+}
+
+USA_congress = {
+	icon = usa_congress
+	allowed = {
+		original_tag = USA
+	}
+
+	scripted_gui = usa_congress_decision_ui
+
+	priority = 95
+}
+USA_war_plans = {
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		has_completed_focus = USA_rainbow_war_plans
+	}
+
+	priority = 3
+}
+USA_intervention_mandate = {
+	icon = usa_intervention_mandate
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		OR = {
+			has_completed_focus = USA_focus_on_europe
+			has_completed_focus = USA_prepare_asian_intervention
+			has_completed_focus = USA_reinforce_monroe_doctrine
+		}
+	}
+
+	priority = 3
+}

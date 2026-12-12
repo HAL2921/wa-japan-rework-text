@@ -1,0 +1,20 @@
+
+FRA_spy_defend = {
+	allowed = {
+		tag = FRA
+	}
+
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = counter_intelligence
+		value = 1000
+		mission_target = FRA
+	}
+}

@@ -1,0 +1,1016 @@
+characters= {
+	NZL_michael_joseph_savage = {
+		name =NZL_michael_joseph_savage
+		portraits = {
+			civilian = {
+				large = "GFX_NZL_michael_joseph_savage"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { welfare_architect }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	NZL_sidney_holland= {
+		name =NZL_sidney_holland
+		portraits = {
+			civilian = {
+				large = "GFX_NZL_sidney_holland"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	NZL_john_ormond= {
+		name =NZL_john_ormond
+		portraits = {
+			civilian = {
+				large = "GFX_NZL_john_ormond"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	NZL_elsie_farrelly = {
+		name =NZL_elsie_farrelly
+		portraits = {
+			civilian = {
+				large = "GFX_NZL_elsie_farrelly"
+				small = "gfx/interface/ideas/idea_NZL_elsie_farrelly.dds"
+			}
+		}
+		gender = female
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_elsie_farrelly
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				revolutionary_author
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	NZL_bernard_freyberg= {
+		name =NZL_bernard_freyberg
+		portraits = {
+			army = {
+				large = "GFX_NZL_bernard_freyberg"
+				small = "gfx/interface/ideas/idea_NZL_bernard_freyberg.dds"
+			}
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	NZL_robert_row= {
+		name =NZL_robert_row
+		portraits = {
+			army = {
+				large = "GFX_NZL_robert_row"
+				small = "gfx/interface/ideas/idea_NZL_robert_row.dds"
+			}
+		}
+		corps_commander = {
+			traits = { naval_invader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	NZL_william_stevens= {
+		name =NZL_william_stevens
+		portraits = {
+			army = {
+				large = "GFX_NZL_william_stevens"
+				small = "gfx/interface/ideas/idea_NZL_william_stevens.dds"
+			}
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	NZL_edmund_rupert_drummond= {
+		name =NZL_edmund_rupert_drummond
+		portraits = {
+			army = {
+				large = "GFX_NZL_edmund_drummond"
+				small = "gfx/interface/ideas/idea_NZL_edmund_drummond.dds"
+			}
+		}
+		navy_leader = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	NZL_peter_phipps= {
+		name =NZL_peter_phipps
+		portraits = {
+			army = {
+				large = "GFX_NZL_peter_phipps"
+				small = "gfx/interface/ideas/idea_NZL_peter_phipps.dds"
+			}
+		}
+		navy_leader = {
+			traits = { navy_career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 3
+			legacy_id = -1
+		}
+	}
+
+
+	### THEORISTS ###
+
+	NZL_keith_j_holyoake = {
+		name =NZL_keith_j_holyoake
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_keith_j_holyoake" #small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = army_theorist
+			idea_token = NZL_keith_j_holyoake
+			ledger = army
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				military_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_r_a_cochrane = {
+		name =NZL_r_a_cochrane
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_r_a_cochrane" #small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = NZL_r_a_cochrane
+			ledger = air
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_establish_the_rnzaf
+			}
+			traits = {
+				air_warfare_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_phil_connolly = {
+		name =NZL_phil_connolly
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_NZL_phil_connolly.dds"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = NZL_phil_connolly
+			ledger = navy
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_creation_of_the_new_zealand_navy
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### ARMY CHIEFS ###
+
+	NZL_william_sinclair_burgess= {
+		name =NZL_william_sinclair_burgess
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_william_sinclair_burgess" #small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = NZL_william_sinclair_burgess
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_edward_puttick = {
+		name =NZL_edward_puttick
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_edward_puttick" #small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = NZL_edward_puttick
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_j_e_duigan = {
+		name =NZL_j_e_duigan
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_j_e_duigan" #small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = NZL_j_e_duigan
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_n_weir = {
+		name =NZL_n_weir
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_n_weir" #small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = NZL_n_weir
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_chief_morale_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### NAVY CHIEFS ###
+
+	NZL_h_e_horan = {
+		name = NZL_h_e_horan
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_2"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = NZL_h_e_horan
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_creation_of_the_new_zealand_navy
+			}
+			traits = {
+				navy_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_w_h_stratton = {
+		name = NZL_w_h_stratton
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = NZL_w_h_stratton
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_creation_of_the_new_zealand_navy
+			}
+			traits = {
+				navy_chief_naval_aviation_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_eric_prendergast = {
+		name = NZL_eric_prendergast
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_3"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = NZL_eric_prendergast
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_creation_of_the_new_zealand_navy
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### AIR CHIEFS ###
+
+	NZL_a_j_stallworthy = {
+		name =NZL_a_j_stallworthy
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_a_j_stallworthy" #small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = NZL_a_j_stallworthy
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_establish_the_rnzaf
+			}
+			traits = {
+				air_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_l_p_peterson = {
+		name =NZL_l_p_peterson
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = NZL_l_p_peterson
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_establish_the_rnzaf
+			}
+			traits = {
+				air_chief_ground_support_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### MILITARY HIGH COMMAND ###
+
+	NZL_norris_stephen_falla= {
+		name =NZL_norris_stephen_falla
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_norris_stephen_falla" #small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = NZL_norris_stephen_falla
+			ledger = army
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_regrouping_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_j_c_nichols= {
+		name =NZL_j_c_nichols
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_j_c_nichols" #small = "GFX_idea_generic_army_europe_4"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = NZL_j_c_nichols
+			ledger = army
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				army_cavalry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_keith_rodney_park = {
+		name = NZL_keith_rodney_park
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_NZL_keith_rodney_park.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = NZL_keith_rodney_park
+			ledger = air
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_establish_the_rnzaf
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_h_d_mcgregor = {
+		name =NZL_h_d_mcgregor
+		portraits = {
+			army = {
+				small = "GFX_idea_NZL_h_d_mcgregor"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = NZL_h_d_mcgregor
+			ledger = air
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_establish_the_rnzaf
+			}
+			traits = {
+				air_airborne_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_trevor_handley = {
+		name =NZL_trevor_handley
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = NZL_trevor_handley
+			ledger = navy
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				has_completed_focus = NZL_creation_of_the_new_zealand_navy
+			}
+			traits = {
+				navy_naval_air_defense_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### FOREIGN MINISTER ###
+
+	NZL_frank_langstone = {
+		name = "Frank Langstone"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_frank_langstone.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = NZL_frank_langstone
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				compassionate_gentleman
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+
+		}
+	}
+
+	NZL_peter_fraser = {
+		name =NZL_peter_fraser
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NZL/Portrait_NewZealand_Peter_Fraser.dds"
+				small = "gfx/interface/ideas/idea_NZL_peter_fraser.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = NZL_peter_fraser
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				multitasker
+				social_reformer
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+
+		}
+	}
+
+	### INTERIOR MINISTER ###
+	
+	NZL_fred_jones = {
+		name = "Fred Jones"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_fred_jones.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = NZL_fred_jones
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				rearmer
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	
+	NZL_bill_parry = {
+		name = NZL_bill_parry
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_bill_parry.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = NZL_bill_parry
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				welfare_proponent
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### ECONOMIC MINISTER ###
+
+	NZL_paddy_webb = {
+		name = "Paddy Webb"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_paddy_webb.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = NZL_paddy_webb
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				captain_of_industry
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+
+		}
+	}
+
+	NZL_lee_webb = {
+		name = "Lee Webb"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_lee_webb.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = NZL_lee_webb
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				economic_organizer
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_walter_nash = {
+		name = NZL_walter_nash
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_walter_nash.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = NZL_walter_nash
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				financial_expert
+			}
+		}
+	}
+
+	### TRANSPORT MINISTER ###
+
+	NZL_bob_semple = {
+		name = NZL_bob_semple
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_bob_semple.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = NZL_bob_semple
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				fortification_engineer
+				transport_expert
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	NZL_tim_armstrong = {
+		name = "Tim Amstrong"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_tim_armstrong.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = NZL_tim_amstrong
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				quartermaster_general
+				captain_of_manufacturing
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### INTELLIGENCE MINISTER ###
+
+	NZL_lee_martin = {
+		name = NZL_lee_martin
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_lee_martin.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = NZL_lee_martin
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				if = {
+					limit = {
+						original_tag = NZL
+					}
+					has_completed_focus = NZL_governor_general_of_new_zealand
+				}
+			}
+			traits = {
+				democratic_reformer
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_fintan_patrick_walsh = {
+		name = NZL_fintan_patrick_walsh
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_fintan_patrick_walsh.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = NZL_fintan_patrick_walsh
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				OR = {
+					has_government = fascism
+				 	NOT = { has_completed_focus = NZL_governor_general_of_new_zealand } 
+				}
+			}
+			traits = {
+				communist_revolutionary
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NZL_john_william_andrews = {
+		name = NZL_john_william_andrews
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_john_william_andrews.dds"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = NZL_john_william_andrews
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				OR = {
+					has_government = fascism
+				 	NOT = { has_completed_focus = NZL_governor_general_of_new_zealand } 
+				}
+			}
+			traits = {
+				fascist_demagogue
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### POLITICAL ADVISORS ###
+
+	NZL_albert_ernest_davy = {
+		name = NZL_albert_ernest_davy
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_albert_ernest_davy.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_albert_ernest_davy
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				ideological_crusader
+			}
+		}
+	}
+
+	NZL_bill_veitch = {
+		name = NZL_bill_veitch
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_bill_veitch.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_bill_veitch
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				prince_of_terror
+			}
+		}
+	}
+
+	NZL_fred_hackett = {
+		name = NZL_fred_hackett
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_fred_hackett.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_fred_hackett
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				idealist
+			}
+		}
+	}
+
+	NZL_gordon_coates = {
+		name = NZL_gordon_coates
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_gordon_coates.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_gordon_coates
+			allowed = {
+				original_tag = NZL
+			}
+			available = {
+				date < 1943.5.1
+			}
+			traits = {
+				silent_workhorse
+			}
+		}
+	}
+
+	NZL_paraire_paikea = {
+		name = NZL_paraire_paikea
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_NZL_paraire_paikea.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = NZL_paraire_paikea
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				recruiter
+			}
+		}
+	}
+}

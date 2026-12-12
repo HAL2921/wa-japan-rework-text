@@ -1,0 +1,2452 @@
+# Zaibatsu growth by decision (see the category). A decision per zaibatsu and level, the one for the next level shown
+# (1, 2, 3, 4 and 5 for the fifth, the same for every zaibatsu): the national
+# policy funds (JAP_zb_points, 1 = 100 million yen, 2026-11-29) are
+# spent when it is taken, and after 35 days the zaibatsu grows a level
+# (common/scripted_effects/JAP_zaibatsu_growth_decision_effects.txt). Gone once the zaibatsu is at level 5.
+# It grows only if it still stands at the level the decision started from: should it have grown by other means in those
+# 35 days, the funds come back (the tooltip says so).
+JAP_zaibatsu_growth = {
+
+	JAP_zb_decision_grow_mitsui = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsui = 0 }
+				has_country_flag = JAP_zb_mitsui_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsui > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_mitsui_growing
+				set_country_flag = JAP_zb_mitsui_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsui_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsui_growing
+				clr_country_flag = JAP_zb_mitsui_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsui = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsui = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsui_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsui = 1 }
+				has_country_flag = JAP_zb_mitsui_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsui > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_mitsui_growing
+				set_country_flag = JAP_zb_mitsui_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsui_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsui_growing
+				clr_country_flag = JAP_zb_mitsui_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsui = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsui = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsui_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsui = 2 }
+				has_country_flag = JAP_zb_mitsui_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsui > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_mitsui_growing
+				set_country_flag = JAP_zb_mitsui_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsui_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsui_growing
+				clr_country_flag = JAP_zb_mitsui_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsui = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsui = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsui_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsui = 3 }
+				has_country_flag = JAP_zb_mitsui_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsui > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_mitsui_growing
+				set_country_flag = JAP_zb_mitsui_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsui_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsui_growing
+				clr_country_flag = JAP_zb_mitsui_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsui = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsui = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_mitsui_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsui = 4 }
+				has_country_flag = JAP_zb_mitsui_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsui > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_mitsui_growing
+				set_country_flag = JAP_zb_mitsui_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsui_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsui_growing
+				clr_country_flag = JAP_zb_mitsui_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_mitsui = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsui = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nitchitsu = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nitchitsu = 0 }
+				has_country_flag = JAP_zb_nitchitsu_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nitchitsu > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_nitchitsu_growing
+				set_country_flag = JAP_zb_nitchitsu_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nitchitsu_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nitchitsu_growing
+				clr_country_flag = JAP_zb_nitchitsu_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nitchitsu = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nitchitsu = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nitchitsu_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nitchitsu = 1 }
+				has_country_flag = JAP_zb_nitchitsu_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nitchitsu > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_nitchitsu_growing
+				set_country_flag = JAP_zb_nitchitsu_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nitchitsu_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nitchitsu_growing
+				clr_country_flag = JAP_zb_nitchitsu_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nitchitsu = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nitchitsu = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nitchitsu_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nitchitsu = 2 }
+				has_country_flag = JAP_zb_nitchitsu_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nitchitsu > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_nitchitsu_growing
+				set_country_flag = JAP_zb_nitchitsu_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nitchitsu_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nitchitsu_growing
+				clr_country_flag = JAP_zb_nitchitsu_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nitchitsu = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nitchitsu = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nitchitsu_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nitchitsu = 3 }
+				has_country_flag = JAP_zb_nitchitsu_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nitchitsu > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_nitchitsu_growing
+				set_country_flag = JAP_zb_nitchitsu_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nitchitsu_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nitchitsu_growing
+				clr_country_flag = JAP_zb_nitchitsu_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nitchitsu = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nitchitsu = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_nitchitsu_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nitchitsu = 4 }
+				has_country_flag = JAP_zb_nitchitsu_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nitchitsu > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_nitchitsu_growing
+				set_country_flag = JAP_zb_nitchitsu_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nitchitsu_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nitchitsu_growing
+				clr_country_flag = JAP_zb_nitchitsu_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_nitchitsu = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nitchitsu = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsubishi = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsubishi = 0 }
+				has_country_flag = JAP_zb_mitsubishi_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsubishi > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_mitsubishi_growing
+				set_country_flag = JAP_zb_mitsubishi_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsubishi_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsubishi_growing
+				clr_country_flag = JAP_zb_mitsubishi_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsubishi = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsubishi = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsubishi_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsubishi = 1 }
+				has_country_flag = JAP_zb_mitsubishi_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsubishi > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_mitsubishi_growing
+				set_country_flag = JAP_zb_mitsubishi_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsubishi_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsubishi_growing
+				clr_country_flag = JAP_zb_mitsubishi_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsubishi = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsubishi = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsubishi_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsubishi = 2 }
+				has_country_flag = JAP_zb_mitsubishi_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsubishi > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_mitsubishi_growing
+				set_country_flag = JAP_zb_mitsubishi_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsubishi_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsubishi_growing
+				clr_country_flag = JAP_zb_mitsubishi_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsubishi = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsubishi = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_mitsubishi_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsubishi = 3 }
+				has_country_flag = JAP_zb_mitsubishi_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsubishi > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_mitsubishi_growing
+				set_country_flag = JAP_zb_mitsubishi_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsubishi_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsubishi_growing
+				clr_country_flag = JAP_zb_mitsubishi_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_mitsubishi = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsubishi = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_mitsubishi_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_mitsubishi = 4 }
+				has_country_flag = JAP_zb_mitsubishi_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_mitsubishi > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_mitsubishi_growing
+				set_country_flag = JAP_zb_mitsubishi_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_mitsubishi_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_mitsubishi_growing
+				clr_country_flag = JAP_zb_mitsubishi_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_mitsubishi = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_mitsubishi = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_sumitomo = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_sumitomo = 0 }
+				has_country_flag = JAP_zb_sumitomo_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_sumitomo > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_sumitomo_growing
+				set_country_flag = JAP_zb_sumitomo_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_sumitomo_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_sumitomo_growing
+				clr_country_flag = JAP_zb_sumitomo_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_sumitomo = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_sumitomo = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_sumitomo_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_sumitomo = 1 }
+				has_country_flag = JAP_zb_sumitomo_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_sumitomo > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_sumitomo_growing
+				set_country_flag = JAP_zb_sumitomo_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_sumitomo_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_sumitomo_growing
+				clr_country_flag = JAP_zb_sumitomo_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_sumitomo = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_sumitomo = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_sumitomo_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_sumitomo = 2 }
+				has_country_flag = JAP_zb_sumitomo_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_sumitomo > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_sumitomo_growing
+				set_country_flag = JAP_zb_sumitomo_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_sumitomo_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_sumitomo_growing
+				clr_country_flag = JAP_zb_sumitomo_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_sumitomo = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_sumitomo = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_sumitomo_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_sumitomo = 3 }
+				has_country_flag = JAP_zb_sumitomo_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_sumitomo > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_sumitomo_growing
+				set_country_flag = JAP_zb_sumitomo_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_sumitomo_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_sumitomo_growing
+				clr_country_flag = JAP_zb_sumitomo_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_sumitomo = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_sumitomo = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_sumitomo_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_sumitomo = 4 }
+				has_country_flag = JAP_zb_sumitomo_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_sumitomo > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_sumitomo_growing
+				set_country_flag = JAP_zb_sumitomo_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_sumitomo_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_sumitomo_growing
+				clr_country_flag = JAP_zb_sumitomo_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_sumitomo = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_sumitomo = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_yasuda = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_yasuda = 0 }
+				has_country_flag = JAP_zb_yasuda_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_yasuda > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_yasuda_growing
+				set_country_flag = JAP_zb_yasuda_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_yasuda_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_yasuda_growing
+				clr_country_flag = JAP_zb_yasuda_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_yasuda = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_yasuda = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_yasuda_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_yasuda = 1 }
+				has_country_flag = JAP_zb_yasuda_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_yasuda > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_yasuda_growing
+				set_country_flag = JAP_zb_yasuda_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_yasuda_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_yasuda_growing
+				clr_country_flag = JAP_zb_yasuda_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_yasuda = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_yasuda = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_yasuda_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_yasuda = 2 }
+				has_country_flag = JAP_zb_yasuda_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_yasuda > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_yasuda_growing
+				set_country_flag = JAP_zb_yasuda_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_yasuda_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_yasuda_growing
+				clr_country_flag = JAP_zb_yasuda_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_yasuda = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_yasuda = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_yasuda_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_yasuda = 3 }
+				has_country_flag = JAP_zb_yasuda_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_yasuda > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_yasuda_growing
+				set_country_flag = JAP_zb_yasuda_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_yasuda_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_yasuda_growing
+				clr_country_flag = JAP_zb_yasuda_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_yasuda = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_yasuda = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_yasuda_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_yasuda = 4 }
+				has_country_flag = JAP_zb_yasuda_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_yasuda > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_yasuda_growing
+				set_country_flag = JAP_zb_yasuda_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_yasuda_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_yasuda_growing
+				clr_country_flag = JAP_zb_yasuda_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_yasuda = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_yasuda = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nissan = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nissan = 0 }
+				has_country_flag = JAP_zb_nissan_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nissan > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_nissan_growing
+				set_country_flag = JAP_zb_nissan_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nissan_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nissan_growing
+				clr_country_flag = JAP_zb_nissan_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nissan = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nissan = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nissan_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nissan = 1 }
+				has_country_flag = JAP_zb_nissan_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nissan > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_nissan_growing
+				set_country_flag = JAP_zb_nissan_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nissan_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nissan_growing
+				clr_country_flag = JAP_zb_nissan_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nissan = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nissan = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nissan_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nissan = 2 }
+				has_country_flag = JAP_zb_nissan_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nissan > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_nissan_growing
+				set_country_flag = JAP_zb_nissan_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nissan_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nissan_growing
+				clr_country_flag = JAP_zb_nissan_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nissan = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nissan = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_nissan_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nissan = 3 }
+				has_country_flag = JAP_zb_nissan_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nissan > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_nissan_growing
+				set_country_flag = JAP_zb_nissan_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nissan_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nissan_growing
+				clr_country_flag = JAP_zb_nissan_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_nissan = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nissan = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_nissan_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_nissan = 4 }
+				has_country_flag = JAP_zb_nissan_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_nissan > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_nissan_growing
+				set_country_flag = JAP_zb_nissan_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_nissan_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_nissan_growing
+				clr_country_flag = JAP_zb_nissan_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_nissan = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_nissan = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_riken = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_riken = 0 }
+				has_country_flag = JAP_zb_riken_growing_1
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_riken > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 0.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p10
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 1.0 }
+				set_country_flag = JAP_zb_riken_growing
+				set_country_flag = JAP_zb_riken_growing_1
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_riken_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_riken_growing
+				clr_country_flag = JAP_zb_riken_growing_1
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_riken = 0 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 1.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_riken = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_riken_2 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_riken = 1 }
+				has_country_flag = JAP_zb_riken_growing_2
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_riken > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 1.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p20
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 2.0 }
+				set_country_flag = JAP_zb_riken_growing
+				set_country_flag = JAP_zb_riken_growing_2
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_riken_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_riken_growing
+				clr_country_flag = JAP_zb_riken_growing_2
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_riken = 1 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 2.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_riken = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_riken_3 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_riken = 2 }
+				has_country_flag = JAP_zb_riken_growing_3
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_riken > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 2.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p30
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 3.0 }
+				set_country_flag = JAP_zb_riken_growing
+				set_country_flag = JAP_zb_riken_growing_3
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_riken_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_riken_growing
+				clr_country_flag = JAP_zb_riken_growing_3
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_riken = 2 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 3.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_riken = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	JAP_zb_decision_grow_riken_4 = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_riken = 3 }
+				has_country_flag = JAP_zb_riken_growing_4
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_riken > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 3.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p40
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 4.0 }
+				set_country_flag = JAP_zb_riken_growing
+				set_country_flag = JAP_zb_riken_growing_4
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_riken_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_riken_growing
+				clr_country_flag = JAP_zb_riken_growing_4
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), the funds come back.
+			if = {
+				limit = {
+					NOT = { check_variable = { JAP_zb_riken = 3 } }
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 4.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_riken = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# the fifth level: 200 million yen
+	JAP_zb_decision_grow_riken_top = {
+		icon = generic_industry
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			OR = {
+				check_variable = { JAP_zb_riken = 4 }
+				has_country_flag = JAP_zb_riken_growing_5
+			}
+		}
+
+		# the fifth level is for two zaibatsu only
+		available = {
+			if = {
+				limit = { check_variable = { JAP_zb_riken > 3 } }
+				custom_trigger_tooltip = {
+					tooltip = JAP_zb_decision_max_two_tt
+					JAP_zb_top_slot_free_trigger = yes
+				}
+			}
+		}
+
+		custom_cost_trigger = {
+			check_variable = { JAP_zb_points > 4.999 }
+		}
+		custom_cost_text = JAP_zb_decision_cost_p50
+
+		fire_only_once = no
+		days_remove = 35
+
+		complete_effect = {
+			hidden_effect = {
+				subtract_from_variable = { JAP_zb_points = 5.0 }
+				set_country_flag = JAP_zb_riken_growing
+				set_country_flag = JAP_zb_riken_growing_5
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = JAP_zb_grown_riken_tt
+			custom_effect_tooltip = JAP_zb_decision_refund_note_tt
+			hidden_effect = {
+				clr_country_flag = JAP_zb_riken_growing
+				clr_country_flag = JAP_zb_riken_growing_5
+			}
+			# The zaibatsu grows only if it still stands where it stood when the funds were paid. Should it have grown by other
+			# means meanwhile (a state project), or the fifth level have been filled from elsewhere, the funds come back.
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { JAP_zb_riken = 4 } }
+						NOT = { JAP_zb_top_slot_free_trigger = yes }
+					}
+				}
+				hidden_effect = {
+					add_to_variable = { JAP_zb_points = 5.0 }
+				}
+			}
+			else = {
+				# shown as the game shows it: what is built, the slots, the funds, the concern taken on moving up
+				JAP_zaibatsu_decision_grow_riken = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+}

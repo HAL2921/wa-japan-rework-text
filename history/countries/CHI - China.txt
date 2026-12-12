@@ -1,0 +1,233 @@
+﻿capital = 598 # Nanjing
+
+oob = "CHI_1936"
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "By Blood Alone"
+		}
+	}
+    set_air_oob = "CHI_1936_air_legacy" #set_air_oob = "CHI_1936_air_bba"
+}
+if = {
+    limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_air_oob = "CHI_1936_air_bba"
+}
+set_naval_oob = "CHI_1936_naval_mtg"
+
+set_stability = 0.55
+set_war_support = 0.5
+
+recruit_character = CHI_chiang_kaishek
+recruit_character = CHI_zhang_guotao
+recruit_character = CHI_wang_jingwei
+recruit_character = CHI_weng_wenhao
+recruit_character = CHI_tu_yuming
+recruit_character = CHI_hsueh_yueh
+recruit_character = CHI_tai_anlan
+recruit_character = CHI_wang_yaowu
+recruit_character = CHI_sun_li_jen
+recruit_character = CHI_hu_zongnan
+recruit_character = CHI_gu_zhutong
+recruit_character = CHI_wei_lihuang
+recruit_character = CHI_fang_zeyi
+recruit_character = CHI_chen_cheng
+recruit_character = CHI_li_zongren
+recruit_character = CHI_wang_shuming
+recruit_character = CHI_bai_chongxi
+recruit_character = CHI_zhou_zhirou
+recruit_character = CHI_xiao_yisu
+recruit_character = CHI_chen_shaokuan
+recruit_character = CHI_xiao_jinguang
+recruit_character = CHI_yu_hanmou
+recruit_character = CHI_he_yingqin
+recruit_character = CHI_gao_zhihang
+recruit_character = CHI_h_h_kung
+recruit_character = CHI_chen_guofu
+recruit_character = CHI_chiang_ching_kuo
+recruit_character = CHI_chen_yi
+recruit_character = CHI_soong_mei_ling
+recruit_character = CHI_lin_sen
+recruit_character = CHI_wang_ganchang
+
+#WA
+recruit_character = CHI_ju_zheng
+recruit_character = CHI_chang_po_ling
+recruit_character = CHI_sun_fo
+recruit_character = CHI_yu_youren
+recruit_character = CHI_kwong_jiang
+recruit_character = CHI_dai_li
+recruit_character = CHI_t_v_soong
+recruit_character = CHI_he_zhonghan
+recruit_character = CHI_kim_hong_il
+recruit_character = CHI_huang_qixiang
+recruit_character = CHI_chan_chak
+recruit_character = CHI_zhang_zhizhong
+recruit_character = CHI_guan_linzheng
+recruit_character = CHI_carsun_chang
+recruit_character = CHI_tang_enbo
+recruit_character = CHI_feng_yuxiang
+recruit_character = CHI_zhang_lingfu
+recruit_character = GER_alexander_von_falkenhausen
+recruit_character = CHI_claire_lee_chennault
+recruit_character = CHI_xu_fulin
+recruit_character = CHI_zhang_lan
+recruit_character = CHI_shen_junru
+
+
+set_research_slots = 3
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	basic_train = 1
+	infantry_weapons = 1
+	CHI_infantry_weapons_1 = 1
+	heavy_infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_field_hospital = 1
+	tech_logistics_company = 1
+	generic_light_1 = 1
+	motorised_infantry = 1
+
+	ger_infantry_weapons_0 = 1
+	ger_anti_air_1 = 1
+	ger_artillery_1 = 1
+	ger_pack_artillery_1 = 1
+	ger_anti_tank_1 = 1
+	# = 1
+
+	ger_light_0 = 1
+	eng_light_1 = 1
+	ita_light_1 = 1
+
+}
+
+set_grand_doctrine = integrated_strategy
+
+set_sub_doctrine = pre_assault_bombardment
+set_sub_doctrine = tank_warfare
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+set_sub_doctrine = decisive_strategy
+
+
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		chi_fighter_multirole_ad_tech_0 = 1
+		ita_fighter_ad_tech_1 = 1
+		early_bomber = 1
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		chi_fighter_0 = 1
+		ita_fighter_1 = 1
+		early_bomber = 1
+	}
+}
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+
+CHI_chiang_kaishek = {
+	set_character_flag = is_literaly_chiang_kaishek
+}
+
+#starting_train_buffer = 0.5
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 28 producer = CHI }
+
+set_technology = {
+	basic_naval_mines = 1
+	generic_destroyer_1 = 1
+	generic_light_cruiser_1 = 1
+	# = 1
+	# = 1
+	# = 1
+}
+
+# DIPLOMACY
+set_autonomy = {
+	target = NEA
+	autonomous_state = autonomy_dominion
+	freedom_level = 0.2
+}
+give_guarantee = HPC
+give_guarantee = SHA
+
+activate_mission = economy_fatigue_low_economic_mobilisation_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_10
+	free_trade
+	low_economic_mobilisation
+	league_of_nations
+	agrarian_economy
+	agrarian_society_2
+	CHI_nationalist_unity_1
+	improvised_weapons
+	CHI_chiang_kaishek_a
+	CHI_chiang_kaishek_b
+	CHI_chiang_kaishek_c
+	CHI_chiang_kaishek_d
+	CHI_alexander_von_falkenhausen
+	CHI_sinogerman_cooperation
+	CHI_nine_power_treaty
+	CHI_army_corruption_1
+	CHI_ineffective_bureaucracy_1
+	CHI_illiteracy_1
+	CHI_incompetent_officers
+}
+set_variable = { economic_fatigue = 10 }
+
+set_variable = { CHI_militia_cap = 200 } #WARNING THIS VALUE NEEDS TOP MATCH THE division_cap value for the template in the OOB
+set_country_flag = League_of_nations_member_flag
+
+set_variable = { var = chi_peoples_power_struggle_influence value = 50 }
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_intelligence_agency = yes
+	upgrade_intelligence_agency = upgrade_passive_defense
+	upgrade_intelligence_agency = upgrade_passive_defense
+}
+
+save_global_event_target_as = WTT_current_china_leader
+
+set_convoys = 50
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 60
+	democratic = 40
+}
+
+add_opinion_modifier = { target = PRC modifier = hostile_status }

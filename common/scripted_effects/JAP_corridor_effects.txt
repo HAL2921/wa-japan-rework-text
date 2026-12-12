@@ -1,0 +1,552 @@
+# Resources carried home overland: three groups, each opened by its own focus.
+#   south     Carry the Southern Resources Overland (JAP_island_garrisons): Dutch East Indies and Malaya
+#   far_east  Carry the Far Eastern Resources Overland (JAP_far_east_resources_overland): the Soviet Far East
+#   india     Carry the Indian and Burmese Resources Overland (JAP_india_resources_overland): Burma and India up to Calcutta
+# Run weekly (common/on_actions/JAP_corridor_on_actions.txt) and once when each focus completes.
+# While a group's route is open (its trigger in common/scripted_triggers/JAP_corridor_triggers.txt), each of its states
+# held by Japan or a subject is shipped: it gets JAP_corridor_shipped (state_resources_factor = -1), and what it was
+# producing just before (resource@) is added to Kanto (282) through that group's received modifier. When the route
+# closes or the state is lost, the state is released and Kanto loses its share. If the route opens again, it is shipped
+# again. A state belongs to one group only.
+JAP_corridor_update = {
+	if = {
+		limit = { has_country_flag = JAP_corridor_active }
+		if = {
+			limit = { JAP_continental_corridor_open = yes }
+			set_temp_variable = { JAP_corridor_open_t = 1 }
+		}
+		else = {
+			set_temp_variable = { JAP_corridor_open_t = 0 }
+		}
+		JAP_corridor_rate_south = yes
+		333 = { JAP_corridor_state_update = yes }	# North Borneo
+		334 = { JAP_corridor_state_update = yes }	# Kalimantan
+		335 = { JAP_corridor_state_update = yes }	# Java
+		667 = { JAP_corridor_state_update = yes }	# Lesser Sunda Islands
+		672 = { JAP_corridor_state_update = yes }	# Sumatra
+		673 = { JAP_corridor_state_update = yes }	# Sulawesi
+		862 = { JAP_corridor_state_update = yes }	# Malaya
+		JAP_corridor_recount_south = yes
+	}
+	if = {
+		limit = { has_country_flag = JAP_far_east_active }
+		if = {
+			limit = { JAP_far_east_route_open = yes }
+			set_temp_variable = { JAP_corridor_open_t = 1 }
+		}
+		else = {
+			set_temp_variable = { JAP_corridor_open_t = 0 }
+		}
+		JAP_corridor_rate_far_east = yes
+		408 = { JAP_corridor_state_update = yes }	# Vladivostok
+		409 = { JAP_corridor_state_update = yes }	# Khabarovsk
+		657 = { JAP_corridor_state_update = yes }	# Birobidzhan
+		560 = { JAP_corridor_state_update = yes }	# Nikolayevsk
+		561 = { JAP_corridor_state_update = yes }	# Amur
+		562 = { JAP_corridor_state_update = yes }	# Okhotsk
+		637 = { JAP_corridor_state_update = yes }	# South Kamchatka
+		854 = { JAP_corridor_state_update = yes }	# North Kamchatka
+		574 = { JAP_corridor_state_update = yes }	# Yakutsk
+		563 = { JAP_corridor_state_update = yes }	# Chita
+		564 = { JAP_corridor_state_update = yes }	# Ulan-Ude
+		565 = { JAP_corridor_state_update = yes }	# Bodaibo
+		566 = { JAP_corridor_state_update = yes }	# Irkutsk
+		JAP_corridor_recount_far_east = yes
+	}
+	if = {
+		limit = { has_country_flag = JAP_india_route_active }
+		if = {
+			limit = { JAP_india_route_open = yes }
+			set_temp_variable = { JAP_corridor_open_t = 1 }
+		}
+		else = {
+			set_temp_variable = { JAP_corridor_open_t = 0 }
+		}
+		JAP_corridor_rate_india = yes
+		288 = { JAP_corridor_state_update = yes }	# Burma
+		640 = { JAP_corridor_state_update = yes }	# Mandalay
+		1007 = { JAP_corridor_state_update = yes }	# Kachin
+		430 = { JAP_corridor_state_update = yes }	# East Bengal
+		431 = { JAP_corridor_state_update = yes }	# West Bengal
+		432 = { JAP_corridor_state_update = yes }	# Assam
+		434 = { JAP_corridor_state_update = yes }	# Arunachal Pradesh
+		959 = { JAP_corridor_state_update = yes }	# Sikkim
+		JAP_corridor_recount_india = yes
+	}
+}
+
+# State scope. JAP_corridor_open_t is set by JAP_corridor_update for the group being updated. So is JAP_corridor_rate_t.
+JAP_corridor_state_update = {
+	if = {
+		limit = {
+			has_state_flag = JAP_corridor_shipped_flag
+			OR = {
+				check_variable = { JAP_corridor_open_t = 0 }
+				NOT = { CONTROLLER = { JAP_corridor_our_side = yes } }
+			}
+		}
+		remove_dynamic_modifier = { modifier = JAP_corridor_shipped }
+		clr_state_flag = JAP_corridor_shipped_flag
+	}
+	else_if = {
+		limit = {
+			NOT = { has_state_flag = JAP_corridor_shipped_flag }
+			check_variable = { JAP_corridor_open_t = 1 }
+			CONTROLLER = { JAP_corridor_our_side = yes }
+		}
+		set_variable = { JAP_corridor_oil = resource@oil }
+		set_variable = { JAP_corridor_aluminium = resource@aluminium }
+		set_variable = { JAP_corridor_rubber = resource@rubber }
+		set_variable = { JAP_corridor_tungsten = resource@tungsten }
+		set_variable = { JAP_corridor_steel = resource@steel }
+		set_variable = { JAP_corridor_chromium = resource@chromium }
+		set_variable = { JAP_corridor_coal = resource@coal }
+		set_variable = { JAP_corridor_bauxite = resource@bauxite }
+		set_variable = { JAP_corridor_iron = resource@iron }
+		add_dynamic_modifier = { modifier = JAP_corridor_shipped }
+		set_state_flag = JAP_corridor_shipped_flag
+	}
+	# what a shipped state loses follows the railway (JAP_corridor_shipped: state_resources_factor = JAP_corridor_share)
+	if = {
+		limit = { has_state_flag = JAP_corridor_shipped_flag }
+		set_variable = { JAP_corridor_share = JAP_corridor_rate_t }
+		multiply_variable = { JAP_corridor_share = -1 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# Kanto's total for each group is rebuilt from that group's shipped states every time.
+JAP_corridor_recount_south = {
+	set_temp_variable = { JAP_corridor_n_t = 0 }
+	set_temp_variable = { JAP_corridor_oil_t = 0 }
+	set_temp_variable = { JAP_corridor_aluminium_t = 0 }
+	set_temp_variable = { JAP_corridor_rubber_t = 0 }
+	set_temp_variable = { JAP_corridor_tungsten_t = 0 }
+	set_temp_variable = { JAP_corridor_steel_t = 0 }
+	set_temp_variable = { JAP_corridor_chromium_t = 0 }
+	set_temp_variable = { JAP_corridor_coal_t = 0 }
+	set_temp_variable = { JAP_corridor_bauxite_t = 0 }
+	set_temp_variable = { JAP_corridor_iron_t = 0 }
+	333 = { JAP_corridor_state_add = yes }
+	334 = { JAP_corridor_state_add = yes }
+	335 = { JAP_corridor_state_add = yes }
+	667 = { JAP_corridor_state_add = yes }
+	672 = { JAP_corridor_state_add = yes }
+	673 = { JAP_corridor_state_add = yes }
+	862 = { JAP_corridor_state_add = yes }
+	# the share the railway carries
+	multiply_temp_variable = { JAP_corridor_oil_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_oil_t
+	multiply_temp_variable = { JAP_corridor_aluminium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_aluminium_t
+	multiply_temp_variable = { JAP_corridor_rubber_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_rubber_t
+	multiply_temp_variable = { JAP_corridor_tungsten_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_tungsten_t
+	multiply_temp_variable = { JAP_corridor_steel_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_steel_t
+	multiply_temp_variable = { JAP_corridor_chromium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_chromium_t
+	multiply_temp_variable = { JAP_corridor_coal_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_coal_t
+	multiply_temp_variable = { JAP_corridor_bauxite_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_bauxite_t
+	multiply_temp_variable = { JAP_corridor_iron_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_iron_t
+	282 = {
+		set_variable = { JAP_corridor_in_oil = JAP_corridor_oil_t }
+		set_variable = { JAP_corridor_in_aluminium = JAP_corridor_aluminium_t }
+		set_variable = { JAP_corridor_in_rubber = JAP_corridor_rubber_t }
+		set_variable = { JAP_corridor_in_tungsten = JAP_corridor_tungsten_t }
+		set_variable = { JAP_corridor_in_steel = JAP_corridor_steel_t }
+		set_variable = { JAP_corridor_in_chromium = JAP_corridor_chromium_t }
+		set_variable = { JAP_corridor_in_coal = JAP_corridor_coal_t }
+		set_variable = { JAP_corridor_in_bauxite = JAP_corridor_bauxite_t }
+		set_variable = { JAP_corridor_in_iron = JAP_corridor_iron_t }
+		if = {
+			limit = { check_variable = { JAP_corridor_n_t > 0 } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = JAP_corridor_received } } }
+				add_dynamic_modifier = { modifier = JAP_corridor_received }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = JAP_corridor_received } }
+			remove_dynamic_modifier = { modifier = JAP_corridor_received }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+JAP_corridor_recount_far_east = {
+	set_temp_variable = { JAP_corridor_n_t = 0 }
+	set_temp_variable = { JAP_corridor_oil_t = 0 }
+	set_temp_variable = { JAP_corridor_aluminium_t = 0 }
+	set_temp_variable = { JAP_corridor_rubber_t = 0 }
+	set_temp_variable = { JAP_corridor_tungsten_t = 0 }
+	set_temp_variable = { JAP_corridor_steel_t = 0 }
+	set_temp_variable = { JAP_corridor_chromium_t = 0 }
+	set_temp_variable = { JAP_corridor_coal_t = 0 }
+	set_temp_variable = { JAP_corridor_bauxite_t = 0 }
+	set_temp_variable = { JAP_corridor_iron_t = 0 }
+	408 = { JAP_corridor_state_add = yes }
+	409 = { JAP_corridor_state_add = yes }
+	657 = { JAP_corridor_state_add = yes }
+	560 = { JAP_corridor_state_add = yes }
+	561 = { JAP_corridor_state_add = yes }
+	562 = { JAP_corridor_state_add = yes }
+	637 = { JAP_corridor_state_add = yes }
+	854 = { JAP_corridor_state_add = yes }
+	574 = { JAP_corridor_state_add = yes }
+	563 = { JAP_corridor_state_add = yes }
+	564 = { JAP_corridor_state_add = yes }
+	565 = { JAP_corridor_state_add = yes }
+	566 = { JAP_corridor_state_add = yes }
+	# the share the railway carries
+	multiply_temp_variable = { JAP_corridor_oil_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_oil_t
+	multiply_temp_variable = { JAP_corridor_aluminium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_aluminium_t
+	multiply_temp_variable = { JAP_corridor_rubber_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_rubber_t
+	multiply_temp_variable = { JAP_corridor_tungsten_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_tungsten_t
+	multiply_temp_variable = { JAP_corridor_steel_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_steel_t
+	multiply_temp_variable = { JAP_corridor_chromium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_chromium_t
+	multiply_temp_variable = { JAP_corridor_coal_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_coal_t
+	multiply_temp_variable = { JAP_corridor_bauxite_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_bauxite_t
+	multiply_temp_variable = { JAP_corridor_iron_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_iron_t
+	282 = {
+		set_variable = { JAP_far_east_in_oil = JAP_corridor_oil_t }
+		set_variable = { JAP_far_east_in_aluminium = JAP_corridor_aluminium_t }
+		set_variable = { JAP_far_east_in_rubber = JAP_corridor_rubber_t }
+		set_variable = { JAP_far_east_in_tungsten = JAP_corridor_tungsten_t }
+		set_variable = { JAP_far_east_in_steel = JAP_corridor_steel_t }
+		set_variable = { JAP_far_east_in_chromium = JAP_corridor_chromium_t }
+		set_variable = { JAP_far_east_in_coal = JAP_corridor_coal_t }
+		set_variable = { JAP_far_east_in_bauxite = JAP_corridor_bauxite_t }
+		set_variable = { JAP_far_east_in_iron = JAP_corridor_iron_t }
+		if = {
+			limit = { check_variable = { JAP_corridor_n_t > 0 } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = JAP_far_east_received } } }
+				add_dynamic_modifier = { modifier = JAP_far_east_received }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = JAP_far_east_received } }
+			remove_dynamic_modifier = { modifier = JAP_far_east_received }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+JAP_corridor_recount_india = {
+	set_temp_variable = { JAP_corridor_n_t = 0 }
+	set_temp_variable = { JAP_corridor_oil_t = 0 }
+	set_temp_variable = { JAP_corridor_aluminium_t = 0 }
+	set_temp_variable = { JAP_corridor_rubber_t = 0 }
+	set_temp_variable = { JAP_corridor_tungsten_t = 0 }
+	set_temp_variable = { JAP_corridor_steel_t = 0 }
+	set_temp_variable = { JAP_corridor_chromium_t = 0 }
+	set_temp_variable = { JAP_corridor_coal_t = 0 }
+	set_temp_variable = { JAP_corridor_bauxite_t = 0 }
+	set_temp_variable = { JAP_corridor_iron_t = 0 }
+	288 = { JAP_corridor_state_add = yes }
+	640 = { JAP_corridor_state_add = yes }
+	1007 = { JAP_corridor_state_add = yes }
+	430 = { JAP_corridor_state_add = yes }
+	431 = { JAP_corridor_state_add = yes }
+	432 = { JAP_corridor_state_add = yes }
+	434 = { JAP_corridor_state_add = yes }
+	959 = { JAP_corridor_state_add = yes }
+	# the share the railway carries
+	multiply_temp_variable = { JAP_corridor_oil_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_oil_t
+	multiply_temp_variable = { JAP_corridor_aluminium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_aluminium_t
+	multiply_temp_variable = { JAP_corridor_rubber_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_rubber_t
+	multiply_temp_variable = { JAP_corridor_tungsten_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_tungsten_t
+	multiply_temp_variable = { JAP_corridor_steel_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_steel_t
+	multiply_temp_variable = { JAP_corridor_chromium_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_chromium_t
+	multiply_temp_variable = { JAP_corridor_coal_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_coal_t
+	multiply_temp_variable = { JAP_corridor_bauxite_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_bauxite_t
+	multiply_temp_variable = { JAP_corridor_iron_t = JAP_corridor_rate_t }
+	round_temp_variable = JAP_corridor_iron_t
+	282 = {
+		set_variable = { JAP_india_in_oil = JAP_corridor_oil_t }
+		set_variable = { JAP_india_in_aluminium = JAP_corridor_aluminium_t }
+		set_variable = { JAP_india_in_rubber = JAP_corridor_rubber_t }
+		set_variable = { JAP_india_in_tungsten = JAP_corridor_tungsten_t }
+		set_variable = { JAP_india_in_steel = JAP_corridor_steel_t }
+		set_variable = { JAP_india_in_chromium = JAP_corridor_chromium_t }
+		set_variable = { JAP_india_in_coal = JAP_corridor_coal_t }
+		set_variable = { JAP_india_in_bauxite = JAP_corridor_bauxite_t }
+		set_variable = { JAP_india_in_iron = JAP_corridor_iron_t }
+		if = {
+			limit = { check_variable = { JAP_corridor_n_t > 0 } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = JAP_india_received } } }
+				add_dynamic_modifier = { modifier = JAP_india_received }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = JAP_india_received } }
+			remove_dynamic_modifier = { modifier = JAP_india_received }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# State scope.
+JAP_corridor_state_add = {
+	if = {
+		limit = { has_state_flag = JAP_corridor_shipped_flag }
+		add_to_temp_variable = { JAP_corridor_n_t = 1 }
+		add_to_temp_variable = { JAP_corridor_oil_t = JAP_corridor_oil }
+		add_to_temp_variable = { JAP_corridor_aluminium_t = JAP_corridor_aluminium }
+		add_to_temp_variable = { JAP_corridor_rubber_t = JAP_corridor_rubber }
+		add_to_temp_variable = { JAP_corridor_tungsten_t = JAP_corridor_tungsten }
+		add_to_temp_variable = { JAP_corridor_steel_t = JAP_corridor_steel }
+		add_to_temp_variable = { JAP_corridor_chromium_t = JAP_corridor_chromium }
+		add_to_temp_variable = { JAP_corridor_coal_t = JAP_corridor_coal }
+		add_to_temp_variable = { JAP_corridor_bauxite_t = JAP_corridor_bauxite }
+		add_to_temp_variable = { JAP_corridor_iron_t = JAP_corridor_iron }
+	}
+}
+
+# Country scope. JAP_corridor_rate_t = the share carried over this route: 0.2 for every railway level that every state of
+# the route has (has_railway_level looks at one state at a time), all of it at level 5.
+JAP_corridor_rate_south = {
+	set_temp_variable = { JAP_corridor_rate_t = 0 }
+	if = {
+		limit = {
+			has_railway_level = { level = 1 state = 608 }
+			has_railway_level = { level = 1 state = 607 }
+			has_railway_level = { level = 1 state = 620 }
+			has_railway_level = { level = 1 state = 602 }
+			has_railway_level = { level = 1 state = 599 }
+			has_railway_level = { level = 1 state = 932 }
+			has_railway_level = { level = 1 state = 594 }
+			has_railway_level = { level = 1 state = 671 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.2 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 2 state = 608 }
+			has_railway_level = { level = 2 state = 607 }
+			has_railway_level = { level = 2 state = 620 }
+			has_railway_level = { level = 2 state = 602 }
+			has_railway_level = { level = 2 state = 599 }
+			has_railway_level = { level = 2 state = 932 }
+			has_railway_level = { level = 2 state = 594 }
+			has_railway_level = { level = 2 state = 671 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.4 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 3 state = 608 }
+			has_railway_level = { level = 3 state = 607 }
+			has_railway_level = { level = 3 state = 620 }
+			has_railway_level = { level = 3 state = 602 }
+			has_railway_level = { level = 3 state = 599 }
+			has_railway_level = { level = 3 state = 932 }
+			has_railway_level = { level = 3 state = 594 }
+			has_railway_level = { level = 3 state = 671 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.6 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 4 state = 608 }
+			has_railway_level = { level = 4 state = 607 }
+			has_railway_level = { level = 4 state = 620 }
+			has_railway_level = { level = 4 state = 602 }
+			has_railway_level = { level = 4 state = 599 }
+			has_railway_level = { level = 4 state = 932 }
+			has_railway_level = { level = 4 state = 594 }
+			has_railway_level = { level = 4 state = 671 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.8 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 5 state = 608 }
+			has_railway_level = { level = 5 state = 607 }
+			has_railway_level = { level = 5 state = 620 }
+			has_railway_level = { level = 5 state = 602 }
+			has_railway_level = { level = 5 state = 599 }
+			has_railway_level = { level = 5 state = 932 }
+			has_railway_level = { level = 5 state = 594 }
+			has_railway_level = { level = 5 state = 671 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	if = {
+		limit = { JAP = { has_country_flag = JAP_debug_corridor_open } }
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	# no railway, nothing carried
+	if = {
+		limit = { check_variable = { JAP_corridor_rate_t = 0 } }
+		set_temp_variable = { JAP_corridor_open_t = 0 }
+	}
+}
+
+# Country scope. JAP_corridor_rate_t = the share carried over this route: 0.2 for every railway level that every state of
+# the route has (has_railway_level looks at one state at a time), all of it at level 5.
+JAP_corridor_rate_far_east = {
+	set_temp_variable = { JAP_corridor_rate_t = 0 }
+	if = {
+		limit = {
+			has_railway_level = { level = 1 state = 563 }
+			has_railway_level = { level = 1 state = 564 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.2 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 2 state = 563 }
+			has_railway_level = { level = 2 state = 564 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.4 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 3 state = 563 }
+			has_railway_level = { level = 3 state = 564 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.6 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 4 state = 563 }
+			has_railway_level = { level = 4 state = 564 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.8 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 5 state = 563 }
+			has_railway_level = { level = 5 state = 564 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	if = {
+		limit = { JAP = { has_country_flag = JAP_debug_corridor_open } }
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	# no railway, nothing carried
+	if = {
+		limit = { check_variable = { JAP_corridor_rate_t = 0 } }
+		set_temp_variable = { JAP_corridor_open_t = 0 }
+	}
+}
+
+# Country scope. JAP_corridor_rate_t = the share carried over this route: 0.2 for every railway level that every state of
+# the route has (has_railway_level looks at one state at a time), all of it at level 5.
+JAP_corridor_rate_india = {
+	set_temp_variable = { JAP_corridor_rate_t = 0 }
+	if = {
+		limit = {
+			has_railway_level = { level = 1 state = 608 }
+			has_railway_level = { level = 1 state = 607 }
+			has_railway_level = { level = 1 state = 620 }
+			has_railway_level = { level = 1 state = 602 }
+			has_railway_level = { level = 1 state = 599 }
+			has_railway_level = { level = 1 state = 932 }
+			has_railway_level = { level = 1 state = 594 }
+			has_railway_level = { level = 1 state = 671 }
+			has_railway_level = { level = 1 state = 289 }
+			has_railway_level = { level = 1 state = 288 }
+			has_railway_level = { level = 1 state = 430 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.2 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 2 state = 608 }
+			has_railway_level = { level = 2 state = 607 }
+			has_railway_level = { level = 2 state = 620 }
+			has_railway_level = { level = 2 state = 602 }
+			has_railway_level = { level = 2 state = 599 }
+			has_railway_level = { level = 2 state = 932 }
+			has_railway_level = { level = 2 state = 594 }
+			has_railway_level = { level = 2 state = 671 }
+			has_railway_level = { level = 2 state = 289 }
+			has_railway_level = { level = 2 state = 288 }
+			has_railway_level = { level = 2 state = 430 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.4 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 3 state = 608 }
+			has_railway_level = { level = 3 state = 607 }
+			has_railway_level = { level = 3 state = 620 }
+			has_railway_level = { level = 3 state = 602 }
+			has_railway_level = { level = 3 state = 599 }
+			has_railway_level = { level = 3 state = 932 }
+			has_railway_level = { level = 3 state = 594 }
+			has_railway_level = { level = 3 state = 671 }
+			has_railway_level = { level = 3 state = 289 }
+			has_railway_level = { level = 3 state = 288 }
+			has_railway_level = { level = 3 state = 430 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.6 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 4 state = 608 }
+			has_railway_level = { level = 4 state = 607 }
+			has_railway_level = { level = 4 state = 620 }
+			has_railway_level = { level = 4 state = 602 }
+			has_railway_level = { level = 4 state = 599 }
+			has_railway_level = { level = 4 state = 932 }
+			has_railway_level = { level = 4 state = 594 }
+			has_railway_level = { level = 4 state = 671 }
+			has_railway_level = { level = 4 state = 289 }
+			has_railway_level = { level = 4 state = 288 }
+			has_railway_level = { level = 4 state = 430 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 0.8 }
+	}
+	if = {
+		limit = {
+			has_railway_level = { level = 5 state = 608 }
+			has_railway_level = { level = 5 state = 607 }
+			has_railway_level = { level = 5 state = 620 }
+			has_railway_level = { level = 5 state = 602 }
+			has_railway_level = { level = 5 state = 599 }
+			has_railway_level = { level = 5 state = 932 }
+			has_railway_level = { level = 5 state = 594 }
+			has_railway_level = { level = 5 state = 671 }
+			has_railway_level = { level = 5 state = 289 }
+			has_railway_level = { level = 5 state = 288 }
+			has_railway_level = { level = 5 state = 430 }
+		}
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	if = {
+		limit = { JAP = { has_country_flag = JAP_debug_corridor_open } }
+		set_temp_variable = { JAP_corridor_rate_t = 1 }
+	}
+	# no railway, nothing carried
+	if = {
+		limit = { check_variable = { JAP_corridor_rate_t = 0 } }
+		set_temp_variable = { JAP_corridor_open_t = 0 }
+	}
+}

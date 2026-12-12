@@ -1,0 +1,6924 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_idea_giovanni_messe_2"
+		texturefile = "gfx/interface/ideas/idea_giovanni_messe.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_foreign_officer_training"
+		texturefile = "gfx/interface/ideas/idea_generic_reserve_divisions.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_rapid_warfare"
+		texturefile = "gfx/interface/ideas/idea_generic_reserve_divisions.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inferior_enemy"
+		texturefile = "gfx/interface/ideas/generic_inferior_enemy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_aisin_gioro_puyi"
+		texturefile = "gfx/interface/ideas/idea_aisin_gioro_puyi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_leonard_w_murray"
+		texturefile = "gfx/interface/ideas/idea_leonard_w_murray.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_leslie_mcnair"
+		texturefile = "gfx/interface/ideas/idea_leslie_mcnair.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_courtney_hodges"
+		texturefile = "gfx/interface/ideas/idea_courtney_hodges.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alexander_vandegrift"
+		texturefile = "gfx/interface/ideas/idea_generic_political_advisor_europe_6.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_jock_campbell"
+		texturefile = "gfx/interface/ideas/idea_jock_campbell.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_richard_o_conner"
+		texturefile = "gfx/interface/ideas/idea_richard_o_conner.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_leslie_morshead"
+		texturefile = "gfx/interface/ideas/idea_leslie_morshead.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_paul_emile_janson"
+		texturefile = "gfx/interface/ideas/idea_generic_democratic_europe.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_victor_matthys"
+		texturefile = "gfx/interface/ideas/idea_generic_political_advisor_europe_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_harry_gullet"
+		texturefile = "gfx/interface/ideas/idea_AST_harry_gullet.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_frederick_stewart"
+		texturefile = "gfx/interface/ideas/idea_AST_frederick_stewart.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_herbert_v_evatt"
+		texturefile = "gfx/interface/ideas/idea_AST_herbert_v_evatt.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_harry_foll"
+		texturefile = "gfx/interface/ideas/idea_AST_harry_foll.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_geoffrey_street"
+		texturefile = "gfx/interface/ideas/idea_AST_geoffrey_street.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_arthur_fadden"
+		texturefile = "gfx/interface/ideas/idea_AST_arthur_fadden.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_AST_eddie_ward"
+		texturefile = "gfx/interface/ideas/idea_AST_eddie_ward.dds"
+	}
+
+	### Generic
+
+	spriteType = {
+		name = "GFX_idea_military_contracts"
+		texturefile = "gfx/interface/ideas/idea_hol_the_foundations_of_defense.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mediterranean_control"
+		texturefile = "gfx/interface/ideas/generic_strategic_control_mediterranean.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_pacific_control"
+		texturefile = "gfx/interface/ideas/generic_strategic_control_pacific.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_winter_experts"
+		texturefile = "gfx/interface/ideas/generic_winter_experts.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_desert_experts"
+		texturefile = "gfx/interface/ideas/generic_desert_experts.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_society_1"
+		texturefile = "gfx/interface/ideas/generic_agrarian_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_society_2"
+		texturefile = "gfx/interface/ideas/generic_agrarian_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_society_3"
+		texturefile = "gfx/interface/ideas/generic_agrarian_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_society_4"
+		texturefile = "gfx/interface/ideas/generic_agrarian_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_society_5"
+		texturefile = "gfx/interface/ideas/generic_agrarian_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_semi_agrarian_nation"
+		texturefile = "gfx/interface/ideas/idea_LIT_invested_in_farms.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_embargoed_economy"
+		texturefile = "gfx/interface/ideas/idea_generic_uncontrolled_exports.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_sender_small"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_reciever_small"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_sender_medium"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_reciever_medium"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_sender_large"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payment_reciever_large"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_autonomy_rcm_provincial_government_icon"
+		textureFile = "gfx/interface/autonomy/autonomy_provincial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_anglo_german_naval_agreement_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_light_cruiser_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_UK_heavy_cruiser_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_UK_light_cruiser_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_heavy_cruiser_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_battleship_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MTG_naval_treaty_carrier_limit_reached"
+		textureFile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_improvised_weapons"
+		texturefile = "gfx/interface/ideas/generic_mortar_weapons.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_league_of_nations"
+		texturefile = "gfx/interface/ideas/generic_league_of_nations.dds"
+	}
+
+	### SIA
+
+	spriteType = {
+		name = "GFX_idea_state_railway_of_thailand"
+		texturefile = "gfx/interface/ideas/idea_SIA_state_railway_of_thailand.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_thai_naval_modernization"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_kho_kaen_technology"
+		texturefile = "gfx/interface/ideas/idea_SIA_kho_kaen_technology.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_int_engineering_company"
+		texturefile = "gfx/interface/ideas/idea_SIA_int_engineering_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_christiani_nielsen"
+		texturefile = "gfx/interface/ideas/idea_SIA_christiani_nielsen.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_chaiseri"
+		texturefile = "gfx/interface/ideas/idea_SIA_chaiseri.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_songkla_engineering"
+		texturefile = "gfx/interface/ideas/idea_SIA_songkla_engineering.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_rajamangala_technology"
+		texturefile = "gfx/interface/ideas/idea_SIA_rajamangala_technology.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_thai_strength_and_spirit"
+		texturefile = "gfx/interface/ideas/SIA_thai_strength_and_spirit.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_beacon_of_independance"
+		texturefile = "gfx/interface/ideas/SIA_beacon_of_independance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_cultural_divide"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_cultural_divide_2"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_king_rama_viii"
+		texturefile = "gfx/interface/ideas/SIA_king_rama.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_media_centres"
+		texturefile = "gfx/interface/ideas/SIA_media_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_mandate_of_thai_products"
+		texturefile = "gfx/interface/ideas/generic_goods_red_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_commercial_loans"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_disorganized_industry"
+		texturefile = "gfx/interface/ideas/idea_POL_disjointed_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_supreme_armed_forces_command"
+		texturefile = "gfx/interface/ideas/SIA_supreme_armed_forces_command.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SIA_cultural_mandate"
+		texturefile = "gfx/interface/ideas/SIA_cultural_mandate.dds"
+	}
+
+	### CRO
+
+	spriteType = {
+		name = "GFX_idea_CRO_ustasha"
+		texturefile = "gfx/interface/ideas/CRO_ustasha.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CRO_chetniks"
+		texturefile = "gfx/interface/ideas/CRO_chetniks.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CRO_bosnian_ss"
+		texturefile = "gfx/interface/ideas/GER_support_from_the_ss.dds"
+	}
+
+	### MAN
+
+	spriteType = {
+		name = "GFX_idea_MAN_manchoukuoan_zaibatsu_empire"
+		texturefile = "gfx/interface/ideas/idea_jap_zaibatsu.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_chinese_dragons"
+		texturefile = "gfx/interface/ideas/MAN_chinese_dragons.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mukden_military_academy"
+		texturefile = "gfx/interface/ideas/MAN_mukden_military_academy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_banditry_1"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_banditry_2"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_banditry_3"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_banditry_4"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_inadequate_military"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_inadequate_military_1"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_inadequate_military_2"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_inadequate_military_3"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_puyi_figurehead"
+		texturefile = "gfx/interface/ideas/idea_MAN_aisin_gioro_puyi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_puyi_figurehead_puppet"
+		texturefile = "gfx/interface/ideas/idea_MAN_aisin_gioro_puyi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_puyi_figurehead_god"
+		texturefile = "gfx/interface/ideas/idea_MAN_aisin_gioro_puyi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_puyi_emperor"
+		texturefile = "gfx/interface/ideas/idea_MAN_aisin_gioro_puyi_emperor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_manchuria_film_association"
+		texturefile = "gfx/interface/ideas/MAN_manchuria_film_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_mamc"
+		texturefile = "gfx/interface/ideas/MAN_mamc.dds"
+	}
+
+	### IRQ
+
+	spriteType = {
+		name = "GFX_idea_IRQ_military_cult"
+		texturefile = "gfx/interface/ideas/IRQ_military_cult.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_military_cult_2"
+		texturefile = "gfx/interface/ideas/IRQ_military_cult.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ghazi_i"
+		texturefile = "gfx/interface/ideas/IRQ_ghazi_i.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_abd_al_illah"
+		texturefile = "gfx/interface/ideas/IRQ_abd_al_illah.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_shia_revolt"
+		texturefile = "gfx/interface/ideas/IRQ_shia_revolt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_political_turmoil"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_anglo_iraq_treaty"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_unsuitable_coast"
+		texturefile = "gfx/interface/ideas/GRE_no_capital_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_radidain_bank"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_the_golden_square"
+		texturefile = "gfx/interface/ideas/IRQ_the_golden_square.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_iraqi_zeal"
+		texturefile = "gfx/interface/ideas/IRQ_iraqi_zeal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_IRQ_royal_staff_committee"
+		texturefile = "gfx/interface/ideas/IRQ_royal_staff_committee.dds"
+	}
+
+	### DEN
+
+	### NOR
+
+	spriteType = {
+		name = "GFX_idea_dsb"
+		texturefile = "gfx/interface/ideas/idea_DEN_dsb.dds"
+	}
+
+	### SWE
+
+	spriteType = {
+		name = "GFX_idea_SWE_eriksbergs_ekaniska_verkstad"
+		texturefile = "gfx/interface/ideas/idea_SWE_eriksbergs_ekaniska_verkstad.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_en_svensk_tiger"
+		texturefile = "gfx/interface/ideas/SWE_en_svensk_tiger.dds"
+	}
+
+	### SWI
+
+	spriteType = {
+		name = "GFX_idea_SWI_national_redoubt"
+		texturefile = "gfx/interface/ideas/SWI_national_redoubt.dds"
+	}
+
+	### GRE
+
+	spriteType = {
+		name = "GFX_idea_GRE_econ"
+		texturefile = "gfx/interface/ideas/idea_GRE_econ.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_hellenic_state_railways"
+		texturefile = "gfx/interface/ideas/idea_GRE_hellenic_state_railways.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_budget_deficit"
+		texturefile = "gfx/interface/ideas/idea_rom_carol_emptied_accounts.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_budget_deficit_2"
+		texturefile = "gfx/interface/ideas/idea_rom_carol_emptied_accounts.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_high_unemployment"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_no_capital_shipyards"
+		texturefile = "gfx/interface/ideas/GRE_no_capital_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_accelerated_training"
+		texturefile = "gfx/interface/ideas/generic_infantry_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_the_new_greek_man_idea"
+		texturefile = "gfx/interface/ideas/GRE_the_new_greek_man.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_modernization_efforts"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_modernization_efforts_idea"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_repurpose_ship_guns"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_greek_naval_acadamy"
+		texturefile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_rule_the_agean_idea"
+		texturefile = "gfx/interface/ideas/idea_gre_royal_hellenic_naval_shipyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_strikes"
+		texturefile = "gfx/interface/ideas/FRA_factory_strikes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_artillery_gods_idea"
+		texturefile = "gfx/interface/ideas/idea_generic_artillery_regiments.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_eon"
+		texturefile = "gfx/interface/ideas/GRE_eon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_KEPES_idea"
+		texturefile = "gfx/interface/ideas/idea_gre_agricultural_communes2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_british_pilot_training"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GRE_press_censorship_idea"
+		texturefile = "gfx/interface/ideas/idea_gre_political_instability_metaxism.dds"
+	}
+
+	### SPR
+
+	spriteType = {
+		name = "GFX_idea_altos_hornos_de_vizcaya"
+		texturefile = "gfx/interface/ideas/idea_SPR_altos_hornos_de_vizcaya.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_equipment_and_export_bans"
+		texturefile = "gfx/interface/ideas/idea_hun_treaty_of_trianon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_usa_food_imports"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_sov_food_imports"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_ger_food_imports"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_eng_loans"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_famine"
+		texturefile = "gfx/interface/ideas/idea_raj_risk_of_famine.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_policia_armada"
+		texturefile = "gfx/interface/ideas/SPA_policia_armada.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_arriba_espana"
+		texturefile = "gfx/interface/ideas/SPA_arriba_espana.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_no_pasaran"
+		texturefile = "gfx/interface/ideas/SPR_no_pasaran.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_general_staff"
+		texturefile = "gfx/interface/ideas/SPR_general_staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_fallen_government"
+		texturefile = "gfx/interface/ideas/generic_fallen_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_neutral_policy"
+		texturefile = "gfx/interface/ideas/generic_neutrality.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_non_belligerence"
+		texturefile = "gfx/interface/ideas/generic_neutrality_armed.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_agricultural_mishandlement_2"
+		texturefile = "gfx/interface/ideas/SPA_danger_of_famine.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPR_agricultural_mishandlement"
+		texturefile = "gfx/interface/ideas/generic_empty_breadbasket.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SPA_Recovering_from_war"
+		texturefile = "gfx/interface/ideas/spa_recovering_from_the_civil_war.dds"
+	}
+
+	### HOL
+
+	spriteType = {
+		name = "GFX_idea_nederlandse_spoorwegen"
+		texturefile = "gfx/interface/ideas/idea_HOL_nederlandse_spoorwegen.dds"
+	}
+
+	### BEL
+
+	spriteType = {
+		name = "GFX_idea_BEL_verdinaso_support"
+		texturefile = "gfx/interface/ideas/BEL_verdinaso.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_lions_of_belgium"
+		texturefile = "gfx/interface/ideas/BEL_belgion_lion.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_COMOPS"
+		texturefile = "gfx/interface/ideas/BEL_COMOPS.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_civilian_works"
+		texturefile = "gfx/interface/ideas/idea_generic_build_infrastructure.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_horror_of_the_great_war"
+		texturefile = "gfx/interface/ideas/idea_BEL_scars_of_ww1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_horror_of_the_great_war2"
+		texturefile = "gfx/interface/ideas/idea_BEL_scars_of_ww1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_horror_of_the_great_war3"
+		texturefile = "gfx/interface/ideas/idea_BEL_scars_of_ww1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_belgian_stubbornness"
+		texturefile = "gfx/interface/ideas/BEL_belgian_stubbornness.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_pillarized_politics"
+		texturefile = "gfx/interface/ideas/idea_BEL_legacy_of_the_great_war.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_polarized_society_supportive"
+		texturefile = "gfx/interface/ideas/BEL_polarized_society_supportive.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_polarized_society_supressed"
+		texturefile = "gfx/interface/ideas/BEL_polarized_society_supressed.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_polarized_society_anger"
+		texturefile = "gfx/interface/ideas/BEL_polarized_society_anger.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_polarized_society_rebellion"
+		texturefile = "gfx/interface/ideas/BEL_polarized_society_rebellion.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_policies_of_deterrence"
+		texturefile = "gfx/interface/ideas/generic_neutrality_deterrence.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_policy_of_independance"
+		texturefile = "gfx/interface/ideas/generic_neutrality_armed.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_equipment_scavanging"
+		texturefile = "gfx/interface/ideas/idea_generic_flexible_foreign_policy.dds"
+	}
+
+	### ENG
+
+	spriteType = {
+		name = "GFX_idea_ENG_spirit_of_the_british_empire_idea"
+		texturefile = "gfx/interface/ideas/ENG_spirit_of_the_british_empire.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_british_union_of_fascists"
+		texturefile = "gfx/interface/ideas/ENG_british_union_of_fascists.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_restructure_the_government_idea"
+		texturefile = "gfx/interface/ideas/ENG_restructure_the_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire"
+		texturefile = "gfx/interface/ideas/ENG_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_colonial_government"
+		texturefile = "gfx/interface/ideas/ENG_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_government_loans"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_royal_observer_corps"
+		texturefile = "gfx/interface/ideas/generic_binoculars.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_nuffield_foundation"
+		texturefile = "gfx/interface/ideas/idea_generic_army_war_college.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_imperial_control"
+		texturefile = "gfx/interface/ideas/idea_generic_oppression.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_british_american_cooperation_focus"
+		texturefile = "gfx/interface/ideas/idea_generic_usa_conflict.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_mi6"
+		texturefile = "gfx/interface/ideas/ENG_mi6.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_ship_production"
+		texturefile = "gfx/interface/ideas/idea_AUS_naval_efficiency_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_2"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_3"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_4"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_5"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_6"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_7"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_8"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_war_ministry_9"
+		texturefile = "gfx/interface/ideas/ENG_royal_ordnance_factories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_indian_rations_idea"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mw_tanks"
+		texturefile = "gfx/interface/ideas/idea_hun_mw_tanks.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mav"
+		texturefile = "gfx/interface/ideas/idea_HUN_mav.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_varga_rmi"
+		texturefile = "gfx/interface/ideas/idea_HUN_varga_rmi.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_raba"
+		texturefile = "gfx/interface/ideas/idea_hun_raba.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_HUN_mavag"
+		texturefile = "gfx/interface/ideas/idea_hun_mavag.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_HUN_moart"
+		texturefile = "gfx/interface/ideas/idea_hun_moart.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_leyland_motors"
+		texturefile = "gfx/interface/ideas/idea_eng_leyland_motors.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_leyland_motors_1"
+		texturefile = "gfx/interface/ideas/idea_eng_leyland_motors.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_department_of_tank_design"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_department_of_tank_design_1"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bristol"
+		texturefile = "gfx/interface/ideas/idea_ENG_bristol.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_short_brothers"
+		texturefile = "gfx/interface/ideas/idea_ENG_short_brothers.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_chatham_dockyard"
+		texturefile = "gfx/interface/ideas/idea_ENG_chatham_dockyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_austin_motor_company"
+		texturefile = "gfx/interface/ideas/idea_ENG_austin_motor_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_blackburn"
+		texturefile = "gfx/interface/ideas/idea_ENG_blackburn.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_handley_page"
+		texturefile = "gfx/interface/ideas/idea_handley_page.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_daimler"
+		texturefile = "gfx/interface/ideas/idea_ENG_daimler.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_nuffield_mechanizations"
+		texturefile = "gfx/interface/ideas/idea_eng_nuffield_mechanizations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nuffield_mechanizations_1"
+		texturefile = "gfx/interface/ideas/idea_eng_nuffield_mechanizations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_vulcan_foundries"
+		texturefile = "gfx/interface/ideas/idea_ENG_vulcan_foundries.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kier"
+		texturefile = "gfx/interface/ideas/idea_ENG_kier.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empty_the_gold_reserves_idea"
+		texturefile = "gfx/interface/ideas/spr_seize_the_gold_reserves.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_duel_cabinet"
+		texturefile = "gfx/interface/ideas/ENG_duel_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_high_imports"
+		texturefile = "gfx/interface/ideas/ENG_high_imports.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_high_imports_2"
+		texturefile = "gfx/interface/ideas/ENG_high_imports.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_decentralized_air_industry"
+		texturefile = "gfx/interface/ideas/ENG_decentralized_air_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_the_war_to_end_all_wars_2"
+		texturefile = "gfx/interface/ideas/the_war_to_end_all_wars.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_the_war_to_end_all_wars_3"
+		texturefile = "gfx/interface/ideas/the_war_to_end_all_wars.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_the_war_to_end_all_wars_4"
+		texturefile = "gfx/interface/ideas/the_war_to_end_all_wars.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_the_war_to_end_all_wars_5"
+		texturefile = "gfx/interface/ideas/the_war_to_end_all_wars.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bletchley_park"
+		texturefile = "gfx/interface/ideas/idea_chi_wargaming_division.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_tighten_the_empire"
+		texturefile = "gfx/interface/ideas/idea_eng_guided_by_britain.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_collapsing"
+		texturefile = "gfx/interface/ideas/ENG_empire_collapsing.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_1"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_2"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_3"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_4"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_5"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_6"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_7"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_8"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_9"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_10"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_empire_bankrupt_10"
+		texturefile = "gfx/interface/ideas/ENG_empire_bankrupt.dds"
+	}
+
+	### TUR
+
+	spriteType = {
+		name = "GFX_idea_istanbul_military_industries"
+		texturefile = "gfx/interface/ideas/idea_TUR_istanbul_military_industries.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tcdd"
+		texturefile = "gfx/interface/ideas/idea_TUR_tcdd.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_misak_i_milli"
+		texturefile = "gfx/interface/ideas/TUR_misak_i_milli.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_islamic_restoration_1"
+		texturefile = "gfx/interface/ideas/TUR_islamic_restoration_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_islamic_restoration_2"
+		texturefile = "gfx/interface/ideas/TUR_islamic_restoration_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_islamic_restoration_3"
+		texturefile = "gfx/interface/ideas/TUR_islamic_restoration_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_islamic_restoration_4"
+		texturefile = "gfx/interface/ideas/TUR_islamic_restoration_4.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_islamic_restoration_5"
+		texturefile = "gfx/interface/ideas/TUR_islamic_restoration_5.dds"
+	}
+
+	### YUG
+
+	spriteType = {
+		name = "GFX_idea_duro_dakovic_grupa"
+		texturefile = "gfx/interface/ideas/idea_yug_duro_dakovic_grupa.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ikarus"
+		texturefile = "gfx/interface/ideas/idea_yug_ikarus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_rogozarski"
+		texturefile = "gfx/interface/ideas/idea_yug_rogozarski.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_zmaj"
+		texturefile = "gfx/interface/ideas/idea_yug_zmaj.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_krusik"
+		texturefile = "gfx/interface/ideas/idea_yug_krusik.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_jugoslovenske_zeleznice"
+		texturefile = "gfx/interface/ideas/idea_yug_jugoslovenske_zeleznice.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_zastava_arms"
+		texturefile = "gfx/interface/ideas/idea_yug_zavasta_arms.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tvornica_autobusa_zagreb"
+		texturefile = "gfx/interface/ideas/idea_yug_tvornica_autobusa_zagreb.dds"
+	}
+
+	### HUN
+
+	spriteType = {
+		name = "GFX_idea_manfred_weiss_s_and_m_works_design"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_right_the_wrongs_of_history"
+		texturefile = "gfx/interface/ideas/HUN_right_the_wrongs_of_history.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_his_majestys_responsible_government"
+		texturefile = "gfx/interface/ideas/idea_hun_hungarian_monarchy_democratic.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_ethnically_diverse_military"
+		texturefile = "gfx/interface/ideas/HUN_ethnically_diverse_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_diet_of_hungary"
+		texturefile = "gfx/interface/ideas/HUN_diet_of_hungary.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_diet_of_hungary_2"
+		texturefile = "gfx/interface/ideas/HUN_diet_of_hungary.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_assemble_a_new_ministry"
+		texturefile = "gfx/interface/ideas/generic_ministry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_assemble_a_new_ministry_2"
+		texturefile = "gfx/interface/ideas/generic_ministry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_empire_propaganda"
+		texturefile = "gfx/interface/ideas/HUN_empire_propaganda.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_empire_propaganda_2"
+		texturefile = "gfx/interface/ideas/HUN_empire_propaganda.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_return_of_the_elites"
+		texturefile = "gfx/interface/ideas/generic_elites.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_return_of_the_elites_2"
+		texturefile = "gfx/interface/ideas/generic_elites.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_minority_oppression"
+		texturefile = "gfx/interface/ideas/generic_oppression.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_counter_the_fatherland_front"
+		texturefile = "gfx/interface/ideas/HUN_counter_the_fatherland_front_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_counter_the_fatherland_front_2"
+		texturefile = "gfx/interface/ideas/HUN_counter_the_fatherland_front_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_the_secret_habsburg_king"
+		texturefile = "gfx/interface/ideas/HUN_the_secret_habsburg_king.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_imperial_integration"
+		texturefile = "gfx/interface/ideas/HUN_imperial_integration.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_imperial_integration_2"
+		texturefile = "gfx/interface/ideas/HUN_imperial_integration.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_2"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_3"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_4"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_5"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_5"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_6"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_national_defence_association_7"
+		texturefile = "gfx/interface/ideas/HUN_hungarian_national_defence_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_treaty_of_trianon"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_treaty_of_trianon_2"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_bitter_loser"
+		texturefile = "gfx/interface/ideas/idea_sour_loser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_fears_of_the_great_war"
+		texturefile = "gfx/interface/ideas/HUN_fears_of_the_great_war.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_economic_crisis"
+		texturefile = "gfx/interface/ideas/generic_economic_crisis.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_economic_crisis_2"
+		texturefile = "gfx/interface/ideas/generic_economic_crisis.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_economic_crisis_3"
+		texturefile = "gfx/interface/ideas/generic_economic_crisis.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_fight_the_red_terror"
+		texturefile = "gfx/interface/ideas/anti_soviet_pact.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_societal_inequality"
+		texturefile = "gfx/interface/ideas/HUN_societal_inequality.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_societal_inequality_2"
+		texturefile = "gfx/interface/ideas/HUN_societal_inequality.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_balkan_opposition"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_republicans_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Huba_mobalization_plans"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Huba_mobalization_plans_2"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Huba_mobalization_plans_3"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Huba_mobalization_plans_4"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_general_staff"
+		texturefile = "gfx/interface/ideas/HUN_general_staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_cmb"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarian_fraternal_community"
+		texturefile = "gfx/interface/ideas/idea_POL_april_constitution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_munkaszolgalat"
+		texturefile = "gfx/interface/ideas/idea_generic_fascist_workers.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_levente"
+		texturefile = "gfx/interface/ideas/HUN_levente.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_levente_2"
+		texturefile = "gfx/interface/ideas/HUN_levente.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_arrow_banks"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_hungarism"
+		texturefile = "gfx/interface/ideas/HUN_hungarism.dds"
+	}
+
+	### ROM
+
+	spriteType = {
+		name = "GFX_idea_ROM_mining_credit"
+		texturefile = "gfx/interface/ideas/idea_rom_mining_credit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROM_legionary_worker_corps"
+		texturefile = "gfx/interface/ideas/ROM_legionary_worker_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_MTR"
+		texturefile = "gfx/interface/ideas/ROM_MTR.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_fight_the_red_terror"
+		texturefile = "gfx/interface/ideas/anti_soviet_pact.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_fight_the_fascist_menacer"
+		texturefile = "gfx/interface/ideas/spr_anti_fascist_crusade.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_disinclined_economy"
+		texturefile = "gfx/interface/ideas/generic_agriculture_disorganized.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_ig_farben"
+		texturefile = "gfx/interface/ideas/idea_ig_farben.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_leningrad_polytechnical_institute"
+		texturefile = "gfx/interface/ideas/idea_leningrad_polytechnical_institute.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_famh"
+		texturefile = "gfx/interface/ideas/idea_famh.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_constanta_shipyard"
+		texturefile = "gfx/interface/ideas/idea_constanta_shipyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_galati_shipyards"
+		texturefile = "gfx/interface/ideas/idea_galati_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_resita"
+		texturefile = "gfx/interface/ideas/idea_ROM_resita.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mausoleum_of_marasesti_romanian_resiliance"
+		texturefile = "gfx/interface/ideas/ROM_romanian_resiliance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mausoleum_of_marasesti_never_again"
+		texturefile = "gfx/interface/ideas/ROM_romanian_resiliance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_king_carol_ii"
+		texturefile = "gfx/interface/ideas/ROM_king_carol_ii.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_acquired_assests"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_peasant_revolt"
+		texturefile = "gfx/interface/ideas/idea_POL_the_peasants_strike.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_army_war_college"
+		texturefile = "gfx/interface/ideas/generic_infantry_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_general_staff"
+		texturefile = "gfx/interface/ideas/ROM_general_staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_greater_romania"
+		texturefile = "gfx/interface/ideas/ROM_greater_romania.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_nationwide_corruption"
+		texturefile = "gfx/interface/ideas/generic_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_nationwide_corruption_2"
+		texturefile = "gfx/interface/ideas/generic_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_nationwide_corruption_3"
+		texturefile = "gfx/interface/ideas/generic_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_nationwide_corruption_4"
+		texturefile = "gfx/interface/ideas/generic_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_nationwide_corruption_5"
+		texturefile = "gfx/interface/ideas/generic_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_2"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_3"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_4"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_5"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_6"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_7"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_8"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_9"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_10"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_foreign_designed_military_11"
+		texturefile = "gfx/interface/ideas/ROM_foreign_designed_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_spet"
+		texturefile = "gfx/interface/ideas/ROM_spet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_democrati"
+		texturefile = "gfx/interface/ideas/ROM_democrati.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_national_legionary_state"
+		texturefile = "gfx/interface/ideas/ROM_national_legionary_state.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_inteligensia"
+		texturefile = "gfx/interface/ideas/generic_research_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_amicii"
+		texturefile = "gfx/interface/ideas/ROM_amicii.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_iron_guard_2"
+		texturefile = "gfx/interface/ideas/ROM_iron_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_iron_guard_3"
+		texturefile = "gfx/interface/ideas/ROM_iron_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_iron_guard_4"
+		texturefile = "gfx/interface/ideas/ROM_iron_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_iron_guard_ncp_alliance"
+		texturefile = "gfx/interface/ideas/ROM_iron_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_vanatori_de_munte_cap"
+		texturefile = "gfx/interface/ideas/ROM_vanatori_de_munte.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ROM_donations_from_the_elite"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	### BUL
+
+	spriteType = {
+		name = "GFX_idea_BUL_chavdar"
+		texturefile = "gfx/interface/ideas/idea_BUL_chavdar.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_darzhavna_voenna_fabrika"
+		texturefile = "gfx/interface/ideas/idea_BUL_darzhavna_voenna_fabrika.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dvf_sopot"
+		texturefile = "gfx/interface/ideas/idea_BUL_dvf_sopot.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bdz"
+		texturefile = "gfx/interface/ideas/idea_BUL_bdz.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_balcancar"
+		texturefile = "gfx/interface/ideas/idea_BUL_balcancar.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_the_chamber_of_commerece"
+		texturefile = "gfx/interface/ideas/BUL_the_chamber_of_commerece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_gold_purchases"
+		texturefile = "gfx/interface/ideas/spr_seize_the_gold_reserves.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_gold_sales"
+		texturefile = "gfx/interface/ideas/spr_seize_the_gold_reserves.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_komsomol_activists"
+		texturefile = "gfx/interface/ideas/BUL_komsomol_activists.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_tsarist_reforms"
+		texturefile = "gfx/interface/ideas/idea_generic_constitutional_guarantee.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_legacy_of_kaliakra"
+		texturefile = "gfx/interface/ideas/BUL_legacy_of_kaliakra.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_legacy_of_kaliakra_ic_malus"
+		texturefile = "gfx/interface/ideas/BUL_legacy_of_kaliakra.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_legacy_of_kaliakra_xp"
+		texturefile = "gfx/interface/ideas/BUL_legacy_of_kaliakra.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_legacy_of_kaliakra_final"
+		texturefile = "gfx/interface/ideas/BUL_legacy_of_kaliakra.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_depawed_lion"
+		texturefile = "gfx/interface/ideas/BUL_depawed_lion.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_bulgarian_irredentism"
+		texturefile = "gfx/interface/ideas/BUL_bulgarian_irredentism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_great_war_leadership_1"
+		texturefile = "gfx/interface/ideas/BUL_great_war_leadership_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_great_war_leadership_2"
+		texturefile = "gfx/interface/ideas/BUL_great_war_leadership_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_great_war_leadership_3"
+		texturefile = "gfx/interface/ideas/BUL_great_war_leadership_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BUL_great_war_leadership_4"
+		texturefile = "gfx/interface/ideas/BUL_great_war_leadership_4.dds"
+	}
+
+	### CHI
+
+	spriteType = {
+		name = "GFX_idea_CHI_fengtian_arsenal"
+		texturefile = "gfx/interface/ideas/idea_CHI_fengtian_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_chinese_rail_group"
+		texturefile = "gfx/interface/ideas/idea_CHI_chinese_rail_group.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_shaanxi_arsenal"
+		texturefile = "gfx/interface/ideas/idea_CHI_shaanxi_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_jiangnan_shipyard"
+		texturefile = "gfx/interface/ideas/idea_jiangnan_shipyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_dagu_shipyard"
+		texturefile = "gfx/interface/ideas/idea_dagu_shipyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_showa_steel_works"
+		texturefile = "gfx/interface/ideas/MAN_showa_steel_works.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hapro"
+		texturefile = "gfx/interface/ideas/idea_hapro.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_municipal_construction_group"
+		texturefile = "gfx/interface/ideas/idea_municipal_construction_group.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crcc"
+		texturefile = "gfx/interface/ideas/CHI_crcc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_yanchang_petroleum"
+		texturefile = "gfx/interface/ideas/PRC_yanchang_petroleum.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_shanghai_electronics"
+		texturefile = "gfx/interface/ideas/idea_shanghai_electronics.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_three_year_plan"
+		texturefile = "gfx/interface/ideas/the_third_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_four_year_plan"
+		texturefile = "gfx/interface/ideas/the_fourth_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_grain_tax"
+		texturefile = "gfx/interface/ideas/CHI_grain_tax.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_backend_deals"
+		texturefile = "gfx/interface/ideas/CHI_backend_deals.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kmt_1"
+		texturefile = "gfx/interface/ideas/CHI_kmt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kmt_2"
+		texturefile = "gfx/interface/ideas/CHI_kmt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kmt_3"
+		texturefile = "gfx/interface/ideas/CHI_kmt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kmt_4"
+		texturefile = "gfx/interface/ideas/CHI_kmt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kmt_5"
+		texturefile = "gfx/interface/ideas/CHI_kmt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_nationalist_unity_1"
+		texturefile = "gfx/interface/ideas/idea_chi_warlord_integration.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_nationalist_unity_2"
+		texturefile = "gfx/interface/ideas/idea_chi_warlord_integration2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_nationalist_unity_3"
+		texturefile = "gfx/interface/ideas/idea_chi_warlord_integration3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_nationalist_unity_4"
+		texturefile = "gfx/interface/ideas/idea_chi_warlord_integration4.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_nationalist_unity_5"
+		texturefile = "gfx/interface/ideas/idea_chi_warlord_integration5.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_he_zhonghan"
+		texturefile = "gfx/interface/ideas/idea_he_zhonghan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alexander_von_falkenhausen"
+		texturefile = "gfx/interface/ideas/idea_chi_alexander_von_falkenhausen.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hold_at_all_costs"
+		texturefile = "gfx/interface/ideas/CHI_hold_at_all_costs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dang_guo"
+		texturefile = "gfx/interface/ideas/CHI_dang_guo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dang_guo_2"
+		texturefile = "gfx/interface/ideas/CHI_dang_guo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dang_guo_3"
+		texturefile = "gfx/interface/ideas/CHI_dang_guo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_blue_shirt_society"
+		texturefile = "gfx/interface/ideas/CHI_blue_shirt_society.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_the_four_virtues"
+		texturefile = "gfx/interface/ideas/CHI_the_four_virtues.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inter_party_coordination_council"
+		texturefile = "gfx/interface/ideas/CHI_political_consultative_assembly.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_political_consultative_assembly"
+		texturefile = "gfx/interface/ideas/CHI_political_consultative_assembly.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_civil_labour_force"
+		texturefile = "gfx/interface/ideas/idea_generic_supply_depot.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_army_corruption_1"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_army_corruption_2"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_army_corruption_3"
+		texturefile = "gfx/interface/ideas/CHI_army_corruption_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_ineffective_bureaucracy_1"
+		texturefile = "gfx/interface/ideas/CHI_ineffective_bureaucracy_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_ineffective_bureaucracy_2"
+		texturefile = "gfx/interface/ideas/CHI_ineffective_bureaucracy_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_ineffective_bureaucracy_3"
+		texturefile = "gfx/interface/ideas/CHI_ineffective_bureaucracy_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_illiteracy_1"
+		texturefile = "gfx/interface/ideas/CHI_illiteracy_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_illiteracy_2"
+		texturefile = "gfx/interface/ideas/CHI_illiteracy_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_illiteracy_3"
+		texturefile = "gfx/interface/ideas/CHI_illiteracy_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bread_basket_of_china"
+		texturefile = "gfx/interface/ideas/generic_agriculture.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_high_peoples_support_civil_war"
+		texturefile = "gfx/interface/ideas/spr_masters_of_our_own_fate.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_low_peoples_support_civil_war"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_democracy_with_chinese_characteristics"
+		texturefile = "gfx/interface/ideas/CHI_democracy_with_chinese_characteristics.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_democracy_with_chinese_characteristics_2"
+		texturefile = "gfx/interface/ideas/CHI_democracy_with_chinese_characteristics.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_democracy_with_chinese_characteristics_3"
+		texturefile = "gfx/interface/ideas/CHI_democracy_with_chinese_characteristics.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_democracy_with_chinese_characteristics_4"
+		texturefile = "gfx/interface/ideas/CHI_democracy_with_chinese_characteristics.dds"
+	}
+
+	### PRC
+
+	spriteType = {
+		name = "GFX_idea_PRC_resistance_from_landlords"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_republicans_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_danwei_work_groups"
+		texturefile = "gfx/interface/ideas/idea_eng_spirit_of_the_industrial_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_laogai_system"
+		texturefile = "gfx/interface/ideas/FRA_fortification_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_first_five_year_plan"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_red_army_weakened_1"
+		texturefile = "gfx/interface/ideas/idea_chi_army_corruption.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_red_army_weakened_2"
+		texturefile = "gfx/interface/ideas/idea_chi_army_corruption2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_red_army_weakened_3"
+		texturefile = "gfx/interface/ideas/idea_chi_army_corruption3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_red_army_weakened_4"
+		texturefile = "gfx/interface/ideas/idea_chi_army_corruption3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_land_reforms"
+		texturefile = "gfx/interface/ideas/generic_massive_construction.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_land_reforms_2"
+		texturefile = "gfx/interface/ideas/generic_massive_construction.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_divided_politics"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_2"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_3"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_4"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_5"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_6"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_irregular_army_7"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_low_legitamacy"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_rectification_campaign"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_maoism"
+		texturefile = "gfx/interface/ideas/idea_generic_flexible_foreign_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_maoism_2"
+		texturefile = "gfx/interface/ideas/idea_generic_flexible_foreign_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_maoism_3"
+		texturefile = "gfx/interface/ideas/idea_generic_flexible_foreign_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_rectification_campaign"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_central_department_of_social_affairs"
+		texturefile = "gfx/interface/ideas/PRC_central_department_of_social_affairs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_PRC_central_department_of_social_affairs_2"
+		texturefile = "gfx/interface/ideas/PRC_central_department_of_social_affairs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_hanyang_arsenal"
+		texturefile = "gfx/interface/ideas/idea_hanyang_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_mukden_arsenal"
+		texturefile = "gfx/interface/ideas/idea_mukden_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_guangdong_arsenal"
+		texturefile = "gfx/interface/ideas/idea_guangdong_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_liaoning_arsenal"
+		texturefile = "gfx/interface/ideas/idea_liaoning_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_yue_loong"
+		texturefile = "gfx/interface/ideas/idea_yue_loong.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_kiangnan_shipyard"
+		texturefile = "gfx/interface/ideas/idea_kiangnan_shipyeard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_minsheng_shipyard"
+		texturefile = "gfx/interface/ideas/idea_minsheng_shipyeard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_qishuyan_machinery"
+		texturefile = "gfx/interface/ideas/idea_qishuyan_machinery.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_camco"
+		texturefile = "gfx/interface/ideas/idea_camco.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_cnac"
+		texturefile = "gfx/interface/ideas/idea_cnac.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_a_new_china"
+		texturefile = "gfx/interface/ideas/generic_massive_construction.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_new_life_movement"
+		texturefile = "gfx/interface/ideas/CHI_new_life_movement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cult_of_chang_kai_shek"
+		texturefile = "gfx/interface/ideas/CHI_cult_of_chang_kai_shek.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_he_umezu_treaty"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_2"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_3"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_4"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_5"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_6"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_7"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_8"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_military_affairs_commission_9"
+		texturefile = "gfx/interface/ideas/CHI_military_affairs_commission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bribe_guc"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bribe_gxc"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_warlord"
+		texturefile = "gfx/interface/ideas/idea_generic_oppression.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_leader_hospitalized"
+		texturefile = "gfx/interface/ideas/generic_hospital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_local_logistics"
+		texturefile = "gfx/interface/ideas/generic_breadbasket.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_last_stand"
+		texturefile = "gfx/interface/ideas/CHI_chinese_asianism.dds"
+	}
+
+	############### AUS
+
+	spriteType = {
+		name = "GFX_idea_AUS_fatherland_Front"
+		texturefile = "gfx/interface/ideas/AUS_fatherland_Front.dds"
+	}
+
+	############### NZL
+
+	spriteType = {
+		name = "GFX_idea_NZL_british_loans"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_new_zealand_knights"
+		texturefile = "gfx/interface/ideas/NZL_new_zealand_knights.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_2"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_3"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_4"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_5"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_6"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_7"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_fledgling_armed_forces_8"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_4.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_defence_forces"
+		texturefile = "gfx/interface/ideas/NZL_fledgling_armed_forces_5.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_underfunded_military"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_underfunded_military_2"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_underfunded_military_3"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_wairarapa_sheep_farms"
+		texturefile = "gfx/interface/ideas/NZL_wairarapa_sheep_farms.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_wairarapa_sheep_farms_2"
+		texturefile = "gfx/interface/ideas/NZL_wairarapa_sheep_farms_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_NZL_new_zealand_defence_council"
+		texturefile = "gfx/interface/ideas/NZL_new_zealand_defence_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hamilton_aircraft"
+		texturefile = "gfx/interface/ideas/idea_NZL_hamilton_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_colonial_munition_company"
+		texturefile = "gfx/interface/ideas/idea_NZL_colonial_munition_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_new_zealand_essential_industries"
+		texturefile = "gfx/interface/ideas/idea_NZL_new_zealand_essential_industries.dds"
+	}
+
+	############### AST
+
+	spriteType = {
+		name = "GFX_idea_AST_great_depression"
+		texturefile = "gfx/interface/ideas/idea_usa_great_depression_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_unemployment_relief_works"
+		texturefile = "gfx/interface/ideas/generic_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_unemployment_relief_works_2"
+		texturefile = "gfx/interface/ideas/generic_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_unemployment_relief_works_3"
+		texturefile = "gfx/interface/ideas/generic_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_political_instablity"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_political_instablity_2"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_political_instablity_3"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_political_instablity_4"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_underfunded_military"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_underfunded_military_2"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_underfunded_military_3"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_emergency_shipbuilding"
+		texturefile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_anzac_legends"
+		texturefile = "gfx/interface/ideas/AST_australian_vigor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_mobile_artillery"
+		texturefile = "gfx/interface/ideas/idea_generic_artillery_regiments.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_military_college"
+		texturefile = "gfx/interface/ideas/AST_military_college.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_sw_pacific_command"
+		texturefile = "gfx/interface/ideas/idea_generic_sea_focused_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_wool_industry"
+		texturefile = "gfx/interface/ideas/AST_wool_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_assisted_migration"
+		texturefile = "gfx/interface/ideas/idea_eng_steady_as_she_goes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_tugan_aircraft"
+		texturefile = "gfx/interface/ideas/idea_AST_tugan_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_tugan_aircraft_1"
+		texturefile = "gfx/interface/ideas/idea_AST_tugan_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_commonwealth_aircraft_corporation"
+		texturefile = "gfx/interface/ideas/idea_AST_commonwealth_aircraft_corporation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_commonwealth_aircraft_corporation_1"
+		texturefile = "gfx/interface/ideas/idea_AST_commonwealth_aircraft_corporation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_holden"
+		texturefile = "gfx/interface/ideas/idea_AST_holden.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_AST_ruskin_works"
+		texturefile = "gfx/interface/ideas/idea_AST_ruskin_works.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_davies_and_baird"
+		texturefile = "gfx/interface/ideas/idea_AST_davies_and_baird.dds"
+	}
+
+	############### RAJ
+
+	spriteType = {
+		name = "GFX_idea_RAJ_india_command"
+		texturefile = "gfx/interface/ideas/idea_generic_war_preparation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_riots_in_the_streets"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_lions_of_the_great_war"
+		texturefile = "gfx/interface/ideas/RAJ_lions_of_the_great_war.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_state_forces"
+		texturefile = "gfx/interface/ideas/RAJ_indian_state_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_state_forces_2"
+		texturefile = "gfx/interface/ideas/RAJ_indian_state_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_sandhurst_military_acadamy"
+		texturefile = "gfx/interface/ideas/RAJ_sandhurst_military_acadamy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_ordnance_service"
+		texturefile = "gfx/interface/ideas/RAJ_indian_ordnance_service.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_indian_ordnance_service"
+		texturefile = "gfx/interface/ideas/RAJ_indian_ordnance_service_ic.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_jewel_of_the_empire"
+		texturefile = "gfx/interface/ideas/RAJ_jewel_of_the_empire.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_the_executive_council"
+		texturefile = "gfx/interface/ideas/RAJ_the_executive_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_far_eastern_bureau"
+		texturefile = "gfx/interface/ideas/RAJ_far_eastern_bureau.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_national_congress"
+		texturefile = "gfx/interface/ideas/RAJ_indian_national_congress.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_national_congress_angry"
+		texturefile = "gfx/interface/ideas/RAJ_indian_national_congress_angry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_national_congress_imprisoned"
+		texturefile = "gfx/interface/ideas/RAJ_indian_national_congress_imprisoned.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_public_service_comission"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_indian_federal_court_system"
+		texturefile = "gfx/interface/ideas/generic_pp_unity_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_tax_evation"
+		texturefile = "gfx/interface/ideas/idea_ETH_customs_barrier_ITA.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_indian_railways"
+		texturefile = "gfx/interface/ideas/idea_indian_railways.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tata_motors"
+		texturefile = "gfx/interface/ideas/idea_RAJ_tata_motors.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hindustan_aircraft"
+		texturefile = "gfx/interface/ideas/idea_RAJ_hindustan_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_royal_indian_army_service_corps"
+		texturefile = "gfx/interface/ideas/idea_RAJ_royal_indian_army_service_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_ordnance_factories_board"
+		texturefile = "gfx/interface/ideas/idea_RAJ_ordnance_factories_board.dds"
+	}
+
+	############### SAF
+
+	spriteType = {
+		name = "GFX_idea_iscor"
+		texturefile = "gfx/interface/ideas/idea_iscor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_marmon_herrington"
+		texturefile = "gfx/interface/ideas/idea_marmon_herrington.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_atlas"
+		texturefile = "gfx/interface/ideas/idea_SAF_atlas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_simon_town_naval_yard"
+		texturefile = "gfx/interface/ideas/idea_simon_town_naval_yard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_saoc"
+		texturefile = "gfx/interface/ideas/idea_SAF_saoc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_t_service_corps"
+		texturefile = "gfx/interface/ideas/idea_SAF_t_service_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_q_service_corps"
+		texturefile = "gfx/interface/ideas/idea_SAF_q_service_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_anglo_american"
+		texturefile = "gfx/interface/ideas/idea_SAF_anglo_american.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ppc"
+		texturefile = "gfx/interface/ideas/idea_SAF_ppc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_pt"
+		texturefile = "gfx/interface/ideas/idea_SAF_pt.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_telkom"
+		texturefile = "gfx/interface/ideas/idea_SAF_telkom.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sasol"
+		texturefile = "gfx/interface/ideas/idea_SAF_sasol.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_underfunded_military"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_underfunded_military_2"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_underfunded_military_3"
+		texturefile = "gfx/interface/ideas/generic_underfunded_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_national_riflemens_reserve"
+		texturefile = "gfx/interface/ideas/SAF_national_riflemens_reserve.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_special_service_battalion"
+		texturefile = "gfx/interface/ideas/SAF_special_service_battalion.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_south_african_broadcasting_corporation"
+		texturefile = "gfx/interface/ideas/SAF_SABC.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_south_african_gallantry"
+		texturefile = "gfx/interface/ideas/SAF_south_african_gallantry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_general_Staff"
+		texturefile = "gfx/interface/ideas/SAF_general_Staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_gold_and_diamond_mines"
+		texturefile = "gfx/interface/ideas/SAF_gold_and_diamond_mines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_afrikaner_opposition"
+		texturefile = "gfx/interface/ideas/SAF_afrikaner_opposition.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_afrikaner_opposition_2"
+		texturefile = "gfx/interface/ideas/SAF_afrikaner_opposition.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_afrikaner_opposition_3"
+		texturefile = "gfx/interface/ideas/SAF_afrikaner_opposition.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_district_forces"
+		texturefile = "gfx/interface/ideas/SAF_district_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_district_forces_2"
+		texturefile = "gfx/interface/ideas/SAF_district_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_district_forces_3"
+		texturefile = "gfx/interface/ideas/SAF_district_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_skill_and_machinery_shortage"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_skill_and_machinery_shortage_2"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_skill_and_machinery_shortage_3"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_american_companies"
+		texturefile = "gfx/interface/ideas/idea_generic_exploit_mines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_german_companies"
+		texturefile = "gfx/interface/ideas/idea_generic_armor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SAF_military_expansion"
+		texturefile = "gfx/interface/ideas/idea_generic_war_preparation.dds"
+	}
+
+	###############
+
+	spriteType = {
+		name = "GFX_idea_HOL_colonial_government"
+		texturefile = "gfx/interface/ideas/HOL_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POR_colonial_government"
+		texturefile = "gfx/interface/ideas/POR_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_BEL_colonial_government"
+		texturefile = "gfx/interface/ideas/BEL_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_desire_for_independance"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_desire_for_independance_2"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RAJ_desire_for_independance_1"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_RAJ_desire_for_independance_2"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_RAJ_desire_for_independance_3"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_internal_conflict"
+		texturefile = "gfx/interface/ideas/spr_masters_of_our_own_fate.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_oil_mismanagment"
+		texturefile = "gfx/interface/ideas/idea_MEX_oil_concessions.dds"
+	}
+
+	### CAN
+
+	spriteType = {
+		name = "GFX_idea_john_inglis_company"
+		texturefile = "gfx/interface/ideas/idea_inglis_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_fairchild_aircraft_ltd"
+		texturefile = "gfx/interface/ideas/idea_fairchild.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dominion_foundries"
+		texturefile = "gfx/interface/ideas/idea_dominion_foundries.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dominion_foundries_2"
+		texturefile = "gfx/interface/ideas/idea_dominion_foundries.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_montreal_locomotive_works"
+		texturefile = "gfx/interface/ideas/idea_montreal_locomotive_works.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_montreal_locomotive_works_2"
+		texturefile = "gfx/interface/ideas/idea_montreal_locomotive_works.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sorel_industries"
+		texturefile = "gfx/interface/ideas/idea_CAN_sorel_industries.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_havilland_canada"
+		texturefile = "gfx/interface/ideas/idea_de_havilland.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_handley_page"
+		texturefile = "gfx/interface/ideas/idea_handley_page.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_stelco"
+		texturefile = "gfx/interface/ideas/idea_stelco.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_halifax_shipyard_limited"
+		texturefile = "gfx/interface/ideas/idea_halifax_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_united_shipyards"
+		texturefile = "gfx/interface/ideas/idea_united_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_commit_to_the_war"
+		texturefile = "gfx/interface/ideas/CAN_commit_to_the_war.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crown_corporations"
+		texturefile = "gfx/interface/ideas/CAN_crown_corporations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crown_corporations_2"
+		texturefile = "gfx/interface/ideas/CAN_crown_corporations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crown_corporations_3"
+		texturefile = "gfx/interface/ideas/CAN_crown_corporations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crown_corporations_4"
+		texturefile = "gfx/interface/ideas/CAN_crown_corporations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_crown_corporations_5"
+		texturefile = "gfx/interface/ideas/CAN_crown_corporations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ten_year_rule"
+		texturefile = "gfx/interface/ideas/generic_ten_year_rule.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_great_depression_1"
+		texturefile = "gfx/interface/ideas/idea_usa_great_depression_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_great_depression_2"
+		texturefile = "gfx/interface/ideas/great_depression.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_royal_twenty_centres"
+		texturefile = "gfx/interface/ideas/CAN_royal_twenty_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_royal_twenty_centres"
+		texturefile = "gfx/interface/ideas/CAN_royal_twenty_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_royal_twenty_centres2"
+		texturefile = "gfx/interface/ideas/CAN_royal_twenty_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_cbc"
+		texturefile = "gfx/interface/ideas/CAN_cbc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_diversified_farmland"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_diversified_farmland_2"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_general_Staff"
+		texturefile = "gfx/interface/ideas/CAN_general_Staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_peace_keeping_force"
+		texturefile = "gfx/interface/ideas/CAN_peace_keeping_force.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_royal_canadian_army_headquarters"
+		texturefile = "gfx/interface/ideas/CAN_royal_canadian_army_headquarters.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_conscription_crisis"
+		texturefile = "gfx/interface/ideas/CAN_quebec_conscription_crisis.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CAN_conscription_crisis_mended"
+		texturefile = "gfx/interface/ideas/CAN_quebec_conscription_crisis_mended.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cmp_truck"
+		texturefile = "gfx/interface/ideas/FRA_motorized_focus.dds"
+	}
+
+	### FIN
+
+	spriteType = {
+		name = "GFX_idea_patria"
+		texturefile = "gfx/interface/ideas/idea_FIN_patria.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_vr_group"
+		texturefile = "gfx/interface/ideas/idea_FIN_vr_group.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_motti_tactics_national_spirit"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_shackled_industry"
+		texturefile = "gfx/interface/ideas/generic_shackled_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_cadre_army"
+		texturefile = "gfx/interface/ideas/idea_generic_army_problems.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_valtion_tykkitehdas"
+		texturefile = "gfx/interface/ideas/FIN_valtion_tykkitehdas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_valtion_lentokonetehdas"
+		texturefile = "gfx/interface/ideas/FIN_valtion_lentokonetehdas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tampella"
+		texturefile = "gfx/interface/ideas/idea_tampella.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_nokia"
+		texturefile = "gfx/interface/ideas/idea_nokia.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_finnish_defence_forces"
+		texturefile = "gfx/interface/ideas/FIN_finnish_defence_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_vaara_kaupunki"
+		texturefile = "gfx/interface/ideas/FRA_fortification_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_between_a_tiger_and_a_bear"
+		texturefile = "gfx/interface/ideas/FIN_between_a_tiger_and_a_bear.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_white_guards"
+		texturefile = "gfx/interface/ideas/FIN_white_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_white_guards_2"
+		texturefile = "gfx/interface/ideas/FIN_white_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_red_guards"
+		texturefile = "gfx/interface/ideas/FIN_red_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_red_guards_2"
+		texturefile = "gfx/interface/ideas/FIN_red_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_monarchy_restoration"
+		texturefile = "gfx/interface/ideas/FIN_finnish_monarchy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_factory_workers_dissent"
+		texturefile = "gfx/interface/ideas/FRA_factory_strikes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dockyard_workers_dissent"
+		texturefile = "gfx/interface/ideas/FRA_factory_strikes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_construction_workers_dissent"
+		texturefile = "gfx/interface/ideas/FRA_factory_strikes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_proliferation_of_dissension"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_moscow_armistice"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sissi_tactics"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_european_settlers"
+		texturefile = "gfx/interface/ideas/idea_eng_steady_as_she_goes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_open_borders"
+		texturefile = "gfx/interface/ideas/idea_generic_flexible_foreign_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_diversify_the_economy"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_arms_industry_reorganization"
+		texturefile = "gfx/interface/ideas/idea_generic_central_management.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_commander_in_chief"
+		texturefile = "gfx/interface/ideas/FIN_commander_in_chief.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_fennoman"
+		texturefile = "gfx/interface/ideas/FRA_national_mobilization_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_talvisodan_henki"
+		texturefile = "gfx/interface/ideas/FRA_national_mobilization_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_permanent_defence_budget"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_political_interventionism"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_nationalists_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_viljami_kalliokoski"
+		texturefile = "gfx/interface/ideas/idea_generic_political_advisor_europe_4.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_vilho_annala"
+		texturefile = "gfx/interface/ideas/idea_FIN_vilho_annala.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_otto_wille_kuusinen"
+		texturefile = "gfx/interface/ideas/idea_generic_communist_europe.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_vkt_armory"
+		texturefile = "gfx/interface/ideas/idea_vkt_armory.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tikkakoski_armory"
+		texturefile = "gfx/interface/ideas/idea_tikkakoski_armory.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_light_tank_payment"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_tank.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_light_tank_production_diverted"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_tank.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_air_payment"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_air.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FIN_fighter_production_diverted"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_air.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_local_training_camps"
+		texturefile = "gfx/interface/ideas/idea_mex_politicised_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_CHI_xue_yue"
+		texturefile = "gfx/interface/ideas/idea_generic_army_asia_1.dds"
+	}
+
+	############### POL
+
+	spriteType = {
+		name = "GFX_idea_POL_nationalist_education"
+		texturefile = "gfx/interface/ideas/POL_nationalist_education.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_fablok"
+		texturefile = "gfx/interface/ideas/idea_POL_fablok.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cws"
+		texturefile = "gfx/interface/ideas/idea_POL_cws.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_general_staff"
+		texturefile = "gfx/interface/ideas/POL_general_staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_national_defence_fund"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_romanian_bridgehead_strategy"
+		texturefile = "gfx/interface/ideas/idea_generic_fortify_the_borders.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_large_scale_unemployment"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_large_scale_unemployment_2"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_marginalized_minorities"
+		texturefile = "gfx/interface/ideas/idea_saf_history_of_segregation.dds"
+	}
+
+	############### FRA
+
+	spriteType = {
+		name = "GFX_idea_farman"
+		texturefile = "gfx/interface/ideas/idea_FRA_farman.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sncf"
+		texturefile = "gfx/interface/ideas/idea_FRA_sncf.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_citroen"
+		texturefile = "gfx/interface/ideas/idea_FRA_citroen.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dassault_aviation"
+		texturefile = "gfx/interface/ideas/idea_FRA_dassault_aviation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_loire_nieuport"
+		texturefile = "gfx/interface/ideas/idea_FRA_loire_nieuport.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_potez"
+		texturefile = "gfx/interface/ideas/idea_FRA_potez.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hotchkiss"
+		texturefile = "gfx/interface/ideas/idea_FRA_hotchkiss.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_panhard"
+		texturefile = "gfx/interface/ideas/idea_FRA_panhard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_amx"
+		texturefile = "gfx/interface/ideas/idea_FRA_amx.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fcm_tank"
+		texturefile = "gfx/interface/ideas/idea_FRA_fcm.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_giat"
+		texturefile = "gfx/interface/ideas/idea_FRA_giat.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_fcg"
+		texturefile = "gfx/interface/ideas/idea_FRA_fcg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_sncf"
+		texturefile = "gfx/interface/ideas/idea_FRA_sncf.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_potez"
+		texturefile = "gfx/interface/ideas/idea_FRA_potez.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_hotchkiss"
+		texturefile = "gfx/interface/ideas/idea_FRA_hotchkiss.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_panhard"
+		texturefile = "gfx/interface/ideas/idea_FRA_panhard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_amx"
+		texturefile = "gfx/interface/ideas/idea_FRA_amx.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_aeb"
+		texturefile = "gfx/interface/ideas/fra_aeb.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_acf"
+		texturefile = "gfx/interface/ideas/fra_acf.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_acl"
+		texturefile = "gfx/interface/ideas/fra_acl.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_giat"
+		texturefile = "gfx/interface/ideas/idea_FRA_giat.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_renault"
+		texturefile = "gfx/interface/ideas/idea_renault.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_somua"
+		texturefile = "gfx/interface/ideas/idea_somua.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_mas"
+		texturefile = "gfx/interface/ideas/idea_mas.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_schneider"
+		texturefile = "gfx/interface/ideas/idea_schneider.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_morane_saulnier"
+		texturefile = "gfx/interface/ideas/idea_morane_saulnier.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_bloch"
+		texturefile = "gfx/interface/ideas/idea_bloch.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_amiot"
+		texturefile = "gfx/interface/ideas/idea_amiot.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_levasseur"
+		texturefile = "gfx/interface/ideas/idea_levasseur.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_fcm"
+		texturefile = "gfx/interface/ideas/idea_fcm.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_VIC_famh"
+		texturefile = "gfx/interface/ideas/idea_famh.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_4_year_plan"
+		texturefile = "gfx/interface/ideas/fra_deluge.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_rebuild_the_economy"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan_civilian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_work_family_fatherland"
+		texturefile = "gfx/interface/ideas/FRA_work_family_fatherland.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_the_commune"
+		texturefile = "gfx/interface/ideas/generic_communism_drift_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_interior_forces"
+		texturefile = "gfx/interface/ideas/fra_national_resistance_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_maquise"
+		texturefile = "gfx/interface/ideas/fra_national_resistance_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_exiled_engineering_core"
+		texturefile = "gfx/interface/ideas/idea_yug_federal_defense_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_triumph_over_old_enemies"
+		texturefile = "gfx/interface/ideas/FRA_national_mobilization_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_emancipate_women"
+		texturefile = "gfx/interface/ideas/idea_generic_women_in_the_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_air"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_land"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_naval"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_air_land"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_air_naval"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_structured_doctrines_land_naval"
+		texturefile = "gfx/interface/ideas/FRA_structured_doctrines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_failed_to_scaledown_mechanization"
+		texturefile = "gfx/interface/ideas/idea_ETH_customs_barrier_ITA.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_stimulate_the_dynamic_market_idea"
+		texturefile = "gfx/interface/ideas/generic_reformed_currency.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_protect_the_rights_of_man_idea"
+		texturefile = "gfx/interface/ideas/FRA_protect_the_rights_of_man.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_destroy_decadence_idea"
+		texturefile = "gfx/interface/ideas/FRA_destroy_decadence.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_brewing_terror"
+		texturefile = "gfx/interface/ideas/generic_spy_coup.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_the_reign_of_terror_idea"
+		texturefile = "gfx/interface/ideas/idea_generic_purge.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_the_reign_of_terror_idea_2"
+		texturefile = "gfx/interface/ideas/idea_generic_purge.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_death_before_surrender"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_integralism_idea"
+		texturefile = "gfx/interface/ideas/generic_fascism_drift_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_a_militaristic_society_idea"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_a_radical_foreign_policy_idea"
+		texturefile = "gfx/interface/ideas/idea_hun_secret_rearmament.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_fascist_legions"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_final_struggle"
+		texturefile = "gfx/interface/ideas/air_war_plans_division_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_grand_batterie"
+		texturefile = "gfx/interface/ideas/idea_generic_artillery_regiments.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_action_francaise_idea"
+		texturefile = "gfx/interface/ideas/fra_undividable.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_action_francaise_idea_2"
+		texturefile = "gfx/interface/ideas/fra_undividable.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_alliance_with_fascism"
+		texturefile = "gfx/interface/ideas/idea_ast_abandon_the_westminster_system_fascism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_capital_abandoned"
+		texturefile = "gfx/interface/ideas/VIC_depowered_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_rebuild_our_nation_idea"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan_civilian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_scaled_down"
+		texturefile = "gfx/interface/ideas/generic_goods_red_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_plan_V"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_plan_VII"
+		texturefile = "gfx/interface/ideas/idea_generic_acquire_tanks.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_french_ministry_of_war"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_civilian_contract"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan_civilian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_railway_contract"
+		texturefile = "gfx/interface/ideas/idea_generic_build_infrastructure.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_infrastructure_contract"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_military_contract"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_air_contract"
+		texturefile = "gfx/interface/ideas/idea_generic_air_research.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_dockyard_contract"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_levee_en_masse"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_defensive_strategems"
+		texturefile = "gfx/interface/ideas/idea_generic_fortify_the_borders.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_state_of_the_nation_at_war"
+		texturefile = "gfx/interface/ideas/idea_hun_secret_rearmament.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_the_french_armed_forces"
+		texturefile = "gfx/interface/ideas/FRA_the_french_armed_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_empire"
+		texturefile = "gfx/interface/ideas/FRA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_empire_2"
+		texturefile = "gfx/interface/ideas/FRA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_french_union"
+		texturefile = "gfx/interface/ideas/FRA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_french_union_2"
+		texturefile = "gfx/interface/ideas/FRA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_colonial_government"
+		texturefile = "gfx/interface/ideas/FRA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_charles_de_gaulle"
+		texturefile = "gfx/interface/ideas/idea_charles_de_gaulle.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_jean_de_lattre_de_tassigny"
+		texturefile = "gfx/interface/ideas/idea_jean_de_lattre_de_tassigny.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_philippe_kieffer"
+		texturefile = "gfx/interface/ideas/idea_FRA_philippe_kieffer.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alphonse_juin"
+		texturefile = "gfx/interface/ideas/idea_alphonse_juin.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_static_command"
+		texturefile = "gfx/interface/ideas/FRA_antiquated_leadership.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_french_perseverance"
+		texturefile = "gfx/interface/ideas/FRA_french_perseverance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_new_military_bureau"
+		texturefile = "gfx/interface/ideas/FRA_new_army_beaurau.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_new_military_bureau_radios"
+		texturefile = "gfx/interface/ideas/FRA_new_army_beaurau.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_council_of_rambouillet"
+		texturefile = "gfx/interface/ideas/idea_spr_anarchist_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_empire_defense_council"
+		texturefile = "gfx/interface/ideas/FRA_empire_defense_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_quasi_legitimate_france_1"
+		texturefile = "gfx/interface/ideas/FRA_quasi_legitimate_france_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_quasi_legitimate_france_2"
+		texturefile = "gfx/interface/ideas/FRA_quasi_legitimate_france_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_FRA_legitimate_france"
+		texturefile = "gfx/interface/ideas/FRA_legitimate_france.dds"
+	}
+
+	### Vichy
+
+	spriteType = {
+		name = "GFX_idea_VIC_french_devotion"
+		texturefile = "gfx/interface/ideas/FRA_french_perseverance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_occupation_costs_4"
+		texturefile = "gfx/interface/ideas/VIC_occupation_costs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_occupation_costs_3"
+		texturefile = "gfx/interface/ideas/VIC_occupation_costs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_occupation_costs_2"
+		texturefile = "gfx/interface/ideas/VIC_occupation_costs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_occupation_costs_1"
+		texturefile = "gfx/interface/ideas/VIC_occupation_costs.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_VIC_depowered_government"
+		texturefile = "gfx/interface/ideas/VIC_depowered_government.dds"
+	}
+
+	### Italy
+
+	spriteType = {
+		name = "GFX_idea_ITA_empire"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_empire_2"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_empire_3"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_empire_4"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_colonial_government"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_colonial_government_2"
+		texturefile = "gfx/interface/ideas/ITA_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_gas_attacks"
+		texturefile = "gfx/interface/ideas/generic_gas_attack.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_ministry_of_popular_culture"
+		texturefile = "gfx/interface/ideas/triumphant_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_bolster_the_airforce"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_bolster_the_army"
+		texturefile = "gfx/interface/ideas/idea_generic_acquire_tanks.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_bolster_the_navy"
+		texturefile = "gfx/interface/ideas/generic_navy_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_decentralized_air_industry"
+		texturefile = "gfx/interface/ideas/ITA_decentralized_air_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cant"
+		texturefile = "gfx/interface/ideas/idea_generic_air_manufacturer_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_breda_aircraft"
+		texturefile = "gfx/interface/ideas/idea_breda.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_reggiane"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_franco_tosi_and_c"
+		texturefile = "gfx/interface/ideas/idea_franco_tosi_and_c.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_balkan_dominance"
+		texturefile = "gfx/interface/ideas/generic_infantry_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mediterrarian_dominance"
+		texturefile = "gfx/interface/ideas/generic_navy_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_comando_supremo"
+		texturefile = "gfx/interface/ideas/ITA_comando_supremo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_inadequate_army"
+		texturefile = "gfx/interface/ideas/ITA_inadequate_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_inadequate_airforce"
+		texturefile = "gfx/interface/ideas/ITA_inadequate_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_inadequate_navy"
+		texturefile = "gfx/interface/ideas/ITA_inadequate_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_reorganization_of_industry"
+		texturefile = "gfx/interface/ideas/GER_active_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_retooling_the_industry"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mediterrarian_tariffs"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_reverse_the_brain_drain"
+		texturefile = "gfx/interface/ideas/fra_market_dynamism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_standaradized_war_material"
+		texturefile = "gfx/interface/ideas/FRA_factory_strikes.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_roma_invicta"
+		texturefile = "gfx/interface/ideas/ITA_roman_heritage.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_by_blood_alone"
+		texturefile = "gfx/interface/ideas/ITA_by_blood_alone.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_low_morale"
+		texturefile = "gfx/interface/ideas/spr_disbanded_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_gap_1"
+		texturefile = "gfx/interface/ideas/idea_tur_balkan_central_bank_wealthy_greece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_gap_2"
+		texturefile = "gfx/interface/ideas/idea_tur_balkan_central_bank_wealthy_greece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_gap_3"
+		texturefile = "gfx/interface/ideas/idea_tur_balkan_central_bank_wealthy_greece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_rome_central_bank"
+		texturefile = "gfx/interface/ideas/idea_tur_balkan_central_bank_wealthy_greece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_death_before_surrender"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITF_death_before_surrender"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_alpini_idea"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_victor_emmanuel"
+		texturefile = "gfx/interface/ideas/ITA_victor_emmanuel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_victor_emmanuel_emperor_of_ethiopia"
+		texturefile = "gfx/interface/ideas/ITA_victor_emmanuel_emperor_of_ethiopia.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_victor_emmanuel_king_of_albania"
+		texturefile = "gfx/interface/ideas/ITA_victor_emmanuel_king_of_albania.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_victor_emmanuel_albania_ethiopia"
+		texturefile = "gfx/interface/ideas/ITA_victor_emmanuel_king_of_everything.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_emmanuel_figurehead"
+		texturefile = "gfx/interface/ideas/idea_ita_emmanuel_figurehead.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_grand_council_of_fascism"
+		texturefile = "gfx/interface/ideas/ITA_grand_council_of_fascism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_grand_council_of_fascism_boosted"
+		texturefile = "gfx/interface/ideas/ITA_grand_council_of_fascism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_grand_council_of_the_king"
+		texturefile = "gfx/interface/ideas/ITA_grand_council_of_fascism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_state_of_emergency"
+		texturefile = "gfx/interface/ideas/idea_ITA_shadow_of_mussolini.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_ethiopian_asymmetric_warfare"
+		texturefile = "gfx/interface/ideas/generic_inferior_enemy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_aeronautic_funding"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_modernization"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_gioventu_italiana_del_littorio"
+		texturefile = "gfx/interface/ideas/GER_hitler_youth.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_poor_education_system"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_industry_wide_naval_production"
+		texturefile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_intense_modernization_effort"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_iir"
+		texturefile = "gfx/interface/ideas/ITA_iir.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_iir_mobilized"
+		texturefile = "gfx/interface/ideas/ITA_iir_mobilized.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_roman_heritage"
+		texturefile = "gfx/interface/ideas/idea_ITA_new_roman_empire_ns.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_shadow_government"
+		texturefile = "gfx/interface/ideas/generic_spy_political.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_italy_in_turmoil"
+		texturefile = "gfx/interface/ideas/ITA_italy_in_turmoil.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_broken_military"
+		texturefile = "gfx/interface/ideas/idea_generic_broken_military.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_broken_nation_1"
+		texturefile = "gfx/interface/ideas/ITA_broken_nation_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_broken_nation_2"
+		texturefile = "gfx/interface/ideas/ITA_broken_nation_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_broken_nation_3"
+		texturefile = "gfx/interface/ideas/ITA_broken_nation_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_looming_famine"
+		texturefile = "gfx/interface/ideas/SPA_danger_of_famine.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_famine"
+		texturefile = "gfx/interface/ideas/idea_raj_risk_of_famine.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_victory_parade"
+		texturefile = "gfx/interface/ideas/idea_generic_communist_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_the_peoples_army"
+		texturefile = "gfx/interface/ideas/idea_mex_politicised_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_civilian_work_camps"
+		texturefile = "gfx/interface/ideas/CAN_royal_twenty_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_military_work_camps"
+		texturefile = "gfx/interface/ideas/CAN_royal_twenty_centres.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_cult_of_advancement"
+		texturefile = "gfx/interface/ideas/idea_jap_supremacy_of_technology.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_empower_the_unions"
+		texturefile = "gfx/interface/ideas/idea_FIN_finnish_federation_of_trade_unions_heavy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_cooperate_with_moderates"
+		texturefile = "gfx/interface/ideas/generic_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_cooperate_with_moderates_nukes"
+		texturefile = "gfx/interface/ideas/generic_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_expanded_royal_powers"
+		texturefile = "gfx/interface/ideas/idea_ITA_impero_italiano.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_cult_of_personality"
+		texturefile = "gfx/interface/ideas/idea_ITA_vittorio_emanuele_of_albania.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_liberated_nation"
+		texturefile = "gfx/interface/ideas/ITA_liberated_nation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_oto_melara"
+		texturefile = "gfx/interface/ideas/idea_ITA_oto_melara.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fiat_aviazione"
+		texturefile = "gfx/interface/ideas/idea_ITA_fiat_aviazione.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ansaldo"
+		texturefile = "gfx/interface/ideas/idea_ITA_ansaldo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ITA_decima_flottiglia_mas"
+		texturefile = "gfx/interface/ideas/the_long_lance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_tomio_hara"
+		texturefile = "gfx/interface/ideas/idea_generic_air_asia_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_unsan_gold_mine"
+		texturefile = "gfx/interface/ideas/spr_seize_the_gold_reserves.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_MAN_militarism"
+		texturefile = "gfx/interface/ideas/idea_man_militarism.dds"
+	}
+
+	### Japan
+
+	spriteType = {
+		name = "GFX_idea_JAP_idemitsu_kosan"
+		texturefile = "gfx/interface/ideas/idea_JAP_idemitsu_kosan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_nippon_steel"
+		texturefile = "gfx/interface/ideas/idea_JAP_nippon_steel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sagami_arsenal"
+		texturefile = "gfx/interface/ideas/idea_JAP_sagami_arsenal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_isuzu"
+		texturefile = "gfx/interface/ideas/idea_JAP_isuzu.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hitachi"
+		texturefile = "gfx/interface/ideas/idea_JAP_hitachi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kawasaki_shipbuilding"
+		texturefile = "gfx/interface/ideas/idea_JAP_kawasaki_shipbuilding.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kawasaki_aircraft"
+		texturefile = "gfx/interface/ideas/idea_JAP_kawasaki.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kawanishi"
+		texturefile = "gfx/interface/ideas/idea_JAP_kawanishi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_toyota_truck_manufacturing"
+		texturefile = "gfx/interface/ideas/FRA_motorized_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_yen_bloc"
+		texturefile = "gfx/interface/ideas/JAP_yen_bloc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_officer_assassinations"
+		texturefile = "gfx/interface/ideas/idea_generic_purge.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RNC_military_government"
+		texturefile = "gfx/interface/ideas/RNC_military_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_spiritual_service"
+		texturefile = "gfx/interface/ideas/JAP_spiritual_service.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_political_turmoil"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_political_turmoil_2"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_chinese_gold"
+		texturefile = "gfx/interface/ideas/spr_seize_the_gold_reserves.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_emergency_aircraft_production"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_air.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_strategic_indecision"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_military_government"
+		texturefile = "gfx/interface/ideas/imperial_glory_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_kockuryukai"
+		texturefile = "gfx/interface/ideas/idea_generic_radio_concern.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_tonarigumi"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_gonin_gumi"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hi_convoys"
+		texturefile = "gfx/interface/ideas/JAP_hi_convoys.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_joint_staff_council"
+		texturefile = "gfx/interface/ideas/JAP_joint_staff_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_supreme_war_council_idea"
+		texturefile = "gfx/interface/ideas/JAP_joint_staff_council.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RNC_quasi_legitimate_governement"
+		texturefile = "gfx/interface/ideas/RNC_quasi_legitimate_governement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RNC_legitimate_governement"
+		texturefile = "gfx/interface/ideas/RNC_legitimate_governement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RNC_chinese_zaibatsu_empire"
+		texturefile = "gfx/interface/ideas/idea_jap_zaibatsu.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RNC_the_new_order"
+		texturefile = "gfx/interface/ideas/GER_death_before_defeat.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_gekokujo"
+		texturefile = "gfx/interface/ideas/JAP_gekokujo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_subordinante_airforce"
+		texturefile = "gfx/interface/ideas/JAP_subordinante_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_trade_imbalance"
+		texturefile = "gfx/interface/ideas/JAP_trade_imbalance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_interservice_rivalry_army_supreme"
+		texturefile = "gfx/interface/ideas/idea_jap_interservice_rivalry_army_supreme.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_interservice_rivalry_army_supreme_unstable"
+		texturefile = "gfx/interface/ideas/idea_jap_interservice_rivalry_army_supreme_unstable.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_interservice_rivalry_navy_supreme"
+		texturefile = "gfx/interface/ideas/idea_jap_interservice_rivalry_navy_supreme.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_interservice_rivalry_navy_unstable_supreme"
+		texturefile = "gfx/interface/ideas/idea_jap_interservice_rivalry_navy_supreme_unstable.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_tripartite_pact"
+		texturefile = "gfx/interface/ideas/idea_generic_fascism_drift_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_kokutai_ideology"
+		texturefile = "gfx/interface/ideas/JAP_kokutai_ideology.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_imperial_rule_association"
+		texturefile = "gfx/interface/ideas/JAP_imperial_rule_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_army_rule_association"
+		texturefile = "gfx/interface/ideas/JAP_imperial_rule_association.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_JAP_east_asia_development_board"
+		texturefile = "gfx/interface/ideas/JAP_east_asia_development_board.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_JAP_ministry_of_greater_east_asia"
+		texturefile = "gfx/interface/ideas/JAP_ministry_of_greater_east_asia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_JAP_number_nine_research_laboratory"
+		texturefile = "gfx/interface/ideas/generic_research_bonus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_JAP_super_yamato_program"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_JAP_emergency_carrier_program"
+		texturefile = "gfx/interface/ideas/idea_generic_navy_carrier_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_showa_statism"
+		texturefile = "gfx/interface/ideas/JAP_showa_statism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_imperial_shogunate_association"
+		texturefile = "gfx/interface/ideas/JAP_imperial_shogunate_association.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_navy_slighted"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_JAP_ranks_purged"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_nationalists_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_traditional_architecture"
+		texturefile = "gfx/interface/ideas/state_shintoism.dds"
+	}
+
+	###
+
+	spriteType = {
+		name = "GFX_decision_economy_fatigue"
+		texturefile = "gfx/interface/economy_fatigue_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_shadow_scheme_focus"
+		texturefile = "gfx/interface/ideas/idea_generic_war_preparation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_intermixing_of_industries"
+		texturefile = "gfx/interface/ideas/generic_goods_red_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_planned_offensives"
+		texturefile = "gfx/interface/ideas/idea_cze_planning_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_offensive_in_preparation"
+		texturefile = "gfx/interface/ideas/idea_cze_planning_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_support_of_the_ss"
+		texturefile = "gfx/interface/ideas/GER_support_from_the_ss.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_support_of_the_ss_1948"
+		texturefile = "gfx/interface/ideas/GER_support_from_the_ss.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_porsche"
+		texturefile = "gfx/interface/ideas/idea_porsche.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_henschel"
+		texturefile = "gfx/interface/ideas/idea_henschel.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_GER_MAN"
+		texturefile = "gfx/interface/ideas/idea_MAN.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_daimler_benz"
+		texturefile = "gfx/interface/ideas/GER_daimler_benz.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_krupp_tank"
+		texturefile = "gfx/interface/ideas/idea_krupp.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bussing"
+		texturefile = "gfx/interface/ideas/idea_GER_bussing.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alkett"
+		texturefile = "gfx/interface/ideas/idea_GER_alkett.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ago_flugzeugwerke"
+		texturefile = "gfx/interface/ideas/idea_GER_ago_flugzeugwerke.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_officine_meccaniche"
+		texturefile = "gfx/interface/ideas/idea_ITA_officine_meccaniche.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_roman"
+		texturefile = "gfx/interface/ideas/idea_ROM_roman.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mclaughlin_brick"
+		texturefile = "gfx/interface/ideas/idea_CAN_mclaughlin_brick.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ggl"
+		texturefile = "gfx/interface/ideas/idea_ggl.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_porsche_2"
+		texturefile = "gfx/interface/ideas/idea_porsche.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_henschel_2"
+		texturefile = "gfx/interface/ideas/idea_henschel.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_GER_MAN_2"
+		texturefile = "gfx/interface/ideas/idea_MAN.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_daimler_benz_2"
+		texturefile = "gfx/interface/ideas/GER_daimler_benz.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_krupp_tank_2"
+		texturefile = "gfx/interface/ideas/idea_krupp.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alkett_2"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_porsche_3"
+		texturefile = "gfx/interface/ideas/idea_porsche.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_henschel_3"
+		texturefile = "gfx/interface/ideas/idea_henschel.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_GER_MAN_3"
+		texturefile = "gfx/interface/ideas/idea_MAN.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_daimler_benz_3"
+		texturefile = "gfx/interface/ideas/GER_daimler_benz.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_krupp_tank_3"
+		texturefile = "gfx/interface/ideas/idea_krupp.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alkett_3"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_3.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_focke_wulf"
+		texturefile = "gfx/interface/ideas/idea_focke_wulf.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_messerschmitt"
+		texturefile = "gfx/interface/ideas/idea_messerschmitt.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_junkers"
+		texturefile = "gfx/interface/ideas/idea_junkers.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_heinkel"
+		texturefile = "gfx/interface/ideas/idea_heinkel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dornier"
+		texturefile = "gfx/interface/ideas/idea_dornier.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_focke_wulf_2"
+		texturefile = "gfx/interface/ideas/idea_focke_wulf.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_messerschmitt_2"
+		texturefile = "gfx/interface/ideas/idea_messerschmitt.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_junkers_2"
+		texturefile = "gfx/interface/ideas/idea_junkers.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_heinkel_2"
+		texturefile = "gfx/interface/ideas/idea_heinkel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dornier_2"
+		texturefile = "gfx/interface/ideas/idea_dornier.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_focke_wulf_3"
+		texturefile = "gfx/interface/ideas/idea_focke_wulf.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_messerschmitt_3"
+		texturefile = "gfx/interface/ideas/idea_messerschmitt.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_junkers_3"
+		texturefile = "gfx/interface/ideas/idea_junkers.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_heinkel_3"
+		texturefile = "gfx/interface/ideas/idea_heinkel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_dornier_3"
+		texturefile = "gfx/interface/ideas/idea_dornier.dds"
+	}
+
+	############### GER
+
+	spriteType = {
+		name = "GFX_idea_deutsche_werke"
+		texturefile = "gfx/interface/ideas/idea_GER_deutsche_werke.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kriegsmarinewerft"
+		texturefile = "gfx/interface/ideas/idea_GER_kriegsmarinewerft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ag_weser"
+		texturefile = "gfx/interface/ideas/idea_GER_ag_weser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_redirected_ship_production"
+		texturefile = "gfx/interface/ideas/GRE_no_capital_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_barbarossa_idea"
+		texturefile = "gfx/interface/ideas/GER_barbarossa.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_nazi_navy"
+		texturefile = "gfx/interface/ideas/GER_nazi_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_HUN_ethnically_diverse_military"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ENG_navy_focus"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_army_focus"
+		texturefile = "gfx/interface/ideas/idea_generic_acquire_tanks.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_prussian_officer_corps"
+		texturefile = "gfx/interface/ideas/GER_prussian_officer_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_prussian_officer_corps"
+		texturefile = "gfx/interface/ideas/GER_prussian_officer_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_prussian_militarism"
+		texturefile = "gfx/interface/ideas/GER_prussian_militarism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_wilhelm_ii_figurehead"
+		texturefile = "gfx/interface/ideas/idea_GER_kaiser_wihelm.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_wilhelm_iii_figurehead"
+		texturefile = "gfx/interface/ideas/idea_GER_kaiser_wihelm.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_new_industry_culture"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_deal_with_ss_remnants"
+		texturefile = "gfx/interface/ideas/idea_generic_secret_police.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_scientists"
+		texturefile = "gfx/interface/ideas/idea_jap_supremacy_of_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_death_before_surrender"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_shadow_cabinet"
+		texturefile = "gfx/interface/ideas/generic_spy_coup.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_secret_training_camps"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_the_opposition"
+		texturefile = "gfx/interface/ideas/GER_the_opposition.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_german_industry"
+		texturefile = "gfx/interface/ideas/GER_german_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_oversized_wehrmacht"
+		texturefile = "gfx/interface/ideas/GER_wehrmacht_helmet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_oversized_wehrmacht_1"
+		texturefile = "gfx/interface/ideas/GER_wehrmacht_helmet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_oversized_wehrmacht_2"
+		texturefile = "gfx/interface/ideas/GER_wehrmacht_helmet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ger_military_administration"
+		texturefile = "gfx/interface/ideas/triumphant_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_barbarossa_preparation"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_naval_rearmament_spirit"
+		texturefile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_army_exhausted"
+		texturefile = "gfx/interface/ideas/idea_tur_disorganised_armed_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economic_divide"
+		texturefile = "gfx/interface/ideas/GER_economic_divide.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economic_divide_2"
+		texturefile = "gfx/interface/ideas/GER_economic_divide.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_relaxed_industry"
+		texturefile = "gfx/interface/ideas/GER_relaxed_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_active_industry"
+		texturefile = "gfx/interface/ideas/GER_active_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_operation_weserubung"
+		texturefile = "gfx/interface/ideas/generic_navy_mission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_operation_weserubung_ai"
+		texturefile = "gfx/interface/ideas/generic_navy_mission.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_fractious_abwehr"
+		texturefile = "gfx/interface/ideas/GER_fractious_abwehr.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_GER_fractious_abwehr_1"
+		texturefile = "gfx/interface/ideas/GER_fractious_abwehr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_okh"
+		texturefile = "gfx/interface/ideas/GER_okh.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_okw"
+		texturefile = "gfx/interface/ideas/GER_okh.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_pervitin"
+		texturefile = "gfx/interface/ideas/GER_pervitin.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_second_four_year_plan"
+		texturefile = "gfx/interface/ideas/generic_fouryear.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_ineffective_air_minstry"
+		texturefile = "gfx/interface/ideas/GER_ineffective_air_minstry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_ineffective_air_minstry_2"
+		texturefile = "gfx/interface/ideas/GER_ineffective_air_minstry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_fallen_government"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_fallen_government_2"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_fallen_government_3"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_fallen_government_4"
+		texturefile = "gfx/interface/ideas/generic_disjointed_gov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_death_before_defeat"
+		texturefile = "gfx/interface/ideas/GER_death_before_defeat.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_volksturm"
+		texturefile = "gfx/interface/ideas/GER_volksturm.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_total"
+		texturefile = "gfx/interface/ideas/GER_total_war.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_prepare_sealion"
+		texturefile = "gfx/interface/ideas/idea_eng_preparing_the_second_front.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hitler_youth"
+		texturefile = "gfx/interface/ideas/GER_hitler_youth.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_triumphant_will_2"
+		texturefile = "gfx/interface/ideas/GER_triumphant_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_triumphant_will_3"
+		texturefile = "gfx/interface/ideas/GER_triumphant_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_triumphant_will_4"
+		texturefile = "gfx/interface/ideas/GER_triumphant_will.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ger_daf"
+		texturefile = "gfx/interface/ideas/GER_daf.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ger_rls"
+		texturefile = "gfx/interface/ideas/GER_rls.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_werwolf"
+		texturefile = "gfx/interface/ideas/generic_werwolf.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_lack_of_offensive_plans"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_lack_of_offensive_plans_initial"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_coal_liquidization"
+		texturefile = "gfx/interface/ideas/generic_coal_liquidization.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_reichkommissariats_governments"
+		texturefile = "gfx/interface/ideas/GER_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_reichkommissariats_governments2"
+		texturefile = "gfx/interface/ideas/GER_colonial_government.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ewald_von_kleist"
+		texturefile = "gfx/interface/ideas/idea_ewald_von_kleist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_bitter_loser"
+		texturefile = "gfx/interface/ideas/idea_sour_loser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_bitter_loser_2"
+		texturefile = "gfx/interface/ideas/idea_sour_loser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_bitter_loser_3"
+		texturefile = "gfx/interface/ideas/idea_sour_loser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_bitter_loser_4"
+		texturefile = "gfx/interface/ideas/idea_sour_loser.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RBK_partisan_activity"
+		texturefile = "gfx/interface/ideas/RBK_partisan_activity.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RBK_iron_guard"
+		texturefile = "gfx/interface/ideas/idea_rom_iron_guard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RBK_civil_unrest"
+		texturefile = "gfx/interface/ideas/generic_civil_unrest.dds"
+	}
+
+	############### SOV
+
+	spriteType = {
+		name = "GFX_idea_uralvagonzavod"
+		texturefile = "gfx/interface/ideas/idea_sov_uralvagonzavod.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_gau"
+		texturefile = "gfx/interface/ideas/idea_SOV_gau.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_kolomna"
+		texturefile = "gfx/interface/ideas/idea_SOV_kolomna.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_izhorskiye_zavody"
+		texturefile = "gfx/interface/ideas/idea_SOV_izhorskiye_zavody.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_okb"
+		texturefile = "gfx/interface/ideas/idea_SOV_okb.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_lavochkin"
+		texturefile = "gfx/interface/ideas/idea_SOV_lavochkin.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_baltic_sea_shipyard"
+		texturefile = "gfx/interface/ideas/idea_SOV_baltic_sea_shipyard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_inadequate_army"
+		texturefile = "gfx/interface/ideas/SOV_inadequate_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_inadequate_airforce"
+		texturefile = "gfx/interface/ideas/SOV_inadequate_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_inadequate_navy"
+		texturefile = "gfx/interface/ideas/SOV_inadequate_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_winter_war_offensive"
+		texturefile = "gfx/interface/ideas/generic_war_against_finland.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_river_war_offensive"
+		texturefile = "gfx/interface/ideas/generic_war_against_romania.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ETH_christmas_offensive_idea"
+		texturefile = "gfx/interface/ideas/generic_war_against_italy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_georgy_zhukov_chief"
+		texturefile = "gfx/interface/ideas/idea_georgy_zhukov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_leonid_govorov"
+		texturefile = "gfx/interface/ideas/idea_leonid_govorov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_vasily_chuikov"
+		texturefile = "gfx/interface/ideas/idea_SOV_vasily_chuikov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bread_basket_of_the_soviet_union"
+		texturefile = "gfx/interface/ideas/generic_agriculture.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cavalry_army_clique"
+		texturefile = "gfx/interface/ideas/SOV_cavalry_army_clique.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cavalry_army_clique_2"
+		texturefile = "gfx/interface/ideas/SOV_cavalry_army_clique_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cavalry_army_clique_3"
+		texturefile = "gfx/interface/ideas/SOV_cavalry_army_clique_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_army"
+		texturefile = "gfx/interface/ideas/incompetent_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_army_2"
+		texturefile = "gfx/interface/ideas/incompetent_army_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_army_3"
+		texturefile = "gfx/interface/ideas/incompetent_army_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_airforce"
+		texturefile = "gfx/interface/ideas/incompetent_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_airforce_2"
+		texturefile = "gfx/interface/ideas/incompetent_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Incompetent_navy"
+		texturefile = "gfx/interface/ideas/incompetent_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_order_227"
+		texturefile = "gfx/interface/ideas/idea_generic_secret_police.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_barrier_troops"
+		texturefile = "gfx/interface/ideas/idea_generic_secret_police.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_comecon_economic_aid"
+		texturefile = "gfx/interface/ideas/idea_generic_exploit_mines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_josef_kotin"
+		texturefile = "gfx/interface/ideas/idea_generic_tank_manufacturer_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_petlyakov"
+		texturefile = "gfx/interface/ideas/idea_generic_air_manufacturer_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_workers_culture"
+		texturefile = "gfx/interface/ideas/idea_SOV_stakhanovite_movement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_socialist_realism_1"
+		texturefile = "gfx/interface/ideas/idea_SOV_transformation_of_nature.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_socialist_realism_2"
+		texturefile = "gfx/interface/ideas/idea_SOV_transformation_of_nature.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_socialist_realism_3"
+		texturefile = "gfx/interface/ideas/idea_SOV_transformation_of_nature.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_socialist_realism_4"
+		texturefile = "gfx/interface/ideas/idea_SOV_transformation_of_nature.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_peoples_commissariat_focus"
+		texturefile = "gfx/interface/ideas/idea_new_economic_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_peoples_commissariat_focus_2"
+		texturefile = "gfx/interface/ideas/idea_new_economic_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_progress_cult"
+		texturefile = "gfx/interface/ideas/generic_research_collaboration.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_academy_purged"
+		texturefile = "gfx/interface/ideas/SOV_academy_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_young_army_officers_purged"
+		texturefile = "gfx/interface/ideas/SOV_young_army_officers_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_young_air_officers_purged"
+		texturefile = "gfx/interface/ideas/SOV_young_air_officers_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_young_navy_officers_purged"
+		texturefile = "gfx/interface/ideas/SOV_young_navy_officers_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_administration_purged"
+		texturefile = "gfx/interface/ideas/SOV_administration_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_militarized_schools_2"
+		texturefile = "gfx/interface/ideas/socialist_science_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_red_airforce"
+		texturefile = "gfx/interface/ideas/SOV_red_airforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_red_army"
+		texturefile = "gfx/interface/ideas/SOV_red_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_red_navy"
+		texturefile = "gfx/interface/ideas/SOV_red_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_georgy_malenkov"
+		texturefile = "gfx/interface/ideas/idea_georgy_malenkov.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_military_restructuring"
+		texturefile = "gfx/interface/ideas/idea_generic_war_preparation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_stavka"
+		texturefile = "gfx/interface/ideas/idea_saf_soviet_advisers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_pc_of_defence"
+		texturefile = "gfx/interface/ideas/idea_saf_soviet_advisers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_worker_shortage"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_worker_shortage_mio"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_permanent_revolution"
+		texturefile = "gfx/interface/ideas/fourth_international.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_every_man_must_do_there_duty"
+		texturefile = "gfx/interface/ideas/idea_mex_revolutionary_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_aftershock_of_holodomor"
+		texturefile = "gfx/interface/ideas/SOV_aftershock_of_holodomor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_RUK_grain_exploitation"
+		texturefile = "gfx/interface/ideas/SOV_aftershock_of_holodomor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_operation_paukenschlag"
+		texturefile = "gfx/interface/ideas/GER_operation_paukenschlag.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_rka_exploitation"
+		texturefile = "gfx/interface/ideas/generic_steel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_member"
+		texturefile = "gfx/interface/ideas/sov_comecon_member.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_2"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_3"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_4"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_5"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_6"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_7"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_8"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_9"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_comecon_leader_10"
+		texturefile = "gfx/interface/ideas/sov_comecon_leader.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sov_weak_industry"
+		texturefile = "gfx/interface/ideas/sov_weak_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sov_weak_industry_2"
+		texturefile = "gfx/interface/ideas/sov_weak_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sov_weak_industry_3"
+		texturefile = "gfx/interface/ideas/sov_weak_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_sov_weak_industry_4"
+		texturefile = "gfx/interface/ideas/sov_weak_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force_2"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force_3"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force_4"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force_5"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_inexperienced_work_force_6"
+		texturefile = "gfx/interface/ideas/idea_prc_low_popular_support.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_trotskyite_plot_purged"
+		texturefile = "gfx/interface/ideas/trotskyite_plot_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_trotskyite_plot_purged_2"
+		texturefile = "gfx/interface/ideas/trotskyite_plot_purged.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_eyes_to_the_east"
+		texturefile = "gfx/interface/ideas/idea_cze_planning_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_eyes_to_the_west"
+		texturefile = "gfx/interface/ideas/idea_cze_planning_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_celebration_of_the_constitution"
+		texturefile = "gfx/interface/ideas/idea_hol_haven_of_tolerance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_foundations_of_retribution"
+		texturefile = "gfx/interface/ideas/idea_chi_war_of_resistance3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_SOV_cease_fire"
+		texturefile = "gfx/interface/ideas/generic_contract.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_stiff_upper_lip_2"
+		texturefile = "gfx/interface/ideas/brittish_stoicism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_stiff_upper_lip_3"
+		texturefile = "gfx/interface/ideas/brittish_stoicism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_stiff_upper_lip_4"
+		texturefile = "gfx/interface/ideas/brittish_stoicism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_foreign_technologies"
+		texturefile = "gfx/interface/ideas/generic_foreign_technologies.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_the_second_five_year_plan"
+		texturefile = "gfx/interface/ideas/SOV_the_second_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_the_third_five_year_plan"
+		texturefile = "gfx/interface/ideas/SOV_the_third_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_the_fourth_five_year_plan"
+		texturefile = "gfx/interface/ideas/SOV_the_fourth_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_legacy_of_the_five_year_plans"
+		texturefile = "gfx/interface/ideas/SOV_legacy_of_the_second_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_legacy_of_the_five_year_plans_2"
+		texturefile = "gfx/interface/ideas/SOV_legacy_of_the_third_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_legacy_of_the_five_year_plans_3"
+		texturefile = "gfx/interface/ideas/SOV_legacy_of_the_fourth_five_year_plan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_lowered_worker_minimum_wage"
+		texturefile = "gfx/interface/ideas/SOV_lowered_worker_minimum_wage.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_unreliable_torpedoes"
+		texturefile = "gfx/interface/ideas/generic_unreliable_torpedos.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_unreliable_torpedoes_2"
+		texturefile = "gfx/interface/ideas/generic_unreliable_torpedos.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_ford_motor_company_improved"
+		texturefile = "gfx/interface/ideas/idea_ford_motor_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_reggiane"
+		texturefile = "gfx/interface/ideas/ITA_idea_reggiane.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_cockrill"
+		texturefile = "gfx/interface/ideas/idea_cockrill.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_avions_fairey"
+		texturefile = "gfx/interface/ideas/idea_avions_fairey.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_renard"
+		texturefile = "gfx/interface/ideas/idea_renard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_gardec_shipyards"
+		texturefile = "gfx/interface/ideas/idea_gardec_shipyards.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_herstol"
+		texturefile = "gfx/interface/ideas/idea_herstol.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_exiled_economy"
+		texturefile = "gfx/interface/ideas/idea_exiled_economy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_over_mobilisation"
+		texturefile = "gfx/interface/ideas/idea_over_mobilisation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_food_lend_lease"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_ruk_grain"
+		texturefile = "gfx/interface/ideas/generic_breadbasket.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_SS_redirection_of_war_production_1"
+		texturefile = "gfx/interface/ideas/generic_agreement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GER_SS_redirection_of_war_production"
+		texturefile = "gfx/interface/ideas/generic_agreement.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_synthetic_rubber_programme"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	### USA
+
+	spriteType = {
+		name = "GFX_idea_boston_naval_yard"
+		texturefile = "gfx/interface/ideas/idea_USA_boston_naval_yard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_brooklyn_naval_yard"
+		texturefile = "gfx/interface/ideas/idea_USA_brooklyn_naval_yard.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_republic_aviation"
+		texturefile = "gfx/interface/ideas/idea_USA_republic_aviation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mcdonnell_aircraft"
+		texturefile = "gfx/interface/ideas/idea_USA_mcdonnell_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alco"
+		texturefile = "gfx/interface/ideas/idea_USA_alco.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_curtiss_wright"
+		texturefile = "gfx/interface/ideas/idea_USA_curtiss_wright.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bell_aircraft"
+		texturefile = "gfx/interface/ideas/idea_USA_bell_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_the_martin_company"
+		texturefile = "gfx/interface/ideas/idea_USA_the_martin_company.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_consolidated_aircraft"
+		texturefile = "gfx/interface/ideas/idea_USA_consolidated_aircraft.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_home_of_the_free"
+		texturefile = "gfx/interface/ideas/USA_home_of_the_free.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_joint_board"
+		texturefile = "gfx/interface/ideas/USA_joint_board.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_joint_chiefs_of_staff"
+		texturefile = "gfx/interface/ideas/USA_joint_chiefs_of_staff.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_willow_run"
+		texturefile = "gfx/interface/ideas/idea_generic_air_payment.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_napalm_bombs"
+		texturefile = "gfx/interface/ideas/idea_generic_air_payment.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_toledo_automobile_complex"
+		texturefile = "gfx/interface/ideas/FRA_motorized_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_harry_hopkins"
+		texturefile = "gfx/interface/ideas/idea_generic_democratic_europe.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_selective_service"
+		texturefile = "gfx/interface/ideas/idea_volunteer_only.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_agricultural_adjustment_act_1"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_agricultural_adjustment_act_2"
+		texturefile = "gfx/interface/ideas/idea_generic_agrarian_reform.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_marshall_plan_aid"
+		texturefile = "gfx/interface/ideas/generic_economic_increase.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_global_super_power"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_boulder_dam"
+		texturefile = "gfx/interface/ideas/USA_boulder_dam.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_homeland_defense"
+		texturefile = "gfx/interface/ideas/generic_democratic_bastion.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_reciprocal_tariff_act"
+		texturefile = "gfx/interface/ideas/generic_trade_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_great_depression"
+		texturefile = "gfx/interface/ideas/idea_usa_great_depression_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_new_deal"
+		texturefile = "gfx/interface/ideas/usa_new_deal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_inefficient_airforce_bureaucracy"
+		texturefile = "gfx/interface/ideas/USA_inefficient_airforce_bureaucracy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_special_forces"
+		texturefile = "gfx/interface/ideas/USA_special_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_selective_service_act_extensions"
+		texturefile = "gfx/interface/ideas/generic_volunteer_expedition_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_increased_conscription_efforts"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_war_production_board"
+		texturefile = "gfx/interface/ideas/idea_generic_war_preparation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_union_prerogative"
+		texturefile = "gfx/interface/ideas/sov_weak_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_war_labor_disputes"
+		texturefile = "gfx/interface/ideas/generic_political_violence.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_south_american_investments"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_super_flood"
+		texturefile = "gfx/interface/ideas/generic_flood.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_office_of_strategic_services"
+		texturefile = "gfx/interface/ideas/office_of_strategic_services.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_selective_service_act_extensions"
+		texturefile = "gfx/interface/ideas/generic_manpower_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_increased_conscription_efforts"
+		texturefile = "gfx/interface/ideas/idea_mex_politicised_army_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_continue_spending_programs"
+		texturefile = "gfx/interface/ideas/idea_SOV_third_five_year_plan_civilian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_monetarist_economics"
+		texturefile = "gfx/interface/ideas/idea_tur_balkan_central_bank_wealthy_greece.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_wpa_idea"
+		texturefile = "gfx/interface/ideas/USA_wpa.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_militaristic_wpa"
+		texturefile = "gfx/interface/ideas/USA_militaristic_wpa.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_foreign_agents_registration_act"
+		texturefile = "gfx/interface/ideas/SOV_scientist_defect.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_alien_registration_act"
+		texturefile = "gfx/interface/ideas/FRA_matignon_agreements.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_nationality_act"
+		texturefile = "gfx/interface/ideas/USA_nationality_act.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_civil_aeronautics_act"
+		texturefile = "gfx/interface/ideas/idea_generic_fighter_production_diverted.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_educational_orders"
+		texturefile = "gfx/interface/ideas/idea_ast_volunteer_defence_corps.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_strategic_and_critical_materials_stock_piling_act"
+		texturefile = "gfx/interface/ideas/idea_generic_supply_depot.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_reorganization_act"
+		texturefile = "gfx/interface/ideas/USA_reorganization_act.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_national_defense_advisory_committee"
+		texturefile = "gfx/interface/ideas/idea_usa_department_of_defense.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_national_defense_research_committee"
+		texturefile = "gfx/interface/ideas/idea_usa_department_of_defense.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_office_of_scientific_research_and_development"
+		texturefile = "gfx/interface/ideas/generic_research_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_office_of_price_administration_and_civilian_supply"
+		texturefile = "gfx/interface/ideas/idea_generic_supply_lines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_mandate_48_hour_work_week"
+		texturefile = "gfx/interface/ideas/generic_production_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_office_of_censorship"
+		texturefile = "gfx/interface/ideas/generic_spy_intel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_war_powers_act"
+		texturefile = "gfx/interface/ideas/idea_generic_reserve_divisions.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_FY40_plan"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_FY40_shipbuilding_lessons"
+		texturefile = "gfx/interface/ideas/idea_generic_navy_carrier_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_FY42_plan"
+		texturefile = "gfx/interface/ideas/idea_generic_coastal_defense_ships2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_capital_hunters"
+		texturefile = "gfx/interface/ideas/idea_generic_sea_focused_navy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_raiding_submarines"
+		texturefile = "gfx/interface/ideas/idea_tur_golden_age_of_the_wolf.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_airforce_desire_for_independence"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_the_united_states_air_force"
+		texturefile = "gfx/interface/ideas/USA_the_united_states_air_force.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_airforce_crushed_morale"
+		texturefile = "gfx/interface/ideas/spr_crush_the_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_victory_through_airpower"
+		texturefile = "gfx/interface/ideas/generic_air_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_decentralized_army_air_integration"
+		texturefile = "gfx/interface/ideas/idea_usa_war_department.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_nsa"
+		texturefile = "gfx/interface/ideas/idea_chi_wargaming_division.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_individual_replacement_system"
+		texturefile = "gfx/interface/ideas/idea_tfv_can_conscription_crisis.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_unit_rotation_system"
+		texturefile = "gfx/interface/ideas/generic_infantry_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_cohort_system"
+		texturefile = "gfx/interface/ideas/generic_infantry_bonus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_army_ground_forces"
+		texturefile = "gfx/interface/ideas/USA_the_united_states_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_army_service_forces"
+		texturefile = "gfx/interface/ideas/idea_generic_usa_conflict.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_the_transportation_corps"
+		texturefile = "gfx/interface/ideas/FRA_motorized_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_keynesian_militarism"
+		texturefile = "gfx/interface/ideas/FRA_fortification_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_mullberry_harbor_emphasis"
+		texturefile = "gfx/interface/ideas/idea_generic_the_london_naval_treaty.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_USA_influence"
+		texturefile = "gfx/interface/ideas/generic_democratic_drift_bonus.dds"
+	}
+
+	### Generic
+
+	spriteType = {
+		name = "GFX_idea_collectivization"
+		texturefile = "gfx/interface/ideas/idea_collectivization.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_women_at_home"
+		texturefile = "gfx/interface/ideas/idea_women_at_home.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_women_in_the_workplace"
+		texturefile = "gfx/interface/ideas/idea_women_in_the_workplace.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_women_in_the_workforce"
+		texturefile = "gfx/interface/ideas/idea_women_in_the_workforce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_women_in_the_army"
+		texturefile = "gfx/interface/ideas/idea_women_in_the_army.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_women_in_the_frontlines"
+		texturefile = "gfx/interface/ideas/idea_women_in_the_frontlines.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_No_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_0.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_A_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_a.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_B_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_b.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_C_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_c.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_D_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_d.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_E_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_e.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_F_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_f.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_Series_G_bonds"
+		texturefile = "gfx/interface/ideas/idea_war_bond_g.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_A"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_A.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_B"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_B.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_C"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_C.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_D"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_D.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_E"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_E.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_F"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_F.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_payback_war_bond_G"
+		texturefile = "gfx/interface/ideas/idea_payback_war_bonds_G.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_no_propaganda"
+		texturefile = "gfx/interface/ideas/idea_propaganda_no.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_light_propaganda_effort"
+		texturefile = "gfx/interface/ideas/idea_propaganda_light.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_large_propaganda_effort"
+		texturefile = "gfx/interface/ideas/idea_propaganda_large.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_intensive_propaganda_effort"
+		texturefile = "gfx/interface/ideas/idea_propaganda_intensive.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_indoctrination"
+		texturefile = "gfx/interface/ideas/idea_propaganda_indoctrination.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fear_propaganda"
+		texturefile = "gfx/interface/ideas/idea_propaganda_fear.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_hollywood"
+		texturefile = "gfx/interface/ideas/idea_propaganda_hollywood.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_bbc"
+		texturefile = "gfx/interface/ideas/idea_propaganda_bbc.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_shintoism"
+		texturefile = "gfx/interface/ideas/idea_propaganda_shintoism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_offer_better_wages"
+		texturefile = "gfx/interface/ideas/idea_generic_foreign_capital.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_mandatory_army_service"
+		texturefile = "gfx/interface/ideas/idea_chi_army_corruption3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_incentivise_employability_oppertunities"
+		texturefile = "gfx/interface/ideas/idea_eng_imperial_conscription.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_factory_conscription"
+		texturefile = "gfx/interface/ideas/idea_man_five_year_plan_industry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_no_economic_policy"
+		texturefile = "gfx/interface/ideas/idea_business_no_economic_policy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_full_privatization"
+		texturefile = "gfx/interface/ideas/idea_business_privatization.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_state_sponsored_economy"
+		texturefile = "gfx/interface/ideas/idea_business_state_sponsored.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_state_capitalism"
+		texturefile = "gfx/interface/ideas/idea_business_state_capitalism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_protectionism"
+		texturefile = "gfx/interface/ideas/idea_business_protectionism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_national_socialism"
+		texturefile = "gfx/interface/ideas/idea_business_national_socialism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_national_syndicalism"
+		texturefile = "gfx/interface/ideas/idea_business_national_syndicalism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_planned_economy"
+		texturefile = "gfx/interface/ideas/idea_business_planned_economy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_market_socialism"
+		texturefile = "gfx/interface/ideas/idea_business_market_socialism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_socialism"
+		texturefile = "gfx/interface/ideas/idea_business_agrarian_socialism.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_agrarian_economy"
+		texturefile = "gfx/interface/ideas/idea_business_agrarian_economy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_primative_economy"
+		texturefile = "gfx/interface/ideas/idea_business_primative_economy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_isolationist"
+		texturefile = "gfx/interface/ideas/generic_victors_of_ww1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_defensive"
+		texturefile = "gfx/interface/ideas/FRA_fortification_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_infiltration"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_nationalists_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_aggressive"
+		texturefile = "gfx/interface/ideas/FRA_scw_intervention_republicans_focus.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_0"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_0.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_1"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_2"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_3"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_4"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_5"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_6"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_7"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_8"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_9"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_10"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_11"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_12"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_13"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_14"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_15"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_16"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_17"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_18"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_19"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_20"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_11.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_21"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_22"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_23"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_24"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_25"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_26"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_27"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_28"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_29"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_30"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_21.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_31"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_32"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_33"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_34"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_35"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_36"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_37"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_38"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_39"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_40"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_31.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_41"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_42"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_43"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_44"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_45"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_46"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_47"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_48"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_49"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_50"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_41.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_51"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_52"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_53"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_54"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_55"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_56"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_57"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_58"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_59"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_60"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_51.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_61"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_62"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_63"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_64"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_65"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_66"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_67"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_68"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_69"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_70"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_61.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_71"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_72"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_73"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_74"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_75"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_76"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_77"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_78"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_79"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_80"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_71.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_81"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_82"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_83"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_84"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_85"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_86"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_87"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_88"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_89"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_90"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_81.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_91"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_92"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_93"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_94"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_95"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_96"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_97"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_98"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_99"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_91.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_economy_fatigue_100"
+		texturefile = "gfx/interface/ideas/idea_economy_fatigue_100.dds"
+	}
+	spriteType = {
+		name = "charles_de_gaulle"
+		texturefile = "gfx/interface/ideas/idea_fra_charles_de_gaulle.dds"
+	}
+	spriteType = {
+		name = "jean_de_lattre_de_tassigny_WA"
+		texturefile = "gfx/leaders/FRA/Portrait_France_Jean_de_Lattre_de_Tassigny.dds"
+	}
+	spriteType = {
+		name = "alphonse_juin_WA"
+		texturefile = "gfx/leaders/FRA/Portrait_France_Alphonse_Juin.dds"
+	}
+	spriteType = {
+		name = "FRA_static_command_gfx"
+		texturefile = "gfx/interface/ideas/FRA_static_doctrine.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ig_farben"
+		texturefile = "gfx/interface/ideas/idea_ig_farben.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_alcoa"
+		texturefile = "gfx/interface/ideas/idea_alcoa.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_aluminium_company_of_canada"
+		texturefile = "gfx/interface/ideas/idea_aluminium_company_of_canada.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bridgestone"
+		texturefile = "gfx/interface/ideas/idea_bridgestone.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_british_aluminium"
+		texturefile = "gfx/interface/ideas/idea_british_aluminium.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cpcac"
+		texturefile = "gfx/interface/ideas/idea_cpcac.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dunlop_rubber"
+		texturefile = "gfx/interface/ideas/idea_dunlop_rubber.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_finsider"
+		texturefile = "gfx/interface/ideas/idea_finsider.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_manfred_weiss_aluminium"
+		texturefile = "gfx/interface/ideas/idea_manfred_weiss_aluminium.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_manfred_weiss_steel"
+		texturefile = "gfx/interface/ideas/idea_manfred_weiss_steel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_michelin"
+		texturefile = "gfx/interface/ideas/idea_michelin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_mmk"
+		texturefile = "gfx/interface/ideas/idea_mmk.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_montecatini"
+		texturefile = "gfx/interface/ideas/idea_montecatini.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nippon_keikinzoku"
+		texturefile = "gfx/interface/ideas/idea_nippon_keikinzoku.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pirelli"
+		texturefile = "gfx/interface/ideas/idea_pirelli.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_reichswerke_hermann_goring"
+		texturefile = "gfx/interface/ideas/idea_reichswerke_hermann_goring.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sk_plants"
+		texturefile = "gfx/interface/ideas/idea_sk_plants.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_societe_de_wendel_et_cie"
+		texturefile = "gfx/interface/ideas/idea_societe_de_wendel_et_cie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_taurus"
+		texturefile = "gfx/interface/ideas/idea_taurus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_uaz"
+		texturefile = "gfx/interface/ideas/idea_uaz.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_united_steel_companies"
+		texturefile = "gfx/interface/ideas/idea_united_steel_companies.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_us_steel"
+		texturefile = "gfx/interface/ideas/idea_us_steel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_vereinigte_aluminium_werke"
+		texturefile = "gfx/interface/ideas/idea_vereinigte_aluminium_werke.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_vereinigte_stahlwerke"
+		texturefile = "gfx/interface/ideas/idea_vereinigte_stahlwerke.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_north_china_development_company"
+		texturefile = "gfx/interface/ideas/idea_generic_exploit_mines.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_central_china_development_company"
+		texturefile = "gfx/interface/ideas/generic_steel.dds"
+	}
+}

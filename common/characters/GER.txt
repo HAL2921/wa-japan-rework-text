@@ -1,0 +1,4650 @@
+characters= {
+	GER_adolf_hitler = {
+		name = GER_adolf_hitler
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Adolf_Hitler.dds"
+				small = "gfx/interface/ideas/idea_GER_adolf_hitler.dds"
+			}
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Adolf_Hitler.dds"
+			}
+		}
+		country_leader = {
+			ideology = nazism
+			traits = { fuhrer }
+			expire = "1965.1.1"
+			id = -1
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = GER_adolf_hitler
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				has_government = fascism
+				has_completed_focus = GER_assume_direct_control
+			}
+			traits = {
+				oberbefehlshaber
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+				modifier = {
+					date > 1941.12.19
+					add = 4000
+				}
+			}
+	    }
+		field_marshal = {
+			traits = { substance_addict substance_abuser old_guard politically_connected inflexible_strategist } #Substance addict -2 all stats
+			skill = 1
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			visible = {
+				has_completed_focus = GER_assume_direct_control
+				has_government = fascism
+				has_country_leader = {
+					character = GER_adolf_hitler
+					ruling_only = yes
+				}
+			}
+		}
+	}
+
+	GER_oskar_karl = {
+		name = GER_oskar_karl
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Prinz_Oskar_von_Preu.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { legitimate_heir retired_officer }
+			expire = "1958.2.1"
+			id = -1
+		}
+	}
+
+	GER_military_junta = {
+		name = GER_military_junta
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Military_Junta.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { great_general_staff }
+			expire = "1965.1.1"
+			id = -1
+		}
+		allowed_civil_war = {
+			has_government = neutrality
+		}
+	}
+
+	GER_konrad_adenauer = {
+		name = GER_konrad_adenauer
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Konrad_Adenauer.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	GER_wilhelm_pieck = {
+		name = GER_wilhelm_pieck
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_Pieck.dds"
+			}
+		}
+		country_leader = {
+			ideology = stalinism
+			traits = { exiled }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	GER_wilhelm_ii= { #Empty Wilhelm II so he doesn't become ruler automatically if the neutrals are in power
+		name = GER_wilhelm_ii
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ger_wilhelm_ii"
+			}
+		}
+	}
+
+	GER_wilhelm_iii= { #Empty Wilhelm III so he doesn't become ruler automatically if the neutrals are in power
+		name = GER_wilhelm_iii
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ger_wilhelm_iii"
+			}
+		}
+	}
+
+	GER_victoria= { #Empty Vicky3
+		name = GER_victoria
+		gender = female
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ger_victoria_louise"
+			}
+		}
+	}
+
+	GER_josef_terboven = {
+		name = GER_josef_terboven
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/portrait_europe_generic_5.dds"
+			}
+		}
+	}
+
+	GER_gerd_von_rundstedt = {
+		name = GER_gerd_von_rundstedt
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Gerd_von_Rundstedt.dds"
+				small = "GFX_idea_gerd_von_rundstedt"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = gerd_von_rundstedt
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				army_infantry_3
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_idea = heinz_guderian
+					add = 400
+				}
+				modifier = {
+					has_war = yes
+					add = 4000
+				}
+			}
+		}
+
+		field_marshal = {
+			traits = { old_guard skilled_staffer brilliant_strategist organizer politically_connected }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_gunther_von_kluge = {
+		name = GER_gunther_von_kluge
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Gunther_von_Kluge.dds"
+				small = "gfx/interface/ideas/idea_GER_gunther_von_kluge.dds"
+			}
+			# civilian = {
+			# 	large = "gfx/leaders/GER/Portrait_Germany_Gunther_von_Kluge.dds"
+			# }
+		}
+		corps_commander = {
+			traits = { career_officer armor_officer trait_cautious }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 2
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_walter_von_reichenau = {
+		name = GER_walter_von_reichenau
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_GER_walter_von_reichenau.dds"
+				small = "gfx/interface/ideas/idea_GER_walter_von_reichenau.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = GER_walter_von_reichenau
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_formation_of_the_okw
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 10
+			}
+	    }
+
+		corps_commander = {
+			traits = { politically_connected career_officer brilliant_strategist trait_reckless harsh_leader armor_officer infantry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_friedrich_paulus = {
+		name = GER_friedrich_paulus
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Friedrich_Paulus.dds"
+				small = "gfx/interface/ideas/idea_GER_friedrich_paulus.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer corps_commander_trait trait_cautious armor_officer organizer skilled_staffer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 0
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = 3
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_walther_nehring = {
+		name = GER_walther_nehring
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_walther_nehring
+				small = GFX_portrait_GER_walther_nehring_small
+			}
+		}
+		corps_commander = {
+			traits = { new_blood corps_commander_trait trickster armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	GER_erwin_rommel = {
+		name = GER_erwin_rommel
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Erwin_Rommel.dds"
+				small = "GFX_idea_erwin_rommel"
+			}
+		}
+
+		corps_commander = {
+			traits = { new_blood war_hero corps_commander_trait politically_connected brilliant_strategist flexible_tactician trickster armor_officer infantry_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = 4
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+	GER_friedrich_olbricht = {
+		name = GER_friedrich_olbricht
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_friedrich_olbricht.dds"
+			}
+		}
+
+		corps_commander = {
+			traits = { corps_commander_trait career_officer infantry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+	GER_erich_von_manstein = {
+		name = GER_erich_von_manstein
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Erich_von_Manstein.dds"
+				small = "GFX_idea_manstein"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = army_theorist
+			idea_token = manstein
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				military_theorist
+			}
+		}
+
+		corps_commander = {
+			traits = { career_officer corps_commander_trait brilliant_strategist infantry_leader engineer_officer panzer_leader trickster }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 5
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_heinz_guderian = {
+		name = GER_heinz_guderian
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Heinz_Guderian.dds"
+				small = "GFX_idea_heinz_guderian"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = army_theorist
+			idea_token = heinz_guderian
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					OR = {
+						date > 1938.1.1
+						AND = {
+							has_idea = messerschmitt
+							has_idea = daimler
+						}
+					}
+					add = 4000
+				}
+			}
+			traits = {
+				blitzkrieg_theorist
+			}
+		}
+
+		corps_commander = {
+			traits = { career_officer brilliant_strategist trait_reckless panzer_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 6
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_wilhelm_burgdorf = {
+		name = GER_wilhelm_burgdorf
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_Burgdorf.dds"
+				#small = "gfx/interface/ideas/idea_GER_wilhelm_burgdorf.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer trait_cautious politically_connected corps_commander_trait }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_wilhelm_list= {
+		name = GER_wilhelm_list
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_List.dds"
+				small = "gfx/interface/ideas/idea_GER_wilhelm_list.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer cavalry_officer cavalry_leader armor_officer inflexible_strategist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 7
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_ewald_von_kleist= {
+		name = GER_ewald_von_kleist
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Ewald_von_Kleist.dds"
+				small = "gfx/interface/ideas/idea_GER_ewald_von_kleist.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ewald_von_kleist
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_formation_of_the_panzerwaffe
+			}
+			traits = {
+				army_cavalry_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					has_idea = heinz_guderian
+					add = 400
+				}
+
+				modifier = {
+					has_war = yes
+					add = 1000
+				}
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist cavalry_officer panzer_leader cavalry_leader }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 8
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_fedor_von_bock = {
+		name = GER_fedor_von_bock
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Fedor_von_Bock.dds"
+				small = "gfx/interface/ideas/idea_GER_fedor_von_bock.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard inflexible_strategist harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 5
+			logistics_skill = 2
+			legacy_id = 9
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_walter_model = {	#3rd Panzer Division
+		name = GER_walter_model
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Walter_Model.dds"
+				small = "gfx/interface/ideas/idea_GER_walter_model.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer new_blood corps_commander_trait brilliant_strategist intensive_trainer flexible_tactician armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 10
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_maximilian_von_weichs= {
+		name = GER_maximilian_von_weichs
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Maximilian_von_Weichs.dds"
+				small = "gfx/interface/ideas/idea_GER_maximilian_von_weichs.dds"
+			}
+		}
+		corps_commander = {
+			traits = { old_guard career_officer cavalry_officer cavalry_leader armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 11
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_wilhelm_ritter_von_leeb = {
+		name = GER_wilhelm_ritter_von_leeb
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_Ritter_von_Leeb.dds"
+				small = "gfx/interface/ideas/idea_GER_wilhelm_ritter_von_leeb.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard inflexible_strategist infantry_officer infantry_leader politically_connected war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = 13
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_georghans_reinhardt = {	# 4th Panzer Division
+		name = GER_georghans_reinhardt
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Georg_von_Reinhardt.dds"
+				small = "gfx/interface/ideas/idea_GER_georg_von_reinhardt.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait armor_officer panzer_leader }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 14
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_ernst_busch = {
+		name = GER_ernst_busch
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Ernst_Busch.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer infantry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = 0
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_erich_hoepner = {
+		name = GER_erich_hoepner
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Erich_Hoepner.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer cavalry_officer cavalry_leader armor_officer panzer_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_adolf_strauss = {
+		name = GER_adolf_strauss
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Adolf_Strauss.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 0
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_gustav_anton_von_wietersheim = {
+		name = GER_gustav_anton_von_wietersheim
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Gustav_Anton_von_Wietersheim.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer corps_commander_trait war_hero armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 0
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_walter_kruger = {
+		name = GER_walter_kruger
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Walter_Kruger.dds"
+				small = "gfx/interface/ideas/idea_GER_walter_kruger.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait corps_commander_trait trait_reckless infantry_officer armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 15
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_kurt_student= {
+		name = GER_kurt_student
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Kurt_Student.dds"
+				small = "GFX_idea_kurt_student"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = kurt_student
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			traits = {
+				air_airborne_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+
+			available = {
+				has_completed_focus = GER_fallschirmjager
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+		}
+
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist commando paratrooper }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 16
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				has_completed_focus = GER_fallschirmjager
+			}
+		}
+	}
+
+	GER_erwin_von_witzleben = {
+		name = GER_erwin_von_witzleben
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Erwin_von_Witzleben.dds"
+				small = "gfx/interface/ideas/idea_GER_erwin_von_witzleben.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard inspirational_leader career_officer infantry_officer infantry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = 17
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_hermann_hoth = {
+		name = GER_hermann_hoth
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Herman_Hoth.dds"
+				small = "gfx/interface/ideas/idea_GER_herman_hoth.dds"
+			}
+		}
+		corps_commander = {
+			traits = { panzer_leader cavalry_officer cavalry_leader harsh_leader war_hero }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 18
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_johannes_blaskowitz= {
+		name = GER_johannes_blaskowitz
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Johannes_Blaskowitz.dds"
+				small = "gfx/interface/ideas/idea_GER_johannes_blaskowitz.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer trait_cautious infantry_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 19
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_friedrich_eberhard_von_mackensen = {
+		name = GER_friedrich_eberhard_von_mackensen
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Friedrich_Eberhard_von_Mackensen.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer cavalry_officer cavalry_leader armor_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_kurt_meyer = {
+		name = GER_kurt_meyer
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Kurt_Meyer.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait corps_commander_trait trait_reckless media_personality }
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 0
+			logistics_skill = 1
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_paul_hausser = {
+		name = GER_paul_hausser
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Paul_Hausser.dds"
+				small = "gfx/interface/ideas/idea_GER_paul_hausser.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait corps_commander_trait armor_officer politically_connected skilled_staffer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 0
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_sepp_dietrich = {
+		name = GER_sepp_dietrich
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Josef_Dietrich.dds"
+				small = "gfx/interface/ideas/idea_GER_josef_dietrich.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait trait_reckless new_blood armor_officer politically_connected corps_commander_trait }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_herbert_gille = {
+		name = GER_herbert_gille
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Herbert_Gille.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait panzer_leader new_blood brilliant_strategist trait_reckless corps_commander_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_friedrich_schulz= {
+		name = GER_friedrich_schulz
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Friedrich_Schulz.dds"
+				small = "gfx/interface/ideas/idea_GER_friedrich_schulz.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait infantry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 21
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_georg_von_kuchler = {
+		name = GER_georg_von_kuchler
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Georg_von_Kuchler.dds"
+				small = "gfx/interface/ideas/idea_GER_georg_von_kuchler.dds"
+			}
+		}
+		advisor = {
+			cost = 50
+			slot = high_command
+			idea_token = kuchler
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				army_artillery_1
+			}
+		}
+
+		corps_commander = {
+			traits = { artillery_officer bearer_of_artillery infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 22
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_hasso_von_manteuffel = {
+		name = GER_hasso_von_manteuffel
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Hasso_von_Manteuffel.dds"
+				small = "gfx/interface/ideas/idea_GER_hasso_von_manteuffel.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait trait_cautious new_blood panzer_leader }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 25
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_albert_kesselring = {
+		name = GER_albert_kesselring
+		portraits = {
+			army = {
+				small = "GFX_idea_albert_kesselring"
+			}
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Albert_Kesselring.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = albert_kesselring
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				air_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		corps_commander = {
+			traits = { brilliant_strategist trait_cautious war_hero politically_connected artillery_officer organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 32
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_gotthard_heinrici= {
+		name = GER_gotthard_heinrici
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Gotthard_Heinrici.dds"
+				small = "gfx/interface/ideas/idea_GER_gotthard_heinrici.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer infantry_leader skilled_staffer trickster flexible_tactician }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 5
+			planning_skill = 1
+			logistics_skill = 3
+			legacy_id = 33
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_ernsteberhard_hell = {	#269th Infantry Division
+		name = GER_ernsteberhard_hell
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Ernst-Eberhard_Hell.dds"
+				small = "gfx/interface/ideas/idea_GER_ernst-eberhard_hell.dds"
+			}
+		}
+		corps_commander = {
+			traits = { war_hero corps_commander_trait artillery_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = 34
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_felix_steiner = {
+		name = GER_felix_steiner
+		portraits = {
+			army = {
+				large = "GFX_portrait_ger_felix_steiner"
+				small = "gfx/interface/ideas/idea_GER_felix_steiner.dds"
+			}
+		}
+		corps_commander = {
+			traits = { SS_officer_trait corps_commander_trait trait_reckless panzer_leader }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 35
+			visible = {
+				NOT = { has_character_flag = imprisoned_flag }
+				OR = {
+					has_country_flag = SS_high_command_not_ai
+					has_country_flag = SS_high_command_ai
+				}
+			}
+		}
+	}
+
+	GER_eduard_dietl = {	#3rd Mountain Division
+		name = GER_eduard_dietl
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Eduard_Dietl.dds"
+			#	small = "gfx/interface/ideas/idea_GER_Eduard_Dietl.dds"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected media_personality new_blood trait_mountaineer flexible_tactician }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 3
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_werner_kempf = {	# Panzer Division
+		name = GER_werner_kempf
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Werner_Kempf.dds"
+			#	small = "gfx/interface/ideas/idea_GER_Werner_Kempf.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer armor_officer panzer_leader }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_hermann_balck = {	# 1st Panzer Division
+		name = GER_hermann_balck
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Hermann_Balck.dds"
+				small = "gfx/interface/ideas/idea_GER_Hermann_Balck.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer war_hero new_blood armor_officer cavalry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_walter_weiss = {
+		name = GER_walter_weiss
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Walter_Weiss.dds"
+			#	small = "gfx/interface/ideas/idea_GER_Walter_Weiss.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_nikolaus_von_falkenhorst = {
+		name = GER_nikolaus_von_falkenhorst
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Nikolaus_von_Falkenhorst.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_ferdinand_schorner = {
+		name = GER_ferdinand_schorner
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Schorner.dds"
+				small = "GFX_idea_ferdinand_schorner"
+			}
+			civilian ={
+				large = "gfx/leaders/GER/Portrait_Germany_Schorner.dds"
+			}
+		}
+
+		corps_commander = {
+			traits = { politically_connected flexible_tactician trait_mountaineer infantry_officer harsh_leader }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 0
+			logistics_skill = 1
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+
+		advisor = {
+			slot = army_chief
+			idea_token = GER_ferdinand_schorner
+			ledger = army
+			traits = {
+				fanatic
+			}
+			available = {
+				has_completed_focus = GER_death_before_defeat
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+			}
+		}
+	}
+
+	GER_karl_donitz= {
+		name = GER_karl_donitz
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Karl_Donitz.dds"
+				small = "gfx/interface/ideas/idea_GER_karl_donitz.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Karl_Donitz.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = donitz
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				navy_chief_commerce_raiding_3
+			}
+			cost = 150
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					has_idea = heinz_guderian
+					add = 4000
+				}
+
+				modifier = {
+					factor = 0
+					NOT = { has_government = fascism }
+				}
+			}
+		}
+
+		navy_leader = {
+			traits = { navy_career_officer seawolf }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 5
+			legacy_id = 26
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_erich_raeder = {
+		name = GER_erich_raeder
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Erich_Raeder.dds"
+				small = "gfx/interface/ideas/idea_GER_erich_raeder.dds"
+			}
+			army = {
+				small = "GFX_idea_raeder"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = erich_raeder
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 20
+
+				modifier = {
+					factor = 0
+					has_government = fascism
+				}
+			}
+		}
+
+		navy_leader = {
+			traits = { battleship_adherent naval_lineage }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			maneuvering_skill = 4
+			coordination_skill = 4
+			legacy_id = 27
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_alfred_saalwachter = {
+		name = GER_alfred_saalwachter
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Alfred_Saalwachter.dds"
+				small = "gfx/interface/ideas/idea_GER_alfred_saalwachter.dds"
+			}
+			army = {
+				small = "GFX_idea_alfred_saalwachter"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = alfred_saalwachter
+			ledger = navy
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_idea = heinz_guderian
+					add = 4000
+				}
+			}
+			traits = {
+				submarine_specialist
+			}
+		}
+
+		navy_leader = {
+			traits = { old_guard_navy bold }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 4
+			legacy_id = 28
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_hermann_boehm= {
+		name = GER_hermann_boehm
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Hermann_Boehm.dds"
+				small = "gfx/interface/ideas/idea_GER_hermann_boehm.dds"
+			}
+		}
+		navy_leader = {
+			traits = { craven superior_tactician }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			maneuvering_skill = 4
+			coordination_skill = 2
+			legacy_id = 29
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_wilhelm_marschall = {
+		name = GER_wilhelm_marschall
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_Marschall.dds"
+				small = "gfx/interface/ideas/idea_GER_wilhelm_marschall.dds"
+			}
+		}
+		navy_leader = {
+			traits = { old_guard_navy bold }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 4
+			legacy_id = 30
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	GER_gunther_lutjens = {
+		name = GER_gunther_lutjens
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Gunter_Lutjens.dds"
+				small = "gfx/interface/ideas/idea_GER_gunter_lutjens.dds"
+			}
+			army = {
+				small = "GFX_idea_gunther_lutjens"
+			}
+		}
+		#advisor = {
+		#	slot = high_command
+		#	idea_token = gunther_lutjens
+		#	ledger = navy
+		#	allowed = {
+		#		original_tag = GER
+		#	}
+		#	traits = {
+		#		navy_fleet_logistics_2
+		#	}
+		#	cost = 100
+		#	ai_will_do = {
+		#		factor = 0
+		#	}
+		#}
+
+		navy_leader = {
+			traits = { gentlemanly navy_career_officer gunnery_expert superior_tactician }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 3
+			legacy_id = 31
+			visible = { NOT = { has_character_flag = imprisoned_flag } }
+		}
+	}
+
+	### THEORISTS ###
+
+	# Von Manstein up there
+
+	# Guderian up there
+
+	# Saalwachter up there
+
+	### SCIENTISTS ###
+
+	GER_heisenberg = {
+		name = GER_heisenberg
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_werner_heisenberg
+				small = "GFX_idea_heisenberg"
+			}
+		}
+
+		allowed_civil_war = {
+			NOT = { has_government = fascism }
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_bright }
+			skills = {
+				specialization_nuclear = 3
+			}
+			visible = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OWNER = {
+					if = {
+						limit = { has_completed_focus = GER_prepare_the_opposition }
+						NOT = { has_idea = GER_shadow_cabinet }
+					}
+					# OR = {
+					# 	has_completed_focus = GER_fund_the_berlin_nuclear_group
+					# 	has_completed_focus = GER_fund_heisenberg
+					# }
+				}
+			}
+		}
+
+		# advisor = {
+		# 	cost = 100
+		# 	slot = theorist
+		# 	idea_token = heisenberg
+		# 	ledger = army
+		# 	allowed = {
+		# 		original_tag = GER
+		# 	}
+		# 	available = {
+		# 		if = {
+		# 			limit = { has_completed_focus = GER_prepare_the_opposition }
+		# 			NOT = { has_idea = GER_shadow_cabinet }
+		# 		}
+		# 		if = {
+		# 			limit = {
+		# 				has_character_flag = imprisoned_flag
+		# 			}
+		# 			NOT = { has_character_flag = imprisoned_flag }
+		# 		}
+		# 		OR = {
+		# 			has_completed_focus = GER_fund_the_berlin_nuclear_group
+		# 			has_completed_focus = GER_fund_heisenberg
+		# 		}
+		# 	}
+		# 	ai_will_do = {
+		# 		factor = 0
+		# 	}
+		# 	research_bonus = {
+		# 		nuclear = 0.10
+		# 	}
+		# 	traits = {
+		# 		nuclear_scientist
+		# 	}
+		# }
+	}
+
+	GER_peter_adolf_thiessen = {
+		name = GER_peter_adolf_thiessen
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_peter_adolf_thiessen
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_warfare_expert scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_nuclear = 1
+			}
+		}
+	}
+
+	GER_gustav_ludwig_hertz = {
+		name = GER_gustav_ludwig_hertz
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gustav_ludwig_hertz
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_power_expert scientist_trait_fast_learner }
+			skills = {
+				specialization_nuclear = 1
+			}
+		}
+	}
+
+	GER_eduard_grote = {
+		name = GER_eduard_grote
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_eduard_grote
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_armored_specialist }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	GER_karl_heinrich_emil_becker = {
+		name = GER_karl_heinrich_emil_becker
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_karl_heinrich_emil_becker
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_artillery_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	GER_ferdinand_porsche = {
+		name = GER_ferdinand_porsche
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_ferdinand_porsche
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 3
+			}
+
+			visible = {
+				owner = {
+					if = { #AAT
+						limit = {
+							has_dlc = "Arms Against Tyranny"
+						}
+						mio:GER_porsche_organization = {
+							is_mio_trait_completed = GER_panzerprogramm
+						}
+					}
+					else = { #NO-AAT
+						has_idea = porsche
+					}
+				}
+			}
+		}
+	}
+
+	GER_erwin_aders = {
+		name = GER_erwin_aders
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erwin_aders
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_land = 3
+			}
+
+			visible = {
+				owner = {
+					if = { #AAT
+						limit = {
+							has_dlc = "Arms Against Tyranny"
+						}
+						mio:GER_henschel_organization = {
+							is_mio_trait_completed = GER_panzerprogramm
+						}
+					}
+					else = { #NO-AAT
+						has_idea = henschel
+					}
+				}
+			}
+		}
+	}
+
+	GER_hermann_burkhardt = {
+		name = GER_hermann_burkhardt
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hermann_burkhardt
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_surface_ship_specialist }
+			skills = {
+				specialization_naval = 2
+			}
+		}
+	}
+
+	GER_ulrich_gabler = {
+		name = GER_ulrich_gabler
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_ulrich_gabler
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_submarine_specialist }
+			skills = {
+				specialization_naval = 2
+			}
+		}
+	}
+
+	GER_hellmuth_walter = {
+		name = GER_hellmuth_walter
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hellmuth_walter
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_submarine_specialist scientist_trait_bright }
+			skills = {
+				specialization_naval = 2
+			}
+		}
+	}
+
+	GER_von_braun = {
+		name = GER_von_braun
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_wernher_von_braun
+				small = "GFX_idea_von_braun"
+			}
+		}
+		allowed_civil_war = {
+			NOT = { has_government = fascism }
+		}
+
+		scientist = {
+			traits = { scientist_trait_rocketry_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_air = 3
+			}
+		}
+
+		# advisor = {
+		# 	cost = 100
+		# 	slot = theorist
+		# 	idea_token = von_braun
+		# 	ledger = air
+		# 	allowed = {
+		# 		original_tag = GER
+		# 	}
+		# 	ai_will_do = {
+		# 		base = 0
+		# 		modifier = {
+		# 			date > 1940.1.1
+		# 			add = 20
+		# 		}
+		# 	}
+		# 	research_bonus = {
+		# 		rocketry = 0.150
+		# 	}
+		# 	traits = {
+		# 		rocket_scientist
+		# 	}
+		# }
+	}
+
+	GER_hans_von_ohain = {
+		name = GER_hans_von_ohain
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hans_von_ohain
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_jet_expert }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	GER_max_kramer = {
+		name = GER_max_kramer
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_max_kramer
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_guidance_systems_expert }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	GER_kurt_tank = {
+		name = GER_kurt_tank
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_kurt_tank
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	GER_henrich_focke = {
+		name = GER_henrich_focke
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_henrich_focke
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_helicopter_expert scientist_trait_bright }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	GER_manfred_von_ardenne = {
+		name = GER_manfred_von_ardenne
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_manfred_von_ardenne
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_electronics_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	GER_konrad_zuse = {
+		name = GER_konrad_zuse
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_konrad_zuse
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_electronics_specialist scientist_trait_bright }
+			skills = {
+				specialization_air = 1
+			}
+		}
+	}
+
+	GER_wolfram_von_richthofen = {
+		name = GER_wolfram_von_richthofen
+		portraits = {
+			army = {
+				small = "GFX_idea_wolfram_von_richthofen"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = wolfram_von_richthofen
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				victory_through_airpower
+			}
+		}
+	}
+
+	GER_hans_jeschonnek = {
+		name = GER_hans_jeschonnek
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_head_of_intelligence_western_european_2d"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = hans_jeschonnek
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = { assault_avaition }
+		}
+	}
+
+	GER_ernst_udet= {
+		name = GER_ernst_udet
+		portraits = {
+			army = {
+				small = "GFX_idea_ernst_udet"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = ernst_udet
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_idea = heinz_guderian
+					add = 4000
+				}
+			}
+			traits = {
+				dive_bomber
+			}
+		}
+	}
+
+	GER_otto_ciliax= {
+		name = GER_otto_ciliax
+		portraits = {
+			army = {
+				small = "GFX_idea_otto_ciliax"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = otto_ciliax
+			ledger = navy
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = { naval_theorist }
+		}
+	}
+
+	### ARMY CHIEFS ###
+
+	GER_werner_von_fritsch = {
+		name = GER_werner_von_fritsch
+		portraits = {
+			army = {
+				small = "GFX_idea_werner_von_fritsch"
+			}
+		}
+		allowed_civil_war = {
+			NOT = { has_government = fascism }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = GER_werner_von_fritsch
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			visible = {
+				OR = {
+					NOT = {
+						has_completed_focus = GER_blomberg_fritsch_affair
+					}
+					has_completed_focus = GER_connections_within_the_wehrmacht
+				}
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 40
+				modifier = {
+					has_idea = heinz_guderian
+					add = 4000
+				}
+			}
+		}
+	}
+
+	GER_ludwig_beck = {
+		name = GER_ludwig_beck
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Ludwig_Beck.dds"
+				small = "GFX_idea_ludwig_beck"
+			}
+			civilian ={
+				large = "gfx/leaders/GER/Portrait_Germany_Ludwig_Beck.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = GER_ludwig_beck
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_completed_focus = GER_demand_sudetenland }
+			}
+			traits = {
+				army_chief_organizational_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 40
+
+				modifier = {
+					factor = 0
+					has_government = fascism
+				}
+			}
+		}
+	}
+
+	GER_walther_von_brauchitsch = {
+		name = GER_walther_von_brauchitsch
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Walther_von_Brauchitsch.dds"
+				small = "GFX_idea_walther_von_brauchitsch"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = walther_von_brauchitsch
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_blomberg_fritsch_affair
+			}
+			traits = {
+				army_chief_maneuver_3
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+
+	### NAVY CHIEFS ###
+
+	# Dönitz up there
+
+	# Raeder up there
+
+
+	### AIR CHIEFS ###
+
+	# Kesselring up there
+
+	GER_hermann_goring = {
+		name = GER_hermann_goring
+		portraits = {
+			army = {
+				small = "GFX_idea_goering"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Hermann_Goring.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = GER_hermann_goring
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_appoint_hermann_goring
+				NOT = { has_country_flag = goering_ousted }
+				NOT = {
+					has_country_leader = {
+						character = GER_hermann_goring
+						ruling_only = yes
+ 					}
+				}
+			}
+			traits = {
+				industry_vampire
+				lieutenant_of_manufacturing
+			}
+			ai_will_do = {
+				factor = 4000
+
+				modifier = {
+					factor = 0
+					date > 1938.7.1
+				}
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = hermann_goring
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			traits = {
+				air_close_air_support_2
+				air_chief_ground_support_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					has_idea = heinz_guderian
+					add = 4000
+				}
+
+				modifier = {
+					factor = 0
+					NOT = { has_government = fascism }
+				}
+			}
+		}
+	}
+
+	GER_ritter_von_greim = {
+		name = GER_ritter_von_greim
+		portraits = {
+			army = {
+				small = "GFX_idea_ritter_von_greim"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ritter_von_greim
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_completed_focus = GER_the_luftwaffe
+					has_completed_focus = GER_prepare_the_opposition
+				}
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 40
+
+				modifier = {
+					factor = 0
+					has_government = fascism
+				}
+			}
+		}
+	}
+
+
+	### MILITARY HIGH COMMAND ###
+
+	# Von Rundstedt up there
+
+	# Student up there
+
+	# Lütjens up there
+
+	GER_alfred_jodl = {	#OKW but late in 1945
+		name = GER_alfred_jodl
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Alfred_Jodl.dds"
+				small = "gfx/interface/ideas/idea_GER_alfred_jodl.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GER_alfred_jodl
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = fascism
+				has_completed_focus = GER_formation_of_the_okw
+			}
+			traits = {
+				okw
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_wilhelm_keitel = {	#OKW for almost the whole war
+		name = GER_wilhelm_keitel
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Wilhelm_Keitel.dds"
+				small = "GFX_idea_wilhelm_keitel"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = high_command
+			idea_token = wilhelm_keitel
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = fascism
+				has_completed_focus = GER_formation_of_the_okw
+			}
+			traits = {
+				army_chief_yesman
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_franz_halder = {
+		name = GER_franz_halder
+		portraits = {
+			army = {
+				small = "GFX_idea_franz_halder"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = franz_halder
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_country_flag = valkyrie_purge }
+			}
+			traits = {
+				army_chief_cunning_plan
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+				modifier = {
+					add = 40
+					OR = {
+						has_completed_focus = GER_end_of_czechoslovakia
+						has_global_flag = GER_civil_war
+					}
+				}
+			}
+		}
+	}
+
+	GER_kurt_zeitzler = {
+		name = GER_kurt_zeitzler
+		portraits = {
+			army = {
+				large = "gfx/leaders/GER/Portrait_Germany_Kurt_Zeitzler.dds"
+				small = "GFX_idea_generic_army_south_america_4"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = high_command
+			idea_token = kurt_zeitzler
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				army_logistics_3
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+				modifier = {
+					add = 10
+					has_completed_focus = GER_end_of_czechoslovakia
+				}
+			}
+		}
+	}
+
+	GER_hugo_sperrle = {
+		name = GER_hugo_sperrle
+		portraits = {
+			army = {
+				small = "GFX_idea_hugo_sperrle"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = hugo_sperrle
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_the_luftwaffe
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_erhard_milch= {
+		name = GER_erhard_milch
+		portraits = {
+			army = {
+				small = "GFX_idea_erhard_milch"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = high_command
+			idea_token = erhard_milch
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				air_bomber_interception_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					has_war = yes
+					date > 1942.1.1
+					add = 1000
+				}
+			}
+		}
+	}
+
+	GER_robert_knauss = {
+		name = GER_robert_knauss
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_robert_knauss_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GER_robert_knauss
+			ledger = air
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				has_completed_focus = GER_bomber_evolution
+			}
+			traits = {
+				air_strategic_bombing_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+	}
+
+	GER_erich_bey = {
+		name = GER_erich_bey
+		portraits = {
+			army = {
+				small = "GFX_idea_erich_bey"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = erich_bey
+			ledger = navy
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				navy_naval_air_defense_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_viktor_schutze = {
+		name = GER_viktor_schutze
+		portraits = {
+			army = {
+				small = "GFX_idea_viktor_schutze"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = viktor_schutze
+			ledger = navy
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				navy_submarine_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0
+				modifier = {
+					add = 100
+					date > 1939.6.1
+				}
+			}
+		}
+	}
+
+	### FOREIGN MINISTER ###
+
+	GER_joachim_von_ribbentrop = {
+		name = GER_joachim_von_ribbentrop
+		portraits = {
+			army = {
+				small = "GFX_idea_joachim_von_ribbentrop"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = GER_joachim_von_ribbentrop
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			traits = {
+				backroom_backstabber ideological_crusader reichsaussenminister
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+		}
+	}
+
+	GER_konstantin_von_neurath = {
+		name = GER_konstantin_von_neurath
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_konstantin_von_neurath.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_GER_konstantin_von_neurath.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = konstantin_von_neurath
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				smooth_talking_charmer reichsaussenminister_2
+			}
+		}
+	}
+
+	GER_heinrich_von_brentano = {
+		name = GER_heinrich_von_brentano
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_heinrich_von_brentano.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = GER_heinrich_von_brentano
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			traits = {
+				peace_advocate
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_heinrich_bruning = {
+		name = GER_heinrich_bruning
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_heinrich_bruning.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = { has_government = fascism }
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = GER_heinrich_bruning
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+				NOT = { has_government = communism }
+			}
+			traits = {
+				tenacious_negotiator
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_anton_ackermann = {
+		name = GER_anton_ackermann
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_anton_ackermann.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = GER_anton_ackermann
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = communism
+			}
+			traits = {
+				loyal_communist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### INTERIOR MINISTER ###
+
+	GER_karl_steinhoff = {
+		name = GER_karl_steinhoff
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_karl_steinhoff.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_karl_steinhoff
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = communism
+			}
+			traits = {
+				socialite_connections
+			}
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					add = 1
+					has_government = communism
+				}
+			}
+		}
+	}
+
+	GER_gustav_heinemann = {
+		name = GER_gustav_heinemann
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_gustav_heinemann.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_gustav_heinemann
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+			}
+			traits = {
+				honest patriot
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_wilhelm_groener = {
+		name = GER_wilhelm_groener
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_wilhelm_groener.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_wilhelm_groener
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+			}
+			traits = {
+				anti_corruption
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_wilhelm_von_gayl = {
+		name = GER_wilhelm_von_gayl
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_wilhelm_von_gayl.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_wilhelm_von_gayl
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+			}
+			traits = {
+				iron_grip
+			}
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					add = 1
+					NOT = { has_government = fascism }
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+
+	GER_wilhelm_frick = {
+		name = GER_wilhelm_frick
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_wilhelm_frick.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/RCZ/wilhelm_frick.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_wilhelm_frick
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = fascism
+			}
+			traits = {
+				patriot reichsleiter
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_completed_focus = GER_form_the_waffen_ss
+				}
+			}
+		}
+	}
+
+	GER_wilhelm_stuckart = {
+		name = GER_wilhelm_stuckart
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_wilhelm_stuckart.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = GER_wilhelm_stuckart
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = fascism
+			}
+			visible = {
+				has_country_flag = heydrich_killed
+			}
+			traits = {
+				patriot
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_completed_focus = GER_form_the_waffen_ss
+				}
+
+				modifier = {
+					factor = 0
+					NOT = { has_country_flag = heydrich_killed }
+				}
+			}
+		}
+	}
+
+	GER_heinrich_himmler = {
+		name = GER_heinrich_himmler
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_heinrich_himmler_small
+				large = "gfx/leaders/GER/Portrait_Germany_Heinrich_Himmler.dds"
+			}
+			civilian = {
+				small = GFX_portrait_GER_heinrich_himmler_small
+				large = "gfx/leaders/GER/Portrait_Germany_Heinrich_Himmler.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = heinrich_himmler
+			allowed = {
+				original_tag = GER
+			}
+			cost = 25
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_form_the_waffen_ss
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			ai_will_do = {
+				factor = 10
+			}
+			on_add = {
+				custom_effect_tooltip = GER_SS_himmler_recruit
+			}
+			traits = {
+				prince_of_terror reichsfuhrer_ss
+			}
+		}
+	}
+
+	### ECONOMIC MINISTER ###
+
+	GER_hjalmar_schacht = {
+		name = GER_hjalmar_schacht
+		portraits = {
+			army = {
+				small = "GFX_idea_hjalmar_schacht"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = GER_hjalmar_schacht
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = {
+					has_completed_focus = GER_demand_sudetenland
+				}
+			}
+			traits = {
+				captain_of_industry
+				reichswirtschaftminister
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_government = fascism
+				}
+			}
+		}
+	}
+
+	GER_walther_funk = {
+		name = GER_walther_funk
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_walther_funk.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = walther_funk
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				has_completed_focus = GER_nationalize_german_arms_industries
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				adept_rearmer
+				reichswirtschaftminister
+			}
+			ai_will_do = {
+				factor = 4000
+
+				modifier = {
+					factor = 0
+					date < 1938.7.1
+				}
+			}
+		}
+	}
+
+	GER_oswald_pohl = {
+		name = GER_oswald_pohl
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_oswald_pohl.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = GER_oswald_pohl
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				has_idea = heinrich_himmler
+				has_idea = national_socialism
+				OR = {
+					has_idea = tot_economic_mobilisation
+					has_idea = over_mobilisation
+				}
+			}
+			traits = {
+				national_socialist_economist
+				reichswirtschaftminister
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_karl_blessing = {
+		name = GER_karl_blessing
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_karl_blessing.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = karl_blessing
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				custom_trigger_tooltip = {
+					tooltip = blessing_requirement_tt
+					AND = {
+						229 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+								}
+							}
+						}
+						232 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+								}
+							}
+						}
+						234 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+								}
+							}
+						}
+						900 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+									is_in_faction_with = GER
+								}
+							}
+						}
+						291 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+								}
+							}
+						}
+						676 = {
+							CONTROLLER = {
+								OR = {
+									is_subject_of = GER
+									tag = GER
+								}
+							}
+						}
+					}
+				}
+			}
+			traits = {
+				oil_corporatist
+				head_of_konti
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_ludwig_erhard = {
+		name = GER_ludwig_erhard
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_ludwig_erhard.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = GER_ludwig_erhard
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+			}
+			traits = {
+				economic_liberalist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### TRANSPORT MINISTER ###
+
+	GER_paul_freiherr = {
+		name = GER_paul_freiherr
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_paul_freiherr.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_paul_freiherr
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				date < 1937.30.1
+			}
+			traits = {
+				railroad_enthusiast
+				reichspostminister
+				reichsverkehrsminister
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_julius_dorpmuller = {
+		name = GER_julius_dorpmuller
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_julius_dorpmuller.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_julius_dorpmuller
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+			}
+			traits = {
+				industry_reformer
+				reichsverkehrsminister
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 0
+					has_completed_focus = GER_appoint_albert_speer
+				}
+			}
+		}
+	}
+
+	GER_hans_luther = {
+		name = GER_hans_luther
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_hans_luthor.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_hans_luther
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_appoint_hans_luther
+			}
+			traits = {
+				captain_of_manufacturing
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 0
+					has_completed_focus = GER_appoint_albert_speer
+				}
+			}
+		}
+	}
+
+	GER_hans_christoph_seebohm = {
+		name = GER_hans_christoph_seebohm
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_hans_christoph_seebohm.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_hans_christoph_seebohm
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = { has_government = fascism }
+			}
+			traits = {
+				transport_expert
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_fritz_todt = {
+		name = GER_fritz_todt
+		portraits = {
+			army = {
+				small="GFX_idea_todt"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_fritz_todt
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_organization_todt
+				NOT = { has_country_flag = todt_died }
+			}
+			traits = {
+				quartermaster_general
+				armaments_organizer
+				head_of_organisation_todt
+			}
+			ai_will_do = {
+				factor = 4000
+
+				modifier = {
+					factor = 0
+					NOT = {
+						has_country_flag = flight_of_hess
+					}
+				}
+			}
+		}
+	}
+
+	GER_albert_speer = {
+		name = GER_albert_speer
+		portraits = {
+			army = {
+				small="GFX_idea_speer"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Albert_Speer.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = speer
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_appoint_albert_speer
+				NOT = {
+					has_country_leader = {
+						character = GER_albert_speer
+						ruling_only = yes
+					}
+				}
+			}
+			traits = {
+				quartermaster
+				armaments_genius
+				rustungsminister
+			}
+			ai_will_do = {
+				factor = 4000
+			}
+		}
+	}
+
+	GER_fritz_sauckel = {
+		name = GER_fritz_sauckel
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_fritz_sauckel.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_fritz_sauckel
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_appoint_albert_speer
+			}
+			traits = {
+				foreign_labour_proponent
+				head_of_labour
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_robert_ley = {
+		name = GER_robert_ley
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_robert_ley.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_robert_ley
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_deutsche_arbeits_front
+			}
+			traits = {
+				domestic_labour_proponent
+				economic_vampire
+				head_of_daf
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_alfried_krupp = {
+		name = GER_alfried_krupp
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_alfried_krupp.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = GER_alfried_krupp
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				has_idea = krupp
+				has_country_flag = lex_krupp_enacted
+			}
+			traits = {
+				steel_corporatist
+				head_of_krupp
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### INTELLIGENCE MINISTER ###
+
+	GER_ernst_thalmann = {
+		name = GER_ernst_thalmann
+		portraits = {
+			army = {
+				small = "GFX_idea_ernst_thalmann"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = ernst_thalmann
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				not = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				communist_revolutionary
+			}
+			do_effect = {
+				not = {
+					has_government = communism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_kurt_schumacher = {
+		name = GER_kurt_schumacher
+		portraits = {
+			army = {
+				small = "GFX_idea_kurt_schumacher"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = GER_kurt_schumacher
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+				OR = {
+					has_completed_focus = GER_stoke_the_fire_of_rebellion
+					has_government = democratic
+				}
+			}
+			traits = {
+				democratic_reformer
+			}
+			do_effect = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_joseph_goebbels = {
+		name = GER_joseph_goebbels
+		portraits = {
+			army = {
+				small = "GFX_idea_joseph_goebbels"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Joseph.dds"
+				small = GFX_portrait_GER_joseph_goebbels_small
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = joseph_goebbels
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_government = fascism
+				NOT = {
+					has_country_leader = {
+ 						character = GER_joseph_goebbels
+ 					}
+				}
+				NOT = { has_country_flag = goebbels_ousted }
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				fascist_demagogue propaganda_expert reichspropagandaminister
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 40
+				modifier = {
+					factor = 0
+					has_completed_focus = GER_prepare_the_opposition
+				}
+			}
+		}
+	}
+
+	GER_alfred_hugenberg = {
+		name = GER_alfred_hugenberg
+		portraits = {
+			army = {
+				small="GFX_idea_GER_alfred_hugenberg"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = GER_alfred_hugenberg
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_completed_focus = GER_revive_the_kaiserreich
+					has_government = neutrality
+				}
+			}
+			traits = {
+				monarchist_media_mogul
+			}
+			ai_will_do = {
+				factor = 500
+
+				modifier = {
+					factor = 0
+					has_government = fascism
+				}
+			}
+		}
+	}
+
+	GER_wilhelm_canaris = {
+		name = GER_wilhelm_canaris
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_wilhelm_canaris.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = ger_wilhelm_canaris
+			allowed = {
+				original_tag = GER
+				has_dlc = "La Resistance"
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_intelligence_agency = yes
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				head_of_intelligence abwehr_leader
+			}
+		}
+	}
+
+	GER_reinhard_heydrich = {
+		name = GER_reinhard_heydrich
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_reinhard_heydrich.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/RCZ/reinhard_heydrich.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = ger_reinhard_heydrich
+			allowed = {
+				original_tag = GER
+				has_dlc = "La Resistance"
+			}
+			cost = 100
+			available = {
+				has_government = fascism
+				NOT = {
+					has_country_flag = heydrich_killed
+				}
+				has_intelligence_agency = yes
+				has_war_with_major = yes
+				has_idea = heinrich_himmler
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				vicious_oppressor
+				rsha_leader
+			}
+		}
+	}
+
+	GER_ernst_kaltenbrunner = {
+		name = GER_ernst_kaltenbrunner
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_ernst_kaltenbrunner.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = GER_ernst_kaltenbrunner
+			allowed = {
+				original_tag = GER
+				has_dlc = "La Resistance"
+			}
+			cost = 100
+			available = {
+				has_government = fascism
+				has_country_flag = heydrich_killed
+				has_intelligence_agency = yes
+				has_idea = heinrich_himmler
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				vicious_oppressor
+				rsha_sd_leader
+			}
+		}
+	}
+
+	GER_heinrich_muller = {
+		name = GER_heinrich_muller
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_heinrich_muller.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = GER_heinrich_muller
+			allowed = {
+				original_tag = GER
+				has_dlc = "La Resistance"
+			}
+			cost = 100
+			available = {
+				has_government = fascism
+				has_war_with_major = yes
+				has_intelligence_agency = yes
+				has_idea = heinrich_himmler
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				secret_police_chief
+				head_of_gestapo
+			}
+		}
+	}
+
+	GER_otto_skorzeny = {
+		name = GER_otto_skorzeny
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_otto_skorzeny.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = ger_otto_skorzeny
+			allowed = {
+				original_tag = GER
+				has_dlc = "La Resistance"
+			}
+			cost = 100
+			available = {
+				has_government = fascism
+				has_intelligence_agency = yes
+				has_country_flag = heydrich_killed
+				has_idea = heinrich_himmler
+			}
+			ai_will_do = {
+				factor = 0
+			}
+			traits = {
+				commando_proponent
+				department_vi_leader
+			}
+		}
+	}
+
+	GER_theodor_von_hippel = {
+		name = GER_theodor_von_hippel
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_theodor_von_hippel.dds"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GER_theodor_von_hippel
+			ledger = army
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+				has_intelligence_agency = yes
+				has_idea = ger_wilhelm_canaris
+				NOT = {
+					has_completed_focus = GER_downfall_of_the_solf_kreis
+				}
+			}
+			traits = {
+				army_commando_1
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### POLITICAL ADVISORS ###
+
+	GER_rudolf_hess = {
+		name = GER_rudolf_hess
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_rudolf_hess
+				small = GFX_portrait_GER_rudolf_hess_small
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_rudolf_hess
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				NOT = {
+					has_country_flag = flight_of_hess
+				}
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			traits = {
+				deputy_fuhrer
+			}
+			ai_will_do = {
+				factor = 4000
+			}
+		}
+	}
+
+	GER_martin_bormann = {
+		name = GER_martin_bormann
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_martin_bormann.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/GER/Portrait_Germany_Bormann.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = martin_bormann
+			allowed = {
+				original_tag = GER
+				NOT = { has_country_leader = { character = GER_martin_bormann ruling_only = yes } }
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						GER_martin_bormann = {
+							has_character_flag = imprisoned_flag
+						}
+					}
+					NOT = { GER_martin_bormann = { has_character_flag = imprisoned_flag } }
+				}
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			ai_will_do = {
+				base = 0
+
+				modifier = {
+					add = 1
+					has_country_flag = flight_of_hess
+				}
+			}
+			traits = {
+				silent_workhorse
+				head_of_parteikanzlei
+			}
+		}
+	}
+
+	GER_julius_streicher = {
+		name = GER_julius_streicher
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_GER_julius_streicher.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = fascism
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = julius_streicher
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				has_idea = national_socialism
+			}
+			ai_will_do = {
+				base = 0
+			}
+			traits = {
+				fanatic_journalist
+				gauleiter_franconia
+			}
+		}
+	}
+
+	GER_hans_oster = {
+		name = GER_hans_oster
+		portraits = {
+			army = {
+				small = "GFX_idea_GER_hans_oster"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_hans_oster
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_completed_focus = GER_prepare_the_opposition
+					has_government = neutrality
+				}
+			}
+			traits = {
+				anti_fascist_agent
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_carl_friedrich_goerdeler = {
+		name = GER_carl_friedrich_goerdeler
+		portraits = {
+			army = {
+				small = "GFX_idea_GER_carl_friedrich_goerdeler"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_carl_friedrich_goerdeler
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				has_completed_focus = GER_revive_the_kaiserreich
+			}
+			traits = {
+				economist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_julius_leber = {
+		name = GER_julius_leber
+		portraits = {
+			army = {
+				small = "GFX_idea_GER_julius_leber"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_julius_leber
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_completed_focus = GER_stoke_the_fire_of_rebellion
+					has_government = democratic
+				}
+			}
+			traits = {
+				connected_citizen
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	GER_theodor_heuss = {
+		name = GER_theodor_heuss
+		portraits = {
+			army = {
+				small = "GFX_idea_GER_theodor_heuss"
+			}
+		}
+		allowed_civil_war = {
+			NOT = {has_government = fascism}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_theodor_heuss
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				if = {
+					limit = { has_completed_focus = GER_prepare_the_opposition }
+					NOT = { has_idea = GER_shadow_cabinet }
+				}
+				if = {
+					limit = {
+						has_character_flag = imprisoned_flag
+					}
+					NOT = { has_character_flag = imprisoned_flag }
+				}
+				OR = {
+					has_completed_focus = GER_stoke_the_fire_of_rebellion
+					has_government = democratic
+				}
+			}
+			traits = {
+				liberal_journalist
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	GER_august_von_mackensen = {
+		name = GER_august_von_mackensen
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ger_august_von_mackensen"
+				small = "GFX_idea_GER_august_von_mackensen"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_august_von_mackensen
+			allowed = {
+				original_tag = GER
+			}
+			cost = 100
+			available = {
+				has_completed_focus = GER_approach_august_von_mackensen
+				NOT = {
+					has_country_leader = {
+						character = GER_august_von_mackensen
+						ruling_only = yes
+					}
+				}
+			}
+			traits = {
+				great_war_hero
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+}

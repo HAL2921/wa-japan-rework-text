@@ -1,0 +1,295 @@
+﻿capital = 46
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = {
+		fra_interwar = 1
+	}
+	set_oob = "ROM_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		fra_light_tank_chassis_0 = 1
+	}
+	set_oob = "ROM_1936_land_nsb"
+}
+
+set_naval_oob = "ROM_1936_naval_mtg"
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "ROM_1936_air_bba"
+    else = {
+        set_air_oob = "ROM_1936_air_legacy"
+    }
+}
+
+set_research_slots = 3
+set_stability = 0.3
+set_war_support = 0.4
+
+recruit_character = ROM_gheorghe_tatarescu
+recruit_character = ROM_constantin_ion_parhon
+recruit_character = ROM_armand_calinescu
+recruit_character = ROM_corneliu_codreanu
+recruit_character = ROM_petre_dumitrescu
+recruit_character = ROM_ion_antonescu
+recruit_character = ROM_ioan_mihail_racovita
+recruit_character = ROM_gheorghe_avramescu
+recruit_character = ROM_constantin_sanatescu
+recruit_character = ROM_horia_macellariu
+recruit_character = ROM_gheorghe_potopeanu
+recruit_character = ROM_emanoil_ionescu
+recruit_character = ROM_gheorghe_mihail
+recruit_character = ROM_ermil_gheorghiu
+recruit_character = ROM_nicolae_sova
+recruit_character = ROM_gheorghe_jienescu
+recruit_character = ROM_paul_teodorescu
+recruit_character = ROM_gheorghe_vasiliu
+recruit_character = ROM_iuliu_maniu
+recruit_character = ROM_petru_groza
+recruit_character = ROM_gheorghe_gheorghiu_dej
+recruit_character = ROM_nicolae_malaxa
+recruit_character = ROM_mihail_sturdza
+recruit_character = ROM_gheorghe_argeseanu
+recruit_character = ROM_octavian_goga
+recruit_character = ROM_king_carol
+recruit_character = ROM_king_michael
+
+#WA
+recruit_character = ROM_nicolae_titulescu
+recruit_character = ROM_dinu_bratianu
+recruit_character = ROM_nicolae_petrescu_comnen
+recruit_character = ROM_mihai_antonescu
+recruit_character = ROM_grigore_gafencu
+recruit_character = ROM_ana_pauker
+recruit_character = ROM_mihail_ghelmegeanu
+recruit_character = ROM_gheorghe_clime
+recruit_character = ROM_dumitru_i_popescu
+recruit_character = ROM_gheorghe_n_leon
+recruit_character = ROM_mitita_constantinescu
+recruit_character = ROM_ion_c_marinescu
+recruit_character = ROM_petre_bejan
+recruit_character = ROM_lucretiu_patrascanu
+recruit_character = ROM_horia_sima
+recruit_character = ROM_stelian_popescu
+recruit_character = ROM_mihail_moruzov
+recruit_character = ROM_eugen_cristescu
+recruit_character = ROM_constantin_constantinescu
+recruit_character = ROM_corneliu_dragalina
+recruit_character = ROM_corneliu_teodorini
+recruit_character = ROM_dumitru_damaceanu
+recruit_character = ROM_ioan_dumitrache
+recruit_character = ROM_iosif_iacobici
+recruit_character = ROM_leonard_mociulschi
+recruit_character = ROM_vasile_atanasiu
+recruit_character = ROM_alexandru_vaida_voievod
+recruit_character = ROM_ilie_steflea
+recruit_character = ROM_mihail_manoilescu
+#recruit_character = ROM_alexandru_c_cuza
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	basic_train = 1
+	infantry_weapons = 1
+	cze_infantry_weapons_1 = 1
+	cze_heavy_infantry_weapons_1 = 1
+	fra_pack_artillery_1 = 1
+	fra_artillery_1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_special_forces = 1
+	motorised_infantry = 1
+	fuel_silos = 1
+}
+
+set_grand_doctrine = integrated_strategy
+set_grand_doctrine = air_operations
+
+set_sub_doctrine = pre_assault_bombardment
+add_mastery = {
+	amount = 200
+	sub_doctrine = pre_assault_bombardment
+}
+set_sub_doctrine = tank_warfare
+add_mastery = {
+	amount = 50
+	sub_doctrine = tank_warfare
+}
+set_sub_doctrine = trench_warfare
+add_mastery = {
+	amount = 200
+	sub_doctrine = trench_warfare
+}
+
+
+set_sub_doctrine = battlefleet_support
+
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+
+#starting_train_buffer = 2
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 280 producer = ROM }
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 448 producer = ROM }
+}
+
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	generic_destroyer_1 = 1
+	generic_submarine_1 = 1
+	generic_submarine_2 = 1
+	depth_charges = 1
+}
+### Air Production ###
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	set_technology = {
+		rom_fighter_ad_tech_0 = 1
+		rom_scout_plane_ad_tech_1 = 1
+		AD_bombs_metric = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ROM_iar_p11_f_airframe
+			creator = "ROM"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 100
+		industrial_manufacturer = mio:ROM_iar_organization
+	}
+}
+if = {
+	limit = {
+		NOT = {has_dlc = "By Blood Alone"}
+	}
+	set_technology = {
+		rom_interwar_fighter = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = rom_fighter_equipment_1
+			creator = "ROM"
+		}
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 100
+		industrial_manufacturer = mio:ROM_iar_organization
+	}
+}
+#Ideas
+add_ideas = {
+	ROM_nicolae_titulescu
+	ROM_disinclined_economy
+	ROM_king_carol_ii_hedonist
+	ROM_greater_romania
+	ROM_iron_guard
+	ROM_nationwide_corruption
+	ROM_foreign_designed_military
+}
+give_guarantee = CZE
+give_guarantee = GRE
+give_guarantee = YUG
+
+add_ideas = {
+	economy_fatigue_20
+	league_of_nations
+	state_sponsored_economy
+}
+set_variable = { economic_fatigue = 20 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+set_country_flag = League_of_nations_member_flag
+
+#Kick off kings crazy life
+ROM = {
+	#Pick from list of the sane events first
+	random_list = {
+		100 = { country_event = { id = DOD_romania.81 days = 2 random_days = 20 } }
+	}
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1933.12.20"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 54
+	fascism = 8
+	communism = 2
+	neutrality = 36
+}
+
+add_opinion_modifier = {
+	target = GRE
+	modifier = BFTB_balkan_pact_ally
+}
+add_opinion_modifier = {
+	target = YUG
+	modifier = BFTB_balkan_pact_ally
+}
+add_opinion_modifier = {
+	target = BUL
+	modifier = BFTB_balkan_pact_enemy
+}
+add_opinion_modifier = {
+	target = HUN
+	modifier = BFTB_balkan_pact_enemy
+}
+
+set_country_flag = balkan_pact_signitory
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_intelligence_agency = yes
+
+	add_ideas = {
+		ROM_mihail_moruzov
+	}
+	create_dynamic_country = {
+	    original_tag = ROM
+	    set_country_flag = ROM_carol_flag
+		set_politics = {
+			ruling_party = neutrality
+		}
+		set_cosmetic_tag = ROM_carol
+		set_research_slots = 3
+	    reserve_dynamic_country = yes
+	}
+}
+
+### VARIANTS ###
+# 1936 Start #

@@ -1,0 +1,167 @@
+characters = {
+
+	# AMEDEO UMBERTO ISABELLA LUIGI FILIPPO MARIA GIUSEPPE GIOVANNI DI SAVOIA-AOSTA
+	ITS_prince_amedeo = { 
+		name = AOI_prince_amedeo
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ITS/portrait_ITS_amedeo_di_savoia_aosta.dds"
+				small = "gfx/interface/ideas/idea_ITS_amedeo_di_savoia_aosta.dds"
+			}
+		}
+
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { duke_of_aosta iron_duke }
+			expire = "1943.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { duke_of_aosta viceroy_of_aoi }
+			expire = "1943.1.1.1"
+			id = -1
+		}
+
+		field_marshal = {
+			traits = { politically_connected inflexible_strategist }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				NOT = {
+					has_government = communism
+					has_government = democratic
+				}
+			}
+		}
+	}
+
+	# ENRICO CERULLI
+	ITS_enrico_cerulli = {
+		name = AOI_enrico_cerulli
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_ITS_enrico_cerulli.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = AOI_enrico_cerulli
+			allowed  = { 
+				original_tag  = ITS
+			}
+			traits  = {
+				scholar_of_ethiopian_and_somali_studies
+			}
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			ai_will_do = {
+				factor = 1.000
+			}			
+		}
+	}
+
+
+	# GUGLIELMO NASI
+	ITS_guglielmo_nasi = {
+		name = AOI_guglielmo_nasi
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITS/portrait_ITS_guglielmo_nasi.dds"
+				small = "gfx/interface/ideas/idea_ITS_guglielmo_nasi.dds"
+			}
+		}
+
+		corps_commander = {
+			traits = { brilliant_strategist irregulars_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+		}
+	}
+
+	# RUGGERO SANTINI
+	ITS_ruggero_santini = {
+		name = AOI_ruggero_santini
+		portraits = {
+			army = {
+				large = GFX_Portrait_Italy_Generic_land_7
+				small = GFX_idea_ITA_generic_land_7
+			}
+		}
+
+		corps_commander = {
+			traits = { trait_mountaineer hill_fighter adaptable }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+		}
+	}
+
+	ITS_amedeo_guillet = {
+		name = ITA_amedeo_guillet
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITS/portrait_ITS_amedeo_guillet.dds"
+				small = "gfx/interface/ideas/idea_ITS_amedeo_guillet.dds"
+			}
+		}
+		
+		corps_commander = {
+			traits = { irregulars_officer corps_commander_trait new_blood flexible_tactician cavalry_leader skirmisher }  # Irregulars, Cavalry.
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = { ITA = { has_completed_focus = ITA_comandante_diavolo } }
+		}
+	}
+
+	# VINCENZO DE FEO
+	ITS_vincenzo_de_feo = {
+		name = AOI_vincenzo_de_feo
+		portraits = {
+			army = {
+				large = GFX_Portrait_Italy_Generic_navy_3
+				small = "GFX_idea_ITA_generic_navy_3"
+			}
+		}
+
+		navy_leader = {
+			traits = { spotter }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			maneuvering_skill = 1
+			coordination_skill = 1
+			legacy_id = -1
+		}
+	}
+}

@@ -1,0 +1,3 @@
+World-Ablaze/world-ablaze-beta Japan-Rework
+07feab930f22ee21ed10897a58577ddb49a5f13e
+2026-12-12 Japan AI: refine historical focus order and isolate repeatable BOJ focus

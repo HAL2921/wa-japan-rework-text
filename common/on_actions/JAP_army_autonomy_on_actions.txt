@@ -1,0 +1,158 @@
+# Starts the focuses the army takes on its own (events/JAP_army_autonomy.txt) so that they complete on
+# the historical date: 70 days before it, 21 for the border fortresses and the Kantokuen.
+on_actions = {
+	on_daily_JAP = {
+		effect = {
+			# Shift to a protracted war, Hankou taken on 27 October 1938 (while at war with China, not while the
+			# player is working on it by hand). Only once Wuhan and Guangzhou are held, the same condition as the
+			# China Expeditionary Army focus above it in the tree: no order to dig in and take Hunan while the
+			# army is still short of them. So it completes 70 days after the later of 18 August 1938 and their fall.
+			if = {
+				limit = {
+					has_completed_focus = JAP_imperial_general_headquarters
+					NOT = { has_completed_focus = JAP_shift_to_protracted_war }
+					NOT = { has_completed_focus = JAP_shift_to_protracted_war_army }
+					NOT = { has_country_flag = JAP_shift_to_protracted_war_started }
+					NOT = { focus_progress = { focus = JAP_shift_to_protracted_war progress > 0 } }
+					date > 1938.8.17
+					has_war_with = CHI
+					620 = {   # Wuhan
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					592 = {   # Guangzhou
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				set_country_flag = JAP_shift_to_protracted_war_started
+				country_event = { id = jap_army_auto.9 }
+			}
+			# Border Dispute Guidelines, issued 25 April 1939 (not while the player is working on it by hand)
+			if = {
+				limit = {
+					OR = {
+						has_completed_focus = JAP_shift_to_protracted_war
+						has_completed_focus = JAP_shift_to_protracted_war_army
+					}
+					NOT = { has_completed_focus = JAP_border_conflict_guidelines }
+					NOT = { has_shine_effect_on_focus = JAP_border_conflict_guidelines }
+					NOT = { has_country_flag = JAP_border_conflict_guidelines_started }
+					NOT = { focus_progress = { focus = JAP_border_conflict_guidelines progress > 0 } }
+					date > 1939.2.13
+				}
+				set_country_flag = JAP_border_conflict_guidelines_started
+				country_event = { id = jap_army_auto.1 }
+			}
+			# Cutting the supply routes to Chiang, French Indochina closing the route on 20 June 1940 (while at
+			# war with China, not while the player is working on it by hand)
+			if = {
+				limit = {
+					has_completed_focus = JAP_reinforce_the_expeditionary_army
+					NOT = { has_completed_focus = JAP_cut_the_chiang_supply_routes }
+					NOT = { has_shine_effect_on_focus = JAP_cut_the_chiang_supply_routes }
+					NOT = { has_country_flag = JAP_cut_the_chiang_supply_routes_started }
+					NOT = { focus_progress = { focus = JAP_cut_the_chiang_supply_routes progress > 0 } }
+					date > 1940.4.10
+					has_war_with = CHI
+				}
+				set_country_flag = JAP_cut_the_chiang_supply_routes_started
+				country_event = { id = jap_army_auto.11 }
+			}
+			# Northern Indochina, crossing on 23 September 1940 (once France has fallen and while at war with China,
+			# not while the player is working on it by hand)
+			if = {
+				limit = {
+					has_completed_focus = JAP_cut_the_chiang_supply_routes
+					NOT = { has_completed_focus = JAP_northern_indochina_occupation }
+					NOT = { has_shine_effect_on_focus = JAP_northern_indochina_occupation }
+					NOT = { has_country_flag = JAP_northern_indochina_occupation_started }
+					NOT = { focus_progress = { focus = JAP_northern_indochina_occupation progress > 0 } }
+					date > 1940.8.25
+					has_war_with = CHI
+					OR = {
+						has_global_flag = fall_of_france
+						FRA = { has_capitulated = yes }
+					}
+					671 = {
+						OWNER = {
+							NOT = { tag = JAP }
+							NOT = { has_war_with = JAP }
+						}
+					}
+				}
+				set_country_flag = JAP_northern_indochina_occupation_started
+				country_event = { id = jap_army_auto.3 }
+			}
+			# Northern Border Development Plan, launched May 1939 (not while the player is working on it by hand)
+			if = {
+				limit = {
+					has_completed_focus = JAP_border_conflict_guidelines
+					NOT = { has_completed_focus = JAP_northern_border_development_plan }
+					NOT = { has_shine_effect_on_focus = JAP_northern_border_development_plan }
+					NOT = { has_country_flag = JAP_northern_border_development_plan_started }
+					NOT = { focus_progress = { focus = JAP_northern_border_development_plan progress > 0 } }
+					date > 1939.4.30
+				}
+				set_country_flag = JAP_northern_border_development_plan_started
+				country_event = { id = jap_army_auto.15 }
+			}
+			# Border fortresses, alongside Northern Indochina on 23 September 1940 (not while the player is
+			# working on it by hand)
+			if = {
+				limit = {
+					has_completed_focus = JAP_northern_border_development_plan
+					NOT = { has_completed_focus = JAP_border_fortifications }
+					NOT = { has_shine_effect_on_focus = JAP_border_fortifications }
+					NOT = { has_country_flag = JAP_border_fortifications_started }
+					NOT = { focus_progress = { focus = JAP_border_fortifications progress > 0 } }
+					date > 1940.9.1
+				}
+				set_country_flag = JAP_border_fortifications_started
+				country_event = { id = jap_army_auto.7 }
+			}
+			# Kantokuen, second mobilisation on 16 July 1941 (not while the player is working on it by hand)
+			if = {
+				limit = {
+					has_completed_focus = JAP_border_fortifications
+					NOT = { has_completed_focus = JAP_kantokuen }
+					NOT = { has_shine_effect_on_focus = JAP_kantokuen }
+					NOT = { has_country_flag = JAP_kantokuen_started }
+					NOT = { focus_progress = { focus = JAP_kantokuen progress > 0 } }
+					date > 1941.6.24
+					country_exists = SOV
+				}
+				set_country_flag = JAP_kantokuen_started
+				country_event = { id = jap_army_auto.5 }
+			}
+			# Southern Indochina, the landing on 28 July 1941 (once Northern Indochina is done and Cochinchina is not
+			# Japan's or at war with it, not while the player is working on it by hand)
+			if = {
+				limit = {
+					NOT = { has_completed_focus = JAP_southern_indochina_occupation }
+					NOT = { has_shine_effect_on_focus = JAP_southern_indochina_occupation }
+					NOT = { has_country_flag = JAP_southern_indochina_occupation_started }
+					NOT = { focus_progress = { focus = JAP_southern_indochina_occupation progress > 0 } }
+					date > 1941.6.29
+					has_completed_focus = JAP_northern_indochina_occupation
+					286 = {
+						OWNER = {
+							NOT = { tag = JAP }
+							NOT = { has_war_with = JAP }
+						}
+					}
+				}
+				set_country_flag = JAP_southern_indochina_occupation_started
+				country_event = { id = jap_army_auto.13 }
+			}
+		}
+	}
+}

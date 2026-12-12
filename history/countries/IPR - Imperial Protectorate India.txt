@@ -1,0 +1,60 @@
+﻿set_capital = { state = 431 }
+
+set_stability = 0.55
+set_war_support = 0.8
+
+set_research_slots = 2
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	jap_infantry_weapons_1 = 1
+	jap_pack_artillery_1 = 1
+	jap_artillery_1 = 1
+	basic_train = 1
+	tech_support = 1
+}
+
+starting_train_buffer = 1
+
+set_technology = {
+	generic_destroyer_1 = 1
+}
+
+activate_mission = economy_fatigue_low_economic_mobilisation_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	low_economic_mobilisation
+}
+set_variable = { economic_fatigue = 0 }
+
+set_convoys = 10
+
+set_politics = {
+	ruling_party = neutrality
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}
+
+
+### Characters
+recruit_character = IPR_subhas_chandra_bose
+recruit_character = IPR_a_c_chatterji
+recruit_character = IPR_s_a_ayer
+recruit_character = IPR_rash_behari_bose
+recruit_character = IPR_mohan_singh
+recruit_character = IPR_j_r_bhonsle
+recruit_character = IPR_m_z_kiani
+recruit_character = IPR_shah_nawaz_khan
+recruit_character = IPR_prem_sahgal
+recruit_character = IPR_g_s_dhillon
+recruit_character = IPR_a_d_loganathan
+recruit_character = IPR_habib_ur_rahman

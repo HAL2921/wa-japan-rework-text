@@ -1,0 +1,73 @@
+﻿capital = 671
+
+set_oob = "FRV_1936"
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	fra_infantry_weapons_0 = 1
+	fra_heavy_infantry_weapons_1 = 1
+	fra_motorised_infantry = 1
+
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_field_hospital = 1
+
+	basic_train = 1
+
+	fra_artillery_1 = 1
+
+	dispersed_industry = 1
+}
+
+recruit_character = FRV_eugene_robin
+
+starting_train_buffer = 1
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	league_of_nations
+	free_trade
+	FRA_colonial_government
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_opinion_modifier = { target = ITA modifier = lon_embargo }
+add_opinion_modifier = { target = GER modifier = autarky_measures }
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}
+
+division_template = {
+	name = "French Garrison"
+
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+	}
+}

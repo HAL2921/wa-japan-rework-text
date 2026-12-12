@@ -1,0 +1,71 @@
+﻿capital = 458
+
+recruit_character = TUN_acgs
+recruit_character = TUN_acr
+recruit_character = TUN_stc
+recruit_character = TUN_ncm
+recruit_character = TUN_democratic_guy
+recruit_character = TUN_communist_guy
+recruit_character = TUN_coi
+recruit_character = TUN_pot
+recruit_character = TUN_aa2
+recruit_character = TUN_awt
+recruit_character = TUN_acas
+recruit_character = TUN_mt
+recruit_character = TUN_nccr
+recruit_character = TUN_ai2
+recruit_character = TUN_ncs
+recruit_character = TUN_aco2
+recruit_character = TUN_acd2
+recruit_character = TUN_nt
+recruit_character = TUN_ar
+recruit_character = TUN_fascist_guy
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	tech_support = 1
+}
+
+set_convoys = 20
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 25
+	fascism = 20
+	communism = 5
+	neutrality = 50
+}
+
+# create_country_leader = {
+# 	name = "Habib Bourguiba"
+# 	desc = ""
+# 	picture = "gfx/leaders/SAU/Portrait_Arabia_Generic_navy_3.dds"
+# 	ideology = centrism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}

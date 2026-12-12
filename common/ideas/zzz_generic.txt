@@ -1,0 +1,4110 @@
+ideas = {
+
+	global_organizations = {
+
+		league_of_nations = {
+			picture = League_of_nations
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = 0.5
+				guarantee_tension = -0.15
+				generate_wargoal_tension = 0.50
+			}
+		}
+	}
+
+	hidden_ideas = {
+
+		foreign_technologies = {
+
+			removal_cost = -1
+
+			research_bonus = {
+				major_technologies = -0.10
+			}
+		}
+
+		french_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+			}
+		}
+
+		italian_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+			}
+		}
+
+		japanese_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+			}
+		}
+
+		german_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+			}
+		}
+
+		soviet_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+			}
+		}
+
+		british_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+				military_industrial_organization_funds_gain = 0.3
+			}
+		}
+
+		us_military_investment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.25
+				military_industrial_organization_funds_gain = 0.3
+			}
+		}
+
+		trade_fix_delay = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+			}
+		}
+
+		payment_sender_large = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.06
+			}
+		}
+
+		payment_sender_medium = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.04
+			}
+		}
+
+		payment_sender_small = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+		}
+
+		payment_reciever_large = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.06
+			}
+		}
+
+		payment_reciever_medium = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.04
+			}
+		}
+
+		payment_reciever_small = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		FRA_loan = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		ENG_loan = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		USA_loan = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		GER_loan = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		SOV_loan = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+
+		land_mastery_bonus_1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.1
+					tier_1_artillery_track_mastery_gain_factor = 0.1
+					tier_2_artillery_track_mastery_gain_factor = 0.1
+					tier_3_artillery_track_mastery_gain_factor = 0.1
+					tier_0_armour_track_mastery_gain_factor = 0.1
+					tier_1_armour_track_mastery_gain_factor = 0.1
+					tier_2_armour_track_mastery_gain_factor = 0.1
+					tier_3_armour_track_mastery_gain_factor = 0.1
+					tier_0_infantry_track_mastery_gain_factor = 0.1
+					tier_1_infantry_track_mastery_gain_factor = 0.1
+					tier_2_infantry_track_mastery_gain_factor = 0.1
+					tier_3_infantry_track_mastery_gain_factor = 0.1
+					#tier_0_operations_track_mastery_gain_factor = 0.1
+					tier_1_operations_track_mastery_gain_factor = 0.1
+					tier_2_operations_track_mastery_gain_factor = 0.1
+					tier_3_operations_track_mastery_gain_factor = 0.1
+				}
+			}
+		}
+
+		land_mastery_bonus_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.2
+					tier_1_artillery_track_mastery_gain_factor = 0.2
+					tier_2_artillery_track_mastery_gain_factor = 0.2
+					tier_3_artillery_track_mastery_gain_factor = 0.2
+					tier_0_armour_track_mastery_gain_factor = 0.2
+					tier_1_armour_track_mastery_gain_factor = 0.2
+					tier_2_armour_track_mastery_gain_factor = 0.2
+					tier_3_armour_track_mastery_gain_factor = 0.2
+					tier_0_infantry_track_mastery_gain_factor = 0.2
+					tier_1_infantry_track_mastery_gain_factor = 0.2
+					tier_2_infantry_track_mastery_gain_factor = 0.2
+					tier_3_infantry_track_mastery_gain_factor = 0.2
+					#tier_0_operations_track_mastery_gain_factor = 0.2
+					tier_1_operations_track_mastery_gain_factor = 0.2
+					tier_2_operations_track_mastery_gain_factor = 0.2
+					tier_3_operations_track_mastery_gain_factor = 0.2
+				}
+			}
+		}
+
+		land_mastery_bonus_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.3
+					tier_1_artillery_track_mastery_gain_factor = 0.3
+					tier_2_artillery_track_mastery_gain_factor = 0.3
+					tier_3_artillery_track_mastery_gain_factor = 0.3
+					tier_0_armour_track_mastery_gain_factor = 0.3
+					tier_1_armour_track_mastery_gain_factor = 0.3
+					tier_2_armour_track_mastery_gain_factor = 0.3
+					tier_3_armour_track_mastery_gain_factor = 0.3
+					tier_0_infantry_track_mastery_gain_factor = 0.3
+					tier_1_infantry_track_mastery_gain_factor = 0.3
+					tier_2_infantry_track_mastery_gain_factor = 0.3
+					tier_3_infantry_track_mastery_gain_factor = 0.3
+					#tier_0_operations_track_mastery_gain_factor = 0.3
+					tier_1_operations_track_mastery_gain_factor = 0.3
+					tier_2_operations_track_mastery_gain_factor = 0.3
+					tier_3_operations_track_mastery_gain_factor = 0.3
+				}
+			}
+		}
+
+		air_mastery_bonus_1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.1
+					tier_1_fighter_track_mastery_gain_factor = 0.1
+					tier_2_fighter_track_mastery_gain_factor = 0.1
+					tier_3_fighter_track_mastery_gain_factor = 0.1
+					tier_0_strike_track_mastery_gain_factor = 0.1
+					tier_1_strike_track_mastery_gain_factor = 0.1
+					tier_2_strike_track_mastery_gain_factor = 0.1
+					tier_3_strike_track_mastery_gain_factor = 0.1
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.1
+					tier_0_bomber_track_mastery_gain_factor = 0.1
+					tier_1_bomber_track_mastery_gain_factor = 0.1
+					tier_2_bomber_track_mastery_gain_factor = 0.1
+					tier_3_bomber_track_mastery_gain_factor = 0.1
+				}
+			}
+		}
+
+		air_mastery_bonus_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.2
+					tier_1_fighter_track_mastery_gain_factor = 0.2
+					tier_2_fighter_track_mastery_gain_factor = 0.2
+					tier_3_fighter_track_mastery_gain_factor = 0.2
+					tier_0_strike_track_mastery_gain_factor = 0.2
+					tier_1_strike_track_mastery_gain_factor = 0.2
+					tier_2_strike_track_mastery_gain_factor = 0.2
+					tier_3_strike_track_mastery_gain_factor = 0.2
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.2
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.2
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.2
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.2
+					tier_0_bomber_track_mastery_gain_factor = 0.2
+					tier_1_bomber_track_mastery_gain_factor = 0.2
+					tier_2_bomber_track_mastery_gain_factor = 0.2
+					tier_3_bomber_track_mastery_gain_factor = 0.2
+				}
+			}
+		}
+
+		air_mastery_bonus_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.3
+					tier_1_fighter_track_mastery_gain_factor = 0.3
+					tier_2_fighter_track_mastery_gain_factor = 0.3
+					tier_3_fighter_track_mastery_gain_factor = 0.3
+					tier_0_strike_track_mastery_gain_factor = 0.3
+					tier_1_strike_track_mastery_gain_factor = 0.3
+					tier_2_strike_track_mastery_gain_factor = 0.3
+					tier_3_strike_track_mastery_gain_factor = 0.3
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.3
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.3
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.3
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.3
+					tier_0_bomber_track_mastery_gain_factor = 0.3
+					tier_1_bomber_track_mastery_gain_factor = 0.3
+					tier_2_bomber_track_mastery_gain_factor = 0.3
+					tier_3_bomber_track_mastery_gain_factor = 0.3
+				}
+			}
+		}
+
+		navy_mastery_bonus_1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.1
+					tier_1_capital_ship_track_mastery_gain_factor = 0.1
+					tier_2_capital_ship_track_mastery_gain_factor = 0.1
+					tier_3_capital_ship_track_mastery_gain_factor = 0.1
+					tier_0_carrier_track_mastery_gain_factor = 0.1
+					tier_1_carrier_track_mastery_gain_factor = 0.1
+					tier_2_carrier_track_mastery_gain_factor = 0.1
+					tier_3_carrier_track_mastery_gain_factor = 0.1
+					tier_0_screen_track_mastery_gain_factor = 0.1
+					tier_1_screen_track_mastery_gain_factor = 0.1
+					tier_2_screen_track_mastery_gain_factor = 0.1
+					tier_3_screen_track_mastery_gain_factor = 0.1
+					tier_0_submarine_track_mastery_gain_factor = 0.1
+					tier_1_submarine_track_mastery_gain_factor = 0.1
+					tier_2_submarine_track_mastery_gain_factor = 0.1
+					tier_3_submarine_track_mastery_gain_factor = 0.1
+				}
+			}
+		}
+
+		navy_mastery_bonus_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.2
+					tier_1_capital_ship_track_mastery_gain_factor = 0.2
+					tier_2_capital_ship_track_mastery_gain_factor = 0.2
+					tier_3_capital_ship_track_mastery_gain_factor = 0.2
+					tier_0_carrier_track_mastery_gain_factor = 0.2
+					tier_1_carrier_track_mastery_gain_factor = 0.2
+					tier_2_carrier_track_mastery_gain_factor = 0.2
+					tier_3_carrier_track_mastery_gain_factor = 0.2
+					tier_0_screen_track_mastery_gain_factor = 0.2
+					tier_1_screen_track_mastery_gain_factor = 0.2
+					tier_2_screen_track_mastery_gain_factor = 0.2
+					tier_3_screen_track_mastery_gain_factor = 0.2
+					tier_0_submarine_track_mastery_gain_factor = 0.2
+					tier_1_submarine_track_mastery_gain_factor = 0.2
+					tier_2_submarine_track_mastery_gain_factor = 0.2
+					tier_3_submarine_track_mastery_gain_factor = 0.2
+				}
+			}
+		}
+
+		navy_mastery_bonus_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p10
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.3
+					tier_1_capital_ship_track_mastery_gain_factor = 0.3
+					tier_2_capital_ship_track_mastery_gain_factor = 0.3
+					tier_3_capital_ship_track_mastery_gain_factor = 0.3
+					tier_0_carrier_track_mastery_gain_factor = 0.3
+					tier_1_carrier_track_mastery_gain_factor = 0.3
+					tier_2_carrier_track_mastery_gain_factor = 0.3
+					tier_3_carrier_track_mastery_gain_factor = 0.3
+					tier_0_screen_track_mastery_gain_factor = 0.3
+					tier_1_screen_track_mastery_gain_factor = 0.3
+					tier_2_screen_track_mastery_gain_factor = 0.3
+					tier_3_screen_track_mastery_gain_factor = 0.3
+					tier_0_submarine_track_mastery_gain_factor = 0.3
+					tier_1_submarine_track_mastery_gain_factor = 0.3
+					tier_2_submarine_track_mastery_gain_factor = 0.3
+					tier_3_submarine_track_mastery_gain_factor = 0.3
+				}
+			}
+		}
+
+		continuous_naval_production = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = 0.2
+			}
+		}
+
+
+		continuous_air_production = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				small_fighter_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				cv_small_fighter_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				small_fighter_multirole_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				small_fighter_interceptor_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				#jet_fighter_equipment = {
+				#	instant = yes
+				#	build_cost_ic = -0.10
+				#}
+				cv_small_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				small_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				small_naval_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				cv_small_naval_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				rocket_interceptor_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				medium_heavy_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				#jet_tac_bomber_equipment = {
+				#	instant = yes
+				#	build_cost_ic = -0.10
+				#}
+				#jet_strat_bomber_equipment = {
+				#	instant = yes
+				#	build_cost_ic = -0.10
+				#}
+				medium_fighter_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				medium_fighter_multirole_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				large_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				large_heavy_bomber_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				transport_plane_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				guided_missile_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				medium_scout_airframe = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+		}
+
+		mobile_warfare_drive_spirit = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				#custom_modifier_tooltip = mobile_warfare_drive_spirit_tt
+				hidden_modifier = {
+					#experience_gain_motorized_light_combat_factor = 0.1
+					#experience_gain_motorized_combat_factor = 0.1
+					#experience_gain_mechanized_combat_factor = 0.1
+
+					#experience_gain_armoured_car_combat_factor = 0.1
+					#experience_gain_scout_car_combat_factor = 0.1
+					#experience_gain_light_support_armor_combat_factor = 0.1
+					#experience_gain_support_armor_combat_factor = 0.1
+					#experience_gain_heavy_support_armor_combat_factor = 0.1
+					#experience_gain_light_armor_combat_factor = 0.1
+					#experience_gain_medium_armor_combat_factor = 0.1
+					#experience_gain_heavy_armor_combat_factor = 0.1
+					#experience_gain_super_heavy_armor_combat_factor = 0.1
+					#experience_gain_modern_armor_combat_factor = 0.1
+
+					unit_cavalry_design_cost_factor = -1
+					unit_heavy_cavalry_design_cost_factor = -1
+
+					unit_motorized_light_design_cost_factor = -1
+					unit_motorized_design_cost_factor = -1
+					unit_mechanized_design_cost_factor = -1
+
+					unit_armoured_car_design_cost_factor = -1
+					unit_scout_car_design_cost_factor = -1
+					unit_light_support_armor_design_cost_factor = -1
+					unit_support_armor_design_cost_factor = -1
+					unit_heavy_support_armor_design_cost_factor = -1
+					unit_light_armor_design_cost_factor = -1
+					unit_medium_armor_design_cost_factor = -1
+					unit_heavy_armor_design_cost_factor = -1
+					unit_super_heavy_armor_design_cost_factor = -1
+					unit_modern_armor_design_cost_factor = -1
+				}
+				#cat_mobile_warfare_cost_factor = -0.1
+			}
+		}
+
+		firepower_induction_spirit = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				#custom_modifier_tooltip = firepower_induction_spirit_tt
+				hidden_modifier = {
+					#experience_gain_artillery_brigade_combat_factor = 0.1
+					#experience_gain_pack_artillery_brigade_combat_factor = 0.1
+					#experience_gain_para_artillery_brigade_combat_factor = 0.1
+					#experience_gain_motorized_artillery_brigade_combat_factor = 0.1
+					#experience_gain_motorized_heavy_artillery_brigade_combat_factor = 0.1
+					#experience_gain_rocket_artillery_brigade_combat_factor = 0.1
+					#experience_gain_motorized_rocket_brigade_combat_factor = 0.1
+					#experience_gain_mot_rocket_artillery_brigade_combat_factor = 0.1
+					#experience_gain_mechanized_sp_artillery_brigade_combat_factor = 0.1
+					#experience_gain_light_sp_artillery_brigade_combat_factor = 0.1
+					#experience_gain_medium_sp_artillery_brigade_combat_factor = 0.1
+					#experience_gain_heavy_sp_artillery_brigade_combat_factor = 0.1
+					#experience_gain_modern_sp_artillery_brigade_combat_factor = 0.1
+					#experience_gain_armoured_rocket_brigade_combat_factor = 0.1
+					#experience_gain_light_assault_brigade_combat_factor = 0.1
+					#experience_gain_assault_brigade_combat_factor = 0.1
+					#experience_gain_heavy_assault_brigade_combat_factor = 0.1
+					#experience_gain_modern_assault_brigade_combat_factor = 0.1
+					#experience_gain_light_infantry_support_armor_combat_factor = 0.1
+					#experience_gain_infantry_support_armor_combat_factor = 0.1
+					#experience_gain_heavy_infantry_support_armor_combat_factor = 0.1
+					#experience_gain_modern_infantry_support_armor_combat_factor = 0.1
+
+					#experience_gain_anti_tank_brigade_combat_factor = 0.1
+					#experience_gain_motorized_anti_tank_brigade_combat_factor = 0.1
+					#experience_gain_motorized_heavy_anti_tank_brigade_combat_factor = 0.1
+					#experience_gain_mechanized_tank_destroyer_brigade_combat_factor = 0.1
+					#experience_gain_light_tank_destroyer_brigade_combat_factor = 0.1
+					#experience_gain_medium_tank_destroyer_brigade_combat_factor = 0.1
+					#experience_gain_heavy_tank_destroyer_brigade_combat_factor = 0.1
+					#experience_gain_modern_tank_destroyer_brigade_combat_factor = 0.1
+
+					#experience_gain_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_motorized_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_motorized_heavy_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_mechanized_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_light_sp_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_medium_sp_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_heavy_sp_anti_air_brigade_combat_factor = 0.1
+					#experience_gain_modern_sp_anti_air_brigade_combat_factor = 0.1
+
+					unit_artillery_brigade_design_cost_factor = -1
+					unit_pack_artillery_brigade_design_cost_factor = -1
+					unit_para_artillery_brigade_design_cost_factor = -1
+					unit_motorized_artillery_brigade_design_cost_factor = -1
+					unit_motorized_heavy_artillery_brigade_design_cost_factor = -1
+					unit_rocket_artillery_brigade_design_cost_factor = -1
+					unit_motorized_rocket_brigade_design_cost_factor = -1
+					unit_mot_rocket_artillery_brigade_design_cost_factor = -1
+					unit_mechanized_sp_artillery_brigade_design_cost_factor = -1
+					unit_light_sp_artillery_brigade_design_cost_factor = -1
+					unit_medium_sp_artillery_brigade_design_cost_factor = -1
+					unit_heavy_sp_artillery_brigade_design_cost_factor = -1
+					unit_modern_sp_artillery_brigade_design_cost_factor = -1
+					unit_armoured_rocket_brigade_design_cost_factor = -1
+					unit_light_assault_brigade_design_cost_factor = -1
+					unit_assault_brigade_design_cost_factor = -1
+					unit_heavy_assault_brigade_design_cost_factor = -1
+					unit_modern_assault_brigade_design_cost_factor = -1
+					unit_light_infantry_support_armor_design_cost_factor = -1
+					unit_infantry_support_armor_design_cost_factor = -1
+					unit_heavy_infantry_support_armor_design_cost_factor = -1
+					unit_modern_infantry_support_armor_design_cost_factor = -1
+
+					unit_anti_tank_brigade_design_cost_factor = -1
+					unit_motorized_anti_tank_brigade_design_cost_factor = -1
+					unit_motorized_heavy_anti_tank_brigade_design_cost_factor = -1
+					unit_mechanized_tank_destroyer_brigade_design_cost_factor = -1
+					unit_light_tank_destroyer_brigade_design_cost_factor = -1
+					unit_medium_tank_destroyer_brigade_design_cost_factor = -1
+					unit_heavy_tank_destroyer_brigade_design_cost_factor = -1
+					unit_modern_tank_destroyer_brigade_design_cost_factor = -1
+
+					unit_anti_air_brigade_design_cost_factor = -1
+					unit_motorized_anti_air_brigade_design_cost_factor = -1
+					unit_motorized_heavy_anti_air_brigade_design_cost_factor = -1
+					unit_mechanized_anti_air_brigade_design_cost_factor = -1
+					unit_light_sp_anti_air_brigade_design_cost_factor = -1
+					unit_medium_sp_anti_air_brigade_design_cost_factor = -1
+					unit_heavy_sp_anti_air_brigade_design_cost_factor = -1
+					unit_modern_sp_anti_air_brigade_design_cost_factor = -1
+				}
+				#cat_superior_firepower_cost_factor = -0.1
+
+				# unit_light_sp_artillery_brigade_design_cost_factor = -0.60
+				# unit_medium_sp_artillery_brigade_design_cost_factor = -0.60
+				# unit_heavy_sp_artillery_brigade_design_cost_factor = -0.60
+				# unit_super_heavy_sp_artillery_brigade_design_cost_factor = -0.60
+
+			}
+		}
+
+		infantry_modernization_spirit = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				#custom_modifier_tooltip = infantry_modernization_spirit_tt
+				hidden_modifier = {
+					#experience_gain_infantry_combat_factor = 0.1
+					#experience_gain_heavy_infantry_combat_factor = 0.1
+					unit_infantry_design_cost_factor = -1.0
+					unit_heavy_infantry_design_cost_factor = -1.0
+				}
+				#cat_grand_battle_plan_cost_factor = -0.1
+			}
+		}
+	}
+
+	# Special ones that can be applied on other countries through focus system.
+	country = {
+
+		foreign_officer_training = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			cancel = {
+				NOT = { is_in_faction_with = ENG }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+
+		ITA_rapid_warfare = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_p5
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = 0.05
+					tier_1_artillery_track_mastery_gain_factor = 0.05
+					tier_2_artillery_track_mastery_gain_factor = 0.05
+					tier_3_artillery_track_mastery_gain_factor = 0.05
+					tier_0_armour_track_mastery_gain_factor = 0.05
+					tier_1_armour_track_mastery_gain_factor = 0.05
+					tier_2_armour_track_mastery_gain_factor = 0.05
+					tier_3_armour_track_mastery_gain_factor = 0.05
+					tier_0_infantry_track_mastery_gain_factor = 0.05
+					tier_1_infantry_track_mastery_gain_factor = 0.05
+					tier_2_infantry_track_mastery_gain_factor = 0.05
+					tier_3_infantry_track_mastery_gain_factor = 0.05
+					#tier_0_operations_track_mastery_gain_factor = 0.05
+					tier_1_operations_track_mastery_gain_factor = 0.05
+					tier_2_operations_track_mastery_gain_factor = 0.05
+					tier_3_operations_track_mastery_gain_factor = 0.05
+				}
+			}
+		}
+
+		military_contracts = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = military_contracts_tt
+				#military_industrial_organization_funds_gain = 0.3
+			}
+
+			on_remove = {
+				FROM = {
+					every_military_industrial_organization = {
+						limit = {
+							OR = {
+								has_mio_equipment_type = light_tank_chassis
+								has_mio_equipment_type = mio_cat_eq_all_light_tank
+								has_mio_equipment_type = mio_cat_eq_all_light_tank_and_variants
+								has_mio_equipment_type = medium_tank_chassis
+								has_mio_equipment_type = mio_cat_eq_all_medium_tank
+								has_mio_equipment_type = mio_cat_eq_all_medium_tank_and_variants
+								has_mio_equipment_type = mio_cat_eq_all_modern_tank
+								has_mio_equipment_type = mio_cat_eq_all_modern_tank_and_variants
+								has_mio_equipment_type = mio_cat_eq_all_heavy_tank
+								has_mio_equipment_type = mio_cat_eq_all_heavy_tank_and_variants
+								has_mio_equipment_type = super_heavy_tank_chassis
+								has_mio_equipment_type = mio_cat_eq_all_support_tanks
+								has_mio_equipment_type = mio_cat_eq_all_tank_destroyers
+								has_mio_equipment_type = mio_cat_eq_all_assault_guns
+								has_mio_equipment_type = mio_cat_eq_all_artillery_tanks
+								has_mio_equipment_type = mio_cat_eq_all_anti_air_tanks
+								has_mio_equipment_type = combat_car_chassis
+								has_mio_equipment_type = scout_car_chassis
+
+
+								has_mio_equipment_type = mio_cat_eq_all_panzer_iii_tank
+								has_mio_equipment_type = mio_cat_eq_all_panzer_iv_tank
+								has_mio_equipment_type = mio_cat_eq_all_t26_tank
+								has_mio_equipment_type = mio_cat_eq_all_t50_tank
+								has_mio_equipment_type = mio_cat_eq_all_bt_tank
+								has_mio_equipment_type = mio_cat_eq_all_t28_tank
+								has_mio_equipment_type = mio_cat_eq_all_t34_tank
+								has_mio_equipment_type = mio_cat_eq_all_t43_tank
+
+								has_mio_equipment_type = mio_cat_eq_all_small_plane
+								has_mio_equipment_type = mio_cat_eq_all_medium_plane
+								has_mio_equipment_type = mio_cat_eq_all_large_plane
+								has_mio_equipment_type = small_fighter_airframe
+								has_mio_equipment_type = small_fighter_multirole_airframe
+								has_mio_equipment_type = small_fighter_interceptor_airframe
+								has_mio_equipment_type = small_bomber_airframe
+								has_mio_equipment_type = small_naval_bomber_airframe
+								has_mio_equipment_type = medium_fighter_multirole_airframe
+								has_mio_equipment_type = medium_bomber_airframe
+								has_mio_equipment_type = medium_fighter_airframe
+								has_mio_equipment_type = medium_heavy_bomber_airframe
+								has_mio_equipment_type = medium_scout_airframe
+								has_mio_equipment_type = large_bomber_airframe
+								has_mio_equipment_type = large_heavy_bomber_airframe
+								has_mio_equipment_type = large_maritime_patrol_airframe
+								has_mio_equipment_type = cv_small_fighter_airframe
+								has_mio_equipment_type = cv_small_bomber_airframe
+								has_mio_equipment_type = cv_small_naval_bomber_airframe
+								has_mio_equipment_type = transport_plane_equipment
+
+								has_mio_equipment_type = mio_cat_eq_all_yokosuka_bombers
+								has_mio_equipment_type = mio_cat_eq_all_nakajima_bombers
+								has_mio_equipment_type = mio_cat_eq_all_fiat
+								has_mio_equipment_type = mio_cat_eq_all_mc
+								has_mio_equipment_type = mio_cat_eq_all_messerschmitt
+								has_mio_equipment_type = mio_cat_eq_all_focke_wulf
+								has_mio_equipment_type = mio_cat_eq_all_ago_scout
+								has_mio_equipment_type = mio_cat_eq_all_focke_wulf_scout
+								has_mio_equipment_type = mio_cat_eq_all_junkers_bombers
+								has_mio_equipment_type = mio_cat_eq_all_heinkel_bombers
+								has_mio_equipment_type = mio_cat_eq_all_dornier_bombers
+								has_mio_equipment_type = mio_cat_eq_all_yak
+								has_mio_equipment_type = mio_cat_eq_all_la
+								has_mio_equipment_type = mio_cat_eq_all_mig
+								has_mio_equipment_type = mio_cat_eq_all_vickers_planes
+								has_mio_equipment_type = mio_cat_eq_all_avro_planes
+								has_mio_equipment_type = mio_cat_eq_all_handley_page_planes
+								has_mio_equipment_type = mio_cat_eq_all_short_bombers
+								has_mio_equipment_type = mio_cat_eq_all_blackburn_scout
+								has_mio_equipment_type = mio_cat_eq_all_de_haviland_scout
+								has_mio_equipment_type = mio_cat_eq_all_curtiss
+								has_mio_equipment_type = mio_cat_eq_all_bell
+								has_mio_equipment_type = mio_cat_eq_all_mcdonnell
+								has_mio_equipment_type = mio_cat_eq_all_north_american
+								has_mio_equipment_type = mio_cat_eq_all_republic_aviation
+								has_mio_equipment_type = mio_cat_eq_all_douglas
+								has_mio_equipment_type = mio_cat_eq_all_liberator
+								has_mio_equipment_type = mio_cat_eq_all_fortress
+								has_mio_equipment_type = mio_cat_eq_all_sncan_light
+								has_mio_equipment_type = mio_cat_eq_all_amiot_sncan_medium_heavy
+								has_mio_equipment_type = mio_cat_eq_all_loire_nieuport_sncao_cas
+								has_mio_equipment_type = mio_cat_eq_all_breguet_late_sncao_naval
+								has_mio_equipment_type = mio_cat_eq_all_breguet_capra_sncao_medium_heavy
+								has_mio_equipment_type = mio_cat_eq_all_sncac_light
+								has_mio_equipment_type = mio_cat_eq_all_farman_sncac_medium_heavy
+								has_mio_equipment_type = mio_cat_eq_all_dewoitine_sncase_light
+								has_mio_equipment_type = mio_cat_eq_all_potez_sncase_medium
+								has_mio_equipment_type = mio_cat_eq_all_bloch_dassault_light
+								has_mio_equipment_type = mio_cat_eq_all_bloch_leo_sncaso_dassault_medium_heavy
+								has_mio_equipment_type = mio_cat_eq_all_morane_saulnier_arsenal
+							}
+						}
+						add_mio_funds_gain_factor = -2.0
+						#add_mio_funds = 200
+						#complete_mio_trait = mio_military_contracts_OVER
+					}
+				}
+			}
+		}
+
+		inferior_enemy = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					any_enemy_country = {
+						is_literally_china = no
+						ic_ratio = {
+							tag = ROOT
+							ratio > 0.75
+						}
+					}
+					any_enemy_country = {
+						is_literally_china = no
+						is_major = yes
+					}
+					has_war = no
+				}
+			}
+
+			modifier = {
+				experience_gain_factor = -0.3
+				experience_gain_army_factor = -0.3
+				custom_modifier_tooltip = land_mastery_gain_factor_tt_n30
+				hidden_modifier = {
+					tier_0_artillery_track_mastery_gain_factor = -0.3
+					tier_1_artillery_track_mastery_gain_factor = -0.3
+					tier_2_artillery_track_mastery_gain_factor = -0.3
+					tier_3_artillery_track_mastery_gain_factor = -0.3
+					tier_0_armour_track_mastery_gain_factor = -0.3
+					tier_1_armour_track_mastery_gain_factor = -0.3
+					tier_2_armour_track_mastery_gain_factor = -0.3
+					tier_3_armour_track_mastery_gain_factor = -0.3
+					tier_0_infantry_track_mastery_gain_factor = -0.3
+					tier_1_infantry_track_mastery_gain_factor = -0.3
+					tier_2_infantry_track_mastery_gain_factor = -0.3
+					tier_3_infantry_track_mastery_gain_factor = -0.3
+					#tier_0_operations_track_mastery_gain_factor = -0.3
+					tier_1_operations_track_mastery_gain_factor = -0.3
+					tier_2_operations_track_mastery_gain_factor = -0.3
+					tier_3_operations_track_mastery_gain_factor = -0.3
+				}
+			}
+		}
+
+		armed_neutrality = {
+			picture = FRA_fortification_focus
+
+			allowed = { original_tag = SWI }
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.2
+				consumer_goods_expected_value = -0.05
+				conscription = 0.02
+				ai_get_ally_desire_factor = -1000
+			}
+		}
+
+		fleet_modernization = {
+
+			picture = generic_coastal_defense_ships
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				refit_ic_cost = -0.1
+			}
+		}
+
+		expanded_refit_and_repair_yards = {
+
+			picture = generic_coastal_defense_ships
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = { has_government = communism }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				#refit_ic_cost = -0.1
+				refit_speed = 0.75
+				repair_speed_factor = 0.2
+			}
+		}
+
+		rebuild_the_nation = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				industry_repair_factor = 0.50
+			}
+		}
+
+		coordinated_strike_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_carrier_bonus
+
+			modifier = {
+				port_strike = 1
+			}
+		}
+
+		dismantled_fort_line = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_wall_line
+
+			modifier = {
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_bunker_factor = 0.2
+			}
+		}
+
+		winter_experts = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no # Added via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 5.0
+				winter_attrition = -0.1
+			}
+		}
+
+		desert_experts = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				acclimatization_hot_climate_gain_factor = 5.0
+				heat_attrition_factor = -0.1
+			}
+		}
+
+		reciprocal_tariff_act = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				has_civil_war = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = 0.6
+			}
+		}
+
+		offensive_in_preparation = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				max_planning = -0.70
+				planning_speed = -0.70
+			}
+		}
+
+		oil_mismanagment = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				min_export = -0.3
+			}
+		}
+
+		desire_for_independance = {
+
+			cancel = {
+				is_subject = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = -0.3
+				max_surrender_limit_offset = 0.09
+			}
+		}
+
+		desire_for_independance_2 = {
+
+			cancel = {
+				is_subject = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = -0.5
+				max_surrender_limit_offset = 0.19
+			}
+		}
+
+		internal_conflict = {
+
+			picture = anti_soviet_pact
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			rule = {
+				can_join_factions = no
+			}
+
+			modifier = {
+				ai_get_ally_desire_factor = -500
+			}
+		}
+
+		Recovering_from_war = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				industrial_capacity_factory = -0.5
+			}
+		}
+
+		war_torn_country = {
+
+			picture = prc_low_popular_support3
+
+			allowed = {
+				OR = {
+					original_tag = SPR
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			modifier = {
+				ai_get_ally_desire_factor = -500
+				war_support_factor = -0.4
+				join_faction_tension = 0.5
+				send_volunteer_size = -2
+			}
+		}
+
+		semi_agrarian_nation = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = 1.0 instant = yes
+				}
+			}
+
+			modifier = {
+				line_change_production_efficiency_factor = -0.2
+				production_factory_efficiency_gain_factor = -0.05
+				production_speed_buildings_factor = -0.1
+				production_speed_infrastructure_factor = -0.1
+			}
+		}
+
+		agrarian_society_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				motorized_equipment = -0.4
+				infantry_weapons = -0.4
+				heavy_infantry_weapons = -0.4
+				artillery = -0.4
+				air_equipment = -0.4
+				naval_equipment = -0.4
+				armor = -0.4
+				electronics = -0.4
+			}
+
+			equipment_bonus = {
+				pack_artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_anti_tank_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_anti_air_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				armor = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_interceptor_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_maritime_patrol_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				screen_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				capital_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		agrarian_society_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				motorized_equipment = -0.2
+				infantry_weapons = -0.2
+				heavy_infantry_weapons = -0.2
+				artillery = -0.2
+				air_equipment = -0.2
+				naval_equipment = -0.2
+				armor = -0.2
+				electronics = -0.2
+			}
+
+			equipment_bonus = {
+				pack_artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_artillery_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_anti_tank_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				heavy_anti_air_equipment = {
+					build_cost_ic = 1.0 instant = yes
+				}
+				armor = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_interceptor_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_maritime_patrol_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				screen_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				capital_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.04
+			}
+		}
+
+		agrarian_society_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				naval_equipment = -0.2
+				electronics = -0.2
+			}
+
+			equipment_bonus = {
+				pack_artillery_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				heavy_artillery_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				heavy_anti_tank_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				heavy_anti_air_equipment = {
+					build_cost_ic = 0.50 instant = yes
+				}
+				armor = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_fighter_interceptor_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				cv_small_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_multirole_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_fighter_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				medium_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_maritime_patrol_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				large_heavy_bomber_airframe = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				capital_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+		}
+
+		agrarian_society_4 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				naval_equipment = -0.2
+				electronics = -0.2
+			}
+
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = 1.50 instant = yes
+				}
+				capital_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+			}
+		}
+
+		agrarian_society_5 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				naval_equipment = -0.2
+				electronics = -0.2
+			}
+
+			equipment_bonus = {
+				capital_ship = {
+					build_cost_ic = 1.50 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+
+		nationalism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+
+
+			modifier = {
+				fascism_drift = 0.1
+			}
+		}
+
+		internationalism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				#justify_war_goal_time = -0.25
+				communism_drift = 0.1
+			}
+		}
+
+		fascist_influence = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				fascism_drift = 0.05
+				fascism_acceptance = 85
+			}
+		}
+
+		communist_influence = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				communism_drift = 0.1
+				communism_acceptance = 85
+			}
+		}
+		democratic_influence = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				democratic_drift = 0.1
+				democratic_acceptance = 85
+			}
+		}
+		neutrality_influence = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				neutrality_drift = 0.1
+				neutrality_acceptance = 85
+			}
+		}
+
+		#Weaker version
+		fascist_influence_weak = {
+			name = fascist_influence
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				fascism_drift = 0.02
+				fascism_acceptance = 35
+			}
+		}
+
+		communist_influence_weak = {
+			name = communist_influence
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				communism_drift = 0.1
+				communism_acceptance = 35
+			}
+		}
+
+		democratic_influence_weak = {
+			name = democratic_influence
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				democratic_drift = 0.1
+				democratic_acceptance = 35
+			}
+		}
+
+		neutrality_influence_weak = {
+			name = neutrality_influence
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				neutrality_drift = 0.1
+				neutrality_acceptance = 35
+			}
+		}
+
+		soviet_german_friendship = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					AND = {
+						tag = GER
+						has_government = fascism
+						SOV = {
+							has_government = communism
+						}
+					}
+					AND = {
+						tag = SOV
+						has_government = communism
+						GER = {
+							has_government = fascism
+						}
+					}
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				communism_acceptance = 100
+				fascism_acceptance = 100
+			}
+		}
+
+		communist_pressure = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				communism_drift = 0.1
+			}
+		}
+		# from decision
+		socialist_education = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				communism_drift = 0.1
+				research_speed_factor = 0.025
+			}
+		}
+		# from decision
+		paramilitary_training = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				fascism_drift = 0.1
+				experience_gain_army = 0.1
+			}
+		}
+		# from decision
+		nation_building = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				democratic_drift = 0.1
+				stability_factor = 0.1
+			}
+		}
+
+		military_parade = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				neutrality_drift = 0.1
+				mobilization_speed = 0.15
+			}
+		}
+		# Generic Focus Ideas
+
+		special_forces = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_nationalists_focus
+
+			modifier = {
+				special_forces_cap = 0.02
+			}
+		}
+
+		collectivist_ethos_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				democratic_drift = -0.02
+			}
+		}
+
+		liberty_ethos_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				trade_opinion_factor = 0.2
+			}
+		}
+
+		militarism_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.015
+				war_support_factor = 0.05
+				resistance_damage_to_garrison = -0.1
+			}
+		}
+
+		military_youth_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_government = fascism
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.01
+			}
+		}
+
+		paramilitarism_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_government = fascism
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+
+			modifier = {
+				training_time_army_factor = -0.1
+			}
+		}
+
+		indoctrination_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_government = fascism
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				stability_factor = 0.05
+				#0.001
+			}
+		}
+
+		ideological_fanaticism_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			rule = {
+				can_create_factions = yes
+			}
+
+			modifier = {
+				war_support_factor = 0.05
+				#0.002
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		political_commissars_focus = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+
+			modifier = {
+				army_morale_factor = 0.1
+			}
+		}
+
+		neutrality_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				guarantee_tension = 1.0
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+			}
+		}
+
+		deterrence = {
+
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.2
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+
+		volunteer_corps_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			modifier = {
+				send_volunteer_divisions_required = -0.25
+			}
+		}
+
+		foreign_expeditions_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			modifier = {
+				send_volunteer_divisions_required = -0.5
+			}
+		}
+
+		why_we_fight_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				stability_factor = 0.10
+				#0.003
+				war_support_factor = 0.1
+			}
+		}
+
+		idea_political_correctness = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				foreign_subversive_activites = -0.75
+			}
+		}
+
+		communism_banned = {
+			picture = anti_soviet_pact
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			modifier = {
+				communism_drift = -0.05
+			}
+		}
+
+		fascism_banned = {
+
+			picture = generic_fascism_banned
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				fascism_drift = -0.05
+			}
+		}
+
+		received_attache = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.02
+				planning_speed = 0.10
+			}
+		}
+		draft_dodging = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription_factor = -0.2
+			}
+		}
+
+		draft_dodging_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription_factor = -0.4
+			}
+		}
+
+		draft_dodging_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription_factor = -0.6
+			}
+		}
+
+		strikes_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_production_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.1
+				local_resources_factor = -0.2
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.2
+			}
+		}
+		strikes_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_production_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				local_resources_factor = -0.3
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.3
+			}
+		}
+		strikes_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_production_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.2
+				local_resources_factor = -0.5
+				industrial_capacity_factory = -0.5
+				industrial_capacity_dockyard = -0.5
+			}
+		}
+		mutiny_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_army_problems
+
+			modifier = {
+				army_morale_factor = -0.2
+				training_time_factor = 0.2
+				army_attack_factor = -0.1
+				experience_gain_army = -0.1
+				army_org_factor = -0.1
+				air_mission_efficiency = -0.10
+				positioning = -0.05
+				naval_hit_chance = -0.10
+			}
+		}
+		mutiny_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_army_problems
+
+			modifier = {
+				army_morale_factor = -0.35
+				training_time_factor = 0.35
+				army_attack_factor = -0.2
+				experience_gain_army = -0.2
+				army_org_factor = -0.20
+				air_mission_efficiency = -0.20
+				positioning = -0.10
+				naval_hit_chance = -0.20
+
+			}
+		}
+		mutiny_3 = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_army_problems
+
+			modifier = {
+				army_morale_factor = -0.5
+				training_time_factor = 0.5
+				army_attack_factor = -0.3
+				experience_gain_army = -0.3
+				army_org_factor = -0.5
+				air_mission_efficiency = -0.30
+				positioning = -0.20
+				naval_hit_chance = -0.30
+			}
+		}
+
+		# Civil War Ideas
+		civil_war_surprise_attack_plan = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				army_core_attack_factor = 0.25
+			}
+		}
+
+		idea_weapons_for_the_resistance = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = chi_war_of_resistance3
+
+			modifier = {
+				resistance_growth_on_our_occupied_states = 0.1
+				resistance_damage_to_garrison_on_our_occupied_states = 0.25
+			}
+		}
+
+		MTG_naval_treaty_UK_light_cruiser_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = light_cruiser
+				    size > 54
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				light_cruiser = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+		MTG_naval_treaty_UK_heavy_cruiser_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = heavy_cruiser
+				    size > 17
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				heavy_cruiser = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+		MTG_naval_treaty_light_cruiser_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = light_cruiser
+				    size > 18
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				light_cruiser = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+		MTG_naval_treaty_heavy_cruiser_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = heavy_cruiser
+				    size > 17
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				heavy_cruiser = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+		MTG_naval_treaty_battleship_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = battleship
+				    size > 18
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				ship_hull_heavy = {
+					build_cost_ic = 10.0 instant = yes
+				}
+				ship_hull_heavy_battleship = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+		MTG_naval_treaty_carrier_limit_reached = {
+
+			available = {
+				has_war = no
+				has_navy_size = {
+					unit = carrier
+				    size > 5
+				}
+				OR = {
+					has_idea = MTG_naval_treaty_adherent
+					has_idea = MTG_naval_treaty_adherent_reduced
+					has_idea = MTG_naval_treaty_adherent_reduced_uk
+				}
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			equipment_bonus = {
+				carrier = {
+					build_cost_ic = 10.0 instant = yes
+				}
+			}
+		}
+
+
+		MTG_naval_treaty_adherent = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = MTG_naval_treaty_adherent
+
+			modifier = {
+				production_cost_max_ship_hull_cruiser = 3000
+				production_cost_max_ship_hull_heavy_cruiser = 5000
+				production_cost_max_ship_hull_heavy = 12000
+				production_cost_max_ship_hull_heavy_battleship = 12000
+				production_cost_max_ship_hull_carrier = 12000
+				production_cost_max_ship_hull_light_carrier = 6000
+			}
+		}
+		MTG_naval_treaty_adherent_reduced = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = MTG_naval_treaty_adherent_reduced
+
+			modifier = {
+				production_cost_max_ship_hull_cruiser = 4000
+				production_cost_max_ship_hull_heavy_cruiser = 6000
+				production_cost_max_ship_hull_heavy = 15000
+				production_cost_max_ship_hull_heavy_battleship = 15000
+				production_cost_max_ship_hull_carrier = 14000
+				production_cost_max_ship_hull_light_carrier = 7000
+			}
+		}
+		MTG_naval_treaty_adherent_reduced_uk = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = MTG_naval_treaty_adherent_reduced
+
+			modifier = {
+				production_cost_max_ship_hull_cruiser = 4000
+				production_cost_max_ship_hull_heavy_cruiser = 6000
+				production_cost_max_ship_hull_heavy = 15000
+				production_cost_max_ship_hull_heavy_battleship = 15000
+				production_cost_max_ship_hull_carrier = 14000
+				production_cost_max_ship_hull_light_carrier = 7000
+			}
+		}
+		MTG_naval_treaty_cheating = {
+			name = MTG_naval_treaty_adherent
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = MTG_naval_treaty_adherent
+
+			modifier = {
+				production_cost_max_ship_hull_cruiser = 4000
+				production_cost_max_ship_hull_heavy_cruiser = 6000
+				production_cost_max_ship_hull_heavy = 15000
+				production_cost_max_ship_hull_heavy_battleship = 15000
+				production_cost_max_ship_hull_carrier = 14000
+				production_cost_max_ship_hull_light_carrier = 7000
+			}
+		}
+		MTG_naval_treaty_cheating_reduced = {
+			name = MTG_naval_treaty_adherent_reduced
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = MTG_naval_treaty_adherent_reduced
+
+			modifier = {
+				production_cost_max_ship_hull_cruiser = 5000
+				production_cost_max_ship_hull_heavy_cruiser = 7000
+				production_cost_max_ship_hull_heavy = 16250
+				production_cost_max_ship_hull_heavy_battleship = 16250
+				production_cost_max_ship_hull_carrier = 16000
+				production_cost_max_ship_hull_light_carrier = 8000
+			}
+		}
+		saudi_oil = {
+			name = saudi_oil
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				ROOT = {
+					NOT = {
+						controls_state = 292
+					}
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_foreign_capital
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		organization_of_african_unity_member_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			#TODO_ASD: Set correct icon - idea_generic_org_of_african_unity
+			modifier = {
+			}
+		}
+
+		french_tank_payments = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				has_war = yes
+			}
+
+			#picture = generic_foreign_capital
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+			on_remove = {
+				FRA = {
+					add_offsite_building = {
+						type = industrial_complex
+						level = -4
+					}
+				}
+			}
+		}
+	}
+
+	political_advisor = {
+		# POLITICAL
+		generic_communist_revolutionary = {
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV original_tag = FRA tag = ITA tag = JAP tag = USA tag = AST tag = NZL tag = RAJ tag = CAN tag = SAF tag = CZE tag = ROM tag = CHI tag = MAN tag = MEX tag = HOL tag = FIN original_tag = SPR tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = communist_revolutionary limit = 1 }
+				}
+				if = {
+					limit = { has_dlc = "Battle for the Bosporus" }
+					NOT = { tag = TUR tag = GRE }
+				}
+				IF = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					NOT = { OR = { tag = ICE tag = DEN tag = SWE tag = NOR } }
+				}
+			}
+
+			available = {
+				NOT = { has_autonomy_state = autonomy_supervised_state }
+			}
+
+			traits = { communist_revolutionary }
+
+			cost = 100
+
+			on_add = {
+				#country_event = political.1
+			}
+
+			do_effect = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		generic_democratic_reformer = {
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV original_tag = FRA tag = ITA tag = JAP tag = USA tag = AST tag = NZL tag = RAJ tag = CAN tag = SAF tag = CZE tag = PRC tag = CHI tag = MAN tag = MEX tag = HOL original_tag = SPR tag = BEL tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = democratic_reformer limit = 1 }
+				}
+				if = {
+					limit = { has_dlc = "Battle for the Bosporus" }
+					NOT = { tag = TUR tag = GRE }
+				}
+				IF = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					NOT = { OR = { tag = ICE tag = DEN tag = SWE tag = NOR } }
+				}
+			}
+
+			available = {
+				if = {
+					limit = {
+						tag = FIN
+					}
+					has_completed_focus = FIN_citizens_of_one_nation
+				}
+				NOT = { has_autonomy_state = autonomy_supervised_state }
+			}
+
+			traits = { democratic_reformer }
+
+			cost = 100
+
+			on_add = {
+				#country_event = political.13
+			}
+
+			do_effect = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		generic_fascist_demagogue = {
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV original_tag = FRA tag = ITA tag = JAP tag = USA tag = AST tag = NZL tag = RAJ tag = CAN tag = SAF tag = ROM tag = CZE tag = PRC tag = CHI tag = MAN tag = MEX tag = HOL original_tag = SPR original_tag = POR tag = FIN tag = BEL tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = fascist_demagogue limit = 1 }
+				}
+				if = {
+					limit = { has_dlc = "Battle for the Bosporus" }
+					NOT = { tag = TUR tag = GRE }
+				}
+				IF = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					NOT = { OR = { tag = ICE tag = DEN tag = SWE tag = NOR } }
+				}
+			}
+
+			available = {
+				NOT = { has_autonomy_state = autonomy_supervised_state }
+			}
+
+			traits = { fascist_demagogue }
+
+			cost = 100
+
+			on_add = {
+				#country_event = political.7
+			}
+
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	intelligence_minister = {
+
+		generic_head_of_intelligence = {
+			allowed = {
+				has_dlc = "La Resistance"
+				# china gets a special one via focus
+				NOT = { original_tag = CHI }
+				NOT = { is_chinese_warlord = yes }
+				if = {
+					limit = {
+						has_dlc = "Battle for the Bosporus"
+					}
+					NOT = {
+						tag = GRE
+						tag = TUR
+					}
+				}
+			}
+			visible = {
+				OR = {
+					has_idea = generic_head_of_intelligence
+					NOT = {
+						OR = {
+							# ignore if a (historical) minister already available
+							has_allowed_idea_with_traits = {
+								idea = head_of_intelligence
+								limit = 1
+								ignore = generic_head_of_intelligence
+							}
+							# ignore if the other one is already taken
+							has_idea_with_trait = head_of_intelligence
+						}
+					}
+				}
+			}
+			available = {
+				has_intelligence_agency = yes
+			}
+			traits = { head_of_intelligence }
+
+			cost = 100
+
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_intelligence_agency = no
+					factor = 0
+				}
+			}
+		}
+	}
+
+	# TECHNOLOGY
+	tank_manufacturer = {
+
+		designer = yes
+
+		generic_tank_manufacturer = {
+
+			picture = generic_tank_manufacturer_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = FIN tag = POL tag = SIA tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = tank_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = {
+						is_literally_china = yes
+						tag = MAN
+					}
+				}
+				NOT = { tag = MEX }
+				NOT = {
+					AND = {
+						OR = { tag = SPR tag = VIC }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.10
+			}
+
+			traits = { all_tank_manufacturer }
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		generic_naval_manufacturer = {
+
+			picture = generic_naval_manufacturer_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = SWE tag = HUN tag = CZE tag = BEL tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN  } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = naval_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+				
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+
+			traits = { naval_manufacturer }
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		generic_light_aircraft_manufacturer = {
+
+			picture = generic_air_manufacturer_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = FIN tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = multirole_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { multirole_manufacturer }
+		}
+
+		generic_medium_aircraft_manufacturer = {
+
+			picture = generic_air_manufacturer_3
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = ROM tag = FIN tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = attacker_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { attacker_manufacturer }
+		}
+
+		generic_heavy_aircraft_manufacturer = {
+
+			picture = generic_air_manufacturer_2
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CAN tag = ROM tag = BEL tag = FIN tag = POL tag = SIA tag = AUS} }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = tac_bomber_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN }
+
+					}
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { tac_bomber_manufacturer }
+		}
+
+		generic_naval_aircraft_manufacturer = {
+
+			picture = generic_naval_manufacturer_2
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CAN tag = ROM tag = YUG tag = BEL tag = FIN tag = POL tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS} }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = nav_bomber_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.10
+			}
+
+			traits = { nav_bomber_manufacturer }
+		}
+	}
+
+	industrial_concern = {
+
+		generic_industrial_concern = {
+
+			picture = generic_industrial_concern_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = POL tag = HUN tag = ROM tag = FIN tag = BEL tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = industrial_concern limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = { tag = MEX tag = HOL }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				industry_not_resource = 0.10
+			}
+
+			traits = { industrial_concern }
+		}
+
+		generic_electronics_concern = {
+
+			picture = generic_electronics_concern_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = POL tag = HUN tag = ROM tag = FIN  tag = BEL tag = SIA } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = electronics_concern limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = {
+					OR = {
+						original_tag = MAN
+						is_literally_china = yes
+					}
+				}
+				NOT = {
+					OR = { tag = HOL tag = MEX }
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				electronics = 0.10
+			}
+
+			traits = { electronics_concern }
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		generic_motorized_equipment_manufacturer = {
+
+			picture = generic_motorized_equipment_manufacturer_3
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = FIN tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = motorized_equipment_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = { tag = HOL }
+				NOT = {
+					AND = {
+						OR = { tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+
+			traits = { motorized_equipment_manufacturer }
+		}
+
+		generic_infantry_equipment_manufacturer = {
+
+			picture = generic_infantry_equipment_manufacturer_2
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = HUN tag = BEL tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = infantry_equipment_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = { tag = HOL }
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+
+			traits = { infantry_equipment_manufacturer }
+		}
+
+		generic_artillery_manufacturer = {
+
+			picture = generic_artillery_manufacturer_2
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = SIA tag = CHI tag = PRC tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = AUS } }
+				NOT = {
+					has_allowed_idea_with_traits = { idea = artillery_manufacturer limit = 1 }
+				}
+				NOT = {
+					OR = { tag = CAN tag = SAF tag = RAJ tag = AST tag = NZL }
+				}
+				NOT = {
+					OR = { tag = ROM tag = YUG tag = HUN }
+				}
+				NOT = { tag = HOL }
+				NOT = {
+					AND = {
+						OR = { tag = VIC tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = POR }
+						has_dlc = "La Resistance"
+					}
+				}
+				NOT = {
+					AND = {
+						OR = { tag = BUL tag = GRE tag = TUR }
+						has_dlc = "Battle for the Bosporus"
+					}
+				}
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			research_bonus = {
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer }
+		}
+	}
+
+	political_advisor = {
+
+		generic_captain_of_industry = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { captain_of_industry }
+		}
+
+		generic_fortification_engineer = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { fortification_engineer }
+		}
+
+		generic_war_industrialist = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { war_industrialist }
+		}
+	}
+
+	army_chief = {
+
+		generic_army_chief_off = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { army_chief_offensive_1 }
+		}
+
+		generic_army_chief_def = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { army_chief_defensive_1 }
+		}
+	}
+
+	navy_chief = {
+
+		generic_navy_chief_decisive_bat = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { navy_chief_decisive_battle_2 }
+		}
+
+		generic_navy_anti_submarine = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { navy_anti_submarine_2 }
+		}
+	}
+
+	air_chief = {
+
+		generic_air_close_air_sup = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { air_close_air_support_2 }
+		}
+
+		generic_air_chief_all_weather = {
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { air_chief_all_weather_2 }
+		}
+	}
+
+	high_command = {
+
+		generic_army_art = {
+			ledger = army
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { army_artillery_1 }
+		}
+
+		generic_army_log = {
+			ledger = army
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { army_logistics_2 }
+		}
+
+		generic_navy_fleet_log = {
+			ledger = navy
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { navy_fleet_logistics_1 }
+		}
+
+		generic_air_air_combat_trainer = {
+			ledger = air
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			traits = { air_air_combat_training_2 }
+		}
+	}
+
+	resource_concern = {
+		steel_concern = {
+			picture = generic_industrial_concern_1
+
+			allowed = {
+				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = POL tag = HUN tag = ROM tag = FIN tag = CHI tag = MAN tag = SHX tag = XSM tag = GXC tag = YUN tag = SIK tag = TUG tag = SIC tag = XIK tag = GUC tag = MEN tag = CAN tag = AST tag = RAJ} }
+			}
+
+			cost = 75
+			removal_cost = 10
+
+			traits = { generic_steel_concern }
+
+			research_bonus = {
+				excavation_tech = 0.05
+			}
+		}
+	}
+
+	army_theorist = {
+
+		generic_military_theorist = {
+			ledger = army
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			modifier = {
+				land_doctrine_cost_factor = -0.05
+			}
+
+			traits = { military_theorist }
+		}
+	}
+
+	navy_theorist = {
+
+		generic_naval_theorist = {
+			ledger = navy
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			modifier = {
+				naval_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = naval_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_capital_ship_track_mastery_gain_factor = 0.025
+					tier_1_capital_ship_track_mastery_gain_factor = 0.025
+					tier_2_capital_ship_track_mastery_gain_factor = 0.025
+					tier_3_capital_ship_track_mastery_gain_factor = 0.025
+					tier_0_carrier_track_mastery_gain_factor = 0.025
+					tier_1_carrier_track_mastery_gain_factor = 0.025
+					tier_2_carrier_track_mastery_gain_factor = 0.025
+					tier_3_carrier_track_mastery_gain_factor = 0.025
+					tier_0_screen_track_mastery_gain_factor = 0.025
+					tier_1_screen_track_mastery_gain_factor = 0.025
+					tier_2_screen_track_mastery_gain_factor = 0.025
+					tier_3_screen_track_mastery_gain_factor = 0.025
+					tier_0_submarine_track_mastery_gain_factor = 0.025
+					tier_1_submarine_track_mastery_gain_factor = 0.025
+					tier_2_submarine_track_mastery_gain_factor = 0.025
+					tier_3_submarine_track_mastery_gain_factor = 0.025
+				}
+			}
+
+			traits = { naval_theorist }
+		}
+	}
+
+	air_theorist = {
+
+		generic_air_warfare_theorist = {
+			ledger = air
+
+			allowed = {
+				OR = { original_tag = KOR original_tag = SER original_tag = ICE original_tag = SYR original_tag = LEB original_tag = EGY original_tag = JOR original_tag = CRO original_tag = LBA original_tag = INS original_tag = MAL original_tag = AZR original_tag = UKR original_tag = GEO original_tag = ARM original_tag = VIN original_tag = CAM original_tag = MNT original_tag = LIB original_tag = LAO original_tag = PAL }
+			}
+
+			modifier = {
+				air_doctrine_cost_factor = -0.05
+				custom_modifier_tooltip = air_mastery_gain_factor_tt_p2.5
+				hidden_modifier = {
+					tier_0_fighter_track_mastery_gain_factor = 0.025
+					tier_1_fighter_track_mastery_gain_factor = 0.025
+					tier_2_fighter_track_mastery_gain_factor = 0.025
+					tier_3_fighter_track_mastery_gain_factor = 0.025
+					tier_0_strike_track_mastery_gain_factor = 0.025
+					tier_1_strike_track_mastery_gain_factor = 0.025
+					tier_2_strike_track_mastery_gain_factor = 0.025
+					tier_3_strike_track_mastery_gain_factor = 0.025
+					tier_0_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_1_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_2_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_3_naval_aviation_track_mastery_gain_factor = 0.025
+					tier_0_bomber_track_mastery_gain_factor = 0.025
+					tier_1_bomber_track_mastery_gain_factor = 0.025
+					tier_2_bomber_track_mastery_gain_factor = 0.025
+					tier_3_bomber_track_mastery_gain_factor = 0.025
+				}
+			}
+
+			traits = { air_warfare_theorist }
+		}
+
+	}
+
+	hidden_ideas = {
+
+		Coastal_fort_nerf = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				coastal_bunker_effectiveness_factor = -0.4
+			}
+		}
+
+		AI_reassigning_generals_cheat = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				reassignment_duration_factor = -0.9
+			}
+		}
+	}
+}

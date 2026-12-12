@@ -1,0 +1,67 @@
+characters = {
+	GUC_chen_jitang = {
+		name = GUC_chen_jitang
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_GUC_chen_jitang"
+			}
+			army = {
+				large = "GFX_portrait_GUC_chen_jitang"
+				small = "gfx/interface/ideas/idea_asia_generic_land_1.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = GUC_chen_jitang
+			allowed = {
+				original_tag = GUC
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		corps_commander = {
+			traits = { skilled_staffer trickster }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+
+		country_leader = {
+			ideology = despotism
+			expire = "1954.11.3"
+			id = -1
+			traits = { warlord }
+		}
+	}
+	GUC_yu_hanmou = {
+		name = GUC_yu_hanmou
+		portraits = {
+			army = {
+				large = "gfx/leaders/GUC/portrait_GUC_yu_hanmou.dds"
+			}
+		}
+
+		corps_commander = {
+			traits = { skilled_staffer incompetent_unit_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1981.9.22"
+			id = -1
+		}
+	}
+}

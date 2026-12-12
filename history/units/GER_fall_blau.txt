@@ -1,0 +1,122 @@
+﻿units = {
+	division = {
+		name = " Infantry Division 211"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 212"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 213"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 214"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 215"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 216"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 217"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 218"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 219"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 220"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 221"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 222"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 223"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 224"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 225"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 226"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 227"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 228"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 229"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+	division = {
+		name = " Infantry Division 230"
+		location = 6521  # Brandenburg
+		division_template = "German Infantry Division"
+		start_experience_factor = 0.5
+	}
+}

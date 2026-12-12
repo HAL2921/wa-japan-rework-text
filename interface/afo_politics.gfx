@@ -1,0 +1,156 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_trait_trait_ROM_legionare"
+		texturefile = "gfx/interface/traits/personal/trait_ROM_legionare.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_GER_wehrmacht"
+		texturefile = "gfx/interface/traits/personal/trait_GER_wehrmacht.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_GER_fascist"
+		texturefile = "gfx/interface/traits/personal/trait_GER_fascist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_fascist_loyalties"
+		texturefile = "gfx/interface/traits/personal/trait_fascist_loyalist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_communist_loyalties"
+		texturefile = "gfx/interface/traits/personal/trait_communist_loyalist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_democratic_loyalties"
+		texturefile = "gfx/interface/traits/personal/trait_democratic_loyalties.dds"
+	}
+
+	spriteType = {
+		name = "GFX_trait_trait_HUN_horthyist"
+		texturefile = "gfx/interface/traits/personal/trait_HUN_horthyist.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_HUN_hannah_szenes"
+		texturefile = "gfx/leaders/HUN/portrait_HUN_hannah_szenes.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_HUN_pal_pronay"
+		texturefile = "gfx/leaders/HUN/portrait_HUN_pal_pronay.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_ITA_francesca_ciceri"
+		texturefile = "gfx/leaders/ITA/Portrait_ITA_francesca_ciceri.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_ITA_walter_audisio"
+		texturefile = "gfx/leaders/ITA/Portrait_ITA_walter_audisio.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_global_organizations"
+		textureFile = "gfx/interface/idea_slot_high_command.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_national_character"
+		textureFile = "gfx/interface/idea_slot_high_command.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_joint_chief_of_staff"
+		textureFile = "gfx/interface/idea_slot_high_command.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_intelligence_minister"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_foreign_minister"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_interior_minister"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_economic_minister"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_transport_minister"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_culture"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_defence"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_labour"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_propaganda"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_business"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_ministry_of_foreign_affairs"
+		textureFile = "gfx/interface/idea_slot_political_cabinet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_army_theorist"
+		textureFile = "gfx/interface/idea_slot_theorist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_air_theorist"
+		textureFile = "gfx/interface/idea_slot_theorist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_navy_theorist"
+		textureFile = "gfx/interface/idea_slot_theorist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_navy_theorist"
+		textureFile = "gfx/interface/idea_slot_theorist.dds"
+	}
+
+	spriteType = {
+		name = "cover_bg"
+		textureFile = "gfx/interface/cover_bg.dds"
+	}
+	spriteType = {
+		name = "cover_bg2"
+		textureFile = "gfx/interface/cover_bg2.dds"
+	}
+}

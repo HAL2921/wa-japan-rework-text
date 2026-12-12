@@ -1,0 +1,146 @@
+﻿capital = 448
+
+# Starting tech
+set_technology = {
+	ita_infantry_weapons_0 = 1
+	ita_heavy_infantry_weapons_1 = 1
+
+	tech_support = 1
+	tech_military_police = 1
+	tech_logistics_company = 1
+
+	ita_pack_artillery_1 = 1
+	ita_artillery_1 = 1
+
+	basic_train = 1
+	standard_industry = 1
+}
+if = {
+	limit = {
+		not = { has_dlc = "Arms Against Tyranny" }
+	}
+	set_technology = {
+		basic_machine_tools_comp = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	set_technology = {
+		basic_machine_tools = 1
+	}
+}
+
+starting_train_buffer = 1
+
+add_ideas = {
+	economy_fatigue_0
+	agrarian_economy
+	agrarian_society_1
+	free_trade
+	ITA_colonial_government
+}
+set_variable = { economic_fatigue = 0 }
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_free_trade_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	fascism = 100
+}
+
+recruit_character = ITA_ibrahim_farag_mohammed
+
+create_country_leader = {
+	name = "Italo Balbo"
+	desc = ""
+	picture = "gfx/leaders/ITA/portrait_italy_italo_balbo.dds"
+	expire = "1965.1.1"
+	ideology = fascism_ideology
+	traits = {
+		#
+	}
+}
+
+448 = {
+	start_resistance = yes
+	set_compliance = 50
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+449 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+450 = {
+	start_resistance = yes
+	set_compliance = 30
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+451 = {
+	start_resistance = yes
+	set_compliance = 25
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+661 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+662 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+663 = {
+	start_resistance = yes
+	set_compliance = 10
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+division_template = {
+	name = "Libyan Police Force"
+
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+	}
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}

@@ -1,0 +1,87 @@
+################
+##### USA ######
+################
+
+STRATEGIC_REGION_pacific = {
+	icon = generic_democracy
+
+	allowed = {
+		OR = {
+			original_tag = ENG
+			original_tag = USA
+			original_tag = JAP
+			original_tag = AST
+		}
+	}
+
+	visible = {
+		OR = {
+			country_exists = ENG
+			country_exists = USA
+			country_exists = JAP
+			country_exists = AST
+		}
+	}
+
+	priority = 89
+
+	visible_when_empty = yes
+}
+
+STRATEGIC_REGION_mediterranean = {
+	icon = generic_democracy
+
+	allowed = {
+		OR = {
+			original_tag = ENG
+			original_tag = ITA
+		}
+	}
+
+	visible = {
+		country_exists = ENG
+		country_exists = ITA
+	}
+
+	priority = 89
+
+	visible_when_empty = yes
+}
+
+STRATEGIC_REGION_eastern_front = {
+	icon = category_border_war
+
+	allowed = {
+		OR = {
+			original_tag = GER
+			original_tag = SOV
+			original_tag = ROM
+			original_tag = POL
+			original_tag = EST
+			original_tag = LAT
+			original_tag = LIT
+		}
+	}
+	visible = {
+		OR = {
+			AND = {
+				original_tag = GER
+				has_war_with = SOV
+			}
+			AND = {
+				original_tag = GER
+				has_completed_focus = GER_eastern_lebensraum
+			}
+			original_tag = SOV
+			original_tag = ROM
+			original_tag = POL
+			original_tag = EST
+			original_tag = LAT
+			original_tag = LIT
+		}
+	}
+
+	priority = 89
+
+	visible_when_empty = yes
+}

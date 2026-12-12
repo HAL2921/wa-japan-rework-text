@@ -1,0 +1,52 @@
+﻿capital = 547
+
+oob = "KEN_1936"
+
+recruit_character = KEN_acas
+recruit_character = KEN_communist_guy
+recruit_character = KEN_ncs
+recruit_character = KEN_awt
+recruit_character = KEN_pot
+recruit_character = KEN_fascist_guy
+recruit_character = KEN_ai2
+recruit_character = KEN_nt
+recruit_character = KEN_aco2
+recruit_character = KEN_ar
+recruit_character = KEN_acr
+recruit_character = KEN_mt
+recruit_character = KEN_stc
+recruit_character = KEN_aa2
+recruit_character = KEN_acgs
+recruit_character = KEN_ncm
+recruit_character = KEN_nccr
+recruit_character = KEN_coi
+recruit_character = KEN_democratic_guy
+recruit_character = KEN_acd2
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_export_focus_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+}
+set_variable = { economic_fatigue = 0 }
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	neutrality = 100
+}

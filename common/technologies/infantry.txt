@@ -1,0 +1,1428 @@
+#!gfx:interface\afo_technologies_infantry.gfx
+technologies = {
+
+	@1918 = -2
+	@1936 = 0
+	@1937 = 2
+	@1938 = 4
+	@1939 = 6
+	@1940 = 8
+	@1941 = 10
+	@1942 = 12
+	@1943 = 14
+	@1944 = 16
+	@1945 = 18
+	@1946 = 20
+	@1947 = 22
+	@1948 = 24
+	@1949 = 26
+	@1950 = 28
+
+	infantry_weapons = {
+
+		enable_equipments = {
+			infantry_equipment_0
+		}
+
+		enable_subunits = {
+			infantry
+		}
+
+		path = {
+			leads_to_tech = infantry_weapons1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @1918 y = 4 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	infantry_weapons1 = {
+
+		enable_equipments = {
+			infantry_equipment_1
+		}
+
+		path = {
+			leads_to_tech = improved_infantry_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @1936 y = 4 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 0
+
+				tag = CHI
+				NOT = { has_idea = CHI_hanyang_arsenal }
+			}
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	improved_infantry_weapons = {
+
+		enable_equipments = {
+			infantry_equipment_2
+		}
+
+		path = {
+			leads_to_tech = advanced_infantry_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @1939 y = 4 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1941.1.1"
+			}
+		}
+	}
+
+	advanced_infantry_weapons = {
+
+		enable_equipments = {
+			infantry_equipment_3
+		}
+
+		path = {
+			leads_to_tech = advanced_infantry_weapons3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @1942 y = 4 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1944.1.1"
+			}
+		}
+	}
+
+	advanced_infantry_weapons3 = {
+
+		enable_equipments = {
+			infantry_equipment_4
+		}
+
+		path = {
+			leads_to_tech = night_vision2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = infantry_folder
+			position = { x = @1945 y = 4 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1947.1.1"
+			}
+		}
+	}
+
+	heavy_infantry_weapons = {
+
+		enable_equipments = {
+			heavy_infantry_equipment_1
+		}
+
+		enable_subunits = {
+			heavy_infantry
+		}
+
+		path = {
+			leads_to_tech = heavy_infantry_weapons2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @1918 y = 9 }
+		}
+
+		categories = {
+			heavy_infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	heavy_infantry_weapons2 = {
+
+		enable_equipments = {
+			heavy_infantry_equipment_2
+		}
+
+		path = {
+			leads_to_tech = heavy_infantry_weapons4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @1936 y = 9 }
+		}
+
+		categories = {
+			heavy_infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1936.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1938.1.1"
+			}
+		}
+	}
+
+	heavy_infantry_weapons4 = {
+
+		enable_equipments = {
+			heavy_infantry_equipment_3
+		}
+
+		path = {
+			leads_to_tech = heavy_infantry_weapons6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @1940 y = 9 }
+		}
+
+		categories = {
+			heavy_infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1940.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1941.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1942.1.1"
+			}
+		}
+	}
+
+	heavy_infantry_weapons6 = {
+
+		enable_equipments = {
+			heavy_infantry_equipment_4
+		}
+
+		path = {
+			leads_to_tech = heavy_infantry_weapons8
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @1942 y = 9 }
+		}
+
+		categories = {
+			heavy_infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1942.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1943.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1944.1.1"
+			}
+		}
+	}
+
+	heavy_infantry_weapons8 = {
+
+		enable_equipments = {
+			heavy_infantry_equipment_5
+		}
+
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = infantry_folder
+			position = { x = @1945 y = 9 }
+		}
+
+		categories = {
+			heavy_infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 30
+				date > "1945.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1946.1.1"
+			}
+
+			modifier = {
+				factor = 30
+				date > "1947.1.1"
+			}
+		}
+	}
+
+	tech_special_forces = {
+
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 0.5
+
+		enable_subunits = {
+			paratrooper
+			marine
+			mountaineers
+		}
+
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_paratrooper
+			hq_specops
+		}
+
+		research_cost = 2
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @1918 y = 16 }
+		}
+
+		dependencies = {
+			heavy_infantry_weapons = 1
+		}
+
+		categories = {
+			cat_special_forces_generic
+			mountaineers_tech
+			marine_tech
+			para_tech
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 11
+				date > "1937.1.1"
+			}
+
+			modifier = {
+				factor = 11
+				date > "1938.1.1"
+			}
+
+			modifier = {
+				factor = 11
+				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 0
+				is_major = no
+				NOT = { tag = RAJ }
+			}
+
+			modifier = {
+				factor = 20
+				tag = RAJ
+			}
+
+			modifier = {
+				factor = 0
+				tag = CHI
+				date < "1946.1.1"
+			}
+		}
+	}
+
+	jungle_warfare = {
+
+		research_cost = 1
+
+		# only from focus!!! #####
+		allow = {
+			always = no
+		}
+
+
+		#If you change these
+		#Change the custom tooltip too: RAJ_jungle_training_effect
+		marine = {
+			jungle = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+		mountaineers = {
+			jungle = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+		paratrooper = {
+			jungle = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+	}
+
+	HUN_light_infantry_tech = {
+
+		research_cost = 1
+
+		# only from focus!!! #####
+		allow = {
+			always = no
+		}
+
+
+		#If you change these
+		#Change the custom tooltip too: HUN_light_infantry_divisions_doctrine_effect
+		infantry = {
+			forest = {
+				attack = 0.02
+				movement = 0.05
+			}
+
+			urban = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+	}
+
+	######### FROM FOCUSES ##########
+	#	support_heavy_armor = {
+	#
+	#		allow = {
+	#			always = no
+	#		}
+	#
+	#		research_cost = 1
+	#		start_year = 1937
+	#
+	#		enable_subunits = {
+	#			support_heavy_armor
+	#		}
+	#	}
+	makeshift_support = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1937
+
+		enable_subunits = {
+			makeshift_field_hospital
+			makeshift_signal_company
+		}
+	}
+	militia_infantry = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1937
+
+		enable_subunits = {
+			militia
+			heavy_militia
+		}
+	}
+
+	camelry = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			camelry
+			heavy_camelry
+		}
+	}
+
+	mountain_warfare = {
+
+		research_cost = 1
+
+		# only from focus!
+		allow = {
+			always = no
+		}
+
+		#If you change these
+		#Change the custom tooltip too: GRE_mountain_training_effect
+		infantry = {
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+
+		marine = {
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+
+		mountaineers = {
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+
+		paratrooper = {
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+	}
+
+	elite_mountaineers_training = {
+
+		research_cost = 1
+
+		# only from focus!
+		allow = {
+			always = no
+		}
+
+		#If you change these
+		#Change the custom tooltip too: GRE_mountain_training_effect
+		mountaineers = {
+			mountain = {
+				attack = 0.1
+				defence = 0.1
+				movement = 0.1
+			}
+		}
+	}
+
+	######### FROM JAPANESE FOCUS ##########
+	bicycle_infantry = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1937
+
+		enable_subunits = {
+			bicycle_battalion
+			heavy_bicycle_battalion
+		}
+	}
+
+	######### FROM AUSTRALIAN FOCUS ##########
+	ast_infantry_weapons_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			ast_inf_1
+		}
+
+		enable_subunits = {
+			infantry
+		}
+
+		research_cost = 1.5
+	}
+
+	ast_frigate_1 = { #Bathurst
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			ast_frigate_hull_1
+		}
+
+		research_cost = 1.0
+	}
+
+	######### FROM SA FOCUS ##########
+	saf_frigate_1 = { #Bathurst
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			saf_frigate_hull_1
+		}
+
+		research_cost = 1.0
+	}
+
+	######### FROM FRENCH FOCUS ##########
+	garde_imperiale_officers = {
+
+		allow = {
+			has_completed_focus = FRA_revive_the_garde_imperiale
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			garde_imperiale_officers
+		}
+	}
+
+	######### FROM FINNISH FOCUS ##########
+	turan_hunters = {
+
+		allow = {
+			always = no
+		}
+
+		infantry = {
+			max_organisation = 10
+			max_strength = 0.25
+			defense = 0.15
+			maximum_speed = 0.1
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+
+	######### FROM GERMAN FOCUS ##########
+
+	ss_officers = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1939
+
+		enable_subunits = {
+			ss_officers
+		}
+	}
+	german_fusiliers = {
+		allow = {
+			always = no
+		}
+
+		infantry = {
+			max_organisation = 10
+			max_strength = 0.25
+			defense = 0.15
+			maximum_speed = 0.1
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+	panzer_aufklarung = {
+		allow = {
+			always = no
+		}
+
+		enable_subunits = {
+			panzer_aufklarung
+		}
+		research_cost = 1
+		start_year = 1943
+	}
+
+	fabian_strategy = {
+
+		allow = {
+			always = no
+		}
+
+		militia = {
+			max_organisation = 10
+			default_morale = 0.1
+			max_strength = 0.10
+			defense = 0.15
+			maximum_speed = 0.1
+		}
+		heavy_militia = {
+			max_strength = 0.10
+		}
+
+		infantry = {
+			max_organisation = 10
+			default_morale = 0.1
+			max_strength = 0.20
+			defense = 0.15
+			maximum_speed = 0.1
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+
+	dare_to_die_corps = {
+
+		allow = {
+			always = no
+		}
+
+		militia = {
+			hard_attack = 0.18
+			soft_attack = 0.1
+			max_strength = -0.05
+		}
+		heavy_militia = {
+			hard_attack = 0.18
+			soft_attack = 0.1
+			max_strength = -0.05
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+
+	sissi_tactics = {
+
+		allow = {
+			always = no
+		}
+
+		infantry = {
+			maximum_speed = 0.1
+			max_strength = 0.25
+			defense = 0.15
+			breakthrough = 0.5
+		}
+		militia = {
+			maximum_speed = 0.1
+			max_strength = 0.25
+			defense = 0.15
+			breakthrough = 0.5
+		}
+		heavy_infantry = {
+			maximum_speed = 0.1
+			max_strength = 0.10
+			defense = 0.05
+			breakthrough = 0.1
+		}
+		heavy_militia = {
+			maximum_speed = 0.1
+			max_strength = 0.10
+			defense = 0.05
+			breakthrough = 0.1
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+
+	######### CHANG KAI SHEK ##########
+
+	CHI_infantry_weapons_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			chi_inf_1
+		}
+
+		enable_subunits = {
+			infantry
+		}
+
+		research_cost = 1
+	}
+
+	############# Italy ##############
+
+	ita_fighter_1_2 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			ita_fighter_equipment_1_2
+		}
+
+		research_cost = 1
+	}
+
+	############# resource_fix ##############
+
+	iron_bauxite_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			iron_bauxite_equipment_1
+		}
+
+		research_cost = 1
+	}
+
+	######### FROM SOVIET FOCUS ##########
+	penal_infantry = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			penal_battalion
+		}
+	}
+	maori_detachment = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			maori_detachment
+		}
+	}
+	nkvd_commissars = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			nkvd_commissars
+		}
+	}
+	cossack_units = {
+		allow = {
+			always = no
+		}
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+
+		cavalry = {
+			hills = {
+				defence = 0.1
+				attack = 0.1
+			}
+			mountain = {
+				movement = 0.05
+				defence = 0.1
+				attack = 0.1
+			}
+		}
+		heavy_cavalry = {
+			hills = {
+				defence = 0.1
+				attack = 0.1
+			}
+			mountain = {
+				movement = 0.05
+				defence = 0.1
+				attack = 0.1
+			}
+		}
+	}
+	revolutionary_army = {
+		allow = {
+			always = no
+		}
+
+		infantry = {
+			max_organisation = 10
+			max_strength = 0.25
+			soft_attack = 0.1
+			defense = 0.15
+		}
+		militia = {
+			max_organisation = 10
+			max_strength = 0.25
+			soft_attack = 0.1
+			defense = 0.15
+		}
+		heavy_militia = {
+			max_organisation = 10
+			max_strength = 0.25
+			soft_attack = 0.1
+			defense = 0.15
+		}
+
+		doctrine = yes
+		research_cost = 1
+		start_year = 1939
+	}
+	######### FROM ROMANIAN FOCUS ##########
+
+	rom_light_tank_chassis_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			tank_rom_light_chassis_1
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+
+	rom_light_tank_chassis_1_2 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			tank_rom_light_chassis_1_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+
+	rom_light_tank_chassis_2 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			tank_rom_light_chassis_td_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+
+	rom_light_tank_chassis_3 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			tank_rom_light_chassis_td_3
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+
+	study_captured_equipment_fra = {
+
+		allow = {
+			always = no
+		}
+
+        enable_equipment_modules = {
+			fra_tank_semi_medium_main_armament_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+	study_captured_equipment_ger = {
+
+		allow = {
+			always = no
+		}
+
+        enable_equipment_modules = {
+			ger_tank_small_main_armament_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+	study_captured_equipment_sov = {
+
+		allow = {
+			always = no
+		}
+
+        enable_equipment_modules = {
+			sov_tank_small_main_armament_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+
+	fin_medium_spg_1 = { #BT-42
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			tank_fin_light_chassis_infantry_support_1
+		}
+
+		research_cost = 1
+		start_year = 1938
+	}
+
+	fin_mechanized_infantry_1 = { #BT-43
+
+		enable_equipments = {
+			fin_mechanized_equipment_1
+		}
+
+		research_cost = 2.5
+		start_year = 1945
+	}
+
+	rom_light_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			rom_light_equipment_1
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+	rom_light_1_2 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			rom_light_equipment_2
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+	rom_anti_tank_1 = {
+
+		allow = {
+			always = no
+		}
+
+		enable_equipments = {
+			rom_at_1
+        }
+
+		research_cost = 1
+		start_year = 1936
+	}
+	SWI_mountaineer_paratroopers_tech = { #Unlocked in Swiss Focus SWI_mountaneer_paratroopers
+
+		research_cost = 1
+
+		allow = {
+			always = no
+		}
+
+		paratrooper = {  # CHANGE TOOLTIP WHEN NEEDED
+			mountain = {
+				attack = 0.35
+				defence = 0.1
+				movement = 0.2
+			}
+			hills = {
+				attack = 0.2
+				defence = 0.05
+				movement = 0.1
+			}
+		}
+	}
+	winter_logistics_support_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			winter_logistics_support
+		}
+	}
+
+	long_range_patrol_support_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			long_range_patrol_support
+		}
+	}
+
+	jap_kitakami_package = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			jap_ship_side_torpedo_4_2x4
+		}
+	}
+
+	SWE_sami_support_tech = { #Hidden tech for Sami reconcilliation for Sweden
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		category_recon = {
+			recon = 1
+
+			snow = {
+				movement = 0.1
+			}
+			forest = {
+				movement = 0.1
+			}
+			hills = {
+				movement = 0.05
+			}
+			mountain = {
+				movement = 0.05
+			}
+		}
+	}
+
+	commando_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			commandos
+		}
+	}
+
+	commando_recon_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			commandos_recon
+		}
+	}
+
+	saf_tactical_bomber_ad_tech_1 = { 		# Ju 86	D-1
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipments = {
+			GER_ju_86_airframe
+		}
+		enable_equipment_modules = {
+			GER_engine_junkers_jumo_205c_2x
+			GER_machinegun_792mm_mg_15_1x_mounted
+			GER_machinegun_792mm_mg_15_2x_mounted
+			GER_machinegun_792mm_mg_15_1x_mounted_rear
+		}
+	}
+	frontline_support = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		motorized_heavy_anti_air_brigade = {
+			hard_attack = 1.0
+			soft_attack = 1.0
+		}
+		motorized_anti_air_brigade = {
+			hard_attack = 1.0
+			soft_attack = 1.0
+		}
+		anti_air_brigade = {
+			hard_attack = 1.0
+			soft_attack = 1.0
+		}
+		category_anti_air = {
+			defense = -0.2
+			air_attack = -0.35
+		}
+	}
+
+	mobile_warfare_drive_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	firepower_induction_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	infantry_modernization_tech = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+}

@@ -1,0 +1,1747 @@
+characters= {
+	RAJ_lord_linlithgow = {
+		name = RAJ_lord_linlithgow
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_ENG_raj_lord_linlithgow.dds"
+			}
+			civilian = {
+				large = "gfx/leaders/RAJ/Portrait_British_Raj_Lord_Linlithgow.dds"
+			}
+		}
+		#advisor = {
+		#	slot = foreign_minister
+		#	idea_token = RAJ_lord_linlithgow
+		#	can_be_fired = no
+		#	allowed = {
+		#		original_tag = RAJ
+		#	}
+		#	cost = 100
+		#	available = {
+		#		is_subject_of = ENG
+		#		NOT = {
+		#			has_autonomy_state = autonomy_dominion
+		#		}
+		#	}
+		#	traits = {
+		#		viceroy
+		#	}
+		#}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {
+				viceroy
+			}
+		}
+	}
+
+	RAJ_v_d_savarkar = {
+		name ="V. D. Savarkar"
+		portraits = {
+			civilian = {
+				large = "GFX_RAJ_veer_savarkar"
+			}
+		}
+		country_leader = {
+			ideology = falangism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	RAJ_p_krishna_pillai= {
+		name =RAJ_p_krishna_pillai
+		portraits = {
+			civilian = {
+				large = "GFX_RAJ_krishna_pillai"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	RAJ_b_p_sitaramayya= {
+		name =RAJ_b_p_sitaramayya
+		portraits = {
+			civilian = {
+				large = "GFX_RAJ_pattabhi_sitaramayya"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	RAJ_noel_beresfordpeirse = {	#British Army 4th Indian Infantry Division
+		name =RAJ_noel_beresfordpeirse
+		portraits = {
+			army = {
+				large = "GFX_RAJ_noel_beresford_peirse"
+				small = "gfx/interface/ideas/idea_RAJ_noel_beresford_peirse.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait artillery_officer bearer_of_artillery }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	RAJ_frank_messervy = {	#5th Indian Infantry Division
+		name = RAJ_frank_messervy
+		portraits = {
+			army = {
+				large = "GFX_RAJ_frank_messervy"
+				small = "gfx/interface/ideas/idea_RAJ_frank_messervy.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait new_blood corps_commander_trait cavalry_officer career_officer hill_fighter }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	RAJ_william_slim = {	#10th Indian Infantry Division
+		name = ENG_william_slim
+		portraits = {
+			army = {
+				large = "gfx/leaders/ENG/Portrait_Britain_William_Slim.dds"
+				small = "gfx/interface/ideas/idea_ENG_william_slim.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait war_hero career_officer brilliant_strategist flexible_tactician trickster infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 0
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	ENG_jackie_smyth = {
+		name = ENG_jackie_smyth
+		portraits = {
+			army = {
+				large = "gfx/leaders/ENG/Portrait_Britain_John_Jackie_Smyth.dds"
+				small = "gfx/interface/ideas/idea_ENG_john_jackie_smyth.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait war_hero trait_reckless }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+	ENG_thomas_jacomb_hutton = {	#sent to RAJ
+		name = ENG_thomas_jacomb_hutton
+		portraits = {
+			army = {
+				large = "gfx/leaders/ENG/Portrait_Britain_Thomas_Jacomb_Hutton.dds"
+				small = "gfx/interface/ideas/idea_ENG_thomas_jacomb_hutton.dds"
+			}
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	RAJ_douglas_gracey = {	#8th Indian Infantry Division
+		name =RAJ_douglas_gracey
+		portraits = {
+			army = {
+				large = "GFX_RAJ_douglas_gracey"
+				small = "gfx/interface/ideas/idea_RAJ_douglas_gracey.dds"
+			}
+		}
+		corps_commander = {
+			traits = { corps_commander_trait career_officer flexible_tactician new_blood infantry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	RAJ_orde_wingate = {	#British Army, Chindits focus
+		name =RAJ_orde_wingate
+		portraits = {
+			army = {
+				large = "GFX_RAJ_orde_wingate"
+				small = "gfx/interface/ideas/idea_RAJ_orde_wingate.dds"
+			}
+		}
+		#corps_commander = {
+		#	traits = { flexible_tactician new_blood infantry_officer commando trickster }
+		#	skill = 1
+		#	attack_skill = 1
+		#	defense_skill = 1
+		#	planning_skill = 1
+		#	logistics_skill = 1
+		#	legacy_id = -1
+		#}
+	}
+
+	RAJ_herbert_fitzherbert= {
+		name = RAJ_herbert_fitzherbert
+		portraits = {
+			army = {
+				large = "GFX_RAJ_herbert_fitzherbert"
+				small = "gfx/interface/ideas/idea_RAJ_herbert_fitzherbert.dds"
+			}
+		}
+		advisor = {
+			available = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			allowed = {
+				OR = {
+					original_tag = ENG
+					original_tag = RAJ
+				}
+			}
+			slot = navy_chief
+			idea_token = RAJ_herbert_fitzherbert
+			traits = { navy_chief_decisive_battle_2 }
+		}
+		navy_leader = {
+			traits = { old_guard_navy fleet_protector }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 1
+			coordination_skill = 2
+			legacy_id = -1
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	### Empty characters that can become unit leaders later ###
+
+	RAJ_lakshmi_sahgal = {
+		name =RAJ_lakshmi_sahgal
+		portraits = {
+			army = {
+				large = "GFX_RAJ_lakshmi_sahgal"
+				small = "gfx/interface/ideas/idea_RAJ_herbert_fitzherbert.dds"
+			}
+		}
+		gender = female
+	}
+
+	RAJ_kodandera_madappa_cariappa = {
+		name =RAJ_kodandera_madappa_cariappa
+		portraits = {
+			army = {
+				large = "GFX_RAJ_kodandera_madappa_cariappa"
+				small = "gfx/interface/ideas/idea_RAJ_kodandera_madappa_cariappa.dds"
+			}
+		}
+	}
+
+	RAJ_kodandera_subayya_thimayya = {
+		name =RAJ_kodandera_subayya_thimayya
+		portraits = {
+			army = {
+				large = "GFX_RAJ_kodendera_subayya_thimayya"
+				small = "gfx/interface/ideas/idea_RAJ_k_s_thimayya.dds"
+			}
+		}
+	}
+
+	RAJ_jayanto_nath_chaudhuri = {
+		name =RAJ_jayanto_nath_chaudhuri
+		portraits = {
+			army = {
+				large = "GFX_RAJ_jayanto_nath_chaudhuri"
+				small = "gfx/interface/ideas/idea_RAJ_j_n_chaudhuri.dds"
+			}
+		}
+	}
+
+
+	### THEORISTS ###
+
+	RAJ_reginald_savory = {	#5th Indian Infantry Division
+		name = RAJ_reginald_savory
+		portraits = {
+			army = {
+				large = "gfx/leaders/RAJ/Portrait_British_Raj_reginald_savory.dds"
+				small = "gfx/interface/ideas/idea_RAJ_reginald_savory.dds"
+			}
+		}
+		advisor = {
+			slot = army_theorist
+			idea_token = RAJ_reginald_savory
+			ledger = army
+			cost = 100
+			available = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			allowed = {
+				OR = {
+					original_tag = ENG
+					original_tag = RAJ
+				}
+			}
+			traits = {
+				infantry_warfare_expert
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		corps_commander = {
+			traits = { skilled_staffer infantry_officer infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+			visible = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+		}
+	}
+
+	RAJ_rajendra_prasad = {	#first president of India
+		name = RAJ_rajendra_prasad
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_rajendra_prasad"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = RAJ_rajendra_prasad
+			allowed = {
+				original_tag = RAJ
+			}
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				democratic_reformer
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_anyang_bhula = {
+		name = RAJ_anyang_bhula
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_arab_1"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = RAJ_anyang_bhula
+			ledger = air
+			allowed = {
+				original_tag = RAJ
+				is_subject = no
+			}
+			traits = {
+				air_warfare_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	#RAJ_subroto_mukherjee in air chief
+
+	RAJ_arthur_bedford = {
+		name = RAJ_arthur_bedford
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_arthur_bedford.dds"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = RAJ_arthur_bedford
+			ledger = navy
+			available = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			allowed = {
+				OR = {
+					original_tag = ENG
+					original_tag = RAJ
+				}
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_bahadur_jayla_rana = {
+		name = RAJ_bahadur_jayla_rana
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_bahadur_jayla_rana.dds"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = navy_theorist
+			idea_token = RAJ_bahadur_jayla_rana
+			ledger = navy
+			available = {
+				is_subject = no
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### ARMY CHIEFS ###
+
+	RAJ_robert_cassels = {
+		name = RAJ_robert_cassels
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_army_generic.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RAJ_robert_cassels
+			ledger = army
+			cost = 50
+			available = {
+				date < 1941.1.27
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				army_chief_old_guard
+				army_chief_reform_2
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_mohan_singh = {	#wtf, japanese colaborator who only commanded a battalion
+		name = RAJ_mohan_singh
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_mohan_singh" #small = "GFX_idea_generic_army_arab_2"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RAJ_mohan_singh
+			allowed = {
+				original_tag = RAJ
+				is_subject = no
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### NAVY CHIEFS ###
+
+	#RAJ_herbert_fitzherbert up there
+
+	RAJ_john_henry_godfrey = {
+		name =RAJ_john_henry_godfrey
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RAJ_john_henry_godfrey
+			available = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			allowed = {
+				OR = {
+					original_tag = ENG
+					original_tag = RAJ
+				}
+			}
+			traits = {
+				navy_chief_maneuver_3
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_bhaskar_soman = {
+		name =RAJ_bhaskar_soman
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_bhaskar_soman" #small = "GFX_idea_generic_navy_arab_3"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RAJ_bhaskar_soman
+			available = {
+				is_subject = no
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_ram_dass_katari= {
+		name =RAJ_ram_dass_katari
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_ram_dass_katari" #small = "GFX_idea_generic_navy_arab_2"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RAJ_ram_dass_katari
+			available = {
+				is_subject = no
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				navy_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### AIR CHIEFS ###
+
+	RAJ_patrick_playfair = {
+		name =RAJ_patrick_playfair
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_patrick_playfair.dds"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RAJ_patrick_playfair
+			available = {
+				if = {
+					limit = {
+						original_tag = RAJ
+					}
+					is_subject_of = ENG
+					NOT = {
+						has_autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			allowed = {
+				OR = {
+					original_tag = ENG
+					original_tag = RAJ
+				}
+			}
+			traits = {
+				air_air_superiority_1
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	RAJ_richard_peirse = {
+		name =RAJ_richard_peirse
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RAJ_richard_peirse
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+				has_war_with = JAP
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_chief_reform_3
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_subroto_mukherjee = {
+		name =RAJ_subroto_mukherjee
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_subroto_mukerjee.dds"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RAJ_subroto_mukherjee
+			available = {
+				is_subject = no
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_close_air_support_3
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = air_theorist
+			idea_token = RAJ_subroto_mukherjee
+			ledger = air
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_warfare_theorist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_ravindra_darshan_singh= {
+		name =RAJ_ravindra_darshan_singh
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_ravindra_darshan_singh" #small = "GFX_idea_generic_air_arab_2"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RAJ_ravindra_darshan_singh
+			available = {
+				is_subject = no
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_chief_night_operations_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+	### MILITARY HIGH COMMAND ###
+
+	#Should be a corps commander in the Indian National Army
+	#RAJ_ram_singh_thakuri = {
+	#	name =RAJ_ram_singh_thakuri
+	#	portraits = {
+	#		army = {
+	#			small = "gfx/interface/ideas/idea_RAJ_ram_singh_thakur.dds"
+	#		}
+	#	}
+	#	advisor = {
+	#		slot = high_command
+	#		idea_token = RAJ_ram_singh_thakuri
+	#		ledger = army
+	#		available = {
+	#			has_completed_focus = RAJ_indian_state_forces
+	#		}
+	#		allowed = {
+	#			original_tag = RAJ
+	#		}
+	#		traits = {
+	#			army_infantry_2
+	#		}
+	#		cost = 100
+	#		ai_will_do = {
+	#			factor = 1
+	#		}
+	#	}
+	#}
+
+	RAJ_arjan_singh_vibhusan = {
+		name =RAJ_arjan_singh_vibhusan
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_arjan_singh.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RAJ_arjan_singh_vibhusan
+			ledger = air
+			available = {
+				has_completed_focus = RAJ_indian_state_forces
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_air_combat_training_3
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_aspy_merwan_engineer = {
+		name = RAJ_aspy_merwan_engineer
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_aspy_merwan_engineer" #small = "GFX_idea_generic_air_arab_2"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RAJ_aspy_merwan_engineer
+			ledger = navy
+			available = {
+				has_completed_focus = RAJ_indian_state_forces
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_naval_strike_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_mehar_singh = {
+		name = RAJ_mehar_singh
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_mehar_singh" #small = "GFX_idea_generic_air_arab_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RAJ_mehar_singh
+			ledger = air
+			available = {
+				has_completed_focus = RAJ_indian_state_forces
+			}
+			allowed = {
+				original_tag = RAJ
+			}
+			traits = {
+				air_close_air_support_3
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	#RAJ_w_h_gould_bradford= {
+	#	name =RAJ_w_h_gould_bradford
+	#	portraits = {
+	#		army = {
+	#			small = "GFX_idea_generic_navy_europe_1"
+	#		}
+	#	}
+	#	advisor = {
+	#		slot = high_command
+	#		idea_token = RAJ_w_h_gould_bradford
+	#		ledger = navy
+	#		allowed = {
+	#			original_tag = RAJ
+	#		}
+	#		traits = {
+	#			navy_anti_submarine_2
+	#		}
+	#		cost = 100
+	#		ai_will_do = {
+	#			factor = 1
+	#		}
+	#	}
+	#}
+
+	### FOREIGN MINISTER ###
+
+	RAJ_jawaharlal_nehru = {
+		name = RAJ_jawaharlal_nehru
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_jawaharlal_nehru.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = RAJ_jawaharlal_nehru
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				tenacious_negotiator
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_arcot_ramasamy_mudaliar = {
+		name = RAJ_arcot_ramasamy_mudaliar
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_arcot_ramasamy_mudaliar.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = RAJ_arcot_ramasamy_mudaliar
+			can_be_fired = no
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+					has_country_flag = RAJ_appoint_a_indian_representative_member_flag
+				}
+			}
+			traits = {
+				tireless_statesman
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_reginald_maitland_maxwell = {
+		name = RAJ_reginald_maitland_maxwell
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_reginald_maitland_maxwell.dds"
+			}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = RAJ_reginald_maitland_maxwell
+			can_be_fired = no
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+			}
+			traits = {
+				colonial_administrator
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_country_flag = RAJ_appoint_a_indian_representative_member_flag
+				}
+			}
+		}
+	}
+
+	### INTERIOR MINISTER ###
+
+	RAJ_bhimrao_ramji_ambedkar = {
+		name =RAJ_bhimrao_ramji_ambedkar
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_bhimrao_ramji_ambedkar"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = RAJ_bhimrao_ramji_ambedkar
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				social_reformer
+			}
+			do_effect = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_vallabhbhai_patel = {
+		name = RAJ_vallabhbhai_patel
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_vallabhbhai_patel.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = RAJ_vallabhbhai_patel
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				welfare_proponent
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_lawrence_dundas = {
+		name = RAJ_lawrence_dundas
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_lawrence_dundas.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = RAJ_lawrence_dundas
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+			}
+			traits = {
+				self_determinist
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_completed_focus = RAJ_indian_civil_service
+				}
+			}
+		}
+	}
+
+	RAJ_leo_amery = {
+		name = RAJ_leo_amery
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_leo_amery.dds"
+			}
+		}
+		advisor = {
+			slot = interior_minister
+			idea_token = RAJ_leo_amery
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+				has_completed_focus = RAJ_indian_civil_service
+			}
+			traits = {
+				military_governor
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### ECONOMIC MINISTER ###
+
+	RAJ_chakravarti_rajagopalachari = {
+		name = RAJ_chakravarti_rajagopalachari
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_chakravarti_rajagopalachari"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = RAJ_chakravarti_rajagopalachari
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				economic_organizer
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_r_k_shanmukham_chetty = {
+		name = RAJ_chakravarti_rajagopalachari
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_r_k_shanmukham_chetty.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = RAJ_chakravarti_rajagopalachari
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				economic_reformer
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_nalini_ranjan_sarkar = {
+		name = RAJ_nalini_ranjan_sarkar
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_nalini_ranjan_sarkar.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = RAJ_nalini_ranjan_sarkar
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+					has_country_flag = RAJ_appoint_a_supply_and_commerce_member_flag
+				}
+			}
+			traits = {
+				economist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_alastair_down = {
+		name = RAJ_alastair_down
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_alastair_down.dds"
+			}
+		}
+		advisor = {
+			slot = economic_minister
+			idea_token = RAJ_alastair_down
+			can_be_fired = no
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+			}
+			traits = {
+				oil_corporatist
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_country_flag = RAJ_appoint_a_supply_and_commerce_member_flag
+				}
+			}
+		}
+	}
+
+	### TRANSPORT MINISTER ###
+
+	RAJ_john_mathai = {
+		name = RAJ_john_mathai
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_john_mathai"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = RAJ_john_mathai
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				captain_of_industry
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_n_gopalaswami_ayyangar = {
+		name = RAJ_n_gopalaswami_ayyangar
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_n_gopalaswami_ayyangar.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = RAJ_n_gopalaswami_ayyangar
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				captain_of_manufacturing
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_muhammad_zafarullah_khan = {
+		name = RAJ_muhammad_zafarullah_khan
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_muhammad_zafarullah_khan.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = RAJ_muhammad_zafarullah_khan
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+					has_country_flag = RAJ_appoint_a_railway_industries_and_labour_member_flag
+				}
+			}
+			traits = {
+				war_industrialist peaceful_nationalist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_naval_hormusji_tata = {
+		name = RAJ_naval_hormusji_tata
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_naval_hormusji_tata.dds"
+			}
+		}
+		advisor = {
+			slot = transport_minister
+			idea_token = RAJ_naval_hormusji_tata
+			can_be_fired = no
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+			}
+			traits = {
+				steel_corporatist
+			}
+			ai_will_do = {
+				factor = 1
+
+				modifier = {
+					factor = 0
+					has_country_flag = RAJ_appoint_a_railway_industries_and_labour_member_flag
+				}
+			}
+		}
+	}
+
+	### INTELLIGENCE MINISTER ###
+
+	RAJ_karam_singh_mann = {
+		name =RAJ_karam_singh_mann
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_india_2"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = RAJ_karam_singh_mann
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				has_completed_focus = RAJ_all_india_forward_bloc
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				communist_revolutionary
+			}
+			do_effect = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_subhas_chanda_bose = {
+		name = RAJ_subhas_chanda_bose
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_subhas_chanda_bose"
+			}
+			civilian = {
+				large = "GFX_RAJ_subhas_chandra_bose"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = RAJ_subhas_chanda_bose
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				has_completed_focus = RAJ_all_india_forward_bloc
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				fascist_demagogue
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_sanjeev_sharma = {
+		name = RAJ_sanjeev_sharma
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_india_1"
+			}
+		}
+		advisor = {
+			slot = intelligence_minister
+			idea_token = RAJ_sanjeev_sharma
+			allowed = {
+				original_tag = RAJ
+			}
+			available = {
+				has_intelligence_agency  = yes
+				has_completed_focus = RAJ_directorate_of_military_intelligence
+			}
+			traits = {
+				head_of_intelligence
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	### POLITICAL ADVISORS ###
+
+	RAJ_indian_princes = {
+		name = RAJ_indian_princes
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_indian_princes.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_indian_princes
+			can_be_fired = no
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_autonomy_state = autonomy_dominion
+				}
+			}
+			traits = {
+				princley_states
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_kailash_nath_katju = {
+		name = RAJ_kailash_nath_katju
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_RAJ_kailash_nath_katju.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_kailash_nath_katju
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				silent_workhorse
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_agha_khan_iii= {
+		name =RAJ_agha_khan_iii
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_agha_khan_iii"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_agha_khan_iii
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				has_completed_focus = RAJ_two_nation_theory
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				popular_figurehead
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	RAJ_mahatma_mohandas_gandhi = {
+		name =RAJ_mahatma_mohandas_gandhi
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_mahatma_mohandas_gandhi"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_mahatma_mohandas_gandhi
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				peace_advocate peaceful_nationalist
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	RAJ_sir_mohammed_iqbal = {
+		name =RAJ_sir_mohammed_iqbal
+		portraits = {
+			army = {
+				small = "GFX_idea_RAJ_sir_mohammed_iqbal"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_sir_mohammed_iqbal
+			allowed = {
+				original_tag = RAJ
+			}
+			cost = 100
+			available = {
+				OR = {
+					has_autonomy_state = autonomy_dominion
+					is_subject = no
+				}
+			}
+			traits = {
+				nationalist patriot
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+
+	### SCIENTIST ###
+
+	RAJ_homi_j_bhabha = {
+		name = RAJ_homi_j_bhabha
+		portraits = {
+			army = {
+				large = GFX_portrait_RAJ_homi_j_bhabha
+				small = "GFX_idea_generic_political_advisor_arab_2"
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist }
+			skills = {
+				specialization_nuclear = 1
+			}
+		}
+
+		# advisor = {
+		# 	cost = 100
+		# 	slot = theorist
+		# 	idea_token = RAJ_homi_j_bhabha
+		# 	ledger = army
+		# 	available = {
+		# 		has_completed_focus = RAJ_indian_institute_of_science
+		# 	}
+		# 	allowed = {
+		# 		original_tag = RAJ
+		# 	}
+		# 	research_bonus = {
+		# 		nuclear = 0.05
+		# 	}
+		# 	traits = {
+		# 		nuclear_scientist
+		# 	}
+		# }
+	}
+}

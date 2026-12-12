@@ -1,0 +1,91 @@
+﻿capital = 303
+
+oob = "PRU_1936"
+
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+        set_air_oob = "PRU_1936_air_legacy" #set_air_oob = "PRU__1936_air_bba"
+    else = {
+        set_air_oob = "PRU_1936_air_legacy"
+    }
+}
+
+recruit_character = PRU_Óscar_benavides
+recruit_character = PRU_sebastián_lynch
+recruit_character = PRU_hilarión_lynch
+recruit_character = PRU_santiago_ruíztagle
+recruit_character = PRU_rafael_escardo
+recruit_character = PRU_alberto_lopez_flores
+recruit_character = PRU_oscar_gilardi
+recruit_character = PRU_felipe_tudela
+recruit_character = PRU_eduardo_cantabria_gomez
+recruit_character = PRU_ernesto_scroth
+recruit_character = PRU_luis_ramirez_ortiz
+recruit_character = PRU_oscar_benavides_larrea
+recruit_character = PRU_manuel_odria_amoretti
+recruit_character = PRU_luis_navarrete
+recruit_character = PRU_paul_de_beaudiez
+recruit_character = PRU_alberto_roque_saldias
+recruit_character = PRU_vladimiro_lopez_trigoso
+recruit_character = PRU_eloy_g_ureta
+recruit_character = PRU_fernando_m_quesada_blanco
+recruit_character = PRU_eduardo_montero_rojas
+recruit_character = PRU_romulo_frias
+recruit_character = PRU_oscar_miro_quesada
+recruit_character = PRU_jose_bustamante_y_rivero
+recruit_character = PRU_armando_reveredo_iglesias
+recruit_character = PRU_reynaldo_vinatea
+
+set_naval_oob = "PRU_1936_naval_mtg"
+
+activate_mission = economy_fatigue_civilian_economy_mission
+activate_mission = economy_fatigue_limited_exports_mission
+activate_mission = economy_fatigue_volunteer_only_mission
+
+add_ideas = {
+	economy_fatigue_0
+	league_of_nations
+	agrarian_economy
+	agrarian_society_1
+	limited_exports
+}
+set_variable = { economic_fatigue = 0 }
+
+set_country_flag = League_of_nations_member_flag
+
+# Starting tech
+set_technology = {
+	#direct_fire = 1
+	standard_industry = 1
+	infantry_weapons = 1
+	generic_artillery_1 = 1
+	# = 1
+	early_fighter = 1
+	cv_early_fighter = 1
+	early_bomber = 1
+	# = 1
+	tech_support = 1
+}
+set_technology = {
+	basic_naval_mines = 1
+	generic_destroyer_1 = 1
+	generic_submarine_1 = 1
+	generic_light_cruiser_1 = 1
+	depth_charges = 1
+	generic_coastal_battleship_1 = 1
+}
+
+set_country_flag = monroe_doctrine
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1931.10.11"
+	election_frequency = 96
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 49
+	fascism = 51
+}

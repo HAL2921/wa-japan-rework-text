@@ -1,0 +1,298 @@
+﻿add_namespace = jap_pol_auto
+
+# Focuses of the political tree that are taken for the player on their historical date and cannot be taken by
+# hand, built like the army's (events/JAP_army_autonomy.txt): started by
+# common/on_actions/JAP_political_autonomy_on_actions.txt, the focus shines with an in-progress flag for 21 days,
+# then it is completed with a side message.
+
+# the Hiranuma cabinet, 5 January 1939
+country_event = {
+	id = jap_pol_auto.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_hiranuma_cabinet
+		set_country_flag = { flag = JAP_pol_hiranuma_cabinet_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.2 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.1.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_hiranuma_cabinet }
+			complete_national_focus = {
+				focus = JAP_pol_hiranuma_cabinet
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_hiranuma_cabinet_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.2.a
+	}
+}
+
+# the Hiranuma cabinet resigns, 28 August 1939
+country_event = {
+	id = jap_pol_auto.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_complicated_and_inscrutable
+		set_country_flag = { flag = JAP_pol_complicated_and_inscrutable_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.4 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.3.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_complicated_and_inscrutable }
+			complete_national_focus = {
+				focus = JAP_pol_complicated_and_inscrutable
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_complicated_and_inscrutable_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.4.a
+	}
+}
+
+# the Yonai cabinet, 16 January 1940
+country_event = {
+	id = jap_pol_auto.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_yonai_cabinet
+		set_country_flag = { flag = JAP_pol_yonai_cabinet_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.6 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.5.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_yonai_cabinet }
+			complete_national_focus = {
+				focus = JAP_pol_yonai_cabinet
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_yonai_cabinet_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.6.a
+	}
+}
+
+# the turmoil of 1937, from 1 January
+country_event = {
+	id = jap_pol_auto.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_political_upheaval
+		country_event = { id = jap_pol_turmoil.1 days = 20 }
+		country_event = { id = jap_pol_turmoil.2 days = 22 }
+		country_event = { id = jap_pol_turmoil.3 days = 24 }
+		country_event = { id = jap_pol_turmoil.10 days = 26 }
+		country_event = { id = jap_pol_turmoil.11 days = 27 }
+		country_event = { id = jap_pol_turmoil.4 days = 28 }
+		country_event = { id = jap_pol_turmoil.5 days = 32 }
+		country_event = { id = jap_pol_turmoil.6 days = 89 }
+		country_event = { id = jap_pol_turmoil.7 days = 119 }
+		country_event = { id = jap_pol_turmoil.12 days = 129 }
+		country_event = { id = jap_pol_turmoil.8 days = 147 }
+		country_event = { id = jap_pol_turmoil.9 days = 150 }
+		set_country_flag = { flag = JAP_pol_political_upheaval_in_progress_flag days = 152 value = 1 }
+		country_event = { id = jap_pol_auto.8 days = 152 }
+	}
+	option = {
+		name = jap_pol_auto.7.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.8
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_political_upheaval }
+			complete_national_focus = {
+				focus = JAP_pol_political_upheaval
+				use_side_message = yes
+				originator_name = JAP_diet_originator
+			}
+			clr_country_flag = JAP_pol_political_upheaval_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.8.a
+	}
+}
+
+# the first Konoe cabinet, 4 June 1937: the day after the turmoil ends
+country_event = {
+	id = jap_pol_auto.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_first_konoe_cabinet
+		set_country_flag = { flag = JAP_pol_first_konoe_cabinet_in_progress_flag days = 1 value = 1 }
+		country_event = { id = jap_pol_auto.10 days = 1 }
+	}
+	option = {
+		name = jap_pol_auto.9.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_first_konoe_cabinet }
+			complete_national_focus = {
+				focus = JAP_pol_first_konoe_cabinet
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_first_konoe_cabinet_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.10.a
+	}
+}
+
+# the Koiso cabinet, once the Tojo cabinet has fallen
+country_event = {
+	id = jap_pol_auto.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_koiso_cabinet
+		set_country_flag = { flag = JAP_pol_koiso_cabinet_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.12 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.11.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_koiso_cabinet }
+			complete_national_focus = {
+				focus = JAP_pol_koiso_cabinet
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_koiso_cabinet_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.12.a
+	}
+}
+
+# the Suzuki cabinet, once Naha has fallen under the Koiso cabinet
+country_event = {
+	id = jap_pol_auto.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_suzuki_cabinet
+		set_country_flag = { flag = JAP_pol_suzuki_cabinet_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.14 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.13.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.14
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_suzuki_cabinet }
+			complete_national_focus = {
+				focus = JAP_pol_suzuki_cabinet
+				use_side_message = yes
+				originator_name = JAP_court_originator
+			}
+			clr_country_flag = JAP_pol_suzuki_cabinet_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.14.a
+	}
+}
+
+# the army takes over: the coup of the Kyujo Incident, or the home islands invaded
+country_event = {
+	id = jap_pol_auto.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		activate_shine_on_focus = JAP_pol_army_government
+		set_country_flag = { flag = JAP_pol_army_government_in_progress_flag days = 21 value = 1 }
+		country_event = { id = jap_pol_auto.16 days = 21 }
+	}
+	option = {
+		name = jap_pol_auto.15.a
+	}
+}
+
+country_event = {
+	id = jap_pol_auto.16
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = JAP_pol_army_government }
+			complete_national_focus = {
+				focus = JAP_pol_army_government
+				use_side_message = yes
+				originator_name = JAP_ighq_army_originator
+			}
+			clr_country_flag = JAP_pol_army_government_in_progress_flag
+		}
+	}
+	option = {
+		name = jap_pol_auto.16.a
+	}
+}

@@ -1,0 +1,1343 @@
+JAP_interservice_rivalry_towards_army = {
+
+	if = {
+		limit = {  has_idea = JAP_interservice_rivalry_army_supreme }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_supreme
+			add_idea = JAP_interservice_rivalry_army_supreme_unstable
+		}
+	}
+
+	if = {
+		limit = {  has_idea = JAP_interservice_rivalry_army_dominant }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_dominant
+			add_idea = JAP_interservice_rivalry_army_supreme
+		}
+	}
+
+	if = {
+		limit = {  has_idea = JAP_interservice_rivalry_army_strengthened }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_strengthened
+			add_idea = JAP_interservice_rivalry_army_dominant
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_balanced }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_balanced
+			add_idea = JAP_interservice_rivalry_army_strengthened
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_strengthened }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_strengthened
+			add_idea = JAP_interservice_rivalry_balanced
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_dominant }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_dominant
+			add_idea = JAP_interservice_rivalry_navy_strengthened
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_supreme }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_supreme
+			add_idea = JAP_interservice_rivalry_navy_dominant
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_supreme }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_supreme_unstable
+			add_idea = JAP_interservice_rivalry_navy_supreme
+		}
+	}
+
+}
+
+JAP_interservice_rivalry_towards_navy = {
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_supreme }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_supreme
+			add_idea = JAP_interservice_rivalry_navy_supreme_unstable
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_dominant }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_dominant
+			add_idea = JAP_interservice_rivalry_navy_supreme
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_navy_strengthened }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_navy_strengthened
+			add_idea = JAP_interservice_rivalry_navy_dominant
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_balanced }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_balanced
+			add_idea = JAP_interservice_rivalry_navy_strengthened
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_army_strengthened }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_strengthened
+			add_idea = JAP_interservice_rivalry_balanced
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_army_dominant }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_dominant
+			add_idea = JAP_interservice_rivalry_army_strengthened
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_army_supreme }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_supreme
+			add_idea = JAP_interservice_rivalry_army_dominant
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_interservice_rivalry_army_supreme_unstable }
+		swap_ideas = {
+			remove_idea = JAP_interservice_rivalry_army_supreme_unstable
+			add_idea = JAP_interservice_rivalry_army_supreme
+		}
+	}
+
+}
+
+JAP_intervene_in_china_level_down = {
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_1 }
+		remove_ideas = JAP_intervene_in_china_1
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_2 }
+		swap_ideas = {
+			remove_idea = JAP_intervene_in_china_2
+			add_idea = JAP_intervene_in_china_1
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_3 }
+		swap_ideas = {
+			remove_idea = JAP_intervene_in_china_3
+			add_idea = JAP_intervene_in_china_2
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_4 }
+		swap_ideas = {
+			remove_idea = JAP_intervene_in_china_4
+			add_idea = JAP_intervene_in_china_3
+		}
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_5 }
+		swap_ideas = {
+			remove_idea = JAP_intervene_in_china_5
+			add_idea = JAP_intervene_in_china_4
+		}
+	}
+}
+
+JAP_intervene_in_china_remove = {
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_5 }
+		remove_ideas = JAP_intervene_in_china_5
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_4 }
+		remove_ideas = JAP_intervene_in_china_4
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_3 }
+		remove_ideas = JAP_intervene_in_china_3
+	}
+
+	if = {
+		limit = { has_idea = JAP_intervene_in_china_2 }
+		remove_ideas = JAP_intervene_in_china_2
+	}
+	else = {
+		remove_ideas = JAP_intervene_in_china_1
+	}
+}
+
+JAP_set_military_offensive_effect = {
+	set_country_flag = JAP_military_offensive_in_progress_flag
+	for_each_scope_loop = {
+		array = JAP_military_offensive_states
+		#remove_province_modifier = {
+		#	static_modifiers = { guerilla_operations }
+		#	province = { all_provinces = yes }
+		#}
+		add_province_modifier = {
+			static_modifiers = { military_offensive }
+			province = {
+				all_provinces = yes
+			}
+		}
+		#add_dynamic_modifier = {
+		#	modifier = JAP_military_offensive
+		#	days = 30
+		#	#scope = JAP
+		#}
+	}
+}
+JAP_clean_military_offensive_effect = {
+	clr_country_flag = JAP_military_offensive_in_progress_flag
+	for_each_scope_loop = {
+		array = JAP_military_offensive_states
+		#if = {
+		#	limit = {
+		#		has_dynamic_modifier = { modifier = JAP_military_offensive }
+		#	}
+		#	remove_dynamic_modifier = { modifier = JAP_military_offensive }
+		#}
+		remove_province_modifier = {
+			static_modifiers = {
+				military_offensive
+			}
+			province = {
+				all_provinces = yes
+			}
+		}
+		#add_province_modifier = {
+		#	static_modifiers = { guerilla_operations }
+		#	province = {
+		#		all_provinces = yes
+		#	}
+		#}
+	}
+	clear_array = JAP_military_offensive_states
+	clear_variable = JAP_offensive_main_objective
+}
+
+# Common setup applied in the scope of a newly established imperial protectorate subject
+# Gakutotai is no longer granted here - it moved to the shared puppet focus tree
+JAP_protectorate_established_effect = {
+	add_ideas = JAP_PUP_path_to_autonomy
+	if = {
+		limit = {
+			JAP = { has_idea = JAP_co_prosperity_sphere_leader }
+		}
+		add_ideas = JAP_co_prosperity_sphere_member
+	}
+	JAP_military_administration_burden_effect = yes
+}
+
+# Raises Japan's stacking military administration burden by one level (capped at 10)
+JAP_military_administration_level_up = {
+	if = {
+		limit = { has_idea = JAP_military_administration_9 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_9
+			add_idea = JAP_military_administration_10
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_8 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_8
+			add_idea = JAP_military_administration_9
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_7 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_7
+			add_idea = JAP_military_administration_8
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_6 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_6
+			add_idea = JAP_military_administration_7
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_5 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_5
+			add_idea = JAP_military_administration_6
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_4 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_4
+			add_idea = JAP_military_administration_5
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_3 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_3
+			add_idea = JAP_military_administration_4
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_2 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_2
+			add_idea = JAP_military_administration_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_military_administration_1 }
+		swap_ideas = {
+			remove_idea = JAP_military_administration_1
+			add_idea = JAP_military_administration_2
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = JAP_military_administration_10 } }
+		add_ideas = JAP_military_administration_1
+	}
+}
+
+# Raises Japan's military administration burden for every newly established imperial protectorate (subject scope).
+# The burden is a pure counter of establishments: nothing else raises or lowers it by design.
+JAP_military_administration_burden_effect = {
+	JAP = {
+		JAP_military_administration_level_up = yes
+	}
+}
+
+
+# Promotes an imperial protectorate to nominal statehood (subject scope)
+JAP_grant_statehood_effect = {
+	if = {
+		limit = { original_tag = IPP }
+		set_cosmetic_tag = PHI_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPM }
+		set_cosmetic_tag = MAL_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPI }
+		set_cosmetic_tag = INS_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPR }
+		set_cosmetic_tag = RAJ_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPA }
+		set_cosmetic_tag = AST_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPN }
+		set_cosmetic_tag = NZL_imperial_state
+	}
+	else_if = {
+		limit = { original_tag = IPB }
+		set_cosmetic_tag = BRM_imperial_state
+	}
+	every_owned_state = {
+		add_compliance = 25
+	}
+	every_owned_state = {
+		limit = {
+			NOT = { is_core_of = PREV }
+		}
+		add_core_of = PREV
+	}
+	OVERLORD = {
+		set_autonomy = {
+			target = PREV
+			autonomous_state = autonomy_wtt_imperial_subject
+		}
+	}
+}
+
+
+# Greater East Asia Conference: count current members (all subjects of ROOT)
+JAP_geac_set_subject_counter = {
+	set_variable = { var = JAP_geac_number_of_subjects value = 0 }
+	every_country = {
+		limit = {
+			is_subject_of = PREV
+		}
+		PREV = {
+			add_to_variable = { var = JAP_geac_number_of_subjects value = 1 }
+		}
+	}
+}
+
+# Greater East Asia Conference: release the agenda lock once every member has answered
+JAP_geac_clear_in_progress_flags = {
+	if = {
+		limit = {
+			has_country_flag = JAP_geac_defense_flag
+			check_variable = { var = JAP_geac_defense_answers value = JAP_geac_number_of_subjects compare = greater_than_or_equals }
+		}
+		clr_country_flag = JAP_geac_discussion_in_progress
+		clr_country_flag = JAP_geac_pressure_flag
+		clr_country_flag = JAP_geac_extensive_pressure_flag
+		clr_country_flag = JAP_geac_defense_flag
+	}
+	if = {
+		limit = {
+			has_country_flag = JAP_geac_economy_flag
+			check_variable = { var = JAP_geac_economy_answers value = JAP_geac_number_of_subjects compare = greater_than_or_equals }
+		}
+		clr_country_flag = JAP_geac_discussion_in_progress
+		clr_country_flag = JAP_geac_pressure_flag
+		clr_country_flag = JAP_geac_extensive_pressure_flag
+		clr_country_flag = JAP_geac_economy_flag
+	}
+	if = {
+		limit = {
+			has_country_flag = JAP_geac_resources_flag
+			check_variable = { var = JAP_geac_resources_answers value = JAP_geac_number_of_subjects compare = greater_than_or_equals }
+		}
+		clr_country_flag = JAP_geac_discussion_in_progress
+		clr_country_flag = JAP_geac_pressure_flag
+		clr_country_flag = JAP_geac_extensive_pressure_flag
+		clr_country_flag = JAP_geac_resources_flag
+	}
+	if = {
+		limit = {
+			has_country_flag = JAP_geac_amity_flag
+			check_variable = { var = JAP_geac_amity_answers value = JAP_geac_number_of_subjects compare = greater_than_or_equals }
+		}
+		clr_country_flag = JAP_geac_discussion_in_progress
+		clr_country_flag = JAP_geac_pressure_flag
+		clr_country_flag = JAP_geac_extensive_pressure_flag
+		clr_country_flag = JAP_geac_amity_flag
+	}
+}
+
+# Greater East Asia Conference: escalate the defense spirit one tier per accepting member
+JAP_geac_defense_level_up = {
+	if = {
+		limit = { has_idea = JAP_geac_defense_4 }
+		swap_ideas = {
+			remove_idea = JAP_geac_defense_4
+			add_idea = JAP_geac_defense_5
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_geac_defense_3 }
+		swap_ideas = {
+			remove_idea = JAP_geac_defense_3
+			add_idea = JAP_geac_defense_4
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_geac_defense_2 }
+		swap_ideas = {
+			remove_idea = JAP_geac_defense_2
+			add_idea = JAP_geac_defense_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = JAP_geac_defense_1 }
+		swap_ideas = {
+			remove_idea = JAP_geac_defense_1
+			add_idea = JAP_geac_defense_2
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_idea = JAP_geac_defense_5 }
+			NOT = { has_idea = JAP_geac_defense_1 }
+		}
+		add_timed_idea = { idea = JAP_geac_defense_1 days = 365 }
+	}
+}
+
+
+# Free India: the Indian National Army rises in every state brought under the provisional government (state scope, once per state)
+IPR_raise_ina_in_state = {
+	if = {
+		limit = {
+			NOT = { has_state_flag = IPR_ina_raised }
+		}
+		set_state_flag = IPR_ina_raised
+		create_unit = {
+			division = "name = \"Indian National Army\" division_template = \"Indian National Army\" start_experience_factor = 0.2 start_equipment_factor = 0.6"
+			owner = IPR
+			count = 2
+		}
+	}
+}
+
+# Greater East Asia Conference: make sure the generic defense force template exists (country scope)
+JAP_geac_ensure_eadf_template = {
+	if = {
+		limit = {
+			NOT = { has_template = "East Asia Defense Force" }
+		}
+		division_template = {
+			name = "East Asia Defense Force"
+			is_locked = yes
+			force_allow_recruiting = yes
+			priority = 1
+			regiments = {
+				heavy_infantry = { x = 0 y = 0 }
+				heavy_infantry = { x = 0 y = 1 }
+				heavy_infantry = { x = 0 y = 2 }
+				heavy_infantry = { x = 1 y = 0 }
+				heavy_infantry = { x = 1 y = 1 }
+				heavy_infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+				artillery_brigade = { x = 2 y = 1 }
+			}
+			support = {
+				normal_engineer = { x = 0 y = 0 }
+				horse_logistics_company = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+
+# Greater East Asia Conference: joint defense mobilization, fully equipped (country scope, 60 days after acceptance)
+JAP_geac_defense_spawn_full = {
+	if = {
+		limit = { original_tag = MAN }
+		if = {
+			limit = { has_template = "Manchurian Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+		else_if = {
+			limit = { has_template = "Bubing Shi" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Bubing Shi\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIA }
+		if = {
+			limit = { has_template = "Thai Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Thai Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+		else_if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { original_tag = IPR }
+		if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 2
+				}
+			}
+			every_owned_state = {
+				limit = { is_core_of = RAJ }
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 1
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 2
+				}
+			}
+			every_owned_state = {
+				limit = { is_core_of = RAJ }
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 1
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPA
+				original_tag = IPN
+			}
+		}
+		if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 2
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = PREV
+					count = 2
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = RNC
+				original_tag = IPM
+				original_tag = IPI
+				original_tag = JVA
+				original_tag = SMT
+				original_tag = NCG
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 6
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPP
+				original_tag = IPB
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 3
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPC
+				original_tag = IPL
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 1
+			}
+		}
+	}
+	else = {
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 2
+			}
+		}
+	}
+}
+
+# Greater East Asia Conference: joint defense mobilization, token equipment (country scope, 60 days after the resolution)
+JAP_geac_defense_spawn_token = {
+	if = {
+		limit = { original_tag = MAN }
+		if = {
+			limit = { has_template = "Manchurian Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Manchurian Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+		else_if = {
+			limit = { has_template = "Bubing Shi" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Bubing Shi\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 8
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIA }
+		if = {
+			limit = { has_template = "Thai Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Thai Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+		else_if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 4
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { original_tag = IPR }
+		if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 2
+				}
+			}
+			every_owned_state = {
+				limit = { is_core_of = RAJ }
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 1
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 2
+				}
+			}
+			every_owned_state = {
+				limit = { is_core_of = RAJ }
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 1
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPA
+				original_tag = IPN
+			}
+		}
+		if = {
+			limit = { has_template = "Infantry Division" }
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 2
+				}
+			}
+		}
+		else = {
+			JAP_geac_ensure_eadf_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+					owner = PREV
+					count = 2
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = RNC
+				original_tag = IPM
+				original_tag = IPI
+				original_tag = JVA
+				original_tag = SMT
+				original_tag = NCG
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+				owner = PREV
+				count = 6
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPP
+				original_tag = IPB
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+				owner = PREV
+				count = 3
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				original_tag = IPC
+				original_tag = IPL
+			}
+		}
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+				owner = PREV
+				count = 1
+			}
+		}
+	}
+	else = {
+		JAP_geac_ensure_eadf_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"East Asia Defense Force\" start_experience_factor = 0.2 start_equipment_factor = 0.2"
+				owner = PREV
+				count = 2
+			}
+		}
+	}
+}
+
+# Tokyo Express: sample IJN's surviving destroyer count into JAP_te_band (capped at 8).
+# The read happens inside IJN scope and writes across to JAP, mirroring the scope-dive
+# trigger form; the flat cross-scope form (var = IJN.x) silently breaks in triggers.
+JAP_te_sample_band_effect = {
+	IJN = {
+		set_variable = { JAP.JAP_te_band = num_ships_with_type@destroyer }
+	}
+	if = {
+		limit = { check_variable = { JAP_te_band > 8 } }
+		set_variable = { JAP_te_band = 8 }
+	}
+}
+
+# Tokyo Express: common launch body shared by all generated per-region decisions
+# (JAP_tokyo_express_runs.txt) and the debug starter. The caller must set
+# global.JAP_te_region_active to the target sea region FIRST.
+# Real ships change hands (no destroy+create swap): 8 transfer_ship calls, each
+# preferring a named Minekaze-class boat from the 1936 OOB so second-line destroyers
+# get requisitioned before the modern fleet. A sunk name falls back to whatever
+# destroyer the engine picks. Ships keep their position and sail to the zone
+# themselves under the 7-day flank speed modifier (ship teleports do not exist in
+# the engine; teleport_armies is army-only, tested 2026-07-14).
+JAP_te_launch_run_effect = {
+	transfer_ship = { prefer_name = "Minekaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Sawakaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Okikaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Yakaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Nadakaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Akikaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Hakaze" type = destroyer target = IJN }
+	transfer_ship = { prefer_name = "Nokaze" type = destroyer target = IJN }
+	IJN = {
+		add_dynamic_modifier = { modifier = IJN_te_flank_speed days = 7 }
+		# Switches the generated patrol-bias ai_strategy on; the per-region
+		# IJN_te_region_<id> flag is set by the calling decision.
+		set_country_flag = IJN_te_running
+	}
+	set_country_flag = JAP_te_active
+	set_variable = { JAP_te_rounds = JAP_kantaiha_influence }
+	# The flotilla was just spawned at full strength, so seed the band directly
+	# instead of sampling (create_ship registration timing is unverified).
+	set_variable = { JAP_te_band = 8 }
+	JAP_te_apply_supply_effect = yes
+	activate_mission = JAP_te_tick_mission
+}
+
+# The supply apply/push/remove effects are AUTO-GENERATED per-region if-chains in
+# JAP_te_generated_effects.txt (_modtools/Generate-TokyoExpressRegions.py).
+# They were every_state + is_in_array loops here originally, but is_in_array with a
+# variable value silently never matches (observed in-game 2026-07-15), so they are
+# statically expanded with check_variable constant comparisons instead.
+
+# Pacific control focus-speed tiers. One discount step for the five southern
+# focuses; applied/reverted by the daily sync below as JAP_pacific_control
+# crosses the WA strategic-region thresholds (60/75/90 up, 30/15/1 down).
+# Losing ground hurts twice as hard as gaining it helps: 14 days off per tier
+# gained, 28 days on per tier lost (the cost of reduce_focus_completion_cost is in days, not weeks). The negative-cost step mirrors vanilla
+# AST_uap_5_time_discount_effect_reverse, the only sanctioned way to raise
+# a focus cost back.
+JAP_pacific_focus_discount_effect = {
+	reduce_focus_completion_cost = { focus = JAP_shonan_special_city cost = 14 }
+	reduce_focus_completion_cost = { focus = JAP_southern_development_bank cost = 14 }
+	reduce_focus_completion_cost = { focus = JAP_philippine_logistics_hub cost = 14 }
+	reduce_focus_completion_cost = { focus = JAP_thai_burma_railway cost = 14 }
+	reduce_focus_completion_cost = { focus = JAP_develop_the_east_indies cost = 14 }
+}
+
+JAP_pacific_focus_discount_reverse_effect = {
+	reduce_focus_completion_cost = { focus = JAP_shonan_special_city cost = -14 }
+	reduce_focus_completion_cost = { focus = JAP_southern_development_bank cost = -14 }
+	reduce_focus_completion_cost = { focus = JAP_philippine_logistics_hub cost = -14 }
+	reduce_focus_completion_cost = { focus = JAP_thai_burma_railway cost = -14 }
+	reduce_focus_completion_cost = { focus = JAP_develop_the_east_indies cost = -14 }
+}
+
+JAP_pacific_focus_penalty_effect = {
+	reduce_focus_completion_cost = { focus = JAP_shonan_special_city cost = -28 }
+	reduce_focus_completion_cost = { focus = JAP_southern_development_bank cost = -28 }
+	reduce_focus_completion_cost = { focus = JAP_philippine_logistics_hub cost = -28 }
+	reduce_focus_completion_cost = { focus = JAP_thai_burma_railway cost = -28 }
+	reduce_focus_completion_cost = { focus = JAP_develop_the_east_indies cost = -28 }
+}
+
+JAP_pacific_focus_penalty_reverse_effect = {
+	reduce_focus_completion_cost = { focus = JAP_shonan_special_city cost = 28 }
+	reduce_focus_completion_cost = { focus = JAP_southern_development_bank cost = 28 }
+	reduce_focus_completion_cost = { focus = JAP_philippine_logistics_hub cost = 28 }
+	reduce_focus_completion_cost = { focus = JAP_thai_burma_railway cost = 28 }
+	reduce_focus_completion_cost = { focus = JAP_develop_the_east_indies cost = 28 }
+}
+
+# Keeps the discount tiers in sync with JAP_pacific_control, both ways: gaining
+# a threshold applies one step, losing it reverts that step. Flags record which
+# steps are currently applied so nothing double-fires.
+JAP_pacific_focus_sync_effect = {
+	if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 59 }
+			NOT = { has_country_flag = JAP_pacific_focus_tier_1 }
+		}
+		set_country_flag = JAP_pacific_focus_tier_1
+		JAP_pacific_focus_discount_effect = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 59 } }
+			has_country_flag = JAP_pacific_focus_tier_1
+		}
+		clr_country_flag = JAP_pacific_focus_tier_1
+		JAP_pacific_focus_discount_reverse_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 74 }
+			NOT = { has_country_flag = JAP_pacific_focus_tier_2 }
+		}
+		set_country_flag = JAP_pacific_focus_tier_2
+		JAP_pacific_focus_discount_effect = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 74 } }
+			has_country_flag = JAP_pacific_focus_tier_2
+		}
+		clr_country_flag = JAP_pacific_focus_tier_2
+		JAP_pacific_focus_discount_reverse_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 89 }
+			NOT = { has_country_flag = JAP_pacific_focus_tier_3 }
+		}
+		set_country_flag = JAP_pacific_focus_tier_3
+		JAP_pacific_focus_discount_effect = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 89 } }
+			has_country_flag = JAP_pacific_focus_tier_3
+		}
+		clr_country_flag = JAP_pacific_focus_tier_3
+		JAP_pacific_focus_discount_reverse_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 29 } }
+			NOT = { has_country_flag = JAP_pacific_focus_penalty_tier_1 }
+		}
+		set_country_flag = JAP_pacific_focus_penalty_tier_1
+		JAP_pacific_focus_penalty_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 29 }
+			has_country_flag = JAP_pacific_focus_penalty_tier_1
+		}
+		clr_country_flag = JAP_pacific_focus_penalty_tier_1
+		JAP_pacific_focus_penalty_reverse_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 14 } }
+			NOT = { has_country_flag = JAP_pacific_focus_penalty_tier_2 }
+		}
+		set_country_flag = JAP_pacific_focus_penalty_tier_2
+		JAP_pacific_focus_penalty_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 14 }
+			has_country_flag = JAP_pacific_focus_penalty_tier_2
+		}
+		clr_country_flag = JAP_pacific_focus_penalty_tier_2
+		JAP_pacific_focus_penalty_reverse_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { JAP_pacific_control > 0 } }
+			NOT = { has_country_flag = JAP_pacific_focus_penalty_tier_3 }
+		}
+		set_country_flag = JAP_pacific_focus_penalty_tier_3
+		JAP_pacific_focus_penalty_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { JAP_pacific_control > 0 }
+			has_country_flag = JAP_pacific_focus_penalty_tier_3
+		}
+		clr_country_flag = JAP_pacific_focus_penalty_tier_3
+		JAP_pacific_focus_penalty_reverse_effect = yes
+	}
+}
+
+# Advances the Ministry of Greater East Asia national spirit by one stage (8 stages total).
+# Called from every southern workforce focus (branch B and C, 7 each).
+JAP_ministry_of_greater_east_asia_upgrade = {
+	if = {
+		limit = {
+			NOT = { has_completed_focus = JAP_ministry_of_greater_east_asia }
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea
+			add_idea = JAP_ministry_of_greater_east_asia_idea_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_completed_focus = JAP_ministry_of_greater_east_asia
+			NOT = {
+				OR = {
+					has_idea = JAP_ministry_of_greater_east_asia_idea_2
+					has_idea = JAP_ministry_of_greater_east_asia_idea_3
+					has_idea = JAP_ministry_of_greater_east_asia_idea_4
+					has_idea = JAP_ministry_of_greater_east_asia_idea_5
+					has_idea = JAP_ministry_of_greater_east_asia_idea_6
+					has_idea = JAP_ministry_of_greater_east_asia_idea_7
+					has_idea = JAP_ministry_of_greater_east_asia_idea_8
+				}
+			}
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea
+			add_idea = JAP_ministry_of_greater_east_asia_idea_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_2
+			add_idea = JAP_ministry_of_greater_east_asia_idea_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_3
+			add_idea = JAP_ministry_of_greater_east_asia_idea_4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_4
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_4
+			add_idea = JAP_ministry_of_greater_east_asia_idea_5
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_5
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_5
+			add_idea = JAP_ministry_of_greater_east_asia_idea_6
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_6
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_6
+			add_idea = JAP_ministry_of_greater_east_asia_idea_7
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_ministry_of_greater_east_asia_idea_7
+		}
+		swap_ideas = {
+			remove_idea = JAP_ministry_of_greater_east_asia_idea_7
+			add_idea = JAP_ministry_of_greater_east_asia_idea_8
+		}
+	}
+}
+
+# Upgrades Japanese Imperialism along the independence course - called once per labor policy focus (3 stages)
+JAP_empire_independence_upgrade = {
+	if = {
+		limit = {
+			has_idea = JAP_empire_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_empire_3
+			add_idea = JAP_empire_3_1
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_empire_3_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_empire_3_1
+			add_idea = JAP_empire_3_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = JAP_empire_3_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_empire_3_2
+			add_idea = JAP_empire_3_3
+		}
+	}
+}
+
+# ── 五十個師団構想ミッション(JAP_factions.txt)の成否効果 ──
+# 平時段階と戦時段階の2本のミッションが同じ報酬・ペナルティを共有するため切り出し。
+JAP_fifty_division_plan_reward_effect = {
+	army_experience = 100
+	WA_add_mastery_infantry_50 = yes
+	WA_add_mastery_artillery_50 = yes
+	if = {
+		limit = { has_aat = yes }
+		mio:JAP_tokyo_arsenal_organization = {
+			add_mio_funds = 1200
+		}
+		mio:JAP_osaka_army_arsenal_artillery_organization = {
+			add_mio_funds = 1200
+		}
+	}
+}
+
+JAP_fifty_division_plan_timeout_effect = {
+	add_political_power = -150
+	add_war_support = -0.05
+	# 空証文の軍拡計画は陸軍の面子を潰し、艦隊派が息を吹き返す。効果変数は影響力と
+	# 同時にしか動かさない(影響力が上下限に張り付いた後の効果だけの積み増しを防ぐ)。
+	if = {
+		limit = {
+			JAP_kodoha_faction_alive_trigger = no
+		}
+		custom_effect_tooltip = JAP_toseiha_influence_down_tt_ij
+		custom_effect_tooltip = JAP_kantaiha_influence_up_tt_ij
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_toseiha_influence > 0 } }
+				add_to_variable = { JAP_toseiha_influence = -1 }
+				add_to_variable = { JAP_toseiha_production_speed_arms_factory_factor = -0.04 }
+			}
+			if = {
+				limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+				add_to_variable = { JAP_kantaiha_influence = 1 }
+				add_to_variable = { JAP_kantaiha_production_speed_dockyard_factor = 0.04 }
+			}
+		}
+	}
+	else = {
+		custom_effect_tooltip = JAP_kodoha_influence_down_tt
+		custom_effect_tooltip = JAP_kantaiha_influence_up_tt_ij
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { JAP_kodoha_influence > 0 } }
+				add_to_variable = { JAP_kodoha_influence = -1 }
+				add_to_variable = { JAP_kodoha_production_speed_arms_factory_factor = -0.04 }
+			}
+			if = {
+				limit = { check_variable = { JAP_kantaiha_influence < 7 } }
+				add_to_variable = { JAP_kantaiha_influence = 1 }
+				add_to_variable = { JAP_kantaiha_production_speed_dockyard_factor = 0.04 }
+			}
+		}
+	}
+}
+
+# Southern Operation Priority: opens the 120-day offensive bonus in the
+# Philippines, Malaya, Singapore, Borneo, the East Indies and Burma.
+# Country scope JAP; fired once by on_war_relation_added.
+JAP_southern_operation_start_effect = {
+	clr_country_flag = JAP_southern_operation_ready
+	327 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	623 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	624 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	625 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	626 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	627 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	628 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	724 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	862 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	336 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	333 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	334 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	672 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	335 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	673 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	668 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	667 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	288 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+	640 = { add_dynamic_modifier = { modifier = JAP_southern_operation_offensive days = 120 scope = JAP } }
+}
+
+# A run of the mission Extend the Yen Bloc (JAP_extend_the_yen_bloc, common/decisions/JAP.txt) lasts JAP_yen_bloc_cooldown days:
+# 180, a day less for every factory that stands in Japan's subjects (num_of_controlled_factories - the factories themselves, not
+# core states: the governments set up in China are large but have few cores), never under 30. Called daily
+# (common/on_actions/JAP_rework_on_actions.txt) and by the Yen Bloc focus. Numbers provisional (1 December 2026).
+JAP_yen_bloc_cooldown_effect = {
+	set_temp_variable = { yen_bloc_factories = 0 }
+	every_subject_country = {
+		add_to_temp_variable = { yen_bloc_factories = num_of_controlled_factories }
+	}
+	set_variable = { JAP_yen_bloc_subject_factories = yen_bloc_factories }
+	set_variable = { JAP_yen_bloc_cooldown = 180 }
+	subtract_from_variable = { JAP_yen_bloc_cooldown = yen_bloc_factories }
+	clamp_variable = { var = JAP_yen_bloc_cooldown min = 30 max = 180 }
+}
